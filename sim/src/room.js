@@ -178,7 +178,7 @@ export class Room {
     const G = (this.featGroup = new THREE.Group());
     this.featMats ??= {
       socket: new THREE.MeshStandardMaterial({ color: 0xf7f7f5, roughness: 0.4 }),
-      window: new THREE.MeshStandardMaterial({ color: 0x9fc4d6, roughness: 0.1, metalness: 0.2, transparent: true, opacity: 0.55 }),
+      window: new THREE.MeshStandardMaterial({ color: 0xa9cfe2, roughness: 0.1, metalness: 0.1, emissive: 0xcfe6ff, emissiveIntensity: 0.55 }), // daylight
       frame: new THREE.MeshStandardMaterial({ color: 0x55585c, roughness: 0.4, metalness: 0.5 }),
       other: new THREE.MeshStandardMaterial({ color: 0xff5a5a, roughness: 0.6 }),
     };

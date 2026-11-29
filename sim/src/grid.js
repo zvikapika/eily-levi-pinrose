@@ -57,7 +57,7 @@ export class Grid {
     this.pcfg = room.data.wallProfiles ?? { sizeCm: 1.7, topRunBelowCeilingCm: 50 };
     this.group = new THREE.Group();
     this.group.name = 'grid';
-    this.ceilMat = new THREE.MeshStandardMaterial({ color: this.cfg.colour ?? 0x3a3a3c, roughness: 0.45, metalness: 0.7 });
+    this.ceilMat = new THREE.MeshStandardMaterial({ color: this.cfg.colour ?? 0x3a3a3c, roughness: 0.5, metalness: 0.15 });
     this.profMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5 });
     this.profSelMat = new THREE.MeshStandardMaterial({ color: 0xff8a3d, roughness: 0.5 });
     this.lines = [];
@@ -170,8 +170,21 @@ export class Grid {
   newId() { return `L${String(this.nextId++).padStart(3, '0')}`; }
 
   // surface coordinates -> world point (metres), sitting half a profile off the surface
+  // lines on a partition (door) panel: surf 'P<n>+' / 'P<n>-' (front / back face), uv = [along the panel from its
+  // centre, height] cm; they live in the panel's own frame, so they turn with it
+  isPart(surf) { return /^P\d+[+-]$/.test(surf ?? ''); }
+  partOf(surf) {
+    const i = parseInt(surf.slice(1), 10) - 1, side = surf.endsWith('-') ? -1 : 1;
+    const p = this.partitions?.panels?.[i];
+    return p ? { g: p.g, side, th: (this.partitions.cfg?.thicknessCm ?? 4) } : null;
+  }
+  partLocal(surf, uv, out = new THREE.Vector3()) {
+    const P = this.partOf(surf), sz = this.pcfg.sizeCm ?? 1.7;
+    return out.set(uv[0] * CM, uv[1] * CM, P.side * (P.th / 2 + sz / 2) * CM);
+  }
   toWorld(surf, uv, out = new THREE.Vector3()) {
     const sz = this.pcfg.sizeCm ?? 1.7;
+    if (this.isPart(surf)) { const P = this.partOf(surf); if (!P) return out.set(0, -10, 0); P.g.updateMatrixWorld(true); return this.partLocal(surf, uv, out).applyMatrix4(P.g.matrixWorld); }
     if (surf === 'AIR') return out.set(uv[0] * CM, uv[2] * CM, uv[1] * CM); // free 3D point: plan x, plan y, height
     if (surf === 'FLOOR') return out.set(uv[0] * CM, (sz / 2) * CM, uv[1] * CM);
     if (surf === 'CEIL') return out.set(uv[0] * CM, (this.room.wallHeight - sz / 2) * CM, uv[1] * CM);
@@ -181,12 +194,14 @@ export class Grid {
   }
   // world point -> surface coordinates
   toSurf(surf, v) {
+    if (this.isPart(surf)) { const P = this.partOf(surf); P.g.updateMatrixWorld(true); const q = v.clone().applyMatrix4(P.g.matrixWorld.clone().invert()); return [q.x / CM, q.y / CM]; }
     if (surf === 'AIR') return [v.x / CM, v.z / CM, v.y / CM];
     if (surf === 'FLOOR' || surf === 'CEIL') return [v.x / CM, v.z / CM];
     const w = this.room.wall(surf);
     return [this.room.projectOnWall(w, v.x / CM, v.z / CM).s, v.y / CM];
   }
   surfNormal(surf, dir) {
+    if (this.isPart(surf)) { const P = this.partOf(surf); return new THREE.Vector3(0, 0, P.side).applyQuaternion(P.g.getWorldQuaternion(new THREE.Quaternion())); }
     if (surf === 'AIR') {
       // free line: keep the square section upright (one face up) unless the line is vertical
       const up = Math.abs(dir?.y ?? 0) > 0.95 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 1, 0);
@@ -201,7 +216,7 @@ export class Grid {
   clampLine(l) {
     const w = this.room.wall(l.surf);
     if (!w) return;
-    if (l.surf === 'FLOOR' || l.surf === 'CEIL' || l.surf === 'AIR') return;
+    if (l.surf === 'FLOOR' || l.surf === 'CEIL' || l.surf === 'AIR' || this.isPart(l.surf)) return;
     const H = this.room.wallHeight;
     for (const p of [l.a, l.b]) { p[0] = Math.max(0, Math.min(w.length, p[0])); p[1] = Math.max(0, Math.min(H, p[1])); }
   }
@@ -225,10 +240,26 @@ export class Grid {
 
   buildLines() {
     for (const c of [...this.prof.children]) { this.prof.remove(c); c.geometry?.dispose(); }
+    for (const m of this.partMeshes ?? []) { m.parent?.remove(m); m.geometry?.dispose(); }
+    this.partMeshes = [];
     this.lineMeshes = [];
     for (const l of this.lines) {
       const mat = this.selected === l.id ? this.profSelMat : this.profMat;
       if (l.type === 'curve' || l.type === 'arc') { const m = this.curveMesh(l, mat); if (m) { this.prof.add(m); this.lineMeshes.push(m); } continue; }
+      if (this.isPart(l.surf)) {
+        // built at the panel's current pose, then moved into the panel's frame so it swings with the door
+        const P = this.partOf(l.surf);
+        if (!P) continue;
+        const m = this.lineMesh(l, mat);
+        if (!m) continue;
+        P.g.updateMatrixWorld(true);
+        m.matrix.premultiply(P.g.matrixWorld.clone().invert());
+        P.g.add(m);
+        m.visible = this.profilesVisible;
+        this.partMeshes.push(m);
+        this.lineMeshes.push(m);
+        continue;
+      }
       this.clampLine(l);
       if (l.surf !== 'CEIL' && l.surf !== 'AIR' && !this.room.wall(l.surf)) continue;
       const m = this.lineMesh(l, mat);

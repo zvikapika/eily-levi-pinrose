@@ -240,6 +240,25 @@
       "note": "Door/opening assumed between y=400 and y=490."
     },
     {
+      "id": "W-window",
+      "kind": "target",
+      "label": "West wall at the window",
+      "side": "right",
+      "thickness": 25,
+      "points": [
+        [
+          0,
+          490
+        ],
+        [
+          0,
+          400
+        ]
+      ],
+      "source": "Eily 29.11",
+      "note": "Was a full-height opening; it is a wall with a window: 90 cm wide (same width), sill 150 cm above the floor, 100 cm tall (Eily wrote mm, read as cm)."
+    },
+    {
       "id": "W-north",
       "label": "West wall, north of door",
       "kind": "target",
@@ -400,10 +419,11 @@
   "ceilingGrid": {
     "_doc": [
       "Existing ceiling grid (4x4 cm metal), per Eily's sketch on the plan view (2026-11-23): in each space a 3x3 grid about 80 cm from the walls, with cut (diagonal) corners.",
-      "Per zone: rectangle x0..x1, y0..y1 (plan cm) split into nx x ny cells; 'keep' = half-planes [a, b, c] meaning a*x + b*y >= c that cut the corners. APPROXIMATE - edit here."
+      "Per zone: rectangle x0..x1, y0..y1 (plan cm) split into nx x ny cells; 'keep' = half-planes [a, b, c] meaning a*x + b*y >= c that cut the corners. APPROXIMATE - edit here.",
+      "White (Eily, 29.11)."
     ],
     "profileCm": 4,
-    "colour": "#3a3a3c",
+    "colour": "#f4f4f2",
     "insetCm": 80,
     "zones": {
       "inner": {
@@ -483,6 +503,17 @@
   },
   "wallFeatures": {
     "_doc": "Sockets, the window in the inner space etc. Positions are placeholders until Eily gives them; editable in the sim (Room > Wall features).",
-    "items": []
+    "items": [
+      {
+        "id": "WIN1",
+        "type": "window",
+        "wall": "W-window",
+        "s": 45,
+        "h": 200,
+        "w": 90,
+        "hgt": 100,
+        "builtin": true
+      }
+    ]
   }
 }

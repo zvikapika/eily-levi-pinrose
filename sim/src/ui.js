@@ -60,7 +60,7 @@ export function buildUI(app) {
       for (const [k, b] of Object.entries(btns)) b.classList.toggle('on', k === m);
       help.innerHTML = {
         overview: 'Drag: turn around · wheel / pinch: zoom toward the cursor · W A S D / arrows: slide (shift = faster), Q / E: down / up · right-drag or shift-drag: slide · double-click a wall or the floor: bring that point to the centre · click a wall name: front view of that wall · click a unit: select · drag a unit: move it',
-        walk: 'Click the view to look around (pointer lock) · WASD/arrows: walk · shift: faster · click: select the unit under the cross · Esc: release mouse',
+        walk: 'Click a spot on the floor: walk there (the view turns your way) · click a wall, door or unit: walk up to it and face it · drag: look around · wheel: step forward / back · WASD/arrows also walk',
         plan: 'Drag on empty floor: box select (shift: add) · click/shift-click a dot: select · drag a dot: slide along walls · right-drag: pan · wheel: zoom',
         wall: 'Front view of one wall: drag units on it · draw lines (L) · right-drag: pan · wheel: zoom · ◀ ▶ or [ ] = next wall · 1 = see everything again · tip: double-click a wall in the overview to open it here',
       }[m];
@@ -294,7 +294,7 @@ export function buildUI(app) {
       curveBtn.textContent = on && k === 'arc' ? '■ Stop arcs (Esc)' : '◠ Draw arc (C)';
     };
     const sel = h('div', { class: 'props' });
-    const surfName = (id) => (id === 'FLOOR' ? 'Floor' : id === 'CEIL' ? 'Ceiling' : id);
+    const surfName = (id) => (id === 'FLOOR' ? 'Floor' : id === 'CEIL' ? 'Ceiling' : /^P\d+[+-]$/.test(id) ? `Door ${id.slice(1, -1)} (${id.endsWith('+') ? 'front' : 'back'})` : id);
     const refresh = () => {
       const byS = {};
       for (const l of grid.lines) { const k = l.type === 'curve' || l.type === 'arc' ? 'arcs' : l.surf === 'AIR' ? '3D' : surfName(l.surf); byS[k] = (byS[k] ?? 0) + grid.lengthCm(l); }
@@ -328,9 +328,10 @@ export function buildUI(app) {
         return;
       }
       const isF = l.surf === 'FLOOR' || l.surf === 'CEIL';
-      const f = (label, arr, k) => numRow(label, { min: isF ? -100 : 0, max: isF ? 2300 : Math.round(room.wall(l.surf)?.length ?? 2000), value: Math.round(arr[k]), unit: 'cm', onChange: (v) => { arr[k] = v; upd(); } }).row;
+      const isP = grid.isPart(l.surf);
+      const f = (label, arr, k) => numRow(label, { min: isF || (isP && k === 0) ? -100 : 0, max: isF ? 2300 : Math.round(room.wall(l.surf)?.length ?? 2000), value: Math.round(arr[k]), unit: 'cm', onChange: (v) => { arr[k] = v; upd(); } }).row;
       sel.append(
-        h('div', { class: 'sub' }, `Line ${l.id} · ${isF ? surfName(l.surf).toLowerCase() : `wall ${l.surf}`} · ${grid.lengthCm(l).toFixed(0)} cm`),
+        h('div', { class: 'sub' }, `Line ${l.id} · ${isF ? surfName(l.surf).toLowerCase() : grid.isPart(l.surf) ? surfName(l.surf) + ' — moves with the door' : `wall ${l.surf}`} · ${grid.lengthCm(l).toFixed(0)} cm`),
         f(isF ? 'Start x' : 'Start along', l.a, 0), f(isF ? 'Start y' : 'Start height', l.a, 1),
         f(isF ? 'End x' : 'End along', l.b, 0), f(isF ? 'End y' : 'End height', l.b, 1),
         h('div', { class: 'btns' }, h('button', { onclick: () => app.deleteSelectedLine() }, 'Delete line')));

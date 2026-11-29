@@ -107,7 +107,9 @@ export class Partitions {
     this.linkage.add(this.tieBar, ...this.levers, this.rod, this.crank, this.motor, hanger);
     this.group.add(this.linkage);
     this.group.visible = s.visible;
+    this.panels.forEach((p, i) => p.g.traverse((o) => { if (o.isMesh && o.material === this.panelMat) o.userData.partIndex = i; }));
     this.apply();
+    this.onRebuild?.();
   }
 
   bar(mesh, a, b, yCm) {

@@ -1,6 +1,5 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { PointerLockControls } from 'three/addons/controls/PointerLockControls.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import roomData from '../room.json';
 import { Room, CM } from './room.js';
@@ -70,7 +69,9 @@ planCtl.mouseButtons = { LEFT: -1, MIDDLE: THREE.MOUSE.PAN, RIGHT: THREE.MOUSE.P
 planCtl.touches = { ONE: THREE.TOUCH.PAN, TWO: THREE.TOUCH.DOLLY_PAN };
 planCtl.enabled = false;
 planCtl.update();
-const walk = new PointerLockControls(persp, renderer.domElement);
+const walk = { isLocked: false, lock() {}, unlock() {} }; // pointer lock removed (Eily: walk got stuck) - see walkTo()
+const walkLook = { yaw: Math.PI * 0.82, pitch: 0 };
+let walkGo = null; // {from, to, yaw0, yaw1, pitch0, pitch1, t, dur}
 // front (elevation) view of one wall: orthographic camera facing the wall; the near plane clips everything more than
 // WALL_SLAB m in front of the wall, so only that wall, its units and its grid lines show
 const WALL_SLAB = 0.7, WALL_CAM_D = 30;
@@ -108,6 +109,8 @@ scene.add(labels);
 function showLabels() { const v = (app.mode === 'plan' || app.mode === 'overview') && app.labelsOn; labels.children.forEach((o) => (o.visible = v)); }
 
 // ------------------------------------------------------------------ app state
+grid.partitions = partitions;
+partitions.onRebuild = () => grid.buildLines();
 const app = {
   room, units, lighting, grid, partitions, seed: 1, mode: 'overview', labelsOn: true, cutaway: true, unitDots: true,
   draw: { on: false, kind: 'line', start: null, curve: null, step: 5, snapUnits: true }, setDraw, deleteSelectedLine, onLinesChanged: null,
@@ -166,7 +169,12 @@ function loadLayout(d) {
   else if (Array.isArray(d.profiles)) grid.setLines(d.profiles);
   if (d.partitions) partitions.fromJSON(d.partitions);
   if (d.led) { units.setLed({ ...units.led, ...d.led }); if (ui.ledOn) ui.ledOn.checked = !!units.led.on; }
-  if (Array.isArray(d.wallFeatures)) { room.data.wallFeatures = { items: d.wallFeatures }; room.buildFeatures(); }
+  if (Array.isArray(d.wallFeatures)) {
+    // features that are part of the room (e.g. the west window) always stay; the layout adds its own
+    const builtin = room.features.filter((f) => f.builtin);
+    room.data.wallFeatures = { items: [...builtin, ...d.wallFeatures.filter((f) => !builtin.some((b) => b.id === f.id))] };
+    room.buildFeatures();
+  }
   // units left on walls that are no longer mountable (e.g. the glass facade) move to the nearest mountable wall
   let moved = 0;
   for (const u of d.units) {
@@ -281,13 +289,63 @@ function deleteSelectedLine() {
   editProfiles();
 }
 // surface under the cursor: a mountable wall face or the floor -> {surf, uv}
+// walk: click a spot on the floor -> walk there facing the walking direction; click a wall / door / unit -> walk to
+// ~1.6 m in front of it and face it
+function walkTo(x, y) {
+  ray.setFromCamera(toNDC(x, y), persp);
+  const targets = [room.floorMesh, ...room.wallMeshes.filter((m) => m.visible), ...partitionPanels()];
+  const h = ray.intersectObjects(targets, false)[0];
+  if (!h) return;
+  const from = persp.position.clone();
+  let tx, tz, yaw1, pitch1 = 0;
+  if (h.object === room.floorMesh) {
+    tx = h.point.x; tz = h.point.z;
+    const dx = tx - from.x, dz = tz - from.z;
+    if (Math.hypot(dx, dz) < 0.05) return;
+    yaw1 = Math.atan2(-dx, -dz);
+  } else {
+    const n = h.face.normal.clone().transformDirection(h.object.matrixWorld);
+    n.y = 0;
+    if (n.lengthSq() < 1e-6) return;
+    n.normalize();
+    if (n.dot(ray.ray.direction) > 0) n.negate(); // the face we look at
+    tx = h.point.x + n.x * 1.6; tz = h.point.z + n.z * 1.6;
+    yaw1 = Math.atan2(n.x, n.z);
+    pitch1 = THREE.MathUtils.clamp(Math.atan2(h.point.y - EYE_HEIGHT_CM * CM, 1.6), -0.6, 0.6);
+  }
+  const [cx, cz] = room.collide(tx / CM, tz / CM, 30);
+  const to = new THREE.Vector3(cx * CM, EYE_HEIGHT_CM * CM, cz * CM);
+  let dyaw = yaw1 - walkLook.yaw;
+  dyaw = Math.atan2(Math.sin(dyaw), Math.cos(dyaw)); // shortest turn
+  const dist = from.distanceTo(to);
+  walkGo = { from, to, yaw0: walkLook.yaw, yaw1: walkLook.yaw + dyaw, pitch0: walkLook.pitch, pitch1, t: 0, dur: Math.max(0.5, dist / 1.8) };
+}
+renderer.domElement.addEventListener('wheel', (e) => {
+  if (app.mode !== 'walk') return;
+  e.preventDefault();
+  persp.getWorldDirection(fwd); fwd.y = 0; fwd.normalize();
+  const step = -Math.sign(e.deltaY) * 0.35;
+  const [nx, ny] = room.collide((persp.position.x + fwd.x * step) / CM, (persp.position.z + fwd.z * step) / CM, 30);
+  persp.position.set(nx * CM, EYE_HEIGHT_CM * CM, ny * CM);
+}, { passive: false });
+
+function partitionPanels() {
+  if (!partitions.panels || !partitions.group.visible) return [];
+  return partitions.panels.map((p) => p.panel);
+}
 function surfaceHit(x, y) {
   ray.setFromCamera(toNDC(x, y), activeCam());
   const targets = app.mode === 'wall' ? [...room.wallMeshes.filter((m) => m.userData.wallId === app.currentWall), room.floorMesh]
-    : [...room.wallMeshes.filter((m) => m.visible && m.material !== room.ghostMat && room.mountable(room.wall(m.userData.wallId))), room.floorMesh];
+    : [...room.wallMeshes.filter((m) => m.visible && m.material !== room.ghostMat && room.mountable(room.wall(m.userData.wallId))), room.floorMesh, ...partitionPanels()];
   const hits = ray.intersectObjects(targets, false).filter((h) => app.mode !== 'wall' || h.distance > WALL_CAM_D - WALL_SLAB);
   if (!hits.length) return null;
   const h = hits[0];
+  if (h.object.userData.partIndex !== undefined) {
+    // a door panel: the front or back face (not the edges)
+    if (!h.face || Math.abs(h.face.normal.z) < 0.5) return null;
+    const surf = `P${h.object.userData.partIndex + 1}${h.face.normal.z > 0 ? '+' : '-'}`;
+    return { surf, uv: grid.toSurf(surf, h.point) };
+  }
   const surf = h.object === room.floorMesh ? 'FLOOR' : h.object.userData.wallId;
   if (surf !== 'FLOOR') {
     // only the mounting face counts (not the wall's back or top)
@@ -466,8 +524,8 @@ function toast(msg, warn = false) {
 function setMode(m) {
   if (app.mode === m) { ui.setMode(m); return; }
   if (app.mode === 'walk') {
-    walkPose = { pos: persp.position.clone(), quat: persp.quaternion.clone() };
-    walk.unlock();
+    walkPose = { pos: persp.position.clone(), yaw: walkLook.yaw, pitch: walkLook.pitch };
+    walkGo = null;
   }
   if (app.mode === 'overview') orbitPose = { pos: persp.position.clone(), target: orbit.target.clone() };
   app.mode = m;
@@ -479,11 +537,11 @@ function setMode(m) {
   units.dots.visible = m === 'overview' && app.unitDots;
   room.setOverlayVisible(m === 'plan');
   showLabels();
-  document.getElementById('crosshair').style.display = m === 'walk' ? 'block' : 'none';
+  document.getElementById('crosshair').style.display = 'none';
   if (m === 'walk') {
     persp.position.copy(walkPose.pos);
-    if (walkPose.quat) persp.quaternion.copy(walkPose.quat);
-    else persp.rotation.set(walkPose.pitch, walkPose.yaw, 0, 'YXZ');
+    walkLook.yaw = walkPose.yaw ?? 0; walkLook.pitch = walkPose.pitch ?? 0;
+    persp.rotation.set(walkLook.pitch, walkLook.yaw, 0, 'YXZ');
   } else if (m === 'overview' && orbitPose) {
     persp.position.copy(orbitPose.pos);
     orbit.target.copy(orbitPose.target);
@@ -500,7 +558,7 @@ const keys = {};
 addEventListener('keydown', (e) => {
   if (e.target.closest?.('input, select, textarea')) return;
   keys[e.code] = true;
-  if (app.mode !== 'walk' || !walk.isLocked) {
+  if (true) {
     if (e.code === 'Digit1') setMode('overview');
     if (e.code === 'Digit2') setMode('walk');
     if (e.code === 'Digit3') setMode('plan');
@@ -600,11 +658,8 @@ const canvas = renderer.domElement;
 addEventListener('pointerdown', (e) => {
   if (e.target !== canvas || e.button !== 0) return;
   if (app.mode === 'walk') {
-    if (!walk.isLocked) { walk.lock(); return; }
-    const r = canvas.getBoundingClientRect();
-    const i = pick(r.left + r.width / 2, r.top + r.height / 2, 30);
-    if (i >= 0) (e.shiftKey || e.ctrlKey || e.metaKey) ? toggle(i) : select([i]);
-    else if (!e.shiftKey) select([]);
+    // no pointer lock: drag = look around, click = walk there (the view turns to the walking direction)
+    down = { x: e.clientX, y: e.clientY, walk: true, moved: false, yaw: walkLook.yaw, pitch: walkLook.pitch };
     return;
   }
   if (app.draw.on) { down = { x: e.clientX, y: e.clientY, unit: -1, moved: false, draw: true }; return; }
@@ -632,6 +687,17 @@ canvas.addEventListener('dblclick', (e) => {
 addEventListener('pointermove', (e) => {
   if (app.draw.on && e.target === canvas) drawMove(e);
   if (!down) return;
+  if (down.walk) {
+    const dx = e.clientX - down.x, dy = e.clientY - down.y;
+    if (!down.moved && Math.hypot(dx, dy) > 4) down.moved = true;
+    if (down.moved) {
+      walkGo = null;
+      walkLook.yaw = down.yaw + dx * 0.004;
+      walkLook.pitch = THREE.MathUtils.clamp(down.pitch + dy * 0.004, -1.2, 1.2);
+      persp.rotation.set(walkLook.pitch, walkLook.yaw, 0, 'YXZ');
+    }
+    return;
+  }
   if (down.draw) { if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 4) down.moved = true; return; }
   const dx = e.clientX - down.x, dy = e.clientY - down.y;
   if (!down.moved && Math.hypot(dx, dy) > 4) {
@@ -654,6 +720,7 @@ addEventListener('pointerup', (e) => {
   if (!down) return;
   const d = down;
   down = null;
+  if (d.walk) { if (!d.moved) walkTo(e.clientX, e.clientY); return; }
   orbit.enabled = app.mode === 'overview';
   if (d.draw) { if (!d.moved) drawClick(e); return; }
   if (d.box && d.moved) {
@@ -729,6 +796,17 @@ const fwd = new THREE.Vector3(), side = new THREE.Vector3();
 function tick(now) {
   const dt = Math.min(0.1, (now - last) / 1000);
   last = now;
+  if (app.mode === 'walk' && walkGo) {
+    walkGo.t = Math.min(1, walkGo.t + dt / walkGo.dur);
+    const k = walkGo.t * walkGo.t * (3 - 2 * walkGo.t);
+    const kt = Math.min(1, walkGo.t * 2.2); // turn first, quickly
+    const kk = kt * kt * (3 - 2 * kt);
+    persp.position.lerpVectors(walkGo.from, walkGo.to, k);
+    walkLook.yaw = walkGo.yaw0 + (walkGo.yaw1 - walkGo.yaw0) * kk;
+    walkLook.pitch = walkGo.pitch0 + (walkGo.pitch1 - walkGo.pitch0) * kk;
+    persp.rotation.set(walkLook.pitch, walkLook.yaw, 0, 'YXZ');
+    if (walkGo.t >= 1) walkGo = null;
+  }
   if (app.mode === 'walk') {
     const sp = WALK_SPEED * (keys.ShiftLeft || keys.ShiftRight ? 2.5 : 1) * dt;
     persp.getWorldDirection(fwd); fwd.y = 0; fwd.normalize();

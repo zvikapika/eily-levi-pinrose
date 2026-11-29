@@ -387,12 +387,30 @@ function drawPoint(e) {
   const w = grid.toWorld(hit.surf, uv);
   // snap to the end of a 3D line / curve nearby (those don't belong to a surface)
   for (const l of grid.lines) {
+    if (grid.isArm(l.surf)) { // ends of door arms: continuing from one keeps the new segment on the same door
+      for (const q of [l.a, l.b]) { const W = grid.toWorld(l.surf, q); if (W.distanceTo(w) < 0.08) return { surf: l.surf, uv: [...q], w: W, air: true }; }
+      continue;
+    }
     const pts = l.type === 'curve' || l.type === 'arc' ? [l.pts[0], l.pts[l.pts.length - 1]].map((q) => grid.toWorld('AIR', q)) : l.surf === 'AIR' ? [l.a, l.b].map((q) => grid.toWorld('AIR', q)) : [];
     for (const q of pts) if (q.distanceTo(w) < 0.08) return { surf: 'AIR', uv: grid.toSurf('AIR', q), w: q, air: true };
   }
   return { surf: hit.surf, uv, w };
 }
 const air = (pt) => grid.toSurf('AIR', pt.w).map((v) => Math.round(v * 10) / 10);
+// one straight segment between two drawing points:
+//  - both on the same surface -> a line on that surface
+//  - one end on a door (or on a door arm) -> a door ARM: fixed to that door, the rest may stick out into the air,
+//    and the whole line swings with the door like a crane arm
+//  - otherwise -> a 3D line through the space
+function segment(st, pt) {
+  if (st.surf === pt.surf && !pt.air && !grid.isArm(st.surf)) return { surf: pt.surf, a: st.uv, b: pt.uv };
+  const door = grid.isPart(st.surf) ? st.surf : grid.isPart(pt.surf) ? pt.surf : null;
+  if (door) {
+    const arm = 'PA' + grid.doorOf(door);
+    return { surf: arm, a: grid.toSurf(arm, st.w), b: grid.toSurf(arm, pt.w) };
+  }
+  return { surf: 'AIR', a: air(st), b: air(pt) };
+}
 function finishCurve() {
   const c = app.draw.curve;
   if (c && c.length >= 2) { grid.lines.push({ id: grid.newId(), type: 'curve', pts: c.map((q) => [...q]) }); editProfiles(); toast('Curve added — select it to export it for printing'); }
@@ -427,8 +445,7 @@ function drawClick(e) {
   const st = app.draw.start;
   if (!st) { app.draw.start = pt; return; }
   if (pt.w.distanceTo(st.w) < 0.02) { app.draw.start = null; grid.setPreview(null); return; } // same point twice = finish
-  if (st.surf === pt.surf && !pt.air) grid.lines.push({ id: grid.newId(), surf: pt.surf, a: st.uv, b: pt.uv });
-  else grid.lines.push({ id: grid.newId(), surf: 'AIR', a: air(st), b: air(pt) }); // between two surfaces: a 3D line through the space
+  grid.lines.push({ id: grid.newId(), ...segment(st, pt) });
   app.draw.start = pt; // keep drawing from the end point (polyline); Esc / click the same point to stop
   grid.setPreview(null);
   editProfiles();
@@ -445,7 +462,7 @@ function drawMove(e) {
     else if (c.length === 2) grid.setPreview({ id: 'preview', type: 'arc', pts: [c[0], q, c[1]] });
     return;
   }
-  grid.setPreview(st.surf === pt.surf && !pt.air ? { id: 'preview', surf: st.surf, a: st.uv, b: pt.uv } : { id: 'preview', surf: 'AIR', a: air(st), b: air(pt) });
+  grid.setPreview({ id: 'preview', ...segment(st, pt) });
 }
 function pickLine(x, y) {
   ray.setFromCamera(toNDC(x, y), activeCam());
@@ -881,7 +898,7 @@ function tick(now) {
 })();
 
 // test / console hooks
-window.__sim = { app, grid, partitions, elev, viewWall, surfaceHit, snapUV, THREE, scene, persp, ortho, orbit, walk, units, room, lighting, setMode, select, mulberry32, renderer,
+window.__sim = { segment, app, grid, partitions, elev, viewWall, surfaceHit, snapUV, THREE, scene, persp, ortho, orbit, walk, units, room, lighting, setMode, select, mulberry32, renderer,
   // benchmark helper: n synchronous animate+render passes, returns ms per frame (includes GPU via readPixels sync)
   bench(n = 60) {
     const gl = renderer.getContext(), px = new Uint8Array(4);

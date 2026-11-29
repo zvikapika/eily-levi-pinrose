@@ -172,9 +172,13 @@ export class Grid {
   // surface coordinates -> world point (metres), sitting half a profile off the surface
   // lines on a partition (door) panel: surf 'P<n>+' / 'P<n>-' (front / back face), uv = [along the panel from its
   // centre, height] cm; they live in the panel's own frame, so they turn with it
-  isPart(surf) { return /^P\d+[+-]$/.test(surf ?? ''); }
+  isPart(surf) { return /^P\d+[+-]$/.test(surf ?? '') || this.isArm(surf); }
+  // a line fixed to a door that may leave the panel and continue in the air (a crane arm): surf 'PA<n>',
+  // a / b = [x along the panel from its centre, height, z off the panel's centre plane] cm in the door's own frame
+  isArm(surf) { return /^PA\d+$/.test(surf ?? ''); }
+  doorOf(surf) { return parseInt(String(surf).replace(/\D/g, ''), 10); }
   partOf(surf) {
-    const i = parseInt(surf.slice(1), 10) - 1, side = surf.endsWith('-') ? -1 : 1;
+    const i = this.doorOf(surf) - 1, side = surf.endsWith('-') ? -1 : 1;
     const p = this.partitions?.panels?.[i];
     return p ? { g: p.g, side, th: (this.partitions.cfg?.thicknessCm ?? 4) } : null;
   }
@@ -184,6 +188,7 @@ export class Grid {
   }
   toWorld(surf, uv, out = new THREE.Vector3()) {
     const sz = this.pcfg.sizeCm ?? 1.7;
+    if (this.isArm(surf)) { const P = this.partOf(surf); if (!P) return out.set(0, -10, 0); P.g.updateMatrixWorld(true); return out.set(uv[0] * CM, uv[1] * CM, uv[2] * CM).applyMatrix4(P.g.matrixWorld); }
     if (this.isPart(surf)) { const P = this.partOf(surf); if (!P) return out.set(0, -10, 0); P.g.updateMatrixWorld(true); return this.partLocal(surf, uv, out).applyMatrix4(P.g.matrixWorld); }
     if (surf === 'AIR') return out.set(uv[0] * CM, uv[2] * CM, uv[1] * CM); // free 3D point: plan x, plan y, height
     if (surf === 'FLOOR') return out.set(uv[0] * CM, (sz / 2) * CM, uv[1] * CM);
@@ -194,13 +199,18 @@ export class Grid {
   }
   // world point -> surface coordinates
   toSurf(surf, v) {
-    if (this.isPart(surf)) { const P = this.partOf(surf); P.g.updateMatrixWorld(true); const q = v.clone().applyMatrix4(P.g.matrixWorld.clone().invert()); return [q.x / CM, q.y / CM]; }
+    if (this.isPart(surf)) {
+      const P = this.partOf(surf); P.g.updateMatrixWorld(true);
+      const q = v.clone().applyMatrix4(P.g.matrixWorld.clone().invert());
+      return this.isArm(surf) ? [q.x / CM, q.y / CM, q.z / CM].map((x) => Math.round(x * 10) / 10) : [q.x / CM, q.y / CM];
+    }
     if (surf === 'AIR') return [v.x / CM, v.z / CM, v.y / CM];
     if (surf === 'FLOOR' || surf === 'CEIL') return [v.x / CM, v.z / CM];
     const w = this.room.wall(surf);
     return [this.room.projectOnWall(w, v.x / CM, v.z / CM).s, v.y / CM];
   }
   surfNormal(surf, dir) {
+    if (this.isArm(surf)) { const up = Math.abs(dir?.y ?? 0) > 0.95 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 1, 0); return up; }
     if (this.isPart(surf)) { const P = this.partOf(surf); return new THREE.Vector3(0, 0, P.side).applyQuaternion(P.g.getWorldQuaternion(new THREE.Quaternion())); }
     if (surf === 'AIR') {
       // free line: keep the square section upright (one face up) unless the line is vertical
@@ -244,6 +254,7 @@ export class Grid {
     this.partMeshes = [];
     this.lineMeshes = [];
     for (const l of this.lines) {
+      if (l.hidden) continue;
       const mat = this.selected === l.id ? this.profSelMat : this.profMat;
       if (l.type === 'curve' || l.type === 'arc') { const m = this.curveMesh(l, mat); if (m) { this.prof.add(m); this.lineMeshes.push(m); } continue; }
       if (this.isPart(l.surf)) {
@@ -291,7 +302,20 @@ export class Grid {
     return this.toWorld(l.surf, l.a).distanceTo(this.toWorld(l.surf, l.b)) / CM;
   }
   totalLengthCm() { return this.lines.reduce((a, l) => a + this.lengthCm(l), 0); }
-  toJSON() { return this.lines.map((l) => (l.type === 'curve' || l.type === 'arc' ? { id: l.id, type: l.type, pts: l.pts.map((p) => [...p]) } : { id: l.id, surf: l.surf, a: [...l.a], b: [...l.b] })); }
+  toJSON() { return this.lines.map((l) => (l.type === 'curve' || l.type === 'arc' ? { id: l.id, type: l.type, pts: l.pts.map((p) => [...p]) } : { id: l.id, surf: l.surf, a: [...l.a], b: [...l.b], ...(l.hidden ? { hidden: true } : {}) })); }
+
+  // arm geometry relative to its door: start fixed, end = start + length * direction(angleH around the door's
+  // vertical axis from the panel normal, angleV up from horizontal)
+  armParams(l) {
+    const d = l.b.map((v, k) => v - l.a[k]);
+    const len = Math.hypot(...d);
+    return { length: len, angleH: (Math.atan2(d[0], d[2]) * 180) / Math.PI, angleV: (Math.asin(len ? d[1] / len : 0) * 180) / Math.PI };
+  }
+  setArm(l, { length, angleH, angleV }) {
+    const P = this.armParams(l);
+    const L = length ?? P.length, h = ((angleH ?? P.angleH) * Math.PI) / 180, v = ((angleV ?? P.angleV) * Math.PI) / 180;
+    l.b = [l.a[0] + L * Math.cos(v) * Math.sin(h), l.a[1] + L * Math.sin(v), l.a[2] + L * Math.cos(v) * Math.cos(h)].map((x) => Math.round(x * 10) / 10);
+  }
 
   // ------------------------------------------------------------ curves (printed rails): pts = [[x, y, h], ...] plan cm
   curveOf(l) {

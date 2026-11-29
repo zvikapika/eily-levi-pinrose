@@ -297,7 +297,7 @@ export function buildUI(app) {
     const surfName = (id) => (id === 'FLOOR' ? 'Floor' : id === 'CEIL' ? 'Ceiling' : /^P\d+[+-]$/.test(id) ? `Door ${id.slice(1, -1)} (${id.endsWith('+') ? 'front' : 'back'})` : id);
     const refresh = () => {
       const byS = {};
-      for (const l of grid.lines) { const k = l.type === 'curve' || l.type === 'arc' ? 'arcs' : l.surf === 'AIR' ? '3D' : surfName(l.surf); byS[k] = (byS[k] ?? 0) + grid.lengthCm(l); }
+      for (const l of grid.lines) { const k = l.type === 'curve' || l.type === 'arc' ? 'arcs' : l.surf === 'AIR' ? '3D' : grid.isArm(l.surf) ? 'door arms' : surfName(l.surf); byS[k] = (byS[k] ?? 0) + grid.lengthCm(l); }
       info.innerHTML = `<b>${grid.lines.length}</b> lines · total profile <b>${(grid.totalLengthCm() / 100).toFixed(1)} m</b><br>` +
         `<span class="dim">${Object.entries(byS).map(([k, v]) => `${k} ${(v / 100).toFixed(1)} m`).join(' · ') || 'no lines yet'}</span>`;
       sel.innerHTML = '';
@@ -327,6 +327,21 @@ export function buildUI(app) {
           h('div', { class: 'btns' }, h('button', { onclick: () => app.deleteSelectedLine() }, 'Delete line')));
         return;
       }
+      if (grid.isArm(l.surf)) {
+        const A = grid.armParams(l);
+        const setA = (k) => (v) => { grid.setArm(l, { [k]: v }); upd(); };
+        const st = (k, label, mn, mx) => numRow(label, { min: mn, max: mx, value: Math.round(l.a[k]), unit: 'cm', onChange: (v) => { const d = l.b.map((x, i) => x - l.a[i]); l.a[k] = v; l.b = l.a.map((x, i) => x + d[i]); upd(); } }).row;
+        sel.append(
+          h('div', { class: 'sub' }, `Door arm ${l.id} · on door ${grid.doorOf(l.surf)} · swings with the door`),
+          numRow('Length', { min: 5, max: 600, value: Math.round(A.length), unit: 'cm', onChange: setA('length') }).row,
+          numRow('Turn', { min: -180, max: 180, value: Math.round(A.angleH), unit: '°', onChange: setA('angleH') }).row,
+          numRow('Tilt up', { min: -90, max: 90, value: Math.round(A.angleV), unit: '°', onChange: setA('angleV') }).row,
+          st(0, 'Start along door', -60, 60), st(1, 'Start height', 0, room.wallHeight), st(2, 'Start off door', -100, 100),
+          h('label', { class: 'row chk' }, h('input', { type: 'checkbox', checked: !l.hidden, onchange: (e) => { l.hidden = !e.target.checked; upd(); } }), ' Show'),
+          h('div', { class: 'help' }, 'Turn 0° = straight out of the door front, 90° = along the door, 180° = out of the back.'),
+          h('div', { class: 'btns' }, h('button', { onclick: () => app.deleteSelectedLine() }, 'Delete arm')));
+        return;
+      }
       const isF = l.surf === 'FLOOR' || l.surf === 'CEIL';
       const isP = grid.isPart(l.surf);
       const f = (label, arr, k) => numRow(label, { min: isF || (isP && k === 0) ? -100 : 0, max: isF ? 2300 : Math.round(room.wall(l.surf)?.length ?? 2000), value: Math.round(arr[k]), unit: 'cm', onChange: (v) => { arr[k] = v; upd(); } }).row;
@@ -336,7 +351,7 @@ export function buildUI(app) {
         f(isF ? 'End x' : 'End along', l.b, 0), f(isF ? 'End y' : 'End height', l.b, 1),
         h('div', { class: 'btns' }, h('button', { onclick: () => app.deleteSelectedLine() }, 'Delete line')));
     };
-    app.onLinesChanged = refresh;
+    app.onLinesChanged = () => { refresh(); ui.renderArms?.(); };
     const cg = h('input', { type: 'checkbox', checked: true, onchange: (e) => grid.setCeilingGridVisible(e.target.checked) });
     const pv = h('input', { type: 'checkbox', checked: true, onchange: (e) => grid.setProfilesVisible(e.target.checked) });
     const su = h('input', { type: 'checkbox', checked: app.draw.snapUnits, onchange: (e) => (app.draw.snapUnits = e.target.checked) });
@@ -363,7 +378,36 @@ export function buildUI(app) {
   // ---------------------------------------------------------------- partitions
   if (app.partitions.enabled) {
     const P = app.partitions, st = P.state;
+    // door arms: a rail fixed to a door that sticks out into the air and swings with it
+    const arms = h('div', { class: 'props' });
+    const renderArms = () => {
+      arms.innerHTML = '';
+      for (const l of app.grid.lines.filter((x) => app.grid.isArm(x.surf))) {
+        const A = app.grid.armParams(l);
+        arms.append(h('div', { class: 'row' },
+          h('input', { type: 'checkbox', checked: !l.hidden, title: 'show / hide', onchange: (e) => { l.hidden = !e.target.checked; app.grid.buildLines(); app.editProfiles(); } }),
+          h('span', { class: 'lbl' }, ` Door ${app.grid.doorOf(l.surf)} · ${l.id}`),
+          (() => { const n = h('input', { type: 'number', class: 'num', value: Math.round(A.length), min: 5, max: 600 }); n.onchange = () => { app.grid.setArm(l, { length: +n.value }); app.grid.buildLines(); app.editProfiles(); }; return n; })(),
+          h('span', { class: 'unit' }, 'cm'),
+          h('button', { class: 'mini', onclick: () => { app.grid.select(l.id); app.onLinesChanged?.(); } }, 'edit')));
+      }
+    };
+    ui.renderArms = renderArms;
+    const armDoor = h('select', {}), armFrom = h('select', {});
+    const nDoors = () => app.partitions.panels?.length ?? 5;
+    for (let k = 1; k <= 10; k++) armDoor.append(h('option', { value: k }, `Door ${k}`));
+    for (const [v, t] of [['right', 'from the right edge'], ['mid', 'from the middle'], ['left', 'from the left edge']]) armFrom.append(h('option', { value: v }, t));
+    const addArm = () => {
+      const d = Math.min(+armDoor.value, nDoors()), w = app.partitions.state.widthCm;
+      const x = armFrom.value === 'mid' ? 0 : (armFrom.value === 'right' ? 1 : -1) * w / 2;
+      const th = app.partitions.cfg?.thicknessCm ?? 4, sz = app.grid.pcfg.sizeCm ?? 1.7;
+      const l = { id: app.grid.newId(), surf: 'PA' + d, a: [x, 200, armFrom.value === 'mid' ? th / 2 + sz / 2 : 0], b: [0, 0, 0] };
+      l.b = [...l.a];
+      app.grid.setArm(l, { length: 100, angleH: armFrom.value === 'mid' ? 0 : (armFrom.value === 'right' ? 90 : -90), angleV: 0 });
+      app.grid.lines.push(l); app.grid.select(l.id); app.editProfiles(); renderArms();
+    };
     const s = section('Partitions (divider)', false);
+    const armsBox = () => h('div', {}, h('div', { class: 'sub' }, 'Door arms (rails that stick out and move with the door)'), h('div', { class: 'row' }, armDoor, armFrom), h('div', { class: 'btns' }, h('button', { class: 'hi', onclick: addArm }, '+ Add arm')), arms, h('div', { class: 'help' }, 'Or draw: start a line on a door (L) and end it anywhere — it stays fixed to the door. Select an arm to set its length, turn and tilt; the checkbox shows / hides it.'));
     const info = h('div', { class: 'info' });
     const manual = h('div', { class: 'props' });
     const refresh = () => {
@@ -379,6 +423,7 @@ export function buildUI(app) {
     const chk = (label, key, fn) => h('label', { class: 'row chk' }, h('input', { type: 'checkbox', checked: st[key], onchange: (e) => { st[key] = e.target.checked; fn?.(e.target.checked); P.apply(); refresh(); app.autosave(); } }), label);
     s.body.append(info,
       chk(' Show partitions', 'visible', (v) => P.setVisible(v)),
+      armsBox(),
       chk(' Mechanism drives all panels together (motor on the inner ceiling)', 'mechanism'),
       chk(' Mechanism motor running', 'running'),
       numRow('Cycle time', { min: 5, max: 600, value: st.periodS, unit: 's', onChange: (v) => { st.periodS = v; app.autosave(); } }).row,
@@ -534,6 +579,6 @@ export function buildUI(app) {
     panel.append(s.el);
   }
 
-  ui.refreshAll = () => { ui.refreshProfiles?.(); ui.refreshPartitions?.(); ui.refreshSelection?.(); ui.renderFeatures?.(); };
+  ui.refreshAll = () => { ui.renderArms?.(); ui.refreshProfiles?.(); ui.refreshPartitions?.(); ui.refreshSelection?.(); ui.renderFeatures?.(); };
   return ui;
 }

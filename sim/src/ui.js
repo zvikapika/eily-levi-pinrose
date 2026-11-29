@@ -89,6 +89,7 @@ export function buildUI(app) {
     const s = section('Inner space — LEDs & light');
     const L = units.led;
     const ledOn = h('input', { type: 'checkbox', checked: L.on, onchange: (e) => { units.setLed({ on: e.target.checked }); app.autosave(); } });
+    ui.ledOn = ledOn;
     const dim = numRow('Inner light', { min: 0, max: 1.5, step: 0.01, value: lighting.zones.inner.dim, onChange: (v) => { lighting.setZone('inner', { dim: v }); ui.zoneDims?.inner?.set(v); app.autosave(); } });
     s.body.append(
       h('label', { class: 'row chk big' }, ledOn, ' 💡 LED inside the units (inner room only)'),
@@ -495,6 +496,7 @@ export function buildUI(app) {
         name.value = ''; render(); app.toast(`Saved "${n}"`);
       };
       name.addEventListener('keydown', (e) => { if (e.key === 'Enter') save(); });
+      ui.renderVersions = render;
       render();
       vs.body.append(
         h('div', { class: 'row' }, name),

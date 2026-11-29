@@ -10,6 +10,7 @@ import { Grid } from './grid.js';
 import { Partitions } from './partitions.js';
 import { STLExporter } from 'three/addons/exporters/STLExporter.js';
 import { generateLayout, layoutToJSON, mulberry32 } from './layout.js';
+import START_LAYOUT from '../layouts/start.json'; // Eily's arrangement: the sim opens with it (and it is listed under Versions)
 import { buildUI } from './ui.js';
 import './style.css';
 
@@ -164,7 +165,7 @@ function loadLayout(d) {
   if (Array.isArray(d.lines)) grid.setLines(d.lines);
   else if (Array.isArray(d.profiles)) grid.setLines(d.profiles);
   if (d.partitions) partitions.fromJSON(d.partitions);
-  if (d.led) units.led = { ...units.led, ...d.led };
+  if (d.led) { units.setLed({ ...units.led, ...d.led }); if (ui.ledOn) ui.ledOn.checked = !!units.led.on; }
   if (Array.isArray(d.wallFeatures)) { room.data.wallFeatures = { items: d.wallFeatures }; room.buildFeatures(); }
   // units left on walls that are no longer mountable (e.g. the glass facade) move to the nearest mountable wall
   let moved = 0;
@@ -786,6 +787,13 @@ function tick(now) {
     throw err;
   }
   setUnits(generateLayout(room, { seed: app.seed }));
+  try {
+    loadLayout(JSON.parse(JSON.stringify(START_LAYOUT)));
+    // keep it as a version too, so it is always one click away
+    const KEY = 'pinrose.versions', name = 'Version 1 (Eily, 28.11)';
+    const o = JSON.parse(localStorage.getItem(KEY) || '{}');
+    if (!o[name]) { o[name] = { saved: Date.parse(START_LAYOUT.savedAt) || Date.now(), units: START_LAYOUT.units.length, json: JSON.stringify(START_LAYOUT) }; localStorage.setItem(KEY, JSON.stringify(o)); ui.renderVersions?.(); }
+  } catch (err) { toast('Could not open the saved arrangement: ' + err.message, true); }
   ui.setMode('overview');
   units.dots.visible = app.unitDots;
   showLabels();

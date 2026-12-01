@@ -1,0 +1,348 @@
+{
+ "stl": {
+  "pinrus_v7.stl": {
+   "watertight": true,
+   "bodies": 1,
+   "non_manifold_edges": 0,
+   "volume": 60424.9,
+   "size": [
+    81.6,
+    166.03,
+    50.0
+   ]
+  },
+  "pinruswall_v7.stl": {
+   "watertight": true,
+   "bodies": 1,
+   "non_manifold_edges": 0,
+   "volume": 24375.0,
+   "size": [
+    79.55,
+    162.63,
+    14.0
+   ]
+  },
+  "motor_strap_v7.stl": {
+   "watertight": true,
+   "bodies": 1,
+   "non_manifold_edges": 0,
+   "volume": 1283.1,
+   "size": [
+    40.0,
+    13.0,
+    10.0
+   ]
+  },
+  "pinruso.stl": {
+   "watertight": true,
+   "bodies": 1,
+   "non_manifold_edges": 0,
+   "volume": 844.2,
+   "size": [
+    40.3,
+    40.3,
+    3.0
+   ]
+  },
+  "alt_open_sides/pinrus_v7_open_left.stl": {
+   "watertight": true,
+   "bodies": 1,
+   "non_manifold_edges": 0,
+   "volume": 60016.6,
+   "size": [
+    81.6,
+    166.03,
+    50.0
+   ]
+  },
+  "alt_open_sides/pinrus_v7_open_right.stl": {
+   "watertight": true,
+   "bodies": 1,
+   "non_manifold_edges": 0,
+   "volume": 60016.6,
+   "size": [
+    81.6,
+    166.03,
+    50.0
+   ]
+  }
+ },
+ "interference": {
+  "coverxbracket": {
+   "vol": 0.912,
+   "sliver": 0.003,
+   "status": "clear"
+  },
+  "coverxstrap": {
+   "vol": 0.0,
+   "sliver": 0.0,
+   "status": "clear"
+  },
+  "coverxstrap2": {
+   "vol": 0.0,
+   "sliver": 0.0,
+   "status": "clear"
+  },
+  "coverxring": {
+   "vol": 0.0,
+   "sliver": 0.0,
+   "status": "clear"
+  },
+  "coverxmotor": {
+   "vol": 0.0,
+   "sliver": 0.0,
+   "status": "clear"
+  },
+  "coverxcoupler_sweep": {
+   "vol": 0.0,
+   "sliver": 0.0,
+   "status": "clear"
+  },
+  "coverxcrank_sweep": {
+   "vol": 0.0,
+   "sliver": 0.0,
+   "status": "clear"
+  },
+  "bracketxstrap": {
+   "vol": 0.0,
+   "sliver": 0.0,
+   "status": "clear"
+  },
+  "bracketxstrap2": {
+   "vol": 0.0,
+   "sliver": 0.0,
+   "status": "clear"
+  },
+  "bracketxring": {
+   "vol": 0.0,
+   "sliver": 0.0,
+   "status": "clear"
+  },
+  "bracketxmotor": {
+   "vol": 0.0,
+   "sliver": 0.0,
+   "status": "clear"
+  },
+  "bracketxcoupler_sweep": {
+   "vol": 0.0,
+   "sliver": 0.0,
+   "status": "clear"
+  },
+  "bracketxcrank_sweep": {
+   "vol": 0.0,
+   "sliver": 0.0,
+   "status": "clear"
+  },
+  "strapxstrap2": {
+   "vol": 0.0,
+   "sliver": 0.0,
+   "status": "clear"
+  },
+  "strapxring": {
+   "vol": 0.0,
+   "sliver": 0.0,
+   "status": "clear"
+  },
+  "strapxmotor": {
+   "vol": 0.21,
+   "sliver": 0.001,
+   "status": "clear"
+  },
+  "strapxcoupler_sweep": {
+   "vol": 0.0,
+   "sliver": 0.0,
+   "status": "clear"
+  },
+  "strapxcrank_sweep": {
+   "vol": 0.0,
+   "sliver": 0.0,
+   "status": "clear"
+  },
+  "strap2xring": {
+   "vol": 0.0,
+   "sliver": 0.0,
+   "status": "clear"
+  },
+  "strap2xmotor": {
+   "vol": 0.21,
+   "sliver": 0.001,
+   "status": "clear"
+  },
+  "strap2xcoupler_sweep": {
+   "vol": 0.0,
+   "sliver": 0.0,
+   "status": "clear"
+  },
+  "strap2xcrank_sweep": {
+   "vol": 0.0,
+   "sliver": 0.0,
+   "status": "clear"
+  },
+  "ringxmotor": {
+   "vol": 0.0,
+   "sliver": 0.0,
+   "status": "clear"
+  },
+  "ringxcoupler_sweep": {
+   "vol": 0.0,
+   "sliver": 0.0,
+   "status": "clear"
+  },
+  "ringxcrank_sweep": {
+   "vol": 0.0,
+   "sliver": 0.0,
+   "status": "clear"
+  },
+  "motorxcoupler_sweep": {
+   "vol": 106.77,
+   "sliver": 1.619,
+   "status": "allowed (inside by design)"
+  },
+  "motorxcrank_sweep": {
+   "vol": 3.015,
+   "sliver": 0.522,
+   "status": "allowed (inside by design)"
+  },
+  "coupler_sweepxcrank_sweep": {
+   "vol": 14.069,
+   "sliver": 0.718,
+   "status": "allowed (inside by design)"
+  },
+  "cover_open_leftxbracket": {
+   "vol": 0.912,
+   "sliver": 0.003,
+   "status": "clear"
+  },
+  "cover_open_rightxbracket": {
+   "vol": 0.912,
+   "sliver": 0.003,
+   "status": "clear"
+  }
+ },
+ "channel": {
+  "left": {
+   "overlap_open_cover": 0.0,
+   "overlap_bracket": 0.0,
+   "overlap_strap": 0.0,
+   "overlap_strap2": 0.0,
+   "overlap_motor": 0.0,
+   "gap_to_open_cover_mm": 0.5,
+   "gap_to_bracket_mm": 0.5,
+   "knockout_cover_blocks_it(panel in place) vol": 457.0,
+   "max_entry_angle_off_square_deg": {
+    "+": 3.5,
+    "-": 3.5
+   }
+  },
+  "right": {
+   "overlap_open_cover": 0.0,
+   "overlap_bracket": 0.0,
+   "overlap_strap": 0.0,
+   "overlap_strap2": 0.0,
+   "overlap_motor": 0.0,
+   "gap_to_open_cover_mm": 0.5,
+   "gap_to_bracket_mm": 0.5,
+   "knockout_cover_blocks_it(panel in place) vol": 456.9,
+   "max_entry_angle_off_square_deg": {
+    "+": 3.5,
+    "-": 3.5
+   }
+  }
+ },
+ "knockout": {
+  "left": {
+   "side_groove_a_material_mm": 0.8,
+   "side_groove_b_material_mm": 0.8,
+   "bottom_groove_material_mm": 0.8,
+   "plain_wall_material_mm": 1.6,
+   "removed_vol_total_mm3(both sides)": 95.72,
+   "knocked_out_vs_open_variant_symdiff_mm3": 69.51,
+   "panel_vol_mm3": 477.8,
+   "panel_held_by_skin_mm2": 42.4
+  },
+  "right": {
+   "side_groove_a_material_mm": 0.799,
+   "side_groove_b_material_mm": 0.799,
+   "bottom_groove_material_mm": 0.799,
+   "plain_wall_material_mm": 1.6,
+   "removed_vol_total_mm3(both sides)": 95.72,
+   "knocked_out_vs_open_variant_symdiff_mm3": 69.43,
+   "panel_vol_mm3": 477.7,
+   "panel_held_by_skin_mm2": 42.4
+  },
+  "outer_skin_max_change_mm": 0.0
+ },
+ "unchanged": {
+  "cover_snap_zone_symdiff_mm3": 0.0,
+  "bracket_snap_zone_symdiff_mm3": 0.0,
+  "cover_below_z32_symdiff_mm3": 0.0034,
+  "bracket_insertion_overlap_by_dz[v6,v7]": {
+   "0.3": [
+    1.318,
+    1.318
+   ],
+   "1": [
+    4.328,
+    4.328
+   ],
+   "2": [
+    3.872,
+    3.872
+   ],
+   "4": [
+    0.0,
+    0.0
+   ]
+  },
+  "snap": {
+   "snap_y": 19.25,
+   "snap": {
+    "finger_mm": [
+     20.0,
+     3.0,
+     3.0
+    ],
+    "engagement_mm": 0.5,
+    "strain_pct": 0.56,
+    "spring_force_N_per_side": 4.4,
+    "old_tab_strain_pct": 1.1
+   }
+  }
+ },
+ "bracket": {
+  "relief_left_ray_hits_bracket": [],
+  "relief_right_ray_hits_bracket": [],
+  "side_ribs_at_z40": [
+   {
+    "area": 93.4,
+    "y": [
+     52.66,
+     73.17
+    ],
+    "gap_to_relief": 3.0
+   },
+   {
+    "area": 93.4,
+    "y": [
+     53.67,
+     74.18
+    ],
+    "gap_to_relief": 3.0
+   }
+  ],
+  "min_section_v6(y, area mm2, I mm4)": [
+   112.0,
+   81.3,
+   60.9
+  ],
+  "min_section_v7(y, area mm2, I mm4)": [
+   93.0,
+   61.5,
+   200.5
+  ],
+  "screw_y95_ligament_to_relief_mm(at hole \u00d84.5)": 5.47,
+  "screw_y95_csk_rim_to_relief_mm(\u00d88.5)": 3.47,
+  "stiffener_to_csk_rim_mm": 0.5
+ },
+ "ALL_OK": true
+}

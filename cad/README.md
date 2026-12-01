@@ -134,3 +134,25 @@ For the 17×17 snap-lid cable trunking that carries the power to the units. Foll
 - **`check_connectors.py`:** pushes a 17×17 stub into every arm (0 overlap) and checks the cable path is open from every mouth to the centre. It also renders `connectors_starter_set.png`.
 - **To confirm:** the real trunking size (`PROFILE_W/H`), the lid side and the play. In-plane connectors print with their open back on the bed; 3D corners need supports or a different orientation.
 - **Rev 4:** no corner drill guides. The dog-bone holes straddled the notch corners, so after the tab was snapped out they stayed as small round bites outside the square (Eily's print). The saw cuts end on the band and the knife score joins them; file the corners.
+
+## v7 — printed openings for the electric channel (`pinrose_v7.py`, output `out_v7/`, `bash scripts/run_all_v7.sh`, ~75 s)
+Eily (Dec 1) wanted the units ready for the channel instead of cutting each one, at the middle of a straight side, on either side.
+Option 1 (mirror pair with real openings) vs option 2 (one part with knock-outs on both sides): **v7 = option 2**, one cover + one bracket for all 60.
+- **Size:** taken from the cutting jig she already uses (`jig/notch_jig.py`): 17 × 17 channel, opening **18 wide × 17.5 deep from the rim**
+  (`CONDUIT_W/H`, `CONDUIT_CLR` 0.5). Centre = middle of the OUTER straight line (`NOTCH_AT` 0.5): (-65.0, 87.5) and (-20.1, 86.5).
+- **Cover `pinrus_v7.stl`:** on both sides, a U-score on the INSIDE face along the opening outline, groove 1.0 wide × 0.8 deep, so 0.8 mm
+  of the 1.6 wall is left (`KO_GROOVE_W`, `KO_SKIN`). The outer surface is identical to v6 (checked: 0.000 mm change). The bottom groove has
+  a 45° roof (prints without support). To open: knife from the inside along both side grooves from the rim, bend the tab out, it breaks
+  on the bottom groove. Panel 478 mm³, held by 42 mm² of skin.
+- **Bracket `pinruswall_v7.stl` (all units):** relief 20 × 10.5 mm (from the inner wall face) through the plate on both sides, so the
+  channel reaches 10 mm inside (`CONDUIT_IN`, `RELIEF_SIDE`). The 2 side ribs ("cubes", y 59-80) are moved 5.8-7.0 mm toward the round end,
+  3 mm clear of the relief (`RIB_GAP`). Two stiffening ribs 2 × 4 mm on the inner face (x = axis ± 5.75, y 66-116) flank the y 95 wall
+  screw: the narrowest section through the relief zone has I = 200 mm⁴ vs 61 mm⁴ in v6 (area 61.5 vs 81.3 mm²). Plate left from the
+  Ø4.5 screw hole to each relief: 5.5 mm.
+- **Unchanged (checked by volume diff):** snap fingers/grooves (0 mm³), everything below z 32 in the cover (motor housing, bosses, cup), the
+  cover-on-bracket ride-over by dz, straps, ring, wire gate, wall screws.
+- **Alternative `out_v7/alt_open_sides/`:** `pinrus_v7_open_left/right.stl` (+ STEP) with the opening already cut on one side (named as seen
+  from the front, tip up). Same v7 bracket.
+- `checks_v7.py`: ALL_OK. 17×17 test channel 10 mm inside: 0 overlap with the opened cover, bracket, straps, motor; gap 0.50 mm all round.
+  Entry angle limit with the 18 mm opening: ±3.5° off square (widen `NOTCH_W` for angled channels). Renders: `pinrose_v7_opening_{left,right}.png`,
+  `_bracket_relief.png`, `_exploded.png`, `_assembled_channels.png`.

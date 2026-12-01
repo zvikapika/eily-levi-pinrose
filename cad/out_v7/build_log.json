@@ -1,0 +1,101 @@
+{
+ "v6": {
+  "snap_y": 19.25,
+  "snap": {
+   "finger_mm": [
+    20.0,
+    3.0,
+    3.0
+   ],
+   "engagement_mm": 0.5,
+   "strain_pct": 0.56,
+   "spring_force_N_per_side": 4.4,
+   "old_tab_strain_pct": 1.1
+  }
+ },
+ "openings": {
+  "xpos": {
+   "front_view": "left",
+   "centre_outer": [
+    -20.14,
+    86.47
+   ],
+   "centre_inner": [
+    -21.67,
+    86.02
+   ],
+   "wall_mm": 1.598,
+   "outer_straight_len": 117.45,
+   "along": [
+    -0.2771,
+    0.9608
+   ]
+  },
+  "xneg": {
+   "front_view": "right",
+   "centre_outer": [
+    -65.01,
+    87.46
+   ],
+   "centre_inner": [
+    -63.47,
+    87.01
+   ],
+   "wall_mm": 1.6,
+   "outer_straight_len": 115.16,
+   "along": [
+    0.2771,
+    0.9609
+   ]
+  }
+ },
+ "params": {
+  "CONDUIT_W": 17.0,
+  "CONDUIT_H": 17.0,
+  "CONDUIT_CLR": 0.5,
+  "CONDUIT_IN": 10.0,
+  "NOTCH_W": 18.0,
+  "NOTCH_D": 17.5,
+  "KO_GROOVE_W": 1.0,
+  "KO_SKIN": 0.8,
+  "RELIEF": [
+   20.0,
+   10.5
+  ],
+  "RIB_GAP": 3.0,
+  "STIFF": [
+   true,
+   5.75,
+   2.0,
+   4.0,
+   [
+    66.0,
+    116.0
+   ]
+  ]
+ },
+ "ribs_moved": {
+  "left": {
+   "shift_along_wall": -7.04,
+   "y_before": [
+    59.42,
+    79.94
+   ],
+   "y_after": [
+    52.66,
+    73.17
+   ]
+  },
+  "right": {
+   "shift_along_wall": -5.83,
+   "y_before": [
+    59.27,
+    79.78
+   ],
+   "y_after": [
+    53.67,
+    74.18
+   ]
+  }
+ }
+}

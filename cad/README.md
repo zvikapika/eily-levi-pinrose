@@ -156,3 +156,38 @@ Option 1 (mirror pair with real openings) vs option 2 (one part with knock-outs 
 - `checks_v7.py`: ALL_OK. 17×17 test channel 10 mm inside: 0 overlap with the opened cover, bracket, straps, motor; gap 0.50 mm all round.
   Entry angle limit with the 18 mm opening: ±3.5° off square (widen `NOTCH_W` for angled channels). Renders: `pinrose_v7_opening_{left,right}.png`,
   `_bracket_relief.png`, `_exploded.png`, `_assembled_channels.png`.
+
+## v8 — one wide knife-cut band per side, channel at up to ±45° (`pinrose_v8.py`, output `out_v8/`, `bash scripts/run_all_v8.sh`, ~3 min)
+Eily (Dec 2): in her layout every unit is within 45° of square to a straight side, so the 17×17 channel must fit at any angle
+-45..+45° and reach 10 mm inside (the rough end cut hides inside). Instead of fixed score lines she wants one thin band she cuts
+with a knife where the angle needs it. Band and relief are centred exactly on the middle of each outer straight line (Eily, binding;
+check: 0.000 mm off). The v7 open-left/right covers are dropped.
+- **Cover `pinrus_v8.stl`:** on both sides a band **27 wide × 17.5 deep from the rim** (`BAND_W`, `BAND_D`) where the 1.6 wall is thinned
+  from the INSIDE to **0.8 mm** (`BAND_SKIN`). 27 = what a 17 mm channel needs at 45°: 17/cos45 + 1.6·tan45 + 2×0.5 = 26.6.
+  Opening needed per angle (centred): 0° 18.0 · 15° 19.0 · 30° 21.6 · 40° 24.5 · 45° 26.6 mm. Outer face identical to v6/v7 (0.000 mm).
+  - Why 0.8 and not 1.0: 0.8 = exactly 2 lines of the 0.4 nozzle, so the outer wall line is printed the same in and beside the band
+    (no ghosting). 1.0 = 2.5 lines, and the slicer would widen or shift lines in the band only, which can show on the outside. 0.8 mm PLA
+    cuts with 2-3 knife passes and, held on 3 edges, survives handling (v7 used the same skin under its score).
+  - No extra bottom groove: it would have to go thinner than the 2-line skin, which risks a visible line outside. The band bottom is a
+    sharp inside corner (0.8 → 1.6 step at z 32.5), so the bent-out piece breaks there and the knife can run along that step.
+  - Guide ticks (`TICKS`): 0.6 wide, 0.4 deep slots in the thick wall right below the band, at the centre (4 mm long), ±9 (= the 18 mm
+    square opening, 3 mm) and ±13.5 (band edges, 2 mm). They never touch the skin (1.2 mm wall left at a tick).
+- **Bracket `pinruswall_v8.stl`:** the relief on each side is the exact envelope of every allowed channel (any angle -45..+45, any offset
+  whose opening fits the band, end at most 10 mm past the inner face) + 0.5 mm. It is 27 wide at the wall, 48 wide at 10.5 mm deep. Swept
+  check: 111 channel positions per side, min gap 0.50 mm.
+  - Side ribs ("cubes", Eily: split, never just slide them): each v6/v7 rib (20 long) is now TWO pieces of 12 mm, one toward the tip and one
+    toward the round end, same height (z 36-47) and same 1.23-1.30 mm gap to the cover wall as v7. Lock length per side 24 vs 20 mm in v7.
+    Pieces at s = ±(23.9..35.9) from the band centre: 10.4 mm clear of each band edge, 3.0 mm clear of the relief.
+    Cover y: left 49.9-62.7 and 107.4-120.2, right 50.9-63.8 and 108.3-121.1.
+  - Stiffeners (`STIFF_*`, 2 × 4 mm under the plate's inner face): a pair at axis ±5.75 (y 44-102) flanking the y 95 wall screw (0.5 clear
+    of the Ø8.5 countersink), a cross rib at y 101 and a 3 mm centre rib y 101.5-128 through the narrow neck.
+  - Narrowest bending section in the changed zone (y 44-124): v8 I = 156 mm⁴, A = 51 mm² (y 99.5); v6 in the same zone I = 45 mm⁴
+    (A 61, y 124, unchanged tip); v7 I = 200 mm⁴ (A 61.5). Whole plate min I = 40.2 mm⁴ at y 128 in v6, v7 and v8 (unchanged tip).
+    Least cross-section AREA is lower than v6: 47 mm² at the y 95 screw hole (v6 97 mm²) because the plate is narrower there; Ø4.5 hole
+    edge to relief 4.7 mm, countersink rim to relief 2.7 mm (v7: 5.5 / 3.5).
+- **Unchanged (volume diff 0.000 mm³ vs v7):** snap zone of cover and bracket, everything in the cover below z 28 (motor housing, bosses, cup),
+  cover-on-bracket ride-over, straps, ring, wire gate, wall screws.
+- `checks_v8.py`: ALL_OK. Test channels at 0°, +45°, -45° on both sides, 10 mm in: 0 overlap with the cover (band cut open), bracket, straps,
+  ring, motor, crank; 0.50 mm gap to the bracket and to the band edges. Sections in `out_v8/_sections_v6_v7_v8.csv`.
+  Renders: `pinrose_v8_band_{left,right}.png` (outside / inside / cut for 45°), `_bracket_relief.png`, `_channels_assembled.png`, `_exploded.png`.
+  Raw STEPs are not committed (git-ignored); `pinrose_v8_step.zip` holds the assembly + cover + bracket.

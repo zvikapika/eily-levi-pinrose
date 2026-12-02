@@ -3,3 +3,4 @@ __pycache__/
 out/asm/
 out/_*
 out/pinrose_v2_assembly.step
+out_v8/*.step

@@ -119,7 +119,7 @@ grid.partitions = partitions;
 partitions.onRebuild = () => grid.buildLines();
 const app = {
   room, units, lighting, grid, partitions, sponge, seed: 1,
-  floorTool: null, floorKind: 'thin', floorStart: null, setFloorTool, seatWalls, seatFloor, deleteSelectedUnits, cycleTilt, flipTip, saveVersion, mode: 'overview', labelsOn: true, cutaway: true, unitDots: true,
+  floorTool: null, floorKind: 'thin', floorStart: null, setOldLinesVisible, setFloorTool, seatWalls, seatFloor, deleteSelectedUnits, cycleTilt, flipTip, saveVersion, mode: 'overview', labelsOn: true, cutaway: true, unitDots: true,
   draw: { on: false, kind: 'line', start: null, curve: null, step: 5, snapUnits: true }, setDraw, deleteSelectedLine, onLinesChanged: null,
   exportCurve, exportJunctions,
   setAllMotors, editProfiles, exportSTL,
@@ -284,6 +284,10 @@ function saveVersion(name) {
   o[name] = { saved: Date.now(), units: units.units.length, json: layoutToJSON(app) };
   try { localStorage.setItem(KEY, JSON.stringify(o)); } catch { toast('Could not save the version (browser storage full?) — use Download JSON', true); }
   ui.renderVersions?.();
+}
+function setOldLinesVisible(v) {
+  grid.setProfilesVisible(v);
+  for (const c of ui.oldLinesChk ?? []) c.checked = v;
 }
 function seatWalls() {
   const r = sponge.seatWalls(units.units);
@@ -1019,6 +1023,14 @@ function tick(now) {
       added = true;
     }
     if (added) { localStorage.setItem(KEY, JSON.stringify(o)); ui.renderVersions?.(); }
+    // open on the sponge grid: Version 3 (her own if she already saved one, else seated fresh from Version 2),
+    // with the older drawn lines hidden so the two grids do not sit on top of each other
+    const v3 = o['Version 3 sponge grid'];
+    if (v3) loadLayout(parseLayout(v3.json));
+    else seatWalls();
+    sponge.set({ on: true });
+    setOldLinesVisible(false);
+    ui.refreshSponge?.();
   } catch (err) { toast('Could not open the saved arrangement: ' + err.message, true); }
   ui.setMode('overview');
   units.dots.visible = app.unitDots;

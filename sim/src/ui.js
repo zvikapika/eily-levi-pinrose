@@ -128,6 +128,8 @@ export function buildUI(app) {
     };
     s.body.append(
       chk(' Show the sponge grid on the walls', 'on'),
+      (() => { const c = h('input', { type: 'checkbox', checked: false, onchange: (e) => app.setOldLinesVisible(e.target.checked) }); (ui.oldLinesChk ??= []).push(c);
+        return h('label', { class: 'row chk', title: 'the lines you drew before the sponge grid (Version 1/2) - hidden so the two grids do not sit on top of each other' }, c, ' Show my older drawn lines'); })(),
       h('div', { class: 'row' }, chk(' thick 30×17 (110 cm)', 'thick'), chk(' thin 17×17 (36.7 cm)', 'thin')),
       h('label', { class: 'row' }, h('span', { class: 'lbl' }, 'Channel colour'), col),
       readout,
@@ -421,7 +423,8 @@ export function buildUI(app) {
     };
     app.onLinesChanged = () => { refresh(); ui.renderArms?.(); };
     const cg = h('input', { type: 'checkbox', checked: true, onchange: (e) => grid.setCeilingGridVisible(e.target.checked) });
-    const pv = h('input', { type: 'checkbox', checked: true, onchange: (e) => grid.setProfilesVisible(e.target.checked) });
+    const pv = h('input', { type: 'checkbox', checked: grid.profilesVisible !== false, onchange: (e) => app.setOldLinesVisible(e.target.checked) });
+    (ui.oldLinesChk ??= []).push(pv);
     const su = h('input', { type: 'checkbox', checked: app.draw.snapUnits, onchange: (e) => (app.draw.snapUnits = e.target.checked) });
     const step = h('input', { type: 'number', class: 'num', value: app.draw.step, min: 0, max: 100, onchange: (e) => (app.draw.step = +e.target.value) });
     s.body.append(info,

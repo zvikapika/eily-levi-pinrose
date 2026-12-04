@@ -8,8 +8,10 @@ import { Lighting } from './lights.js';
 import { Grid } from './grid.js';
 import { Partitions } from './partitions.js';
 import { STLExporter } from 'three/addons/exporters/STLExporter.js';
-import { generateLayout, layoutToJSON, mulberry32 } from './layout.js';
-import START_LAYOUT from '../layouts/start.json'; // Eily's arrangement: the sim opens with it (and it is listed under Versions)
+import { generateLayout, layoutToJSON, parseLayout, mulberry32 } from './layout.js';
+import V1_LAYOUT from '../layouts/eily_version_1_2026-11-28.json';
+import START_LAYOUT from '../layouts/eily_version_2_2026-12-02.json'; // Eily's latest arrangement: the sim opens with it (and it is listed under Versions)
+import { Sponge } from './sponge.js';
 import { buildUI } from './ui.js';
 import './style.css';
 
@@ -41,6 +43,10 @@ scene.add(grid.group);
 grid.setLines(grid.defaultLines());
 const partitions = new Partitions(room);
 scene.add(partitions.group);
+const sponge = new Sponge(room);
+scene.add(sponge.group);
+// the window cuts the channels: rebuild them whenever the wall features change
+{ const bf = room.buildFeatures.bind(room); room.buildFeatures = () => { bf(); sponge.build(); ui?.refreshSponge?.(); }; }
 
 const b = room.bounds();
 const center = new THREE.Vector3(((b.minX + b.maxX) / 2) * CM, 0, ((b.minY + b.maxY) / 2) * CM);
@@ -112,7 +118,8 @@ function showLabels() { const v = (app.mode === 'plan' || app.mode === 'overview
 grid.partitions = partitions;
 partitions.onRebuild = () => grid.buildLines();
 const app = {
-  room, units, lighting, grid, partitions, seed: 1, mode: 'overview', labelsOn: true, cutaway: true, unitDots: true,
+  room, units, lighting, grid, partitions, sponge, seed: 1,
+  floorTool: null, floorKind: 'thin', floorStart: null, setFloorTool, seatWalls, seatFloor, deleteSelectedUnits, cycleTilt, flipTip, saveVersion, mode: 'overview', labelsOn: true, cutaway: true, unitDots: true,
   draw: { on: false, kind: 'line', start: null, curve: null, step: 5, snapUnits: true }, setDraw, deleteSelectedLine, onLinesChanged: null,
   exportCurve, exportJunctions,
   setAllMotors, editProfiles, exportSTL,
@@ -147,9 +154,10 @@ const app = {
   bulkRandomize, bulkDistribute,
 };
 let ceilingUser = false;
+let ui = null;
 function applyCeiling() { room.setCeilingVisible(ceilingUser || app.mode === 'walk'); }
 
-const ui = buildUI(app);
+ui = buildUI(app);
 
 function setUnits(list) {
   units.selected.clear();
@@ -168,6 +176,9 @@ function loadLayout(d) {
   if (Array.isArray(d.lines)) grid.setLines(d.lines);
   else if (Array.isArray(d.profiles)) grid.setLines(d.profiles);
   if (d.partitions) partitions.fromJSON(d.partitions);
+  sponge.fromJSON(d.sponge);
+  sponge.setFloorLines(d.floorLines ?? []);
+  ui.refreshSponge?.();
   if (d.led) { units.setLed({ ...units.led, ...d.led }); if (ui.ledOn) ui.ledOn.checked = !!units.led.on; }
   if (Array.isArray(d.wallFeatures)) {
     // features that are part of the room (e.g. the west window) always stay; the layout adds its own
@@ -263,6 +274,101 @@ function bulkDistribute(k, a, b) {
   autosave();
 }
 
+// ---- sponge grid: seat the units on the channels (rule B), tilt / flip, floor tools
+function saveVersion(name) {
+  const KEY = 'pinrose.versions';
+  const o = JSON.parse(localStorage.getItem(KEY) || '{}');
+  o[name] = { saved: Date.now(), units: units.units.length, json: layoutToJSON(app) };
+  try { localStorage.setItem(KEY, JSON.stringify(o)); } catch { toast('Could not save the version (browser storage full?) — use Download JSON', true); }
+  ui.renderVersions?.();
+}
+function seatWalls() {
+  const r = sponge.seatWalls(units.units);
+  sponge.set({ on: true });
+  units.refresh(); ui.refreshSelection(); ui.refreshSponge?.(); autosave();
+  saveVersion('Version 3 sponge grid');
+  const t = {}; r.placed.forEach((p) => (t[p.tilt] = (t[p.tilt] ?? 0) + 1));
+  toast(`${r.placed.length} units seated on the channels (tilt 0°: ${t[0] ?? 0}, +20°: ${t[20] ?? 0}, −20°: ${t[-20] ?? 0})${r.failed.length ? ` · ${r.failed.length} could not be placed` : ''} — saved as "Version 3 sponge grid"`, !!r.failed.length);
+  return r;
+}
+function seatFloor() {
+  const r = sponge.seatFloor(units.units);
+  units.refresh(); ui.refreshSelection(); ui.refreshSponge?.(); autosave();
+  toast(r.placed.length ? `${r.placed.length} floor unit(s) seated on the floor grid${r.failed.length ? ` · ${r.failed.length} could not be placed` : ''}` : 'No floor units to seat', !r.placed.length);
+  return r;
+}
+function cycleTilt() {
+  let n = 0;
+  for (const i of units.selected) if (sponge.cycleTilt(units.units[i])) n++;
+  if (!n) return toast('Select units seated on the sponge grid first (Seat units / drag with the grid on)', true);
+  units.refresh(); ui.refreshSelection(); autosave();
+}
+function flipTip() {
+  let n = 0;
+  for (const i of units.selected) if (sponge.flip(units.units[i])) n++;
+  if (!n) return toast('Select units seated on the sponge grid first', true);
+  units.refresh(); ui.refreshSelection(); autosave();
+}
+function deleteSelectedUnits(ask = true) {
+  if (!units.selected.size) return toast('Select the unit(s) to delete first', true);
+  const n = units.selected.size;
+  if (ask && !confirm(`Delete ${n} unit(s)? (Hide keeps them; delete removes them from this version)`)) return;
+  setUnits(units.units.filter((_, i) => !units.selected.has(i)));
+  toast(`${n} unit(s) deleted`);
+}
+function nextUnitId() {
+  const ids = new Set(units.units.map((u) => u.id));
+  let k = units.units.length + 1;
+  while (ids.has(`U${String(k).padStart(2, '0')}`)) k++;
+  return `U${String(k).padStart(2, '0')}`;
+}
+// floor tools: 'unit' = click the floor to add a unit, 'channel' = click-click to draw floor channels
+function setFloorTool(t) {
+  if (t && app.draw.on) setDraw(false);
+  app.floorTool = t;
+  app.floorStart = null;
+  sponge.setPreview(null);
+  canvas.style.cursor = t ? 'crosshair' : '';
+  ui.setFloorTool?.(t);
+}
+function floorPoint(e) {
+  ray.setFromCamera(toNDC(e.clientX, e.clientY), activeCam());
+  const h = ray.intersectObject(room.floorMesh, false)[0];
+  if (!h) return null;
+  return sponge.snapFloor([h.point.x / CM, h.point.z / CM]);
+}
+function floorClick(e) {
+  const p = floorPoint(e);
+  if (!p) return toast('Click on the gallery floor', true);
+  if (app.floorTool === 'unit') {
+    const u = { id: nextUnitId(), wall: 'FLOOR', s: Math.round(p[0] * 10) / 10, h: Math.round(p[1] * 10) / 10, rot: 0, rpm: 5, dir: 'cw', on: true, hidden: false };
+    if (sponge.state.floorSnap) sponge.snapUnit(u, units.units);
+    units.units.push(u);
+    units.setUnits(units.units);
+    select([units.units.length - 1]);
+    autosave(); ui.refreshSponge?.();
+    return;
+  }
+  const st = app.floorStart;
+  if (!st) { app.floorStart = p; return; }
+  if (Math.hypot(p[0] - st[0], p[1] - st[1]) < 1) { app.floorStart = null; sponge.setPreview(null); return; } // same point = stop
+  sponge.addFloorLine(st, p, app.floorKind);
+  app.floorStart = p; // continue from the end (a path); Esc / the same point again stops
+  sponge.setPreview(null);
+  ui.refreshSponge?.(); autosave();
+}
+function floorMove(e) {
+  if (app.floorTool !== 'channel' || !app.floorStart) return;
+  const p = floorPoint(e);
+  sponge.setPreview(p ? { id: 'preview', a: app.floorStart, b: p, kind: app.floorKind } : null);
+}
+function pickFloorLine(x, y) {
+  if (!sponge.floorMeshes.length) return null;
+  ray.setFromCamera(toNDC(x, y), activeCam());
+  const h = ray.intersectObjects(sponge.floorMeshes.filter((m) => m.visible), false)[0];
+  return h ? h.object.userData.floorLine : null;
+}
+
 function setAllMotors(on) {
   units.units.forEach((u) => (u.on = on));
   units.refresh(); ui.refreshSelection(); autosave();
@@ -275,6 +381,7 @@ function editProfiles() {
 // ---- drawing grid lines on walls / floor
 function setDraw(on, kind = app.draw.kind ?? 'line') {
   if (!on && app.draw.curve && app.draw.kind === 'curve') finishCurve();
+  if (on && app.floorTool) setFloorTool(null);
   app.draw.on = on;
   app.draw.kind = kind;
   app.draw.start = null;
@@ -588,6 +695,10 @@ addEventListener('keydown', (e) => {
     if ((e.code === 'Enter' || e.code === 'NumpadEnter') && app.draw.curve && app.draw.kind === 'curve') finishCurve();
     if (e.code === 'Escape' && app.draw.on) { if (app.draw.curve && app.draw.kind === 'arc') { app.draw.curve = null; app.draw.start = null; grid.setPreview(null); } else if (app.draw.curve) finishCurve(); else if (app.draw.start) { app.draw.start = null; grid.setPreview(null); } else setDraw(false); }
     if ((e.code === 'Delete' || e.code === 'Backspace') && grid.selected) { e.preventDefault(); deleteSelectedLine(); }
+    if ((e.code === 'Delete' || e.code === 'Backspace') && sponge.selectedLine) { e.preventDefault(); sponge.removeFloorLine(sponge.selectedLine); ui.refreshSponge?.(); autosave(); }
+    if (e.code === 'KeyT' && !(e.ctrlKey || e.metaKey)) cycleTilt();
+    if (e.code === 'KeyF' && !(e.ctrlKey || e.metaKey)) flipTip();
+    if (e.code === 'Escape' && app.floorTool) { if (app.floorStart) { app.floorStart = null; sponge.setPreview(null); } else setFloorTool(null); }
   }
 });
 addEventListener('keyup', (e) => (keys[e.code] = false));
@@ -680,6 +791,7 @@ addEventListener('pointerdown', (e) => {
     return;
   }
   if (app.draw.on) { down = { x: e.clientX, y: e.clientY, unit: -1, moved: false, draw: true }; return; }
+  if (app.floorTool) { down = { x: e.clientX, y: e.clientY, unit: -1, moved: false, floor: true }; return; }
   const i = pick(e.clientX, e.clientY);
   down = { x: e.clientX, y: e.clientY, unit: i, moved: false, add: e.shiftKey || e.ctrlKey || e.metaKey };
   if (i >= 0) {
@@ -703,6 +815,7 @@ canvas.addEventListener('dblclick', (e) => {
 
 addEventListener('pointermove', (e) => {
   if (app.draw.on && e.target === canvas) drawMove(e);
+  if (app.floorTool && e.target === canvas) floorMove(e);
   if (!down) return;
   if (down.walk) {
     const dx = e.clientX - down.x, dy = e.clientY - down.y;
@@ -715,7 +828,7 @@ addEventListener('pointermove', (e) => {
     }
     return;
   }
-  if (down.draw) { if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 4) down.moved = true; return; }
+  if (down.draw || down.floor) { if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 4) down.moved = true; return; }
   const dx = e.clientX - down.x, dy = e.clientY - down.y;
   if (!down.moved && Math.hypot(dx, dy) > 4) {
     down.moved = true;
@@ -740,6 +853,7 @@ addEventListener('pointerup', (e) => {
   if (d.walk) { if (!d.moved) walkTo(e.clientX, e.clientY); return; }
   orbit.enabled = app.mode === 'overview';
   if (d.draw) { if (!d.moved) drawClick(e); return; }
+  if (d.floor) { if (!d.moved) floorClick(e); return; }
   if (d.box && d.moved) {
     boxEl.style.display = 'none';
     const r = canvas.getBoundingClientRect();
@@ -757,7 +871,10 @@ addEventListener('pointerup', (e) => {
   }
   if (d.moved && d.unit >= 0) { autosave(); ui.refreshSelection(); return; }
   if (d.moved) return; // orbit/pan gesture
-  if (d.unit >= 0) { d.add ? toggle(d.unit) : select([d.unit]); if (grid.selected) { grid.select(null); app.onLinesChanged?.(); } return; }
+  if (d.unit >= 0) { d.add ? toggle(d.unit) : select([d.unit]); if (grid.selected) { grid.select(null); app.onLinesChanged?.(); } if (sponge.selectedLine) { sponge.selectFloorLine(null); ui.refreshSponge?.(); } return; }
+  const fid = pickFloorLine(e.clientX, e.clientY);
+  if (fid) { sponge.selectFloorLine(fid); ui.refreshSponge?.(); if (grid.selected) { grid.select(null); app.onLinesChanged?.(); } if (!d.add) select([]); return; }
+  if (sponge.selectedLine) { sponge.selectFloorLine(null); ui.refreshSponge?.(); }
   const lid = pickLine(e.clientX, e.clientY);
   if (lid) { grid.select(lid); app.onLinesChanged?.(); if (!d.add) select([]); return; }
   if (grid.selected) { grid.select(null); app.onLinesChanged?.(); }
@@ -782,6 +899,9 @@ function dragUnit(i, x, y) {
     if (!hit) return;
     u.wall = hit.surf; u.s = hit.uv[0]; u.h = hit.uv[1];
   }
+  // with the sponge grid on, a wall unit snaps to the middle of a channel segment (floor units: with floor snap on)
+  const snap = u.wall === 'FLOOR' ? sponge.state.floorSnap : sponge.state.on;
+  if (!(snap && sponge.snapUnit(u, units.units))) delete u.seat;
   units.refresh();
   ui.refreshSelection();
 }
@@ -883,11 +1003,17 @@ function tick(now) {
   }
   setUnits(generateLayout(room, { seed: app.seed }));
   try {
-    loadLayout(JSON.parse(JSON.stringify(START_LAYOUT)));
-    // keep it as a version too, so it is always one click away
-    const KEY = 'pinrose.versions', name = 'Version 1 (Eily, 28.11)';
+    loadLayout(parseLayout(JSON.stringify(START_LAYOUT)));
+    // keep Eily's versions in the list, so they are always one click away
+    const KEY = 'pinrose.versions';
     const o = JSON.parse(localStorage.getItem(KEY) || '{}');
-    if (!o[name]) { o[name] = { saved: Date.parse(START_LAYOUT.savedAt) || Date.now(), units: START_LAYOUT.units.length, json: JSON.stringify(START_LAYOUT) }; localStorage.setItem(KEY, JSON.stringify(o)); ui.renderVersions?.(); }
+    let added = false;
+    for (const [name, L] of [['Version 1 (Eily, 28.11)', V1_LAYOUT], ['Version 2 (Eily, 2.12)', START_LAYOUT]]) {
+      if (o[name]) continue;
+      o[name] = { saved: Date.parse(L.savedAt) || Date.now(), units: L.units.length, json: JSON.stringify(L) };
+      added = true;
+    }
+    if (added) { localStorage.setItem(KEY, JSON.stringify(o)); ui.renderVersions?.(); }
   } catch (err) { toast('Could not open the saved arrangement: ' + err.message, true); }
   ui.setMode('overview');
   units.dots.visible = app.unitDots;
@@ -898,7 +1024,7 @@ function tick(now) {
 })();
 
 // test / console hooks
-window.__sim = { segment, app, grid, partitions, elev, viewWall, surfaceHit, snapUV, THREE, scene, persp, ortho, orbit, walk, units, room, lighting, setMode, select, mulberry32, renderer,
+window.__sim = { segment, app, sponge, seatWalls, seatFloor, setFloorTool, floorClick, grid, partitions, elev, elevCtl, viewWall, surfaceHit, snapUV, THREE, scene, persp, ortho, orbit, walk, units, room, lighting, setMode, select, mulberry32, renderer,
   // benchmark helper: n synchronous animate+render passes, returns ms per frame (includes GPU via readPixels sync)
   bench(n = 60) {
     const gl = renderer.getContext(), px = new Uint8Array(4);

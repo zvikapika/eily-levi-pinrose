@@ -84,6 +84,74 @@ export function buildUI(app) {
     panel.append(s.el);
   }
 
+  // ---------------------------------------------------------------- sponge grid B (channels) + floor
+  {
+    const S = app.sponge, st = S.state;
+    const s = section('Sponge grid B — channels (walls + floor)', true);
+    const chk = (label, key, title = '') => {
+      const c = h('input', { type: 'checkbox', checked: st[key], onchange: (e) => { S.set({ [key]: e.target.checked }); app.autosave(); } });
+      (ui.spongeChk ??= {})[key] = c;
+      return h('label', { class: 'row chk', title }, c, label);
+    };
+    const col = h('input', { type: 'color', value: st.colour, oninput: (e) => { S.set({ colour: e.target.value }); app.autosave(); } });
+    const readout = h('div', { class: 'info readout' });
+    const selInfo = h('div', { class: 'props' });
+    const unitBtn = h('button', { class: 'hi', onclick: () => app.setFloorTool(app.floorTool === 'unit' ? null : 'unit') }, '+ Add units on the floor');
+    const chanBtn = h('button', { class: 'hi', onclick: () => app.setFloorTool(app.floorTool === 'channel' ? null : 'channel') }, '✎ Draw floor channels');
+    const kind = h('select', { onchange: () => { app.floorKind = kind.value; } },
+      h('option', { value: 'thin' }, 'thin 17×17 mm'), h('option', { value: 'thick' }, 'thick 30×17 mm'));
+    kind.value = app.floorKind;
+    ui.setFloorTool = (t) => {
+      unitBtn.textContent = t === 'unit' ? '■ Stop adding units (Esc)' : '+ Add units on the floor';
+      chanBtn.textContent = t === 'channel' ? '■ Stop drawing (Esc)' : '✎ Draw floor channels';
+    };
+    const f1 = (v) => v.toFixed(1);
+    ui.refreshSponge = () => {
+      for (const [k, c] of Object.entries(ui.spongeChk ?? {})) c.checked = !!S.state[k];
+      col.value = S.state.colour;
+      const R = S.readout();
+      const rows = Object.entries(R.per).filter(([k, v]) => k !== 'FLOOR' || v.thick + v.thin > 0 || S.floorLines.length)
+        .map(([k, v]) => `<tr><td>${k === 'FLOOR' ? 'Floor' : k}</td><td>${f1(v.thick)}</td><td>${f1(v.thin)}</td></tr>`).join('');
+      readout.innerHTML = `<table class="rt"><tr><th></th><th>thick m</th><th>thin m</th></tr>${rows}` +
+        `<tr class="tot"><td>Total</td><td>${f1(R.thick)}</td><td>${f1(R.thin)}</td></tr>` +
+        `<tr><td>+10% waste</td><td>${f1(R.thickWaste)}</td><td>${f1(R.thinWaste)}</td></tr>` +
+        `<tr><td>2 m lengths (with waste)</td><td>${R.thickBars}</td><td>${R.thinBars}</td></tr></table>` +
+        `<span class="dim">thick = 30×17 mm on every 110 cm line · thin = 17×17 mm on the 36.7 cm lines · the window is left free · seated units: ${app.units.units.filter((u) => u.seat && !u.hidden).length}</span>`;
+      selInfo.innerHTML = '';
+      const l = S.floorLines.find((x) => x.id === S.selectedLine);
+      if (!l) { selInfo.append(h('div', { class: 'help' }, 'Click a floor channel to select it · Delete key removes it')); return; }
+      const len = Math.hypot(l.b[0] - l.a[0], l.b[1] - l.a[1]);
+      const ks = h('select', { onchange: () => { l.kind = ks.value; S.buildFloor(); ui.refreshSponge(); app.autosave(); } }, h('option', { value: 'thin' }, 'thin 17×17'), h('option', { value: 'thick' }, 'thick 30×17'));
+      ks.value = l.kind;
+      selInfo.append(h('div', { class: 'sub' }, `Floor channel ${l.id} · ${len.toFixed(0)} cm`), h('label', { class: 'row' }, h('span', { class: 'lbl' }, 'Size'), ks),
+        h('div', { class: 'btns' }, h('button', { onclick: () => { S.removeFloorLine(l.id); ui.refreshSponge(); app.autosave(); } }, 'Delete channel')));
+    };
+    s.body.append(
+      chk(' Show the sponge grid on the walls', 'on'),
+      h('div', { class: 'row' }, chk(' thick 30×17 (110 cm)', 'thick'), chk(' thin 17×17 (36.7 cm)', 'thin')),
+      h('label', { class: 'row' }, h('span', { class: 'lbl' }, 'Channel colour'), col),
+      readout,
+      h('div', { class: 'sub' }, 'Units on the channels (rule B)'),
+      h('div', { class: 'btns' },
+        h('button', { class: 'hi', onclick: () => app.seatWalls(), title: 'Every 110 cm square keeps its number of units; each unit goes to the middle of the nearest free 36.7 cm piece, tip square to the channel, then tilted 0 / +20 / −20° (nearest to its angle). Saved as "Version 3 sponge grid".' }, '⊞ Seat units on sponge grid')),
+      h('div', { class: 'btns' },
+        h('button', { onclick: () => app.cycleTilt(), title: 'selected seated units: 0° → +20° → −20°' }, '↻ Tilt 0 / +20 / −20 (T)'),
+        h('button', { onclick: () => app.flipTip(), title: 'selected seated units: tip to the other side of the channel' }, '⇅ Flip tip (F)')),
+      h('div', { class: 'help warn' }, '±20° tilt needs the 40 mm band (CAD change; current print v8 = 27 mm allows ±8°)'),
+      h('div', { class: 'help' }, 'With the grid on, dragging a wall unit snaps it to the middle of a channel piece (the channel goes in one straight side and out the other). Hidden units are not touched.'),
+      h('div', { class: 'sub' }, 'Floor'),
+      h('div', { class: 'btns' }, unitBtn, chanBtn),
+      h('label', { class: 'row' }, h('span', { class: 'lbl' }, 'New channels'), kind),
+      chk(' Snap to the floor sponge grid (110 / 36.7 cm, shown on the floor)', 'floorSnap'),
+      h('div', { class: 'btns' },
+        h('button', { onclick: () => app.seatFloor(), title: 'same rule as on the walls, on the floor grid; adds the thin channel piece under each unit' }, '⊞ Seat floor units on floor grid'),
+        h('button', { onclick: () => app.deleteSelectedUnits() }, '✕ Delete selected unit(s)')),
+      h('div', { class: 'help' }, 'Add units: click on the floor (they lie flat, funnel up; speed, direction and on/off as for any unit; drag to move). Channels: click the start, click the end — it continues from there; click the same point twice or Esc to stop.'),
+      selInfo,
+    );
+    ui.refreshSponge();
+    panel.append(s.el);
+  }
   // ---------------------------------------------------------------- inner space quick controls
   {
     const s = section('Inner space — LEDs & light');
@@ -140,11 +208,11 @@ export function buildUI(app) {
       const to = moveWall.value;
       if (to === 'FLOOR' && u.wall !== 'FLOOR') { const p = room.unitPlan(u); u.s = p.x + p.n[0] * 40; u.h = p.y + p.n[1] * 40; }
       else if (to !== 'FLOOR' && u.wall === 'FLOOR') { const q = room.projectOnWall(room.wall(to), u.s, u.h); u.s = q.s; u.h = 150; }
-      u.wall = to;
+      u.wall = to; delete u.seat;
     }) });
-    const fS = numRow('Along wall', { min: 0, max: 1000, step: 1, unit: 'cm', onChange: (v) => app.editSelected((u) => { u.s = v; }) });
-    const fH = numRow('Height', { min: 0, max: room.wallHeight, step: 1, unit: 'cm', onChange: (v) => app.editSelected((u) => { u.h = v; }) });
-    const fR = numRow('Roll', { min: -180, max: 180, step: 1, unit: '°', onChange: (v) => app.editSelected((u) => { u.rot = v; }) });
+    const fS = numRow('Along wall', { min: 0, max: 1000, step: 1, unit: 'cm', onChange: (v) => app.editSelected((u) => { u.s = v; delete u.seat; }) });
+    const fH = numRow('Height', { min: 0, max: room.wallHeight, step: 1, unit: 'cm', onChange: (v) => app.editSelected((u) => { u.h = v; delete u.seat; }) });
+    const fR = numRow('Roll', { min: -180, max: 180, step: 1, unit: '°', onChange: (v) => app.editSelected((u) => { u.rot = v; delete u.seat; }) });
     const fP = numRow('Speed', { min: 0, max: 30, step: 0.5, unit: 'rpm', onChange: (v) => app.editSelected((u) => { u.rpm = v; }) });
     const dirSel = h('select', { onchange: () => app.editSelected((u) => { u.dir = dirSel.value; }) },
       h('option', { value: 'cw' }, 'clockwise (facing wall)'), h('option', { value: 'ccw' }, 'counter-clockwise'), h('option', { value: '', disabled: true }, 'mixed'));

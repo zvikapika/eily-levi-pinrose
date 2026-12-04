@@ -54,11 +54,16 @@ export function layoutToJSON(state) {
   return JSON.stringify(
     {
       format: 'pinrose-layout',
-      version: 2,
+      version: 3,
       savedAt: new Date().toISOString(),
       room: { wallHeightCm: state.room.wallHeight, optionalWallsEnabled: state.room.optionalEnabled },
       seed: state.seed,
-      units: state.units.units.map(({ zone, ...u }) => u),
+      units: state.units.units.filter((u) => u.wall !== 'FLOOR').map(({ zone, ...u }) => u),
+      // v3: units lying on the floor (funnel up): x / z = plan x / plan y (cm), rot = turn about the vertical
+      floorUnits: state.units.units.filter((u) => u.wall === 'FLOOR').map(({ id, s, h, rot, rpm, dir, on, hidden, seat }) => ({ id, surf: 'floor', x: s, z: h, rot, rpm, dir, on, ...(hidden ? { hidden } : {}), ...(seat ? { seat } : {}) })),
+      // v3: channels on the floor, plan cm, kind thick (30x17) / thin (17x17)
+      floorLines: state.sponge?.floorLines.map((l) => ({ id: l.id, a: [...l.a], b: [...l.b], kind: l.kind })) ?? [],
+      sponge: state.sponge?.toJSON(),
       lighting: state.lighting.toJSON(),
       lines: state.grid?.toJSON(),
       partitions: state.partitions?.toJSON(),
@@ -73,6 +78,12 @@ export function layoutToJSON(state) {
 export function parseLayout(text) {
   const d = JSON.parse(text);
   if (d.format !== 'pinrose-layout' || !Array.isArray(d.units)) throw new Error('Not a Pinrose layout file');
+  // v3 keeps floor units apart; inside the sim they are units on the 'FLOOR' surface (s = plan x, h = plan y)
+  for (const f of d.floorUnits ?? []) {
+    if (f.x === undefined || f.z === undefined) throw new Error(`floor unit ${f.id} missing "x" / "z"`);
+    d.units.push({ id: f.id, wall: 'FLOOR', s: f.x, h: f.z, rot: f.rot ?? 0, rpm: f.rpm ?? 5, dir: f.dir ?? 'cw', on: f.on ?? true, ...(f.hidden ? { hidden: true } : {}), ...(f.seat ? { seat: f.seat } : {}) });
+  }
+  delete d.floorUnits;
   for (const u of d.units) {
     for (const k of ['wall', 's', 'h']) if (u[k] === undefined) throw new Error(`unit ${u.id} missing "${k}"`);
     u.rot ??= 0; u.rpm ??= 5; u.dir ??= 'cw'; u.on ??= true; u.hidden ??= false;

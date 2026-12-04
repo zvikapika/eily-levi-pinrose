@@ -53,3 +53,7 @@ button.mini { padding: 0 5px; margin-left: 6px; font-size: 10px; line-height: 16
 .txt { width: 100%; background: #1d2026; color: #eee; border: 1px solid #3a3f48; border-radius: 4px; padding: 5px 7px; font: inherit; }
 .ver { border-top: 1px solid #2c3038; padding: 6px 0 2px; }
 .ver .vname { margin-bottom: 3px; }
+.readout table.rt { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 4px; }
+.readout table.rt td, .readout table.rt th { padding: 1px 4px; text-align: right; }
+.readout table.rt td:first-child, .readout table.rt th:first-child { text-align: left; }
+.readout table.rt tr.tot td { border-top: 1px solid var(--line); font-weight: 600; }

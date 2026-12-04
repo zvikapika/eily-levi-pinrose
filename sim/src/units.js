@@ -159,7 +159,7 @@ export class Units {
       u.h = Math.max(b.minY + 10, Math.min(b.maxY - 10, u.h));
       return;
     }
-    const m = UNIT_PARAMS.edgeMarginCm;
+    const m = u.seat ? 0 : UNIT_PARAMS.edgeMarginCm; // units seated on the sponge grid keep their exact place (may be near a corner)
     u.s = Math.max(Math.min(m, w.length / 2), Math.min(Math.max(w.length - m, w.length / 2), u.s));
     u.h = Math.max(m, Math.min(this.room.wallHeight - m, u.h));
   }

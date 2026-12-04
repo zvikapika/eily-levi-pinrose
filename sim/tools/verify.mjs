@@ -171,12 +171,12 @@ await btn('Generate').click();
 const changed = await E(() => JSON.stringify(__sim.units.units[0]));
 await page.locator('input[type=file]').setInputFiles(`${TMP}/layout.json`);
 await page.waitForTimeout(300);
-const restored = await E(() => __sim.units.units);
+const restored = await E(() => __sim.units.units.filter((u) => u.wall !== 'FLOOR').map(({ zone, ...u }) => u));
 ok('JSON download -> regenerate -> upload restores', JSON.stringify(restored) === JSON.stringify(saved.units) && changed !== JSON.stringify(saved.units[0]), `${restored.length} units`);
 await btn('Save (browser)').click();
 await btn('Generate').click();
 await btn('Load (browser)').click();
-const restored2 = await E(() => __sim.units.units);
+const restored2 = await E(() => __sim.units.units.filter((u) => u.wall !== 'FLOOR').map(({ zone, ...u }) => u));
 ok('localStorage save/load', JSON.stringify(restored2) === JSON.stringify(saved.units));
 
 // 8. lighting + room toggles
@@ -184,7 +184,7 @@ await page.locator('summary', { hasText: 'Lighting' }).click();
 await page.locator('label.row', { hasText: 'Shadows' }).locator('input').uncheck();
 const shOff = await E(() => __sim.renderer.shadowMap.enabled);
 await page.locator('label.row', { hasText: 'Shadows' }).locator('input').check();
-await page.locator('input[type=color]').first().evaluate((el) => { el.value = '#d8e0e8'; el.dispatchEvent(new Event('input', { bubbles: true })); });
+await page.locator('label.row', { hasText: 'Wall colour' }).locator('input[type=color]').first().evaluate((el) => { el.value = '#d8e0e8'; el.dispatchEvent(new Event('input', { bubbles: true })); });
 const wc = await E(() => __sim.room.wallMat.color.getHexString());
 await E(() => { const s = __sim.lighting.spots[0]; s.p.kelvin = 6000; s.p.intensity = 80; s.p.angle = 30; __sim.lighting.apply(s); });
 const sp = await E(() => { const l = __sim.lighting.spots[0].light; return { i: l.intensity, c: l.color.getHexString(), a: +(l.angle * 360 / Math.PI).toFixed(1) }; });

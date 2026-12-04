@@ -295,7 +295,7 @@ export class Grid {
   select(id) { this.selected = id; this.buildLines(); }
   remove(id) { this.lines = this.lines.filter((l) => l.id !== id); if (this.selected === id) this.selected = null; this.buildLines(); }
   setCeilingGridVisible(v) { this.ceilingVisible = v; this.ceil.visible = v; }
-  setProfilesVisible(v) { this.profilesVisible = v; this.prof.visible = v; }
+  setProfilesVisible(v) { this.profilesVisible = v; this.prof.visible = v; for (const m of this.partMeshes ?? []) m.visible = v; }
 
   lengthCm(l) {
     if (l.type === 'curve' || l.type === 'arc') return this.curveOf(l).getLength() / CM;

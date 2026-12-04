@@ -1,0 +1,11 @@
+import { chromium } from 'playwright-core';
+const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] });
+const page = await (await browser.newContext({ viewport: { width: 1400, height: 800 } })).newPage();
+const logs = [];
+page.on('pageerror', (e) => logs.push('pageerror: ' + e.message));
+page.on('console', (m) => { if (m.type() === 'error') logs.push(m.text()); });
+await page.goto('file://' + process.argv[2]);
+await page.waitForFunction(() => document.body.classList.contains('ready'), null, { timeout: 30000 });
+const r = await page.evaluate(() => { const r = __sim.seatWalls(); const R = __sim.sponge.readout(); return { units: __sim.units.units.length, placed: r.placed.length, thick: R.wallThick.toFixed(1), thin: R.wallThin.toFixed(1), thickMesh: __sim.sponge.thickMesh.count, thinMesh: __sim.sponge.thinMesh.count }; });
+console.log(JSON.stringify(r), logs.length ? logs : 'no errors');
+await browser.close();

@@ -141,11 +141,25 @@ export function floorGridLines(x0, x1, v0, v1) {
 }
 
 // ================================================================ elbow.py part B: tilted unit on a straight line
-const wcut = (phi) => 17 / Math.cos(phi) + 1 + 1.6 * Math.tan(phi); // opening width (mm) for incidence phi
+// opening width (mm) a channel of width w (mm) needs in a side it meets at incidence phi (elbow.py: w = 17)
+export const wcut = (phi, w = 17) => w / Math.cos(phi) + 1 + 1.6 * Math.tan(phi);
+
+// The unit's two straight sides in its own frame (cm, tip along +y, centre = funnel axis), each [tip end, base end].
+// Default = elbow.py's ideal teardrop (TIP 13.4, half-angle 20.6). The sim replaces it with the REAL cover outline
+// from the GLB (setUnitSides): the printed cover is narrower (half-angle ~16 deg, sides end ~1.3 cm above the axis),
+// and the offsets solved for the ideal teardrop put one crossing ~16 mm off the side middle on the real part.
+let SIDES = [1, -1].map((sg) => [[0, TIP], [R * Math.cos(Math.PI / 2 + sg * TH), R * Math.sin(Math.PI / 2 + sg * TH)]]);
+let _can = null;
+export function setUnitSides(sides) {
+  SIDES = sides.map(([a, b]) => (a[1] > b[1] ? [a, b] : [b, a]).map((p) => [p[0], p[1]]));
+  _can = null;
+}
+export const unitSides = () => SIDES;
 
 function sides(c, axang) {
-  const ax = [Math.cos(axang), Math.sin(axang)], tip = [c[0] + ax[0] * TIP, c[1] + ax[1] * TIP];
-  return [1, -1].map((sg) => [tip, [c[0] + R * Math.cos(axang + sg * TH), c[1] + R * Math.sin(axang + sg * TH)]]);
+  const r = axang - Math.PI / 2, cs = Math.cos(r), sn = Math.sin(r);
+  const T = (p) => [c[0] + cs * p[0] - sn * p[1], c[1] + sn * p[0] + cs * p[1]];
+  return SIDES.map(([a, b]) => [T(a), T(b)]);
 }
 function hit(p0, p1, o, dv) {
   // solve [p1-p0, -dv] [s t]^T = o - p0
@@ -156,7 +170,7 @@ function hit(p0, p1, o, dv) {
   const s = (rx * d - b * ry) / det, t = (a * ry - c * rx) / det;
   return s >= 0 && s <= 1 && t >= 0 ? [s, t] : null;
 }
-export function score(c, a, rays, band = 27) {
+export function score(c, a, rays, band = 27, w = 17) {
   const S = sides(c, a);
   let best = null;
   for (const perm of [[0, 1], [1, 0]]) {
@@ -168,7 +182,7 @@ export function score(c, a, rays, band = 27) {
       const L = dist(p0, p1), sv = [(p1[0] - p0[0]) / L, (p1[1] - p0[1]) / L];
       const inc = Math.PI / 2 - Math.acos(Math.min(1, Math.abs(sv[0] * dv[0] + sv[1] * dv[1])));
       if (inc > Math.PI / 4) { ms = null; break; }
-      ms.push([band / 2 - Math.abs(hh[0] * L - L / 2) * 10 - wcut(inc) / 2, (inc * 180) / Math.PI]);
+      ms.push([band / 2 - Math.abs(hh[0] * L - L / 2) * 10 - wcut(inc, w) / 2, (inc * 180) / Math.PI]);
     }
     if (ms) {
       const m = Math.min(...ms.map((x) => x[0]));
@@ -177,35 +191,34 @@ export function score(c, a, rays, band = 27) {
   }
   return best;
 }
-export function solve(rays, aRange, band = 27, xr = [-8, 8], yr = [-14, 14], step = 0.4) {
+export function solve(rays, aRange, band = 27, xr = [-8, 8], yr = [-14, 14], step = 0.4, w = 17) {
   let best = null;
   const nx = Math.round((xr[1] - xr[0]) / step), ny = Math.round((yr[1] - yr[0]) / step);
   for (const a of aRange) for (let ix = 0; ix <= nx; ix++) for (let iy = 0; iy <= ny; iy++) {
     const c = [xr[0] + ix * step, yr[0] + iy * step];
-    const r = score(c, a, rays, band);
+    const r = score(c, a, rays, band, w);
     if (r && (!best || r[0] > best[0])) best = [r[0], a, c, r[1]];
   }
   return best && { margin: best[0], axis: best[1], c: best[2], inc: best[3].map((x) => x[1]) };
 }
-const STRAIGHT = [[[0, 0], [-1, 0]], [[0, 0], [1, 0]]];
-let _can = null;
-// canonical solutions (line = x axis, tip up, tilt tau from square) for tau 0 / 20, same search as elbow.py
-// (band 39 there; we default to 40 mm - the band only shifts the margin, not the optimum).
-// Sliding a unit ALONG the straight line does not change where the line crosses its sides, so the solver's x is a
-// tie-break (elbow.py happens to keep the first valid x, e.g. -2 cm for 0 deg). We centre the unit on the segment middle
-// (x = 0) whenever that scores the same margin, as the rule says ("sits at the middle of the segment").
+// the infinite line y = 0, as two rays coming in from far left / far right
+const STRAIGHT = [[[-60, 0], [1, 0]], [[60, 0], [-1, 0]]];
+// Canonical seat on a straight line (= x axis), tip up (+y), tilt tau (deg, + = counter-clockwise), channel width w
+// (17 thin / 30 thick): unit centre c = [0, y]. Sliding a unit ALONG a straight line never changes where the line
+// crosses its sides, so x is exactly 0 (the segment middle) and only y is solved (1D, 0.01 cm steps). +20 and -20 are
+// solved separately (the real cover is not exactly symmetric).
 export function tiltCanon(band = _can?.band ?? 40) {
   if (_can && _can.band === band) return _can;
   _can = { band };
-  for (const tau of [0, 20]) {
+  for (const w of [THIN_MM[0], THICK_MM[0]]) for (const tau of TILTS) {
     const a = ((90 + tau) * Math.PI) / 180;
-    const b = solve(STRAIGHT, [a], band, [-4, 4], [-14, 2], 0.2);
-    b.cSolver = [...b.c];
-    const z = score([0, b.c[1]], a, STRAIGHT, band);
-    if (z && z[0] >= b.margin - 1e-6) b.c = [0, b.c[1]];
-    b.margin27 = solve(STRAIGHT, [a], 27, [-4, 4], [-14, 2], 0.2).margin;
-    _can[tau] = b;
+    const b = solve(STRAIGHT, [a], band, [0, 0], [-14, 2], 0.01, w);
+    b.margin27 = solve(STRAIGHT, [a], 27, [0, 0], [-14, 2], 0.01, w).margin;
+    b.c = b.c.map((v) => Math.round(v * 100) / 100);
+    b.w = w; b.tilt = tau;
+    _can[`${tau}/${w}`] = b;
   }
+  for (const tau of TILTS) _can[tau] = _can[`${tau}/${THIN_MM[0]}`]; // short keys = thin
   return _can;
 }
 
@@ -223,15 +236,13 @@ export function sideAndTilt(seg, axang) {
   const tilt = TILTS.reduce((b, t) => (Math.abs(dt - t) < Math.abs(dt - b) ? t : b), 0);
   return { side: k === 0 ? 1 : -1, tilt };
 }
-// centre (2D, same frame as the segment) + axis angle of a unit seated on `seg` with side / tilt
+// centre (2D, same frame as the segment) + axis angle of a unit seated on `seg` with side / tilt.
+// Hole-border segments (isMain) are thick 30 mm channels and use the offset solved for 30 mm.
 export function seatPose(seg, side, tilt, y0 = Y0) {
-  const can = tiltCanon();
-  const b = can[Math.abs(tilt)];
-  let cc = [...b.c], axc = b.axis;
-  if (tilt < 0) { cc[0] = -cc[0]; axc = Math.PI - axc; }
+  const b = tiltCanon()[`${tilt}/${isMain(seg) ? THICK_MM[0] : THIN_MM[0]}`];
+  const cc = b.c, axc = b.axis;
   const lineDir = seg[2] === 'h' ? 0 : Math.PI / 2;
-  const base = lineDir + (side > 0 ? Math.PI / 2 : -Math.PI / 2);
-  const rot = base - Math.PI / 2;
+  const rot = lineDir + (side > 0 ? 0 : Math.PI);
   const cs = Math.cos(rot), sn = Math.sin(rot);
   const m = segMid(seg, y0);
   return { c: [m[0] + cs * cc[0] - sn * cc[1], m[1] + sn * cc[0] + cs * cc[1]], axis: axc + rot };

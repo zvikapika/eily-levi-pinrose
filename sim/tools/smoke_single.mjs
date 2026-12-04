@@ -6,6 +6,6 @@ page.on('pageerror', (e) => logs.push('pageerror: ' + e.message));
 page.on('console', (m) => { if (m.type() === 'error') logs.push(m.text()); });
 await page.goto('file://' + process.argv[2]);
 await page.waitForFunction(() => document.body.classList.contains('ready'), null, { timeout: 30000 });
-const r = await page.evaluate(() => { const r = __sim.seatWalls(); const R = __sim.sponge.readout(); return { units: __sim.units.units.length, placed: r.placed.length, thick: R.wallThick.toFixed(1), thin: R.wallThin.toFixed(1), thickMesh: __sim.sponge.thickMesh.count, thinMesh: __sim.sponge.thinMesh.count }; });
+const r = await page.evaluate(() => { const r = __sim.seatWalls(); const R = __sim.sponge.readout(); const C = __sim.sponge.seatCheck(__sim.units); return { units: __sim.units.units.length, placed: r.placed.length, seatCheck: { n: C.n, crossBoth: C.units.every((u) => u.sides.every((x) => x.cross && x.onSeg && x.rendered)), minThin: C.minThin, minThick: C.minThick }, thick: R.wallThick.toFixed(1), thin: R.wallThin.toFixed(1), thickMesh: __sim.sponge.thickMesh.count, thinMesh: __sim.sponge.thinMesh.count }; });
 console.log(JSON.stringify(r), logs.length ? logs : 'no errors');
 await browser.close();

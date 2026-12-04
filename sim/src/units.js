@@ -187,6 +187,22 @@ export class Units {
     return out;
   }
 
+  // the two straight sides of the real cover outline (unit frame, cm): the two longest edges of the convex hull of
+  // the cover mesh seen from the front. Each as [base end, tip end].
+  coverSides() {
+    if (this._coverSides) return this._coverSides;
+    const p = this.geos.cover.attributes.position, pts = [];
+    for (let i = 0; i < p.count; i++) pts.push([p.getX(i) * 100, p.getY(i) * 100]);
+    pts.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const lo = [], up = [];
+    for (const q of pts) { while (lo.length >= 2 && cr(lo.at(-2), lo.at(-1), q) <= 1e-9) lo.pop(); lo.push(q); }
+    for (const q of pts.reverse()) { while (up.length >= 2 && cr(up.at(-2), up.at(-1), q) <= 1e-9) up.pop(); up.push(q); }
+    const h = lo.slice(0, -1).concat(up.slice(0, -1));
+    const E = h.map((a, i) => [a, h[(i + 1) % h.length]]).sort((x, y) => Math.hypot(y[1][0] - y[0][0], y[1][1] - y[0][1]) - Math.hypot(x[1][0] - x[0][0], x[1][1] - x[0][1]));
+    return (this._coverSides = E.slice(0, 2).map(([a, b]) => (a[1] < b[1] ? [a, b] : [b, a])));
+  }
+
   worldPosition(i, out = new THREE.Vector3()) {
     return out.setFromMatrixPosition(this.baseMatrices[i] ?? this._m.identity());
   }

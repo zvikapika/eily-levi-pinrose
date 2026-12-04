@@ -22,7 +22,7 @@ const R0 = await E(() => __sim.sponge.readout());
 ok('thick ~281 m (±2%)', Math.abs(R0.wallThick - 281) / 281 < 0.02, R0.wallThick.toFixed(1));
 ok('thin ~424 m (±2%)', Math.abs(R0.wallThin - 424) / 424 < 0.02, R0.wallThin.toFixed(1));
 console.log('   per wall', JSON.stringify(Object.fromEntries(Object.entries(R0.per).map(([k, v]) => [k, [+v.thick.toFixed(2), +v.thin.toFixed(2)]]))));
-console.log('   canon', JSON.stringify(await E(async () => { const G = await import('/src/sponge_geom.js'); const c = G.tiltCanon(); return { band: c.band, t0: { c: c[0].c, solver: c[0].cSolver, margin: +c[0].margin.toFixed(2), m27: +c[0].margin27.toFixed(2), inc: c[0].inc.map((x) => +x.toFixed(1)) }, t20: { c: c[20].c, solver: c[20].cSolver, margin: +c[20].margin.toFixed(2), m27: +c[20].margin27.toFixed(2), inc: c[20].inc.map((x) => +x.toFixed(1)) } }; })));
+console.log('   canon (real cover outline, c in cm, margins in mm)', JSON.stringify(await E(() => { const c = __sim.sponge.canon(); const o = { band: c.band }; for (const k in c) if (k.includes('/')) o[k] = { c: c[k].c, m40: +c[k].margin.toFixed(2), m27: +c[k].margin27.toFixed(2), inc: c[k].inc.map((x) => +x.toFixed(1)) }; return o; })));
 
 const hiddenBefore = await E(() => JSON.stringify(__sim.units.units.filter((u) => u.hidden)));
 const before = await E(() => { const S = __sim.sponge, out = {}; for (const u of __sim.units.units) if (!u.hidden && S.off[u.wall] !== undefined) out[u.id] = [Math.floor((S.off[u.wall] + u.s) / 110), Math.max(0, Math.min(2, Math.floor((u.h - 10) / 110)))]; return out; });
@@ -43,18 +43,29 @@ ok('all visible wall units seated', r.placed === 50 && r.failed === 0, JSON.stri
 ok('hidden units untouched', hiddenBefore === (await E(() => JSON.stringify(__sim.units.units.filter((u) => u.hidden)))));
 const v3 = await E(() => !!JSON.parse(localStorage.getItem('pinrose.versions'))['Version 3 sponge grid']);
 ok('Version 3 sponge grid saved', v3);
-// geometry check: for every seated unit the channel line crosses both straight sides (same check as elbow.py score)
+// geometry check (real geometry, not the seat record): for every seated unit, the two straight sides of the REAL cover
+// outline (GLB hull) are put through the unit's instance matrix and projected into the wall plane; the line of its seat
+// segment must cross BOTH sides, on the segment, on a rendered channel piece, inside the 40 mm band centred on each
+// side middle with room for the opening (w / cos(inc) + 1 + 1.6 tan(inc)). Thin = 17 mm, hole-border (thick) = 30 mm.
 const geo = await E(() => {
-  const S = __sim.sponge, out = { n: 0, bad: 0, minMargin: 99, dupSeg: 0 };
-  const seen = new Set();
-  for (const u of __sim.units.units) {
-    if (!u.seat || u.seat.floor || u.hidden) continue;
-    const k = u.seat.seg.join(','); if (seen.has(k)) out.dupSeg++; seen.add(k);
-    out.n++;
-  }
-  return out;
+  const c = __sim.sponge.seatCheck(__sim.units, 40), seen = new Set(); let dupSeg = 0;
+  for (const u of __sim.units.units) { if (!u.seat || u.seat.floor || u.hidden) continue; const k = u.seat.seg.join(','); if (seen.has(k)) dupSeg++; seen.add(k); }
+  const by = {};
+  for (const u of c.units) { const k = `tilt ${u.tilt} / ${u.thick ? 30 : 17} mm`; by[k] ??= { n: 0, min: 99 }; by[k].n++; by[k].min = Math.min(by[k].min, u.margin); }
+  const thickIds = c.units.filter((u) => u.thick).map((u) => `${u.id} (${u.tilt}°, ${u.margin} mm)`);
+  return { n: c.n, dupSeg, minThin: c.minThin, minThick: c.minThick, by, thickIds,
+    allCrossBoth: c.units.every((u) => u.sides.length === 2 && u.sides.every((x) => x.cross && x.onSeg)),
+    allRendered: c.units.every((u) => u.sides.every((x) => x.rendered)),
+    thinBad: c.units.filter((u) => !u.thick && !u.ok).map((u) => u.id),
+    visible: __sim.sponge.state.on && __sim.sponge.thinMesh.visible && __sim.sponge.thickMesh.visible };
 });
-ok('one unit per segment', geo.dupSeg === 0, JSON.stringify(geo));
+ok('one unit per segment', geo.dupSeg === 0, `${geo.dupSeg} shared`);
+ok('channel crosses BOTH straight sides of every unit (real outline)', geo.n === 50 && geo.allCrossBoth, `${geo.n} units`);
+ok('the crossing channel piece is rendered (and the meshes are on)', geo.allRendered && geo.visible);
+ok('thin 17 mm: every crossing inside the 40 mm band', geo.thinBad.length === 0, `min margin ${geo.minThin} mm${geo.thinBad.length ? ' bad: ' + geo.thinBad.join(' ') : ''}`);
+console.log(`INFO thick 30 mm (hole border): min margin ${geo.minThick} mm in a 40 mm band -`, geo.thickIds.join(', '));
+console.log('   margins by tilt / channel', JSON.stringify(geo.by));
+console.log('MIN MARGIN all 50 units:', Math.min(geo.minThin, geo.minThick ?? 99), 'mm (thin', geo.minThin, '/ thick', geo.minThick, ')');
 // manual edit: T cycles tilt, F flips the tip, a dragged unit snaps to a segment middle
 const man = await E(() => {
   const s = __sim; const i = s.units.units.findIndex((u) => u.seat && !u.hidden);
@@ -83,25 +94,39 @@ await page.screenshot({ path: `${OUT}/01-overview.png` });
 await E(() => { __sim.app.setUnitDots(false); __sim.viewWall('N-east'); });
 await page.waitForTimeout(500);
 await page.screenshot({ path: `${OUT}/02-N-east-front.png` });
-// close-up of one tilted unit on N-east: straight-on (wall view zoomed) + a 3D view from the side
-const cu = await E(() => {
-  const s = __sim; const i = s.units.units.findIndex((u) => u.wall === 'N-east' && u.seat && u.seat.tilt !== 0 && !u.hidden);
+// close-ups of seated units on N-east, straight on (wall view zoomed): the channel must be seen entering one straight
+// side and leaving the other. 03a/03b = a +20 unit (front / 3D from the side), 03c = a -20 unit, 03d = a 0 unit.
+const pick = (tilt) => E((tilt) => {
+  const s = __sim; const i = s.units.units.findIndex((u) => u.wall === 'N-east' && u.seat && u.seat.tilt === tilt && !u.hidden && !(u.seat.seg[2] === "v" ? u.seat.seg[0] % 3 === 0 : u.seat.seg[1] % 3 === 0));
   const u = s.units.units[i];
-  const p = s.units.worldPosition(i);
-  s.elev.zoom = 14; s.elevCtl.target.set(p.x, p.y, s.elevCtl.target.z); s.elev.position.x = p.x; s.elev.position.y = p.y; s.elev.updateProjectionMatrix(); s.elevCtl.update();
   return { i, id: u.id, seat: u.seat, rot: u.rot, s: u.s, h: u.h };
-});
-console.log('   close-up unit', JSON.stringify(cu));
-await page.waitForTimeout(400);
-await page.screenshot({ path: `${OUT}/03a-unit-closeup-front.png` });
+}, tilt);
+const front = async (cu, file) => {
+  await E((i) => {
+    const s = __sim; s.room.setWallTone(0.5); s.viewWall('N-east'); const p = s.units.worldPosition(i);
+    s.elev.zoom = 11; s.elevCtl.target.set(p.x, p.y, s.elevCtl.target.z); s.elev.position.x = p.x; s.elev.position.y = p.y; s.elev.updateProjectionMatrix(); s.elevCtl.update();
+  }, cu.i);
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: `${OUT}/${file}` });
+};
+const geoOf = (id) => E((id) => __sim.sponge.seatCheck(__sim.units).units.find((u) => u.id === id), id);
+const cuA = await pick(20), cuC = await pick(-20), cuD = await pick(0);
+for (const cu of [cuA, cuC, cuD]) console.log('   close-up unit', JSON.stringify(cu), JSON.stringify((await geoOf(cu.id)).sides));
+await front(cuA, '03a-unit-closeup-front.png');
 await E((i) => {
   const s = __sim; s.setMode('overview');
-  const p = s.units.worldPosition(i);
-  s.persp.position.set(p.x + 0.22, p.y + 0.12, p.z + 0.30); s.orbit.target.copy(p); s.orbit.update();
-}, cu.i);
+  const u = s.units.units[i], m = s.units.unitMatrix(u), p = s.units.worldPosition(i);
+  const Z = new s.THREE.Vector3().setFromMatrixColumn(m, 2).normalize();
+  // from the room, a bit to the side and above, so the channel is seen passing under the cover through both sides
+  const wallX = new s.THREE.Vector3(Z.z, 0, -Z.x);
+  s.persp.position.copy(p).addScaledVector(Z, 0.24).addScaledVector(wallX, 0.12).add(new s.THREE.Vector3(0, 0.07, 0));
+  s.orbit.target.copy(p); s.orbit.update();
+}, cuA.i);
 await page.waitForTimeout(500);
 await page.screenshot({ path: `${OUT}/03b-unit-closeup-3d.png` });
-await E(() => __sim.app.setUnitDots(true));
+await front(cuC, '03c-unit-closeup-minus20-front.png');
+await front(cuD, '03d-unit-closeup-tilt0-front.png');
+await E(() => { __sim.app.setUnitDots(true); __sim.room.setWallTone(0.72); });
 
 // floor: 3 units + channels -------------------------------------------
 await E(() => {

@@ -201,6 +201,9 @@ function loadLayout(d) {
   ui.lighting.amb.set(L.ambient); ui.lighting.exp.set(L.exposure); ui.lighting.sh.checked = L.shadows;
   ui.lighting.wc.value = L.wallColor; ui.lighting.fc.value = L.floorColor;
   ui.wallTone?.set(room.wallTone);
+  // units seated on the sponge grid are re-posed from their seat record with the current rule (a layout saved before
+  // the real-outline fix keeps its segments / sides / tilts and gets the corrected offsets)
+  for (const u of d.units) if (u.seat && !u.hidden && (u.seat.floor || sponge.off[u.wall] !== undefined)) sponge.place(u, u.seat.seg, u.seat.side, u.seat.tilt);
   setUnits(d.units);
   room.setOverlayVisible(app.mode === 'plan');
 }
@@ -997,6 +1000,8 @@ function tick(now) {
 (async () => {
   try {
     await units.load(UNIT_GLB);
+    // seat offsets are solved for the real cover outline (its two straight sides), not elbow.py's ideal teardrop
+    sponge.useUnitOutline(units.coverSides());
   } catch (err) {
     toast('Failed to load unit model: ' + err.message, true);
     throw err;

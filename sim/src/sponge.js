@@ -28,6 +28,8 @@ export class Sponge {
     this.build();
   }
 
+  useUnitOutline(sides) { G.setUnitSides(sides); G.tiltCanon(this.state.band); }
+  canon() { return G.tiltCanon(this.state.band); }
   windows() { return this.room.features.filter((f) => f.type === 'window'); }
   pieces() { return (this._pieces ??= G.wallPieces(this.wallLen, this.windows())); }
 
@@ -225,6 +227,65 @@ export class Sponge {
   }
   cycleTilt(u) { if (!u.seat) return false; const t = { 0: 20, 20: -20, '-20': 0 }[u.seat.tilt]; this.place(u, u.seat.seg, u.seat.side, t); return true; }
   flip(u) { if (!u.seat) return false; this.place(u, u.seat.seg, -u.seat.side, u.seat.tilt); return true; }
+
+  // ------------------------------------------------------------ seat check (what is actually drawn)
+  // For every seated wall unit: take the two straight sides of the REAL cover outline (convex hull of the GLB cover
+  // mesh, the two long edges), put them through the unit's real instance matrix, project into the wall plane (g, h),
+  // and intersect with the line of its seat segment. Each side must be crossed, inside a `band` mm band centred on the
+  // side middle, with room for the opening the channel needs (width w / cos(incidence) + 1 + 1.6 tan(incidence), same as
+  // elbow.py). The segment must also be covered by a rendered channel piece. Margins in mm.
+  seatCheck(unitsObj, band = 40) {
+    const THREEv = THREE, room = this.room, P = this.pieces();
+    const sides = unitsObj.coverSides();
+    const out = [];
+    const M4 = new THREEv.Matrix4(), v = new THREEv.Vector3();
+    for (const u of unitsObj.units) {
+      if (!u.seat || u.hidden || u.seat.floor) continue;
+      const w = room.wall(u.wall);
+      unitsObj.unitMatrix(u, M4);
+      const to2 = (p) => {
+        v.set(p[0] / 100, p[1] / 100, 0).applyMatrix4(M4);
+        const q = room.projectOnWall(w, v.x / CM, v.z / CM);
+        return [this.off[u.wall] + q.s, v.y / CM];
+      };
+      const seg = u.seat.seg, thick = G.isMain(seg), wch = thick ? G.THICK_MM[0] : G.THIN_MM[0];
+      const [e0, e1] = G.segEnds(seg);
+      const hor = seg[2] === 'h', dv = hor ? [1, 0] : [0, 1];
+      const rec = { id: u.id, wall: u.wall, seg: seg.join(','), tilt: u.seat.tilt, side: u.seat.side, thick, sides: [] };
+      for (const sd of sides) {
+        const a = to2(sd[0]), b = to2(sd[1]);
+        const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        // fixed coordinate of the line
+        const c = hor ? e0[1] : e0[0], k = hor ? 1 : 0;
+        const den = b[k] - a[k];
+        const t = Math.abs(den) < 1e-9 ? NaN : (c - a[k]) / den;
+        const sv = [(b[0] - a[0]) / L, (b[1] - a[1]) / L];
+        const inc = Math.PI / 2 - Math.acos(Math.min(1, Math.abs(sv[0] * dv[0] + sv[1] * dv[1])));
+        const off = (t - 0.5) * L * 10; // mm from the side middle
+        const wc = wch / Math.cos(inc) + 1 + 1.6 * Math.tan(inc);
+        const cross = t >= 0 && t <= 1;
+        const pt = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+        // the crossing point must lie on the segment, and a rendered piece of the same kind must cover it
+        const along = hor ? pt[0] : pt[1], lo = hor ? e0[0] : e0[1], hi = hor ? e1[0] : e1[1];
+        const onSeg = along >= lo - 1e-6 && along <= hi + 1e-6;
+        const rendered = P.some((p) => {
+          if (p.thick !== thick) return false;
+          const pg = [this.off[p.wall] + p.a[0], p.a[1]], qg = [this.off[p.wall] + p.b[0], p.b[1]];
+          if (hor ? Math.abs(pg[1] - c) > 1e-6 || Math.abs(qg[1] - c) > 1e-6 : Math.abs(pg[0] - c) > 1e-6 || Math.abs(qg[0] - c) > 1e-6) return false;
+          const l0 = Math.min(pg[k ^ 1], qg[k ^ 1]), l1 = Math.max(pg[k ^ 1], qg[k ^ 1]);
+          return along >= l0 - 1e-6 && along <= l1 + 1e-6;
+        });
+        const margin = cross ? band / 2 - Math.abs(off) - wc / 2 : -99;
+        rec.sides.push({ t: +t.toFixed(3), offMm: +off.toFixed(1), incDeg: +((inc * 180) / Math.PI).toFixed(1), margin: +margin.toFixed(1), cross, onSeg, rendered });
+      }
+      rec.margin = Math.min(...rec.sides.map((s) => s.margin));
+      rec.ok = rec.sides.every((s) => s.cross && s.onSeg && s.rendered && s.margin >= 0);
+      out.push(rec);
+    }
+    const thin = out.filter((r) => !r.thick), thick = out.filter((r) => r.thick);
+    const mn = (l) => (l.length ? Math.min(...l.map((r) => r.margin)) : null);
+    return { n: out.length, bad: out.filter((r) => !r.ok).length, minMargin: mn(out), minThin: mn(thin), minThick: mn(thick), nThin: thin.length, nThick: thick.length, units: out };
+  }
 
   // ------------------------------------------------------------ save / load
   toJSON() { return { ...this.state }; }

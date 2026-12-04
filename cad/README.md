@@ -191,3 +191,27 @@ check: 0.000 mm off). The v7 open-left/right covers are dropped.
   ring, motor, crank; 0.50 mm gap to the bracket and to the band edges. Sections in `out_v8/_sections_v6_v7_v8.csv`.
   Renders: `pinrose_v8_band_{left,right}.png` (outside / inside / cut for 45°), `_bracket_relief.png`, `_channels_assembled.png`, `_exploded.png`.
   Raw STEPs are not committed (git-ignored); `pinrose_v8_step.zip` holds the assembly + cover + bracket.
+
+## v9 — 42 mm band, channel passes THROUGH the unit at tilt 0 / ±20° (`pinrose_v9.py`, `out_v9/`, `bash scripts/run_all_v9.sh`, ~7 min)
+
+Eily's sponge grid puts each unit in the middle of a straight 17 × 17 channel that enters one straight side and leaves through the
+other. The unit is tilted 0°, +20° or −20° from square. Wires for the next units run inside the cover, past the motor.
+- **Real geometry, not the sim teardrop.** The CAD's straight sides are at 16.1° to the axis; the sim's idealised teardrop uses 20.6°.
+  Incidence: tilt 0 → 16.1° on both sides; tilt ±20 → 3.9° and 36.1°. `passthrough()` solves the line offset on the real outline.
+- **Band 42 × 17.5** (40 asked; the operator asked for 42 if it fits, and it fits with the lock ribs). 0.8 skin, outer face unchanged
+  (0.000 mm vs v8), centred on the middle of each outer straight line. Best margin of the needed opening (incl. 0.5 play) to the band
+  edge: tilt 0 10.9 mm, +20 2.1 mm, −20 3.1 mm (with 40 mm: 9.9 / 1.1 / 2.1).
+- **Standard cuts and guide ticks** (from the centre tick, + = toward the tip, on both sides): tilt 0 −10.5…+10.5 (21 mm). Tilt 20, the side
+  hit nearly square: 0…+21 (centre tick to the tip-side band edge). The side hit steeply: −21…+7 (28 mm). Ticks are at 0, ±10.5, +7, ±21.
+  Slack of the needed openings inside these cuts, on top of the 0.5 play: 0.41 / 1.43 / 0.62 mm.
+- **Lock ribs:** 2 × 12 mm per side (24 mm, as in v8), now at s ±31.4…43.4 (y 43–56 and 115–128). That is 10.4 mm from the band edges,
+  3.0 mm from the relief, and 14–15 mm from the ends of the straight wall. The rib-to-wall gap is the same as v8.
+- **Bracket relief** = envelope of the channel anywhere in the 42 mm band at 0–45°, 10 mm in, +0.5 (s ±30.7…31.7, w −10.5).
+  The 185-case sweep gives a 0.50 mm min gap. Extra stiffeners: a 5 × 6 rib on the axis (y 101.5–116) and the pair beside the y 95 screw
+  is 5.5 deep (y 94–102). Narrowest section in the changed zone (y 44–124): v9 I = 187 mm⁴ (y 93.5), min area 53.1 mm² (y 95.5),
+  vs v8 156 mm⁴ / 47.1 mm². Whole-plate minimum (unchanged tip, y 140): 24.6 mm⁴, the same in both.
+- **Wire path** (`wirepath_v9.py`: 0.5 mm voxels, EDT, widest path). From the channel outside one side to the channel outside the other,
+  for every tilt. Widest bundle 16.5 / 16.1 / 15.6 mm (limited by the 17 mm channel itself). An 8 mm bundle clears everything by
+  ≥ 3.8 mm. The path runs at z 35–41, over the motor and straps and under the bracket; the crank/coupler sweeps are ≥ 32 mm away.
+- `checks_v9.py`: ALL_OK. Renders: `pinrose_v9_band_{left,right}.png`, `_passthrough_assembled.png`, `_passthrough_side.png`,
+  `_bracket_relief.png`, `_exploded.png`. `pinrose_v9_step.zip` = assembly (with the pass-through channels) + cover + bracket.

@@ -1,0 +1,252 @@
+cover        wt=True bodies=1 vol=59335 bounds=[[-83.79, -16.52, 0.0], [-2.19, 149.52, 50.0]]
+bracket      wt=True bodies=1 vol=23495 bounds=[[-82.69, -14.92, 36.0], [-3.3, 147.92, 50.0]]
+strap        wt=True bodies=1 vol=1283 bounds=[[-63.0, 61.0, 15.5], [-23.0, 71.0, 28.5]]
+strap2       wt=True bodies=1 vol=1283 bounds=[[-63.0, 76.0, 15.5], [-23.0, 86.0, 28.5]]
+ring         wt=True bodies=1 vol=844 bounds=[[-63.41, -4.67, -0.0], [-23.12, 35.64, 3.0]]
+{
+ "passthrough": {
+  "+0": {
+   "tilt": 0.0,
+   "line_offset_mm": -0.26,
+   "slack_in_standard_cuts_mm": 0.41,
+   "best_margin_in_band_mm": 10.91,
+   "q": [
+    -43.0,
+    86.74000000000387
+   ],
+   "d": [
+    1.0,
+    0.0
+   ],
+   "sides": {
+    "xpos": {
+     "front_view": "left",
+     "incidence_deg": 16.09,
+     "ang": 16.087261655386964,
+     "c": 0.2842324418672416,
+     "needed_s": [
+      -9.06,
+      10.09
+     ],
+     "cut": "tilt0",
+     "cut_s": [
+      -10.5,
+      10.5
+     ]
+    },
+    "xneg": {
+     "front_view": "right",
+     "incidence_deg": 16.08,
+     "ang": 16.084889392822408,
+     "c": -0.7458009407451921,
+     "needed_s": [
+      -10.09,
+      9.06
+     ],
+     "cut": "tilt0",
+     "cut_s": [
+      -10.5,
+      10.5
+     ]
+    }
+   }
+  },
+  "+20": {
+   "tilt": 20.0,
+   "line_offset_mm": 2.21,
+   "slack_in_standard_cuts_mm": 1.43,
+   "best_margin_in_band_mm": 2.07,
+   "q": [
+    -43.75586451675118,
+    89.07672069194085
+   ],
+   "d": [
+    0.9396926207859084,
+    0.3420201433256687
+   ],
+   "sides": {
+    "xpos": {
+     "front_view": "left",
+     "incidence_deg": 3.91,
+     "ang": -3.912738344613034,
+     "c": 10.554436552917966,
+     "needed_s": [
+      1.43,
+      19.57
+     ],
+     "cut": "tilt20_shallow",
+     "cut_s": [
+      0.0,
+      21.0
+     ]
+    },
+    "xneg": {
+     "front_view": "right",
+     "incidence_deg": 36.08,
+     "ang": 36.084889392822404,
+     "c": -7.1096454848667845,
+     "needed_s": [
+      -18.13,
+      5.07
+     ],
+     "cut": "tilt20_steep",
+     "cut_s": [
+      -21.0,
+      7.0
+     ]
+    }
+   }
+  },
+  "-20": {
+   "tilt": -20.0,
+   "line_offset_mm": 2.63,
+   "slack_in_standard_cuts_mm": 0.62,
+   "best_margin_in_band_mm": 3.1,
+   "q": [
+    -42.10048702305201,
+    89.471391592671
+   ],
+   "d": [
+    0.9396926207859084,
+    -0.3420201433256687
+   ],
+   "sides": {
+    "xpos": {
+     "front_view": "left",
+     "incidence_deg": 36.09,
+     "ang": 36.08726165538696,
+     "c": -5.801027476787358,
+     "needed_s": [
+      -16.82,
+      6.38
+     ],
+     "cut": "tilt20_steep",
+     "cut_s": [
+      -21.0,
+      7.0
+     ]
+    },
+    "xneg": {
+     "front_view": "right",
+     "incidence_deg": 3.92,
+     "ang": -3.9151106071775916,
+     "c": 9.750244480105419,
+     "needed_s": [
+      0.62,
+      18.77
+     ],
+     "cut": "tilt20_shallow",
+     "cut_s": [
+      0.0,
+      21.0
+     ]
+    }
+   }
+  }
+ },
+ "ribs_split": {
+  "left": {
+   "v6_rib_s": [
+    -25.96,
+    -5.96
+   ],
+   "pieces": {
+    "round_end": {
+     "s": [
+      -43.42,
+      -31.42
+     ],
+     "w": [
+      -5.98,
+      -1.3
+     ],
+     "y_cover": [
+      42.65,
+      55.47
+     ],
+     "gap_to_band_edge_mm": 10.42,
+     "gap_to_relief_mm": 3.0,
+     "length": 12.01,
+     "end_to_straight_end_mm": 15.3
+    },
+    "tip": {
+     "s": [
+      31.42,
+      43.42
+     ],
+     "w": [
+      -5.97,
+      -1.29
+     ],
+     "y_cover": [
+      114.56,
+      127.38
+     ],
+     "gap_to_band_edge_mm": 10.42,
+     "gap_to_relief_mm": 3.0,
+     "length": 12.01,
+     "end_to_straight_end_mm": 15.3
+    }
+   }
+  },
+  "right": {
+   "v6_rib_s": [
+    -27.17,
+    -7.17
+   ],
+   "pieces": {
+    "round_end": {
+     "s": [
+      -43.35,
+      -31.35
+     ],
+     "w": [
+      -5.9,
+      -1.23
+     ],
+     "y_cover": [
+      43.72,
+      56.55
+     ],
+     "gap_to_band_edge_mm": 10.35,
+     "gap_to_relief_mm": 3.0,
+     "length": 12.0,
+     "end_to_straight_end_mm": 14.22
+    },
+    "tip": {
+     "s": [
+      31.35,
+      43.35
+     ],
+     "w": [
+      -5.91,
+      -1.23
+     ],
+     "y_cover": [
+      115.5,
+      128.33
+     ],
+     "gap_to_band_edge_mm": 10.35,
+     "gap_to_relief_mm": 3.0,
+     "length": 12.0,
+     "end_to_straight_end_mm": 14.22
+    }
+   }
+  }
+ },
+ "relief_local_bounds(s,w)": {
+  "left": [
+   -31.71,
+   -10.5,
+   31.71,
+   0.0
+  ],
+  "right": [
+   -31.71,
+   -10.5,
+   31.71,
+   0.0
+  ]
+ }
+}
+done 6.2s

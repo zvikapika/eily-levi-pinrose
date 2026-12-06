@@ -1,0 +1,49 @@
+ "ALL_OK": true
+front t0
+front p12
+front m14
+front p25
+front m27
+front p38
+front m40
+notch t0
+notch m40
+inside t0
+inside p25
+inside p38
+inside m40
+bracket
+done
+cover_t0 valid True vol 60591.1 5.6s
+bracket valid True vol 25248.3 8.3s
+strap valid True vol 1283.1 8.7s
+strap2 valid True vol 1283.1 9.0s
+ring valid True vol 844.2 9.1s
+assembly step 11.1s
+cover_t0 valid True
+cover_p12 valid True
+cover_m14 valid True
+cover_p25 valid True
+cover_m27 valid False
+cover_p38 valid True
+cover_m40 valid True
+bracket valid True
+step ok 59.9s
+-rw-r--r--@ 1 zvika  staff   1426051 Dec  6 11:32 pinrose_v10_printables.zip
+-rw-r--r--@ 1 zvika  staff  27823000 Dec  6 11:32 pinrose_v10_step.zip
+
+../../print/1_unit_v10:
+total 14328
+drwxr-xr-x@ 13 zvika  staff      416 Dec  6 11:32 .
+drwxr-xr-x@  7 zvika  staff      224 Dec  6 11:32 ..
+-rw-r--r--@  1 zvika  staff   782884 Dec  6 11:32 cover_m14.stl
+-rw-r--r--@  1 zvika  staff   773384 Dec  6 11:32 cover_m27.stl
+-rw-r--r--@  1 zvika  staff   772384 Dec  6 11:32 cover_m40.stl
+-rw-r--r--@  1 zvika  staff   774184 Dec  6 11:32 cover_p12.stl
+-rw-r--r--@  1 zvika  staff   768184 Dec  6 11:32 cover_p25.stl
+-rw-r--r--@  1 zvika  staff   782284 Dec  6 11:32 cover_p38.stl
+-rw-r--r--@  1 zvika  staff   768384 Dec  6 11:32 cover_t0.stl
+-rw-r--r--@  1 zvika  staff    74884 Dec  6 11:32 motor_strap_v10.stl
+-rw-r--r--@  1 zvika  staff  1426051 Dec  6 11:32 pinrose_v10_printables.zip
+-rw-r--r--@  1 zvika  staff    19284 Dec  6 11:32 pinruso.stl
+-rw-r--r--@  1 zvika  staff   372284 Dec  6 11:32 pinruswall_v10.stl

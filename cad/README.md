@@ -215,3 +215,38 @@ other. The unit is tilted 0°, +20° or −20° from square. Wires for the next 
   ≥ 3.8 mm. The path runs at z 35–41, over the motor and straps and under the bracket; the crank/coupler sweeps are ≥ 32 mm away.
 - `checks_v9.py`: ALL_OK. Renders: `pinrose_v9_band_{left,right}.png`, `_passthrough_assembled.png`, `_passthrough_side.png`,
   `_bracket_relief.png`, `_exploded.png`. `pinrose_v9_step.zip` = assembly (with the pass-through channels) + cover + bracket.
+
+## v10 — no knife band: 7 cover types with exact notches, the channel end hidden inside (`pinrose_v10.py`, `out_v10/`, `bash scripts/run_all_v10.sh`, ~15 min)
+
+> **ON HOLD (Dec 6):** Eily says the notch misreads her idea: she wants printed channel STUBS coming out of the unit. v10 is
+> delivered as built; the next spec follows once she confirms. Do not print a batch from v10.
+
+Eily (Dec 5–6): the wall grid is square (straight 17 × 17 channels, horizontal + vertical), every channel cut is a plain 90° cut, and
+there must be no visible seam between channel and unit. In v10 the straight-cut channel end goes INTO the cover and is hidden there;
+each type has an exact printed U-notch on both straight sides. (The first idea of the brief, an outside printed socket + hidden
+tongue, was replaced by the operator mid-run: it only moved the seam.)
+- **7 types, none a mirror of another**: 0, +12, −14, +25, −27, +38, −40° (`cover_t0/p12/m14/p25/m27/p38/m40.stl`). Her Version 2 by
+  nearest type: 8 / 12 / 5 / 4 / 4 / 6 / 11 (= 50; max change 6°, mean 2.9°; `scripts/recount_v10.py`). Sign: **+ = seen from the room
+  with the channel horizontal, the unit is turned counter-clockwise** (cover frame: channel direction (cos τ, sin τ)).
+- **Incidence** on the real outline (straight sides at 16.1° to the axis), left / right: 0 → 16.1 / 16.1; +12 → 4.1 / 28.1;
+  −14 → 30.1 / 2.1; +25 → 8.9 / 41.1; −27 → 43.1 / 10.9; +38 → 21.9 / 54.1; −40 → 56.1 / 23.9°.
+- **Notch** per side: U open to the rim, 17.5 deep, side faces parallel to the channel sides, 0.3 clear per side (17.6 square to the
+  channel). Width along the wall 17.7 (2°) … 33.9 mm (56°).
+- **Channel end** square; short edge 8 mm past the outer face, long edge 8 + 17·tan(incidence) = 8.6 (2°) … 33.3 mm (56°). The two ends
+  of a type stay 18.8–27.4 mm apart (no shortening needed); they never reach the motor, straps or crank/coupler (≥ 5 mm, checks).
+- **Line offsets** (`OFFSETS`, from `opt_offsets_v10.py`): max notch margin per type, then +38 moved toward the tip and −40 toward the
+  round end so their deep ends don't eat the same strip of the ONE bracket (narrowest central plate 8.0 mm instead of 3.2), with the
+  notches ≥ 21.8 mm from the straight-wall ends, the cover-lock ribs on the straight walls and the relief ≥ 2.7 mm off the y 95 screw.
+- **Inside the cover** per channel end: a guide fin beside each channel side (2.0 thick, 0.3 clear, top z 46), a stop lip at the end of
+  the short-edge fin (2.5 thick, overlaps the end face 2.5 mm = PVC wall + 1.5), one crush rib per fin (0.5 proud = 0.2 interference).
+  Every fin/stop/rib underside is one 45° plane rising inward from the side wall.
+- **Printing:** front face down, rim up; the notches open upward. All new downward faces are 45°: no supports, no bridges, every type.
+- **One bracket for all 7 types:** relief = union of every type's channel end + fins + 0.5; cover-lock ribs 2 × 12 mm per side, 3 mm
+  from the relief. Wire exit: deeper stiffeners cut 8 mm past each end face; a 3.5 mm web under the plate in the channel zone (y 58–120,
+  ±16 mm) keeps the weakest section at the unchanged tip (I 24.6 mm⁴, area 32.8 mm², = v9). In the channel zone (y 44–124) the
+  narrowest section is I 159 mm⁴ (y 98.5) / area 54.3 mm² (y 110.5), vs v9 187 mm⁴ / 53.1 mm²: 15 % less stiff there, still 6.5× the tip.
+- **Wire path** (voxel EDT, channel modelled hollow with a 1.0 wall): widest bundle ≈ 9.5 mm for every type, so an 8 mm bundle has
+  ≈ 0.75 mm spare all round (v9: 15 mm). Bottleneck = the turn from the channel bore under the bracket web.
+- `checks_v10.py` → `out_v10/checks.json`. Renders: `pinrose_v10_front_<type>.png` + `_front_all7.png` (from the room),
+  `_notch_{t0,m40}.png`, `_inside_{t0,p25,p38,m40}.png`, `_bracket.png`, `_exploded.png`. `pinrose_v10_step.zip` = assembly (type-0
+  cover + every type's channel ends) + the 7 covers + bracket. Print set: `print/1_unit_v10/`.

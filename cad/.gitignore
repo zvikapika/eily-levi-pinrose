@@ -5,3 +5,4 @@ out/_*
 out/pinrose_v2_assembly.step
 out_v8/*.step
 out_v9/*.step
+out_v10/*.step

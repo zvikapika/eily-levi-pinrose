@@ -1,0 +1,26 @@
+/Users/zvika/the_other_room/cad/.venv/lib/python3.12/site-packages/trimesh/triangles.py:302: RuntimeWarning: invalid value encountered in divide
+  center_mass = integrated[1:4] / volume
+ "ALL_OK": true
+front t0
+front p12
+front m14
+front p25
+front m27
+front p38
+front m40
+notch t0
+notch m40
+inside t0
+Traceback (most recent call last):
+  File "/Users/zvika/eily-levi-pinrose/cad/render_v10.py", line 137, in <module>
+    hl = stop_parts(tn)
+         ^^^^^^^^^^^^^^
+  File "/Users/zvika/eily-levi-pinrose/cad/render_v10.py", line 68, in stop_parts
+    hl = trimesh.boolean.union(ms, engine="manifold")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/zvika/the_other_room/cad/.venv/lib/python3.12/site-packages/trimesh/boolean.py", line 82, in union
+    return _engines[engine](
+           ^^^^^^^^^^^^^^^^^
+  File "/Users/zvika/the_other_room/cad/.venv/lib/python3.12/site-packages/trimesh/boolean.py", line 142, in boolean_manifold
+    raise ValueError("Not all meshes are volumes!")
+ValueError: Not all meshes are volumes!

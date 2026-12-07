@@ -1,0 +1,1855 @@
+{
+ "stl": {
+  "cover_t0.stl": {
+   "watertight": true,
+   "bodies": 1,
+   "non_manifold_edges": 0,
+   "binary": true,
+   "volume": 64095.7,
+   "size": [
+    108.56,
+    166.03,
+    50.0
+   ],
+   "MB": 0.79
+  },
+  "cover_p12.stl": {
+   "watertight": true,
+   "bodies": 1,
+   "non_manifold_edges": 0,
+   "binary": true,
+   "volume": 64077.1,
+   "size": [
+    109.71,
+    166.03,
+    50.0
+   ],
+   "MB": 0.78
+  },
+  "cover_m14.stl": {
+   "watertight": true,
+   "bodies": 1,
+   "non_manifold_edges": 0,
+   "binary": true,
+   "volume": 64070.2,
+   "size": [
+    110.09,
+    166.03,
+    50.0
+   ],
+   "MB": 0.79
+  },
+  "cover_p25.stl": {
+   "watertight": true,
+   "bodies": 1,
+   "non_manifold_edges": 0,
+   "binary": true,
+   "volume": 64008.1,
+   "size": [
+    107.19,
+    166.03,
+    50.0
+   ],
+   "MB": 0.78
+  },
+  "cover_m27.stl": {
+   "watertight": true,
+   "bodies": 1,
+   "non_manifold_edges": 0,
+   "binary": true,
+   "volume": 63991.6,
+   "size": [
+    107.24,
+    166.03,
+    50.0
+   ],
+   "MB": 0.78
+  },
+  "cover_p38.stl": {
+   "watertight": true,
+   "bodies": 1,
+   "non_manifold_edges": 0,
+   "binary": true,
+   "volume": 63857.2,
+   "size": [
+    97.89,
+    166.03,
+    50.0
+   ],
+   "MB": 0.79
+  },
+  "cover_m40.stl": {
+   "watertight": true,
+   "bodies": 1,
+   "non_manifold_edges": 0,
+   "binary": true,
+   "volume": 63822.1,
+   "size": [
+    103.23,
+    166.03,
+    50.0
+   ],
+   "MB": 0.8
+  },
+  "pinruswall_v11.stl": {
+   "watertight": true,
+   "bodies": 1,
+   "non_manifold_edges": 0,
+   "binary": true,
+   "volume": 25245.8,
+   "size": [
+    79.55,
+    162.63,
+    14.0
+   ],
+   "MB": 0.38
+  },
+  "motor_strap_v11.stl": {
+   "watertight": true,
+   "bodies": 1,
+   "non_manifold_edges": 0,
+   "binary": true,
+   "volume": 1283.1,
+   "size": [
+    40.0,
+    13.0,
+    10.0
+   ],
+   "MB": 0.07
+  },
+  "pinruso.stl": {
+   "watertight": true,
+   "bodies": 1,
+   "non_manifold_edges": 0,
+   "binary": true,
+   "volume": 844.2,
+   "size": [
+    40.3,
+    40.3,
+    3.0
+   ],
+   "MB": 0.02
+  }
+ },
+ "interference": {
+  "coverxbracket_v9_ref": 0.912,
+  "t0": {
+   "bracket": 0.912,
+   "strap": 0.0,
+   "strap2": 0.0,
+   "ring": 0.0,
+   "motor": 0.0,
+   "coupler_sweep": 0.0,
+   "crank_sweep": 0.0
+  },
+  "p12": {
+   "bracket": 0.912,
+   "strap": 0.0,
+   "strap2": 0.0,
+   "ring": 0.0,
+   "motor": 0.0,
+   "coupler_sweep": 0.0,
+   "crank_sweep": 0.0
+  },
+  "m14": {
+   "bracket": 0.912,
+   "strap": 0.0,
+   "strap2": 0.0,
+   "ring": 0.0,
+   "motor": 0.0,
+   "coupler_sweep": 0.0,
+   "crank_sweep": 0.0
+  },
+  "p25": {
+   "bracket": 0.912,
+   "strap": 0.0,
+   "strap2": 0.0,
+   "ring": 0.0,
+   "motor": 0.0,
+   "coupler_sweep": 0.0,
+   "crank_sweep": 0.0
+  },
+  "m27": {
+   "bracket": 0.912,
+   "strap": 0.0,
+   "strap2": 0.0,
+   "ring": 0.0,
+   "motor": 0.0,
+   "coupler_sweep": 0.0,
+   "crank_sweep": 0.0
+  },
+  "p38": {
+   "bracket": 0.912,
+   "strap": 0.0,
+   "strap2": 0.0,
+   "ring": 0.0,
+   "motor": 0.0,
+   "coupler_sweep": 0.0,
+   "crank_sweep": 0.0
+  },
+  "m40": {
+   "bracket": 0.912,
+   "strap": 0.0,
+   "strap2": 0.0,
+   "ring": 0.0,
+   "motor": 0.0,
+   "coupler_sweep": 0.0,
+   "crank_sweep": 0.0
+  }
+ },
+ "stubs": {
+  "t0": {
+   "collinear_cross": 0.0,
+   "shoulder_to_shoulder_mm": 84.56,
+   "sides": {
+    "left": {
+     "front_view": "left",
+     "incidence_deg": 16.09,
+     "visible_on_axis_mm": 20.0,
+     "visible_edges_mm": {
+      "+x": 17.55,
+      "-x": 22.45
+     },
+     "axis_leaves_outline_at": [
+      -20.44,
+      87.5
+     ],
+     "shoulder_centre": [
+      -0.44,
+      87.5
+     ],
+     "neck_tip_centre": [
+      11.56,
+      87.5
+     ],
+     "dir_out": [
+      1.0,
+      0.0
+     ],
+     "opening_along_wall_mm": 14.36,
+     "axis_point_on_outline_mm": 0.000618,
+     "shoulder_u_by_ray": {
+      "+3,33.5": 20.0,
+      "-3,33.5": 20.0,
+      "+8,33.5": 20.0,
+      "-8,33.5": 20.0,
+      "+8,40": 20.0,
+      "-8,40": 20.0,
+      "+8,49.5": 20.0,
+      "-8,49.5": 20.0
+     },
+     "stub_section": {
+      "u": 11.23,
+      "outer_half_pos": 8.5,
+      "outer_half_neg": 8.5,
+      "bore_half_pos": 6.9,
+      "bore_half_neg": 6.9,
+      "front_x3": [
+       33.0,
+       34.6
+      ],
+      "groove_x0": 33.4,
+      "to_wall_from_inside": null
+     },
+     "stub_side_wall_top_z": 50.0,
+     "neck_section": {
+      "outer_half_pos": 7.35,
+      "outer_half_neg": 7.35,
+      "rib_half_pos": 7.59,
+      "rib_half_neg": 7.59,
+      "bore_half": 6.15,
+      "front": [
+       34.15,
+       35.35
+      ],
+      "front_rib": 33.91,
+      "to_wall": null,
+      "side_wall_top_z": 48.85,
+      "tip_chamfer_half": 6.75
+     },
+     "real_channel_x_cover_mm3(crush ribs only)": 0.619,
+     "gap_ge_0p14_outside_ribs_overlap_mm3": 0.0,
+     "shoulder_engaged_mm3_per_0p3": 15.38,
+     "real_channel_overlap_bracket": 0.0,
+     "real_channel_overlap_strap": 0.0,
+     "real_channel_overlap_strap2": 0.0,
+     "real_channel_overlap_ring": 0.0,
+     "real_channel_overlap_motor": 0.0,
+     "real_channel_overlap_coupler_sweep": 0.0,
+     "real_channel_overlap_crank_sweep": 0.0,
+     "real_channel_gap_to_bracket_mm": 18.489,
+     "stub_outer_x_bracket_mm3": 0.0
+    },
+    "right": {
+     "front_view": "right",
+     "incidence_deg": 16.08,
+     "visible_on_axis_mm": 20.0,
+     "visible_edges_mm": {
+      "+x": 22.45,
+      "-x": 17.55
+     },
+     "axis_leaves_outline_at": [
+      -64.99,
+      87.5
+     ],
+     "shoulder_centre": [
+      -84.99,
+      87.5
+     ],
+     "neck_tip_centre": [
+      -96.99,
+      87.5
+     ],
+     "dir_out": [
+      -1.0,
+      -0.0
+     ],
+     "opening_along_wall_mm": 14.36,
+     "axis_point_on_outline_mm": 0.001168,
+     "shoulder_u_by_ray": {
+      "+3,33.5": 20.0,
+      "-3,33.5": 20.0,
+      "+8,33.5": 20.0,
+      "-8,33.5": 20.0,
+      "+8,40": 20.0,
+      "-8,40": 20.0,
+      "+8,49.5": 20.0,
+      "-8,49.5": 20.0
+     },
+     "stub_section": {
+      "u": 11.23,
+      "outer_half_pos": 8.5,
+      "outer_half_neg": 8.5,
+      "bore_half_pos": 6.9,
+      "bore_half_neg": 6.9,
+      "front_x3": [
+       33.0,
+       34.6
+      ],
+      "groove_x0": 33.4,
+      "to_wall_from_inside": null
+     },
+     "stub_side_wall_top_z": 50.0,
+     "neck_section": {
+      "outer_half_pos": 7.35,
+      "outer_half_neg": 7.35,
+      "rib_half_pos": 7.59,
+      "rib_half_neg": 7.59,
+      "bore_half": 6.15,
+      "front": [
+       34.15,
+       35.35
+      ],
+      "front_rib": 33.91,
+      "to_wall": null,
+      "side_wall_top_z": 48.85,
+      "tip_chamfer_half": 6.75
+     },
+     "real_channel_x_cover_mm3(crush ribs only)": 0.619,
+     "gap_ge_0p14_outside_ribs_overlap_mm3": 0.0,
+     "shoulder_engaged_mm3_per_0p3": 15.38,
+     "real_channel_overlap_bracket": 0.0,
+     "real_channel_overlap_strap": 0.0,
+     "real_channel_overlap_strap2": 0.0,
+     "real_channel_overlap_ring": 0.0,
+     "real_channel_overlap_motor": 0.0,
+     "real_channel_overlap_coupler_sweep": 0.0,
+     "real_channel_overlap_crank_sweep": 0.0,
+     "real_channel_gap_to_bracket_mm": 18.503,
+     "stub_outer_x_bracket_mm3": 0.0
+    }
+   },
+   "real_channels_x_each_other_mm3": 0.0
+  },
+  "p12": {
+   "collinear_cross": 0.0,
+   "shoulder_to_shoulder_mm": 85.38,
+   "sides": {
+    "left": {
+     "front_view": "left",
+     "incidence_deg": 4.09,
+     "visible_on_axis_mm": 20.0,
+     "visible_edges_mm": {
+      "+x": 19.39,
+      "-x": 20.61
+     },
+     "axis_leaves_outline_at": [
+      -21.88,
+      92.51
+     ],
+     "shoulder_centre": [
+      -2.32,
+      96.67
+     ],
+     "neck_tip_centre": [
+      9.42,
+      99.16
+     ],
+     "dir_out": [
+      0.97815,
+      0.20791
+     ],
+     "opening_along_wall_mm": 13.84,
+     "axis_point_on_outline_mm": 0.000691,
+     "shoulder_u_by_ray": {
+      "+3,33.5": 20.0,
+      "-3,33.5": 20.0,
+      "+8,33.5": 20.0,
+      "-8,33.5": 20.0,
+      "+8,40": 20.0,
+      "-8,40": 20.0,
+      "+8,49.5": 20.0,
+      "-8,49.5": 20.0
+     },
+     "stub_section": {
+      "u": 10.3,
+      "outer_half_pos": 8.5,
+      "outer_half_neg": 8.5,
+      "bore_half_pos": 6.9,
+      "bore_half_neg": 6.9,
+      "front_x3": [
+       33.0,
+       34.6
+      ],
+      "groove_x0": 33.4,
+      "to_wall_from_inside": null
+     },
+     "stub_side_wall_top_z": 50.0,
+     "neck_section": {
+      "outer_half_pos": 7.35,
+      "outer_half_neg": 7.35,
+      "rib_half_pos": 7.59,
+      "rib_half_neg": 7.59,
+      "bore_half": 6.15,
+      "front": [
+       34.15,
+       35.35
+      ],
+      "front_rib": 33.91,
+      "to_wall": null,
+      "side_wall_top_z": 48.85,
+      "tip_chamfer_half": 6.75
+     },
+     "real_channel_x_cover_mm3(crush ribs only)": 0.619,
+     "gap_ge_0p14_outside_ribs_overlap_mm3": 0.0,
+     "shoulder_engaged_mm3_per_0p3": 15.38,
+     "real_channel_overlap_bracket": 0.0,
+     "real_channel_overlap_strap": 0.0,
+     "real_channel_overlap_strap2": 0.0,
+     "real_channel_overlap_ring": 0.0,
+     "real_channel_overlap_motor": 0.0,
+     "real_channel_overlap_coupler_sweep": 0.0,
+     "real_channel_overlap_crank_sweep": 0.0,
+     "real_channel_gap_to_bracket_mm": 20.952,
+     "stub_outer_x_bracket_mm3": 0.0
+    },
+    "right": {
+     "front_view": "right",
+     "incidence_deg": 28.08,
+     "visible_on_axis_mm": 20.0,
+     "visible_edges_mm": {
+      "+x": 24.54,
+      "-x": 15.46
+     },
+     "axis_leaves_outline_at": [
+      -66.27,
+      83.08
+     ],
+     "shoulder_centre": [
+      -85.83,
+      78.92
+     ],
+     "neck_tip_centre": [
+      -97.57,
+      76.42
+     ],
+     "dir_out": [
+      -0.97815,
+      -0.20791
+     ],
+     "opening_along_wall_mm": 15.64,
+     "axis_point_on_outline_mm": 0.001075,
+     "shoulder_u_by_ray": {
+      "+3,33.5": 20.0,
+      "-3,33.5": 20.0,
+      "+8,33.5": 20.0,
+      "-8,33.5": 20.0,
+      "+8,40": 20.0,
+      "-8,40": 20.0,
+      "+8,49.5": 20.0,
+      "-8,49.5": 20.0
+     },
+     "stub_section": {
+      "u": 12.27,
+      "outer_half_pos": 8.5,
+      "outer_half_neg": 8.5,
+      "bore_half_pos": 6.9,
+      "bore_half_neg": 6.9,
+      "front_x3": [
+       33.0,
+       34.6
+      ],
+      "groove_x0": 33.4,
+      "to_wall_from_inside": null
+     },
+     "stub_side_wall_top_z": 50.0,
+     "neck_section": {
+      "outer_half_pos": 7.35,
+      "outer_half_neg": 7.35,
+      "rib_half_pos": 7.59,
+      "rib_half_neg": 7.59,
+      "bore_half": 6.15,
+      "front": [
+       34.15,
+       35.35
+      ],
+      "front_rib": 33.91,
+      "to_wall": null,
+      "side_wall_top_z": 48.85,
+      "tip_chamfer_half": 6.75
+     },
+     "real_channel_x_cover_mm3(crush ribs only)": 0.619,
+     "gap_ge_0p14_outside_ribs_overlap_mm3": 0.0,
+     "shoulder_engaged_mm3_per_0p3": 15.38,
+     "real_channel_overlap_bracket": 0.0,
+     "real_channel_overlap_strap": 0.0,
+     "real_channel_overlap_strap2": 0.0,
+     "real_channel_overlap_ring": 0.0,
+     "real_channel_overlap_motor": 0.0,
+     "real_channel_overlap_coupler_sweep": 0.0,
+     "real_channel_overlap_crank_sweep": 0.0,
+     "real_channel_gap_to_bracket_mm": 15.32,
+     "stub_outer_x_bracket_mm3": 0.0
+    }
+   },
+   "real_channels_x_each_other_mm3": 0.0
+  },
+  "m14": {
+   "collinear_cross": 0.0,
+   "shoulder_to_shoulder_mm": 86.19,
+   "sides": {
+    "left": {
+     "front_view": "left",
+     "incidence_deg": 30.09,
+     "visible_on_axis_mm": 20.0,
+     "visible_edges_mm": {
+      "+x": 15.08,
+      "-x": 24.92
+     },
+     "axis_leaves_outline_at": [
+      -18.69,
+      81.46
+     ],
+     "shoulder_centre": [
+      0.71,
+      76.62
+     ],
+     "neck_tip_centre": [
+      12.36,
+      73.71
+     ],
+     "dir_out": [
+      0.9703,
+      -0.24192
+     ],
+     "opening_along_wall_mm": 15.95,
+     "axis_point_on_outline_mm": 0.000531,
+     "shoulder_u_by_ray": {
+      "+3,33.5": 20.0,
+      "-3,33.5": 20.0,
+      "+8,33.5": 20.0,
+      "-8,33.5": 20.0,
+      "+8,40": 20.0,
+      "-8,40": 20.0,
+      "+8,49.5": 20.0,
+      "-8,49.5": 20.0
+     },
+     "stub_section": {
+      "u": 12.46,
+      "outer_half_pos": 8.5,
+      "outer_half_neg": 8.5,
+      "bore_half_pos": 6.9,
+      "bore_half_neg": 6.9,
+      "front_x3": [
+       33.0,
+       34.6
+      ],
+      "groove_x0": 33.4,
+      "to_wall_from_inside": null
+     },
+     "stub_side_wall_top_z": 50.0,
+     "neck_section": {
+      "outer_half_pos": 7.35,
+      "outer_half_neg": 7.35,
+      "rib_half_pos": 7.59,
+      "rib_half_neg": 7.59,
+      "bore_half": 6.15,
+      "front": [
+       34.15,
+       35.35
+      ],
+      "front_rib": 33.91,
+      "to_wall": null,
+      "side_wall_top_z": 48.85,
+      "tip_chamfer_half": 6.75
+     },
+     "real_channel_x_cover_mm3(crush ribs only)": 0.619,
+     "gap_ge_0p14_outside_ribs_overlap_mm3": 0.0,
+     "shoulder_engaged_mm3_per_0p3": 15.38,
+     "real_channel_overlap_bracket": 0.0,
+     "real_channel_overlap_strap": 0.0,
+     "real_channel_overlap_strap2": 0.0,
+     "real_channel_overlap_ring": 0.0,
+     "real_channel_overlap_motor": 0.0,
+     "real_channel_overlap_coupler_sweep": 0.0,
+     "real_channel_overlap_crank_sweep": 0.0,
+     "real_channel_gap_to_bracket_mm": 14.669,
+     "stub_outer_x_bracket_mm3": 0.0
+    },
+    "right": {
+     "front_view": "right",
+     "incidence_deg": 2.08,
+     "visible_on_axis_mm": 20.0,
+     "visible_edges_mm": {
+      "+x": 20.31,
+      "-x": 19.69
+     },
+     "axis_leaves_outline_at": [
+      -63.51,
+      92.63
+     ],
+     "shoulder_centre": [
+      -82.92,
+      97.47
+     ],
+     "neck_tip_centre": [
+      -94.56,
+      100.37
+     ],
+     "dir_out": [
+      -0.9703,
+      0.24192
+     ],
+     "opening_along_wall_mm": 13.81,
+     "axis_point_on_outline_mm": 0.001276,
+     "shoulder_u_by_ray": {
+      "+3,33.5": 20.0,
+      "-3,33.5": 20.0,
+      "+8,33.5": 20.0,
+      "-8,33.5": 20.0,
+      "+8,40": 20.0,
+      "-8,40": 20.0,
+      "+8,49.5": 20.0,
+      "-8,49.5": 20.0
+     },
+     "stub_section": {
+      "u": 10.15,
+      "outer_half_pos": 8.5,
+      "outer_half_neg": 8.5,
+      "bore_half_pos": 6.9,
+      "bore_half_neg": 6.9,
+      "front_x3": [
+       33.0,
+       34.6
+      ],
+      "groove_x0": 33.4,
+      "to_wall_from_inside": null
+     },
+     "stub_side_wall_top_z": 50.0,
+     "neck_section": {
+      "outer_half_pos": 7.35,
+      "outer_half_neg": 7.35,
+      "rib_half_pos": 7.59,
+      "rib_half_neg": 7.59,
+      "bore_half": 6.15,
+      "front": [
+       34.15,
+       35.35
+      ],
+      "front_rib": 33.91,
+      "to_wall": null,
+      "side_wall_top_z": 48.85,
+      "tip_chamfer_half": 6.75
+     },
+     "real_channel_x_cover_mm3(crush ribs only)": 0.619,
+     "gap_ge_0p14_outside_ribs_overlap_mm3": 0.0,
+     "shoulder_engaged_mm3_per_0p3": 15.38,
+     "real_channel_overlap_bracket": 0.0,
+     "real_channel_overlap_strap": 0.0,
+     "real_channel_overlap_strap2": 0.0,
+     "real_channel_overlap_ring": 0.0,
+     "real_channel_overlap_motor": 0.0,
+     "real_channel_overlap_coupler_sweep": 0.0,
+     "real_channel_overlap_crank_sweep": 0.0,
+     "real_channel_gap_to_bracket_mm": 21.28,
+     "stub_outer_x_bracket_mm3": 0.0
+    }
+   },
+   "real_channels_x_each_other_mm3": 0.0
+  },
+  "p25": {
+   "collinear_cross": 0.0,
+   "shoulder_to_shoulder_mm": 88.16,
+   "sides": {
+    "left": {
+     "front_view": "left",
+     "incidence_deg": 8.91,
+     "visible_on_axis_mm": 20.0,
+     "visible_edges_mm": {
+      "+x": 21.33,
+      "-x": 18.67
+     },
+     "axis_leaves_outline_at": [
+      -23.83,
+      99.25
+     ],
+     "shoulder_centre": [
+      -5.7,
+      107.7
+     ],
+     "neck_tip_centre": [
+      5.18,
+      112.77
+     ],
+     "dir_out": [
+      0.90631,
+      0.42262
+     ],
+     "opening_along_wall_mm": 13.97,
+     "axis_point_on_outline_mm": 0.000788,
+     "shoulder_u_by_ray": {
+      "+3,33.5": 20.0,
+      "-3,33.5": 20.0,
+      "+8,33.5": 20.0,
+      "-8,33.5": 20.0,
+      "+8,40": 20.0,
+      "-8,40": 20.0,
+      "+8,49.5": 20.0,
+      "-8,49.5": 20.0
+     },
+     "stub_section": {
+      "u": 10.67,
+      "outer_half_pos": 8.5,
+      "outer_half_neg": 8.5,
+      "bore_half_pos": 6.9,
+      "bore_half_neg": 6.9,
+      "front_x3": [
+       33.0,
+       34.6
+      ],
+      "groove_x0": 33.4,
+      "to_wall_from_inside": null
+     },
+     "stub_side_wall_top_z": 50.0,
+     "neck_section": {
+      "outer_half_pos": 7.35,
+      "outer_half_neg": 7.35,
+      "rib_half_pos": 7.59,
+      "rib_half_neg": 7.59,
+      "bore_half": 6.15,
+      "front": [
+       34.15,
+       35.35
+      ],
+      "front_rib": 33.91,
+      "to_wall": null,
+      "side_wall_top_z": 48.85,
+      "tip_chamfer_half": 6.75
+     },
+     "real_channel_x_cover_mm3(crush ribs only)": 0.619,
+     "gap_ge_0p14_outside_ribs_overlap_mm3": 0.0,
+     "shoulder_engaged_mm3_per_0p3": 15.38,
+     "real_channel_overlap_bracket": 0.0,
+     "real_channel_overlap_strap": 0.0,
+     "real_channel_overlap_strap2": 0.0,
+     "real_channel_overlap_ring": 0.0,
+     "real_channel_overlap_motor": 0.0,
+     "real_channel_overlap_coupler_sweep": 0.0,
+     "real_channel_overlap_crank_sweep": 0.0,
+     "real_channel_gap_to_bracket_mm": 20.042,
+     "stub_outer_x_bracket_mm3": 0.0
+    },
+    "right": {
+     "front_view": "right",
+     "incidence_deg": 41.08,
+     "visible_on_axis_mm": 20.0,
+     "visible_edges_mm": {
+      "+x": 27.41,
+      "-x": 12.59
+     },
+     "axis_leaves_outline_at": [
+      -67.47,
+      78.9
+     ],
+     "shoulder_centre": [
+      -85.6,
+      70.45
+     ],
+     "neck_tip_centre": [
+      -96.48,
+      65.37
+     ],
+     "dir_out": [
+      -0.90631,
+      -0.42262
+     ],
+     "opening_along_wall_mm": 18.31,
+     "axis_point_on_outline_mm": 0.000986,
+     "shoulder_u_by_ray": {
+      "+3,33.5": 20.0,
+      "-3,33.5": 20.0,
+      "+8,33.5": 20.0,
+      "-8,33.5": 20.0,
+      "+8,40": 20.0,
+      "-8,40": 20.0,
+      "+8,49.5": 20.0,
+      "-8,49.5": 20.0
+     },
+     "stub_section": {
+      "u": 13.71,
+      "outer_half_pos": 8.5,
+      "outer_half_neg": 8.5,
+      "bore_half_pos": 6.9,
+      "bore_half_neg": 6.9,
+      "front_x3": [
+       33.0,
+       34.6
+      ],
+      "groove_x0": 33.4,
+      "to_wall_from_inside": null
+     },
+     "stub_side_wall_top_z": 50.0,
+     "neck_section": {
+      "outer_half_pos": 7.35,
+      "outer_half_neg": 7.35,
+      "rib_half_pos": 7.59,
+      "rib_half_neg": 7.59,
+      "bore_half": 6.15,
+      "front": [
+       34.15,
+       35.35
+      ],
+      "front_rib": 33.91,
+      "to_wall": null,
+      "side_wall_top_z": 48.85,
+      "tip_chamfer_half": 6.75
+     },
+     "real_channel_x_cover_mm3(crush ribs only)": 0.619,
+     "gap_ge_0p14_outside_ribs_overlap_mm3": 0.0,
+     "shoulder_engaged_mm3_per_0p3": 15.38,
+     "real_channel_overlap_bracket": 0.0,
+     "real_channel_overlap_strap": 0.0,
+     "real_channel_overlap_strap2": 0.0,
+     "real_channel_overlap_ring": 0.0,
+     "real_channel_overlap_motor": 0.0,
+     "real_channel_overlap_coupler_sweep": 0.0,
+     "real_channel_overlap_crank_sweep": 0.0,
+     "real_channel_gap_to_bracket_mm": 11.145,
+     "stub_outer_x_bracket_mm3": 0.0
+    }
+   },
+   "real_channels_x_each_other_mm3": 0.0
+  },
+  "m27": {
+   "collinear_cross": 0.0,
+   "shoulder_to_shoulder_mm": 89.68,
+   "sides": {
+    "left": {
+     "front_view": "left",
+     "incidence_deg": 43.09,
+     "visible_on_axis_mm": 20.0,
+     "visible_edges_mm": {
+      "+x": 12.05,
+      "-x": 27.95
+     },
+     "axis_leaves_outline_at": [
+      -17.33,
+      76.73
+     ],
+     "shoulder_centre": [
+      0.49,
+      67.65
+     ],
+     "neck_tip_centre": [
+      11.18,
+      62.2
+     ],
+     "dir_out": [
+      0.89101,
+      -0.45399
+     ],
+     "opening_along_wall_mm": 18.9,
+     "axis_point_on_outline_mm": 0.000462,
+     "shoulder_u_by_ray": {
+      "+3,33.5": 20.0,
+      "-3,33.5": 20.0,
+      "+8,33.5": 20.0,
+      "-8,33.5": 20.0,
+      "+8,40": 20.0,
+      "-8,40": 20.0,
+      "+8,49.5": 20.0,
+      "-8,49.5": 20.0
+     },
+     "stub_section": {
+      "u": 13.98,
+      "outer_half_pos": 8.5,
+      "outer_half_neg": 8.5,
+      "bore_half_pos": 6.9,
+      "bore_half_neg": 6.9,
+      "front_x3": [
+       33.0,
+       34.6
+      ],
+      "groove_x0": 33.4,
+      "to_wall_from_inside": null
+     },
+     "stub_side_wall_top_z": 50.0,
+     "neck_section": {
+      "outer_half_pos": 7.35,
+      "outer_half_neg": 7.35,
+      "rib_half_pos": 7.59,
+      "rib_half_neg": 7.59,
+      "bore_half": 6.15,
+      "front": [
+       34.15,
+       35.35
+      ],
+      "front_rib": 33.91,
+      "to_wall": null,
+      "side_wall_top_z": 48.85,
+      "tip_chamfer_half": 6.75
+     },
+     "real_channel_x_cover_mm3(crush ribs only)": 0.619,
+     "gap_ge_0p14_outside_ribs_overlap_mm3": 0.0,
+     "shoulder_engaged_mm3_per_0p3": 15.38,
+     "real_channel_overlap_bracket": 0.0,
+     "real_channel_overlap_strap": 0.0,
+     "real_channel_overlap_strap2": 0.0,
+     "real_channel_overlap_ring": 0.0,
+     "real_channel_overlap_motor": 0.0,
+     "real_channel_overlap_coupler_sweep": 0.0,
+     "real_channel_overlap_crank_sweep": 0.0,
+     "real_channel_gap_to_bracket_mm": 10.407,
+     "stub_outer_x_bracket_mm3": 0.0
+    },
+    "right": {
+     "front_view": "right",
+     "incidence_deg": 10.92,
+     "visible_on_axis_mm": 20.0,
+     "visible_edges_mm": {
+      "+x": 18.36,
+      "-x": 21.64
+     },
+     "axis_leaves_outline_at": [
+      -61.6,
+      99.28
+     ],
+     "shoulder_centre": [
+      -79.42,
+      108.36
+     ],
+     "neck_tip_centre": [
+      -90.11,
+      113.81
+     ],
+     "dir_out": [
+      -0.89101,
+      0.45399
+     ],
+     "opening_along_wall_mm": 14.05,
+     "axis_point_on_outline_mm": 0.001416,
+     "shoulder_u_by_ray": {
+      "+3,33.5": 20.0,
+      "-3,33.5": 20.0,
+      "+8,33.5": 20.0,
+      "-8,33.5": 20.0,
+      "+8,40": 20.0,
+      "-8,40": 20.0,
+      "+8,49.5": 20.0,
+      "-8,49.5": 20.0
+     },
+     "stub_section": {
+      "u": 10.82,
+      "outer_half_pos": 8.5,
+      "outer_half_neg": 8.5,
+      "bore_half_pos": 6.9,
+      "bore_half_neg": 6.9,
+      "front_x3": [
+       33.0,
+       34.6
+      ],
+      "groove_x0": 33.4,
+      "to_wall_from_inside": null
+     },
+     "stub_side_wall_top_z": 50.0,
+     "neck_section": {
+      "outer_half_pos": 7.35,
+      "outer_half_neg": 7.35,
+      "rib_half_pos": 7.59,
+      "rib_half_neg": 7.59,
+      "bore_half": 6.15,
+      "front": [
+       34.15,
+       35.35
+      ],
+      "front_rib": 33.91,
+      "to_wall": null,
+      "side_wall_top_z": 48.85,
+      "tip_chamfer_half": 6.75
+     },
+     "real_channel_x_cover_mm3(crush ribs only)": 0.619,
+     "gap_ge_0p14_outside_ribs_overlap_mm3": 0.0,
+     "shoulder_engaged_mm3_per_0p3": 15.38,
+     "real_channel_overlap_bracket": 0.0,
+     "real_channel_overlap_strap": 0.0,
+     "real_channel_overlap_strap2": 0.0,
+     "real_channel_overlap_ring": 0.0,
+     "real_channel_overlap_motor": 0.0,
+     "real_channel_overlap_coupler_sweep": 0.0,
+     "real_channel_overlap_crank_sweep": 0.0,
+     "real_channel_gap_to_bracket_mm": 19.64,
+     "stub_outer_x_bracket_mm3": 0.0
+    }
+   },
+   "real_channels_x_each_other_mm3": 0.0
+  },
+  "p38": {
+   "collinear_cross": 0.0,
+   "shoulder_to_shoulder_mm": 90.0,
+   "sides": {
+    "left": {
+     "front_view": "left",
+     "incidence_deg": 21.91,
+     "visible_on_axis_mm": 20.0,
+     "visible_edges_mm": {
+      "+x": 23.42,
+      "-x": 16.58
+     },
+     "axis_leaves_outline_at": [
+      -27.46,
+      111.84
+     ],
+     "shoulder_centre": [
+      -11.69,
+      124.15
+     ],
+     "neck_tip_centre": [
+      -2.24,
+      131.54
+     ],
+     "dir_out": [
+      0.78801,
+      0.61566
+     ],
+     "opening_along_wall_mm": 14.87,
+     "axis_point_on_outline_mm": 0.00097,
+     "shoulder_u_by_ray": {
+      "+3,33.5": 20.0,
+      "-3,33.5": 20.0,
+      "+8,33.5": 20.0,
+      "-8,33.5": 20.0,
+      "+8,40": 20.0,
+      "-8,40": 20.0,
+      "+8,49.5": 20.0,
+      "-8,49.5": 20.0
+     },
+     "stub_section": {
+      "u": 11.71,
+      "outer_half_pos": 8.5,
+      "outer_half_neg": 8.5,
+      "bore_half_pos": 6.9,
+      "bore_half_neg": 6.9,
+      "front_x3": [
+       33.0,
+       34.6
+      ],
+      "groove_x0": 33.4,
+      "to_wall_from_inside": null
+     },
+     "stub_side_wall_top_z": 50.0,
+     "neck_section": {
+      "outer_half_pos": 7.35,
+      "outer_half_neg": 7.35,
+      "rib_half_pos": 7.59,
+      "rib_half_neg": 7.59,
+      "bore_half": 6.15,
+      "front": [
+       34.15,
+       35.35
+      ],
+      "front_rib": 33.91,
+      "to_wall": null,
+      "side_wall_top_z": 48.85,
+      "tip_chamfer_half": 6.75
+     },
+     "real_channel_x_cover_mm3(crush ribs only)": 0.619,
+     "gap_ge_0p14_outside_ribs_overlap_mm3": 0.0,
+     "shoulder_engaged_mm3_per_0p3": 15.38,
+     "real_channel_overlap_bracket": 0.0,
+     "real_channel_overlap_strap": 0.0,
+     "real_channel_overlap_strap2": 0.0,
+     "real_channel_overlap_ring": 0.0,
+     "real_channel_overlap_motor": 0.0,
+     "real_channel_overlap_coupler_sweep": 0.0,
+     "real_channel_overlap_crank_sweep": 0.0,
+     "real_channel_gap_to_bracket_mm": 16.985,
+     "stub_outer_x_bracket_mm3": 0.0
+    },
+    "right": {
+     "front_view": "right",
+     "incidence_deg": 54.08,
+     "visible_on_axis_mm": 20.0,
+     "visible_edges_mm": {
+      "+x": 31.74,
+      "-x": 8.26
+     },
+     "axis_leaves_outline_at": [
+      -66.85,
+      81.05
+     ],
+     "shoulder_centre": [
+      -82.61,
+      68.74
+     ],
+     "neck_tip_centre": [
+      -92.07,
+      61.35
+     ],
+     "dir_out": [
+      -0.78801,
+      -0.61566
+     ],
+     "opening_along_wall_mm": 23.53,
+     "axis_point_on_outline_mm": 0.001032,
+     "shoulder_u_by_ray": {
+      "+3,33.5": 20.0,
+      "-3,33.5": 20.0,
+      "+8,33.5": 20.0,
+      "-8,33.5": 20.0,
+      "+8,40": 20.0,
+      "-8,40": 20.0,
+      "+8,49.5": 20.0,
+      "-8,49.5": 20.0
+     },
+     "stub_section": {
+      "u": 15.87,
+      "outer_half_pos": 8.5,
+      "outer_half_neg": 8.5,
+      "bore_half_pos": 6.9,
+      "bore_half_neg": 6.9,
+      "front_x3": [
+       33.0,
+       34.6
+      ],
+      "groove_x0": 33.4,
+      "to_wall_from_inside": null
+     },
+     "stub_side_wall_top_z": 50.0,
+     "neck_section": {
+      "outer_half_pos": 7.35,
+      "outer_half_neg": 7.35,
+      "rib_half_pos": 7.59,
+      "rib_half_neg": 7.59,
+      "bore_half": 6.15,
+      "front": [
+       34.15,
+       35.35
+      ],
+      "front_rib": 33.91,
+      "to_wall": null,
+      "side_wall_top_z": 48.85,
+      "tip_chamfer_half": 6.75
+     },
+     "real_channel_x_cover_mm3(crush ribs only)": 0.619,
+     "gap_ge_0p14_outside_ribs_overlap_mm3": 0.0,
+     "shoulder_engaged_mm3_per_0p3": 15.38,
+     "real_channel_overlap_bracket": 0.0,
+     "real_channel_overlap_strap": 0.0,
+     "real_channel_overlap_strap2": 0.0,
+     "real_channel_overlap_ring": 0.0,
+     "real_channel_overlap_motor": 0.0,
+     "real_channel_overlap_coupler_sweep": 0.0,
+     "real_channel_overlap_crank_sweep": 0.0,
+     "real_channel_gap_to_bracket_mm": 6.492,
+     "stub_outer_x_bracket_mm3": 0.0
+    }
+   },
+   "real_channels_x_each_other_mm3": 0.0
+  },
+  "m40": {
+   "collinear_cross": 0.0,
+   "shoulder_to_shoulder_mm": 99.76,
+   "sides": {
+    "left": {
+     "front_view": "left",
+     "incidence_deg": 56.09,
+     "visible_on_axis_mm": 20.0,
+     "visible_edges_mm": {
+      "+x": 7.36,
+      "-x": 32.64
+     },
+     "axis_leaves_outline_at": [
+      -14.29,
+      66.17
+     ],
+     "shoulder_centre": [
+      1.04,
+      53.31
+     ],
+     "neck_tip_centre": [
+      10.23,
+      45.6
+     ],
+     "dir_out": [
+      0.76604,
+      -0.64279
+     ],
+     "opening_along_wall_mm": 24.73,
+     "axis_point_on_outline_mm": 0.00031,
+     "shoulder_u_by_ray": {
+      "+3,33.5": 20.0,
+      "-3,33.5": 20.0,
+      "+8,33.5": 20.0,
+      "-8,33.5": 20.0,
+      "+8,40": 20.0,
+      "-8,40": 20.0,
+      "+8,49.5": 20.0,
+      "-8,49.5": 20.0
+     },
+     "stub_section": {
+      "u": 16.32,
+      "outer_half_pos": 8.5,
+      "outer_half_neg": 8.5,
+      "bore_half_pos": 6.9,
+      "bore_half_neg": 6.9,
+      "front_x3": [
+       33.0,
+       34.6
+      ],
+      "groove_x0": 33.4,
+      "to_wall_from_inside": null
+     },
+     "stub_side_wall_top_z": 50.0,
+     "neck_section": {
+      "outer_half_pos": 7.35,
+      "outer_half_neg": 7.35,
+      "rib_half_pos": 7.59,
+      "rib_half_neg": 7.59,
+      "bore_half": 6.15,
+      "front": [
+       34.15,
+       35.35
+      ],
+      "front_rib": 33.91,
+      "to_wall": null,
+      "side_wall_top_z": 48.85,
+      "tip_chamfer_half": 6.75
+     },
+     "real_channel_x_cover_mm3(crush ribs only)": 0.619,
+     "gap_ge_0p14_outside_ribs_overlap_mm3": -0.0,
+     "shoulder_engaged_mm3_per_0p3": 15.38,
+     "real_channel_overlap_bracket": 0.0,
+     "real_channel_overlap_strap": 0.0,
+     "real_channel_overlap_strap2": 0.0,
+     "real_channel_overlap_ring": 0.0,
+     "real_channel_overlap_motor": 0.0,
+     "real_channel_overlap_coupler_sweep": 0.0,
+     "real_channel_overlap_crank_sweep": 0.0,
+     "real_channel_gap_to_bracket_mm": 5.713,
+     "stub_outer_x_bracket_mm3": 0.0
+    },
+    "right": {
+     "front_view": "right",
+     "incidence_deg": 23.92,
+     "visible_on_axis_mm": 20.0,
+     "visible_edges_mm": {
+      "+x": 16.23,
+      "-x": 23.77
+     },
+     "axis_leaves_outline_at": [
+      -60.07,
+      104.58
+     ],
+     "shoulder_centre": [
+      -75.39,
+      117.44
+     ],
+     "neck_tip_centre": [
+      -84.58,
+      125.15
+     ],
+     "dir_out": [
+      -0.76604,
+      0.64279
+     ],
+     "opening_along_wall_mm": 15.1,
+     "axis_point_on_outline_mm": 0.001528,
+     "shoulder_u_by_ray": {
+      "+3,33.5": 20.0,
+      "-3,33.5": 20.0,
+      "+8,33.5": 20.0,
+      "-8,33.5": 20.0,
+      "+8,40": 20.0,
+      "-8,40": 20.0,
+      "+8,49.5": 20.0,
+      "-8,49.5": 20.0
+     },
+     "stub_section": {
+      "u": 11.88,
+      "outer_half_pos": 8.5,
+      "outer_half_neg": 8.5,
+      "bore_half_pos": 6.9,
+      "bore_half_neg": 6.9,
+      "front_x3": [
+       33.0,
+       34.6
+      ],
+      "groove_x0": 33.4,
+      "to_wall_from_inside": null
+     },
+     "stub_side_wall_top_z": 50.0,
+     "neck_section": {
+      "outer_half_pos": 7.35,
+      "outer_half_neg": 7.35,
+      "rib_half_pos": 7.59,
+      "rib_half_neg": 7.59,
+      "bore_half": 6.15,
+      "front": [
+       34.15,
+       35.35
+      ],
+      "front_rib": 33.91,
+      "to_wall": null,
+      "side_wall_top_z": 48.85,
+      "tip_chamfer_half": 6.75
+     },
+     "real_channel_x_cover_mm3(crush ribs only)": 0.619,
+     "gap_ge_0p14_outside_ribs_overlap_mm3": 0.0,
+     "shoulder_engaged_mm3_per_0p3": 15.38,
+     "real_channel_overlap_bracket": 0.0,
+     "real_channel_overlap_strap": 0.0,
+     "real_channel_overlap_strap2": 0.0,
+     "real_channel_overlap_ring": 0.0,
+     "real_channel_overlap_motor": 0.0,
+     "real_channel_overlap_coupler_sweep": 0.0,
+     "real_channel_overlap_crank_sweep": 0.0,
+     "real_channel_gap_to_bracket_mm": 16.508,
+     "stub_outer_x_bracket_mm3": 0.0
+    }
+   },
+   "real_channels_x_each_other_mm3": 0.0
+  }
+ },
+ "unchanged": {
+  "t0_outer_face_max_change_vs_v6_mm": 0.0,
+  "t0_symdiff_vs_v6_outside_stub_zones_mm3": 0.0014,
+  "p12_outer_face_max_change_vs_v6_mm": 0.0,
+  "p12_symdiff_vs_v6_outside_stub_zones_mm3": 0.0001,
+  "m14_outer_face_max_change_vs_v6_mm": 0.0,
+  "m14_symdiff_vs_v6_outside_stub_zones_mm3": 0.0007,
+  "p25_outer_face_max_change_vs_v6_mm": 0.0,
+  "p25_symdiff_vs_v6_outside_stub_zones_mm3": 0.0006,
+  "m27_outer_face_max_change_vs_v6_mm": 0.0,
+  "m27_symdiff_vs_v6_outside_stub_zones_mm3": 0.0001,
+  "p38_outer_face_max_change_vs_v6_mm": 0.0,
+  "p38_symdiff_vs_v6_outside_stub_zones_mm3": 0.0005,
+  "m40_outer_face_max_change_vs_v6_mm": 0.0,
+  "m40_symdiff_vs_v6_outside_stub_zones_mm3": 0.0007,
+  "t0_snap_zone_symdiff_vs_v9_mm3": 0.0,
+  "p12_snap_zone_symdiff_vs_v9_mm3": 0.0,
+  "m14_snap_zone_symdiff_vs_v9_mm3": 0.0,
+  "p25_snap_zone_symdiff_vs_v9_mm3": 0.0,
+  "m27_snap_zone_symdiff_vs_v9_mm3": 0.0,
+  "p38_snap_zone_symdiff_vs_v9_mm3": 0.0,
+  "m40_snap_zone_symdiff_vs_v9_mm3": 0.0,
+  "t0_below_z26_symdiff_vs_v9_mm3": 0.0047,
+  "p12_below_z26_symdiff_vs_v9_mm3": 0.0047,
+  "m14_below_z26_symdiff_vs_v9_mm3": 0.0047,
+  "p25_below_z26_symdiff_vs_v9_mm3": 0.006,
+  "m27_below_z26_symdiff_vs_v9_mm3": 0.0047,
+  "p38_below_z26_symdiff_vs_v9_mm3": 0.0047,
+  "m40_below_z26_symdiff_vs_v9_mm3": 0.0047,
+  "bracket_snap_zone_symdiff_vs_v9_mm3": 0.0,
+  "snap_insertion_overlap_by_dz[v9, then each type]": {
+   "0.3": [
+    1.318,
+    1.318,
+    1.318,
+    1.318,
+    1.318,
+    1.318,
+    1.318,
+    1.318
+   ],
+   "1": [
+    4.328,
+    4.328,
+    4.328,
+    4.328,
+    4.328,
+    4.328,
+    4.328,
+    4.328
+   ],
+   "2": [
+    3.872,
+    3.872,
+    3.872,
+    3.872,
+    3.872,
+    3.872,
+    3.872,
+    3.872
+   ],
+   "4": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "print": {
+  "t0": {
+   "front_down": {
+    "new_overhang_area_mm2": 1011.3,
+    "new_overhang_inside_the_unit_mm2": 0.0,
+    "support_footprint_mm2": 1067.2,
+    "support_height_mm": [
+     33.0,
+     33.85
+    ]
+   },
+   "rim_down_overhang_area_mm2": 7403.2
+  },
+  "p12": {
+   "front_down": {
+    "new_overhang_area_mm2": 1011.3,
+    "new_overhang_inside_the_unit_mm2": 0.0,
+    "support_footprint_mm2": 1066.1,
+    "support_height_mm": [
+     33.0,
+     33.85
+    ]
+   },
+   "rim_down_overhang_area_mm2": 7404.4
+  },
+  "m14": {
+   "front_down": {
+    "new_overhang_area_mm2": 1011.3,
+    "new_overhang_inside_the_unit_mm2": 0.0,
+    "support_footprint_mm2": 1065.8,
+    "support_height_mm": [
+     33.0,
+     33.85
+    ]
+   },
+   "rim_down_overhang_area_mm2": 7404.8
+  },
+  "p25": {
+   "front_down": {
+    "new_overhang_area_mm2": 1011.3,
+    "new_overhang_inside_the_unit_mm2": 0.0,
+    "support_footprint_mm2": 1050.8,
+    "support_height_mm": [
+     33.0,
+     33.85
+    ]
+   },
+   "rim_down_overhang_area_mm2": 7408.9
+  },
+  "m27": {
+   "front_down": {
+    "new_overhang_area_mm2": 1011.3,
+    "new_overhang_inside_the_unit_mm2": 0.0,
+    "support_footprint_mm2": 1047.3,
+    "support_height_mm": [
+     33.0,
+     33.85
+    ]
+   },
+   "rim_down_overhang_area_mm2": 7409.9
+  },
+  "p38": {
+   "front_down": {
+    "new_overhang_area_mm2": 1011.3,
+    "new_overhang_inside_the_unit_mm2": 0.0,
+    "support_footprint_mm2": 1023.6,
+    "support_height_mm": [
+     33.0,
+     33.85
+    ]
+   },
+   "rim_down_overhang_area_mm2": 7418.7
+  },
+  "m40": {
+   "front_down": {
+    "new_overhang_area_mm2": 1011.4,
+    "new_overhang_inside_the_unit_mm2": 0.0,
+    "support_footprint_mm2": 1018.3,
+    "support_height_mm": [
+     33.0,
+     33.85
+    ]
+   },
+   "rim_down_overhang_area_mm2": 7420.9
+  },
+  "v6_cover_overhang_area_front_down_mm2": 163.9,
+  "orientation": "front face down, rim up (as v6-v10). The stubs/necks are U-troughs opening UPWARD, so their inside needs nothing; only their underside (stub front face z 33, neck front face z 34.15) hangs over the plate: tree supports 'on build plate only' under the 2 stubs. Rim-down would make the whole 3 mm front face + the cup a ceiling."
+ },
+ "bracket": {
+  "ribs_v9_z40": [
+   {
+    "side": "right",
+    "s": [
+     31.35,
+     43.35
+    ],
+    "y": [
+     115.5,
+     128.33
+    ],
+    "length": 12.0,
+    "gap_to_openings_mm": 6.61
+   },
+   {
+    "side": "right",
+    "s": [
+     -43.35,
+     -31.35
+    ],
+    "y": [
+     43.72,
+     56.55
+    ],
+    "length": 12.0,
+    "gap_to_openings_mm": 13.23
+   },
+   {
+    "side": "left",
+    "s": [
+     -43.42,
+     -31.42
+    ],
+    "y": [
+     42.65,
+     55.47
+    ],
+    "length": 12.01,
+    "gap_to_openings_mm": 1.24
+   },
+   {
+    "side": "left",
+    "s": [
+     31.42,
+     43.42
+    ],
+    "y": [
+     114.56,
+     127.38
+    ],
+    "length": 12.01,
+    "gap_to_openings_mm": 0.0
+   }
+  ],
+  "ribs_v11_z40": [
+   {
+    "side": "right",
+    "s": [
+     -31.64,
+     -19.64
+    ],
+    "y": [
+     54.98,
+     67.8
+    ],
+    "length": 12.0,
+    "gap_to_openings_mm": 3.0
+   },
+   {
+    "side": "right",
+    "s": [
+     27.41,
+     39.41
+    ],
+    "y": [
+     111.71,
+     124.54
+    ],
+    "length": 12.0,
+    "gap_to_openings_mm": 3.0
+   },
+   {
+    "side": "left",
+    "s": [
+     -46.57,
+     -34.56
+    ],
+    "y": [
+     39.62,
+     52.45
+    ],
+    "length": 12.01,
+    "gap_to_openings_mm": 3.0
+   },
+   {
+    "side": "left",
+    "s": [
+     35.92,
+     47.92
+    ],
+    "y": [
+     118.88,
+     131.71
+    ],
+    "length": 12.01,
+    "gap_to_openings_mm": 3.0
+   }
+  ],
+  "lock_length_left_v9_v11_mm": [
+   24.02,
+   24.02
+  ],
+  "lock_length_right_v9_v11_mm": [
+   24.0,
+   24.0
+  ],
+  "min_I_section_v10(y, area mm2, I mm4)": [
+   140.0,
+   32.8,
+   24.6
+  ],
+  "min_area_section_v10(y, area mm2, I mm4)": [
+   140.0,
+   32.8,
+   24.6
+  ],
+  "min_I_section_v11(y, area mm2, I mm4)": [
+   140.0,
+   32.8,
+   24.6
+  ],
+  "min_area_section_v11(y, area mm2, I mm4)": [
+   140.0,
+   32.8,
+   24.6
+  ],
+  "min_I_ratio_v11_over_v10": 1.0,
+  "min_area_ratio_v11_over_v10": 1.0,
+  "screw_y15.5_axis_hits": [],
+  "screw_y95_axis_hits": [],
+  "plate_z47_50_symdiff_vs_v6_bracket_mm3": 0.0,
+  "lock_rib_pieces": {
+   "left": {
+    "v6_rib_s": [
+     -25.96,
+     -5.96
+    ],
+    "opening_s": [
+     -33.5,
+     33.85
+    ],
+    "pieces": {
+     "round_end": {
+      "s": [
+       -46.57,
+       -34.56
+      ],
+      "y_cover": [
+       39.62,
+       52.45
+      ],
+      "gap_to_opening_mm": 3.0,
+      "length": 12.01,
+      "end_to_straight_end_mm": 12.15
+     },
+     "tip": {
+      "s": [
+       35.92,
+       47.92
+      ],
+      "y_cover": [
+       118.88,
+       131.71
+      ],
+      "gap_to_opening_mm": 3.0,
+      "length": 12.01,
+      "end_to_straight_end_mm": 10.8
+     }
+    }
+   },
+   "right": {
+    "v6_rib_s": [
+     -27.17,
+     -7.17
+    ],
+    "opening_s": [
+     -18.43,
+     25.38
+    ],
+    "pieces": {
+     "round_end": {
+      "s": [
+       -31.64,
+       -19.64
+      ],
+      "y_cover": [
+       54.98,
+       67.8
+      ],
+      "gap_to_opening_mm": 3.0,
+      "length": 12.0,
+      "end_to_straight_end_mm": 25.94
+     },
+     "tip": {
+      "s": [
+       27.41,
+       39.41
+      ],
+      "y_cover": [
+       111.71,
+       124.54
+      ],
+      "gap_to_opening_mm": 3.0,
+      "length": 12.0,
+      "end_to_straight_end_mm": 18.17
+     }
+    }
+   }
+  }
+ },
+ "wire_path_8mm": {
+  "t0": {
+   "connected": true,
+   "bottleneck_edt_mm": 6.0,
+   "max_bundle_diameter_mm": 11.5,
+   "clearance_for_8mm_bundle_mm": 1.75,
+   "path_len_mm": 117.5,
+   "path_z_range_inside": [
+    40.8,
+    40.8
+   ],
+   "voxel_mm": 0.5,
+   "bottleneck_xyz": [
+    11.2,
+    87.2,
+    41.2
+   ],
+   "min_dist_path_centre_to_motor_mm": 14.75
+  },
+  "p12": {
+   "connected": true,
+   "bottleneck_edt_mm": 5.79,
+   "max_bundle_diameter_mm": 11.1,
+   "clearance_for_8mm_bundle_mm": 1.54,
+   "path_len_mm": 141.0,
+   "path_z_range_inside": [
+    40.2,
+    40.8
+   ],
+   "voxel_mm": 0.5,
+   "bottleneck_xyz": [
+    2.8,
+    97.2,
+    42.8
+   ],
+   "min_dist_path_centre_to_motor_mm": 14.25
+  },
+  "m14": {
+   "connected": true,
+   "bottleneck_edt_mm": 5.79,
+   "max_bundle_diameter_mm": 11.1,
+   "clearance_for_8mm_bundle_mm": 1.54,
+   "path_len_mm": 146.0,
+   "path_z_range_inside": [
+    40.2,
+    40.8
+   ],
+   "voxel_mm": 0.5,
+   "bottleneck_xyz": [
+    7.8,
+    74.2,
+    42.2
+   ],
+   "min_dist_path_centre_to_motor_mm": 14.25
+  },
+  "p25": {
+   "connected": true,
+   "bottleneck_edt_mm": 5.79,
+   "max_bundle_diameter_mm": 11.1,
+   "clearance_for_8mm_bundle_mm": 1.54,
+   "path_len_mm": 163.0,
+   "path_z_range_inside": [
+    39.8,
+    40.8
+   ],
+   "voxel_mm": 0.5,
+   "bottleneck_xyz": [
+    0.8,
+    110.2,
+    41.2
+   ],
+   "min_dist_path_centre_to_motor_mm": 13.75
+  },
+  "m27": {
+   "connected": true,
+   "bottleneck_edt_mm": 5.83,
+   "max_bundle_diameter_mm": 11.2,
+   "clearance_for_8mm_bundle_mm": 1.58,
+   "path_len_mm": 166.5,
+   "path_z_range_inside": [
+    39.8,
+    40.8
+   ],
+   "voxel_mm": 0.5,
+   "bottleneck_xyz": [
+    10.8,
+    62.2,
+    41.2
+   ],
+   "min_dist_path_centre_to_motor_mm": 13.75
+  },
+  "p38": {
+   "connected": true,
+   "bottleneck_edt_mm": 5.68,
+   "max_bundle_diameter_mm": 10.9,
+   "clearance_for_8mm_bundle_mm": 1.43,
+   "path_len_mm": 176.0,
+   "path_z_range_inside": [
+    39.2,
+    40.8
+   ],
+   "voxel_mm": 0.5,
+   "bottleneck_xyz": [
+    -6.2,
+    128.8,
+    41.8
+   ],
+   "min_dist_path_centre_to_motor_mm": 13.25
+  },
+  "m40": {
+   "connected": true,
+   "bottleneck_edt_mm": 5.7,
+   "max_bundle_diameter_mm": 10.9,
+   "clearance_for_8mm_bundle_mm": 1.45,
+   "path_len_mm": 193.0,
+   "path_z_range_inside": [
+    38.8,
+    40.8
+   ],
+   "voxel_mm": 0.5,
+   "bottleneck_xyz": [
+    10.2,
+    45.8,
+    41.8
+   ],
+   "min_dist_path_centre_to_motor_mm": 12.75
+  }
+ },
+ "fails": [],
+ "ALL_OK": true
+}

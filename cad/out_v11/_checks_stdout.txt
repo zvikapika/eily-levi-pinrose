@@ -1,0 +1,18 @@
+stl 0s
+interference 1s
+stubs 73s
+unchanged 104s
+print 105s
+bracket 107s
+wirepath t0 {'connected': True, 'bottleneck_edt_mm': 6.0, 'max_bundle_diameter_mm': 11.5, 'clearance_for_8mm_bundle_mm': 1.75, 'path_len_mm': 117.5, 'path_z_range_inside': [40.8, 40.8], 'voxel_mm': 0.5, 'bottleneck_xyz': [11.2, 87.2, 41.2], 'min_dist_path_centre_to_motor_mm': 14.75} 111s
+wirepath p12 {'connected': True, 'bottleneck_edt_mm': 5.79, 'max_bundle_diameter_mm': 11.1, 'clearance_for_8mm_bundle_mm': 1.54, 'path_len_mm': 141.0, 'path_z_range_inside': [40.2, 40.8], 'voxel_mm': 0.5, 'bottleneck_xyz': [2.8, 97.2, 42.8], 'min_dist_path_centre_to_motor_mm': 14.25} 115s
+wirepath m14 {'connected': True, 'bottleneck_edt_mm': 5.79, 'max_bundle_diameter_mm': 11.1, 'clearance_for_8mm_bundle_mm': 1.54, 'path_len_mm': 146.0, 'path_z_range_inside': [40.2, 40.8], 'voxel_mm': 0.5, 'bottleneck_xyz': [7.8, 74.2, 42.2], 'min_dist_path_centre_to_motor_mm': 14.25} 118s
+wirepath p25 {'connected': True, 'bottleneck_edt_mm': 5.79, 'max_bundle_diameter_mm': 11.1, 'clearance_for_8mm_bundle_mm': 1.54, 'path_len_mm': 163.0, 'path_z_range_inside': [39.8, 40.8], 'voxel_mm': 0.5, 'bottleneck_xyz': [0.8, 110.2, 41.2], 'min_dist_path_centre_to_motor_mm': 13.75} 122s
+wirepath m27 {'connected': True, 'bottleneck_edt_mm': 5.83, 'max_bundle_diameter_mm': 11.2, 'clearance_for_8mm_bundle_mm': 1.58, 'path_len_mm': 166.5, 'path_z_range_inside': [39.8, 40.8], 'voxel_mm': 0.5, 'bottleneck_xyz': [10.8, 62.2, 41.2], 'min_dist_path_centre_to_motor_mm': 13.75} 125s
+wirepath p38 {'connected': True, 'bottleneck_edt_mm': 5.68, 'max_bundle_diameter_mm': 10.9, 'clearance_for_8mm_bundle_mm': 1.43, 'path_len_mm': 176.0, 'path_z_range_inside': [39.2, 40.8], 'voxel_mm': 0.5, 'bottleneck_xyz': [-6.2, 128.8, 41.8], 'min_dist_path_centre_to_motor_mm': 13.25} 129s
+wirepath m40 {'connected': True, 'bottleneck_edt_mm': 5.7, 'max_bundle_diameter_mm': 10.9, 'clearance_for_8mm_bundle_mm': 1.45, 'path_len_mm': 193.0, 'path_z_range_inside': [38.8, 40.8], 'voxel_mm': 0.5, 'bottleneck_xyz': [10.2, 45.8, 41.8], 'min_dist_path_centre_to_motor_mm': 12.75} 133s
+{
+ "fails": [],
+ "ALL_OK": true
+}
+checks done 133s

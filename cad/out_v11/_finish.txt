@@ -1,0 +1,21 @@
+ "ALL_OK": true
+unit front
+unit side
+unit end
+unit back
+front t0
+front p12
+front m14
+front p25
+front m27
+front p38
+front m40
+neck
+sections
+done
+cover_p25 valid True vol 64008.1 5.2s
+bracket valid True vol 25245.8 8.8s
+strap valid True vol 1283.1 9.2s
+strap2 valid True vol 1283.1 9.5s
+ring valid True vol 844.2 9.5s
+assembly step 11.5s

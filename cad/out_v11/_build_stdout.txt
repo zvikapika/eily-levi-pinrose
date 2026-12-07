@@ -1,0 +1,587 @@
+cover_t0     wt=True bodies=1 vol=64096 bounds=[[-96.99, -16.52, 0.0], [11.56, 149.52, 50.0]]
+cover_p12    wt=True bodies=1 vol=64077 bounds=[[-98.93, -16.52, 0.0], [10.78, 149.52, 50.0]]
+cover_m14    wt=True bodies=1 vol=64070 bounds=[[-96.15, -16.52, 0.0], [13.94, 149.52, 50.0]]
+cover_p25    wt=True bodies=1 vol=64008 bounds=[[-99.24, -16.52, 0.0], [7.94, 149.52, 50.0]]
+cover_m27    wt=True bodies=1 vol=63992 bounds=[[-93.08, -16.52, 0.0], [14.16, 149.52, 50.0]]
+cover_p38    wt=True bodies=1 vol=63857 bounds=[[-96.1, -16.52, 0.0], [1.79, 149.52, 50.0]]
+cover_m40    wt=True bodies=1 vol=63822 bounds=[[-88.79, -16.52, 0.0], [14.44, 149.52, 50.0]]
+bracket      wt=True bodies=1 vol=25246 bounds=[[-82.69, -14.92, 36.0], [-3.3, 147.92, 50.0]]
+{
+ "types": {
+  "t0": {
+   "tau": 0.0,
+   "units": 8,
+   "line_offset_mm": 0.5,
+   "q": [
+    -43.0,
+    87.5
+   ],
+   "d": [
+    1.0,
+    0.0
+   ],
+   "stubs_collinear_cross": 0.0,
+   "shoulder_to_shoulder_mm": 84.56,
+   "tip_to_tip_mm": 108.56,
+   "sides": {
+    "left": {
+     "front_view": "left",
+     "incidence_deg": 16.09,
+     "visible_on_axis_mm": 20.0,
+     "visible_edges_mm": {
+      "+x": 17.55,
+      "-x": 22.45
+     },
+     "axis_leaves_outline_at": [
+      -20.44,
+      87.5
+     ],
+     "shoulder_centre": [
+      -0.44,
+      87.5
+     ],
+     "neck_tip_centre": [
+      11.56,
+      87.5
+     ],
+     "dir_out": [
+      1.0,
+      0.0
+     ],
+     "opening_along_wall_mm": 14.36
+    },
+    "right": {
+     "front_view": "right",
+     "incidence_deg": 16.08,
+     "visible_on_axis_mm": 20.0,
+     "visible_edges_mm": {
+      "+x": 22.45,
+      "-x": 17.55
+     },
+     "axis_leaves_outline_at": [
+      -64.99,
+      87.5
+     ],
+     "shoulder_centre": [
+      -84.99,
+      87.5
+     ],
+     "neck_tip_centre": [
+      -96.99,
+      87.5
+     ],
+     "dir_out": [
+      -1.0,
+      -0.0
+     ],
+     "opening_along_wall_mm": 14.36
+    }
+   }
+  },
+  "p12": {
+   "tau": 12.0,
+   "units": 12,
+   "line_offset_mm": 1.0,
+   "q": [
+    -43.208,
+    87.978
+   ],
+   "d": [
+    0.97815,
+    0.20791
+   ],
+   "stubs_collinear_cross": 0.0,
+   "shoulder_to_shoulder_mm": 85.38,
+   "tip_to_tip_mm": 109.38,
+   "sides": {
+    "left": {
+     "front_view": "left",
+     "incidence_deg": 4.09,
+     "visible_on_axis_mm": 20.0,
+     "visible_edges_mm": {
+      "+x": 19.39,
+      "-x": 20.61
+     },
+     "axis_leaves_outline_at": [
+      -21.88,
+      92.51
+     ],
+     "shoulder_centre": [
+      -2.32,
+      96.67
+     ],
+     "neck_tip_centre": [
+      9.42,
+      99.16
+     ],
+     "dir_out": [
+      0.97815,
+      0.20791
+     ],
+     "opening_along_wall_mm": 13.84
+    },
+    "right": {
+     "front_view": "right",
+     "incidence_deg": 28.08,
+     "visible_on_axis_mm": 20.0,
+     "visible_edges_mm": {
+      "+x": 24.54,
+      "-x": 15.46
+     },
+     "axis_leaves_outline_at": [
+      -66.27,
+      83.08
+     ],
+     "shoulder_centre": [
+      -85.83,
+      78.92
+     ],
+     "neck_tip_centre": [
+      -97.57,
+      76.42
+     ],
+     "dir_out": [
+      -0.97815,
+      -0.20791
+     ],
+     "opening_along_wall_mm": 15.64
+    }
+   }
+  },
+  "m14": {
+   "tau": -14.0,
+   "units": 5,
+   "line_offset_mm": 0.5,
+   "q": [
+    -42.879,
+    87.485
+   ],
+   "d": [
+    0.9703,
+    -0.24192
+   ],
+   "stubs_collinear_cross": 0.0,
+   "shoulder_to_shoulder_mm": 86.19,
+   "tip_to_tip_mm": 110.19,
+   "sides": {
+    "left": {
+     "front_view": "left",
+     "incidence_deg": 30.09,
+     "visible_on_axis_mm": 20.0,
+     "visible_edges_mm": {
+      "+x": 15.08,
+      "-x": 24.92
+     },
+     "axis_leaves_outline_at": [
+      -18.69,
+      81.46
+     ],
+     "shoulder_centre": [
+      0.71,
+      76.62
+     ],
+     "neck_tip_centre": [
+      12.36,
+      73.71
+     ],
+     "dir_out": [
+      0.9703,
+      -0.24192
+     ],
+     "opening_along_wall_mm": 15.95
+    },
+    "right": {
+     "front_view": "right",
+     "incidence_deg": 2.08,
+     "visible_on_axis_mm": 20.0,
+     "visible_edges_mm": {
+      "+x": 20.31,
+      "-x": 19.69
+     },
+     "axis_leaves_outline_at": [
+      -63.51,
+      92.63
+     ],
+     "shoulder_centre": [
+      -82.92,
+      97.47
+     ],
+     "neck_tip_centre": [
+      -94.56,
+      100.37
+     ],
+     "dir_out": [
+      -0.9703,
+      0.24192
+     ],
+     "opening_along_wall_mm": 13.81
+    }
+   }
+  },
+  "p25": {
+   "tau": 25.0,
+   "units": 4,
+   "line_offset_mm": 3.0,
+   "q": [
+    -44.268,
+    89.719
+   ],
+   "d": [
+    0.90631,
+    0.42262
+   ],
+   "stubs_collinear_cross": 0.0,
+   "shoulder_to_shoulder_mm": 88.16,
+   "tip_to_tip_mm": 112.16,
+   "sides": {
+    "left": {
+     "front_view": "left",
+     "incidence_deg": 8.91,
+     "visible_on_axis_mm": 20.0,
+     "visible_edges_mm": {
+      "+x": 21.33,
+      "-x": 18.67
+     },
+     "axis_leaves_outline_at": [
+      -23.83,
+      99.25
+     ],
+     "shoulder_centre": [
+      -5.7,
+      107.7
+     ],
+     "neck_tip_centre": [
+      5.18,
+      112.77
+     ],
+     "dir_out": [
+      0.90631,
+      0.42262
+     ],
+     "opening_along_wall_mm": 13.97
+    },
+    "right": {
+     "front_view": "right",
+     "incidence_deg": 41.08,
+     "visible_on_axis_mm": 20.0,
+     "visible_edges_mm": {
+      "+x": 27.41,
+      "-x": 12.59
+     },
+     "axis_leaves_outline_at": [
+      -67.47,
+      78.9
+     ],
+     "shoulder_centre": [
+      -85.6,
+      70.45
+     ],
+     "neck_tip_centre": [
+      -96.48,
+      65.37
+     ],
+     "dir_out": [
+      -0.90631,
+      -0.42262
+     ],
+     "opening_along_wall_mm": 18.31
+    }
+   }
+  },
+  "m27": {
+   "tau": -27.0,
+   "units": 4,
+   "line_offset_mm": 2.5,
+   "q": [
+    -41.865,
+    89.228
+   ],
+   "d": [
+    0.89101,
+    -0.45399
+   ],
+   "stubs_collinear_cross": 0.0,
+   "shoulder_to_shoulder_mm": 89.68,
+   "tip_to_tip_mm": 113.68,
+   "sides": {
+    "left": {
+     "front_view": "left",
+     "incidence_deg": 43.09,
+     "visible_on_axis_mm": 20.0,
+     "visible_edges_mm": {
+      "+x": 12.05,
+      "-x": 27.95
+     },
+     "axis_leaves_outline_at": [
+      -17.33,
+      76.73
+     ],
+     "shoulder_centre": [
+      0.49,
+      67.65
+     ],
+     "neck_tip_centre": [
+      11.18,
+      62.2
+     ],
+     "dir_out": [
+      0.89101,
+      -0.45399
+     ],
+     "opening_along_wall_mm": 18.9
+    },
+    "right": {
+     "front_view": "right",
+     "incidence_deg": 10.92,
+     "visible_on_axis_mm": 20.0,
+     "visible_edges_mm": {
+      "+x": 18.36,
+      "-x": 21.64
+     },
+     "axis_leaves_outline_at": [
+      -61.6,
+      99.28
+     ],
+     "shoulder_centre": [
+      -79.42,
+      108.36
+     ],
+     "neck_tip_centre": [
+      -90.11,
+      113.81
+     ],
+     "dir_out": [
+      -0.89101,
+      0.45399
+     ],
+     "opening_along_wall_mm": 14.05
+    }
+   }
+  },
+  "p38": {
+   "tau": 38.0,
+   "units": 6,
+   "line_offset_mm": 10.0,
+   "q": [
+    -49.157,
+    94.88
+   ],
+   "d": [
+    0.78801,
+    0.61566
+   ],
+   "stubs_collinear_cross": 0.0,
+   "shoulder_to_shoulder_mm": 90.0,
+   "tip_to_tip_mm": 114.0,
+   "sides": {
+    "left": {
+     "front_view": "left",
+     "incidence_deg": 21.91,
+     "visible_on_axis_mm": 20.0,
+     "visible_edges_mm": {
+      "+x": 23.42,
+      "-x": 16.58
+     },
+     "axis_leaves_outline_at": [
+      -27.46,
+      111.84
+     ],
+     "shoulder_centre": [
+      -11.69,
+      124.15
+     ],
+     "neck_tip_centre": [
+      -2.24,
+      131.54
+     ],
+     "dir_out": [
+      0.78801,
+      0.61566
+     ],
+     "opening_along_wall_mm": 14.87
+    },
+    "right": {
+     "front_view": "right",
+     "incidence_deg": 54.08,
+     "visible_on_axis_mm": 20.0,
+     "visible_edges_mm": {
+      "+x": 31.74,
+      "-x": 8.26
+     },
+     "axis_leaves_outline_at": [
+      -66.85,
+      81.05
+     ],
+     "shoulder_centre": [
+      -82.61,
+      68.74
+     ],
+     "neck_tip_centre": [
+      -92.07,
+      61.35
+     ],
+     "dir_out": [
+      -0.78801,
+      -0.61566
+     ],
+     "opening_along_wall_mm": 23.53
+    }
+   }
+  },
+  "m40": {
+   "tau": -40.0,
+   "units": 11,
+   "line_offset_mm": 2.5,
+   "q": [
+    -41.393,
+    88.915
+   ],
+   "d": [
+    0.76604,
+    -0.64279
+   ],
+   "stubs_collinear_cross": 0.0,
+   "shoulder_to_shoulder_mm": 99.76,
+   "tip_to_tip_mm": 123.76,
+   "sides": {
+    "left": {
+     "front_view": "left",
+     "incidence_deg": 56.09,
+     "visible_on_axis_mm": 20.0,
+     "visible_edges_mm": {
+      "+x": 7.36,
+      "-x": 32.64
+     },
+     "axis_leaves_outline_at": [
+      -14.29,
+      66.17
+     ],
+     "shoulder_centre": [
+      1.04,
+      53.31
+     ],
+     "neck_tip_centre": [
+      10.23,
+      45.6
+     ],
+     "dir_out": [
+      0.76604,
+      -0.64279
+     ],
+     "opening_along_wall_mm": 24.73
+    },
+    "right": {
+     "front_view": "right",
+     "incidence_deg": 23.92,
+     "visible_on_axis_mm": 20.0,
+     "visible_edges_mm": {
+      "+x": 16.23,
+      "-x": 23.77
+     },
+     "axis_leaves_outline_at": [
+      -60.07,
+      104.58
+     ],
+     "shoulder_centre": [
+      -75.39,
+      117.44
+     ],
+     "neck_tip_centre": [
+      -84.58,
+      125.15
+     ],
+     "dir_out": [
+      -0.76604,
+      0.64279
+     ],
+     "opening_along_wall_mm": 15.1
+    }
+   }
+  }
+ },
+ "ribs_split": {
+  "left": {
+   "v6_rib_s": [
+    -25.96,
+    -5.96
+   ],
+   "opening_s": [
+    -33.5,
+    33.85
+   ],
+   "pieces": {
+    "round_end": {
+     "s": [
+      -46.57,
+      -34.56
+     ],
+     "y_cover": [
+      39.62,
+      52.45
+     ],
+     "gap_to_opening_mm": 3.0,
+     "length": 12.01,
+     "end_to_straight_end_mm": 12.15
+    },
+    "tip": {
+     "s": [
+      35.92,
+      47.92
+     ],
+     "y_cover": [
+      118.88,
+      131.71
+     ],
+     "gap_to_opening_mm": 3.0,
+     "length": 12.01,
+     "end_to_straight_end_mm": 10.8
+    }
+   }
+  },
+  "right": {
+   "v6_rib_s": [
+    -27.17,
+    -7.17
+   ],
+   "opening_s": [
+    -18.43,
+    25.38
+   ],
+   "pieces": {
+    "round_end": {
+     "s": [
+      -31.64,
+      -19.64
+     ],
+     "y_cover": [
+      54.98,
+      67.8
+     ],
+     "gap_to_opening_mm": 3.0,
+     "length": 12.0,
+     "end_to_straight_end_mm": 25.94
+    },
+    "tip": {
+     "s": [
+      27.41,
+      39.41
+     ],
+     "y_cover": [
+      111.71,
+      124.54
+     ],
+     "gap_to_opening_mm": 3.0,
+     "length": 12.0,
+     "end_to_straight_end_mm": 18.17
+    }
+   }
+  }
+ },
+ "opening_union_bounds_cover": [
+  -70.11,
+  54.28,
+  -10.85,
+  118.99
+ ]
+}
+done 4.9s

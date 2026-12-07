@@ -218,8 +218,8 @@ other. The unit is tilted 0°, +20° or −20° from square. Wires for the next 
 
 ## v10 — no knife band: 7 cover types with exact notches, the channel end hidden inside (`pinrose_v10.py`, `out_v10/`, `bash scripts/run_all_v10.sh`, ~15 min)
 
-> **ON HOLD (Dec 6):** Eily says the notch misreads her idea: she wants printed channel STUBS coming out of the unit. v10 is
-> delivered as built; the next spec follows once she confirms. Do not print a batch from v10.
+> **SUPERSEDED by v11 (Dec 7):** Eily's final spec is printed channel STUBS coming out of the unit (below). v10 is kept as
+> built; do not print a batch from v10.
 
 Eily (Dec 5–6): the wall grid is square (straight 17 × 17 channels, horizontal + vertical), every channel cut is a plain 90° cut, and
 there must be no visible seam between channel and unit. In v10 the straight-cut channel end goes INTO the cover and is hidden there;
@@ -250,3 +250,44 @@ tongue, was replaced by the operator mid-run: it only moved the seam.)
 - `checks_v10.py` → `out_v10/checks.json`. Renders: `pinrose_v10_front_<type>.png` + `_front_all7.png` (from the room),
   `_notch_{t0,m40}.png`, `_inside_{t0,p25,p38,m40}.png`, `_bracket.png`, `_exploded.png`. `pinrose_v10_step.zip` = assembly (type-0
   cover + every type's channel ends) + the 7 covers + bracket. Print set: `print/1_unit_v10/`.
+
+## v11 — printed channel STUBS + neck into the real channel, 7 cover types, one bracket (`pinrose_v11.py`, `out_v11/`, `bash scripts/run_all_v11.sh`, ~20 min)
+
+Eily (Dec 7, final; supersedes the v10 notches): each unit carries its own short piece of channel. On each straight side a printed
+stub comes OUT of the cover, the two stubs are collinear (one channel line through the unit), and the real straight wall channel is
+always cut square and butts the stub's end shoulder. Nothing of the real channel enters the unit any more.
+- **7 types** (v10 lines, offsets and sign): 0, +12, −14, +25, −27, +38, −40° → `cover_t0/p12/m14/p25/m27/p38/m40.stl`. Her Version 2
+  counts by type: 8 / 12 / 5 / 4 / 4 / 6 / 11. **+ = seen from the room with the channel horizontal, the unit is turned CCW.**
+- **Stub:** 17 × 17 outer, 3 faces (two sides + front face), open to the wall, 1.6 mm walls (bore 13.8 wide, 15.4 to the wall; the
+  cover wall is 1.6 too = 4 lines of 0.4). **20.0 mm visible on the stub axis**, from the point where the axis leaves the cover outline
+  to the square end shoulder (checked by rays: shoulder at 20.00 at 8 points, i.e. square to the axis). Because the stub leaves a slanted
+  wall, its two edges show different lengths: 17.6 / 22.4 (0°) … 7.4 / 32.6 mm (−40° left side, incidence 56°); per type in
+  `build_log.json` → `visible_edges_mm`. Lid-groove line on the front face: 0.8 wide × 0.4 deep on the axis (`GROOVE_*`; set the offset
+  and size to match her real channel).
+- **Neck** (slides inside the real channel): 14.7 × 14.7 outer (= assumed 15 × 15 inner − 0.3, 0.15 a side incl. front and wall side;
+  front face z 34.15 = 1.15 below the stub's front face), 12 long, 1.2 walls, 3-sided (open to the wall), 0.8 × 45° lead-in at the tip,
+  0.6 chamfer on the wall-side edges (so it also drops into a lid-off trunking base from the front), 3 light crush ribs (both sides +
+  front, 0.3 proud = 0.15 interference, ramped ends). Inside, a 2 mm taper steps the stub bore down to the neck bore. The shoulder
+  (1.15 mm all round) is wider than the real channel's 1.0 wall, so the end of the real channel is fully covered: one clean cut line.
+- **Wall opening:** the stub bore goes through the cover wall (13.8–24.7 mm along the wall, by incidence); the bracket plate edge
+  closes its top 3 mm from inside.
+- **Bracket `pinruswall_v11.stl` (one for all 7):** the v6 plate, uncut (symdiff vs v6 in z 47–50 = 0). Only the split cover-lock
+  ribs (2 × 12 mm per side, 24 mm as v9/v10) are slid 3.0 mm clear of the union of all 7 types' wall openings (+6 mm inward).
+  Weakest section = the unchanged tip (I 24.6 mm⁴, as v10); the channel zone no longer has a relief.
+- **Wire path** (voxel EDT from one real channel, 4–12 mm beyond the neck tip, through neck, stub, wall opening, over the motor, to the
+  other): widest bundle 10.9–11.5 mm for every type (8 mm bundle: ≥ 1.4 mm spare all round; v10 9.5). Bottleneck = the neck bore
+  (12.3 wide). Path at z 39–41, ≥ 12.7 mm from the motor.
+- **Printing (honest):** cover front face down, rim up, as before. The stubs and necks are troughs opening UPWARD, so their inside
+  needs nothing, and nothing inside the unit needs support (check: 0 mm² of new overhang inside the outline, every type). But each
+  stub's front face (z 33) and neck front face (z 34.15) hang 33 mm above the plate: **support is needed under both stubs, every type**
+  (≈ 1010 mm² of downward face, support footprint 1020–1070 mm² per cover). Use tree supports "touching build plate" only, support
+  interface on, Z distance 0.2. The stub front face is visible from the room, so it carries the support marks (light sanding / the
+  interface setting). Rim-down is worse: 7400 mm² of ceiling (the whole front face + cup) would need support inside the unit. A hidden
+  45° rib inside the open stub cannot help: the stub's floor is its lowest part.
+- **Install order (needs her real channel):** with a trunking (base + snap lid), screw the bases and the bracket to the wall, lay
+  the wires, press the cover on (the necks drop into the bases), then snap the lids on up to the stub shoulders. A closed square tube
+  cut to length between two units cannot be slid onto both necks.
+- `checks_v11.py` → `out_v11/checks.json` (ALL_OK). Renders: `pinrose_v11_unit_p25_{front,side,end,back,views,iso}.png` (one unit, no
+  outside channels), `_front_<type>.png` + `_front_all7.png`, `_neck_closeup.png` + `_neck_section.png`, `_exploded.png`,
+  `_inside_{p25,m40}.png`. `pinrose_v11_step.zip` = assembly (+25 cover with its 2 real channels) + 7 covers + bracket. Print set:
+  `print/1_unit_v11/`.

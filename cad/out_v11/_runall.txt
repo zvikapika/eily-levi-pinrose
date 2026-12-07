@@ -1,0 +1,56 @@
+/Users/zvika/the_other_room/cad/.venv/lib/python3.12/site-packages/trimesh/triangles.py:302: RuntimeWarning: divide by zero encountered in divide
+  center_mass = integrated[1:4] / volume
+/Users/zvika/the_other_room/cad/.venv/lib/python3.12/site-packages/trimesh/triangles.py:302: RuntimeWarning: invalid value encountered in divide
+  center_mass = integrated[1:4] / volume
+/Users/zvika/the_other_room/cad/.venv/lib/python3.12/site-packages/trimesh/triangles.py:319: RuntimeWarning: invalid value encountered in scalar multiply
+  integrated[4] + integrated[6] - (volume * (center_mass[[0, 2]] ** 2).sum())
+/Users/zvika/the_other_room/cad/.venv/lib/python3.12/site-packages/trimesh/triangles.py:326: RuntimeWarning: invalid value encountered in scalar multiply
+  inertia[0, 2] = -(integrated[9] - (volume * np.prod(center_mass[[0, 2]])))
+ "ALL_OK": true
+unit front
+unit side
+unit end
+unit back
+front t0
+front p12
+front m14
+front p25
+front m27
+front p38
+front m40
+neck
+sections
+done
+cover_p25 valid True vol 64008.1 5.2s
+bracket valid True vol 25245.8 9.0s
+strap valid True vol 1283.1 9.3s
+strap2 valid True vol 1283.1 9.6s
+ring valid True vol 844.2 9.7s
+assembly step 11.5s
+cover_t0 valid True
+cover_p12 valid True
+cover_m14 valid True
+cover_p25 valid True
+cover_m27 valid True
+cover_p38 valid True
+cover_m40 valid True
+bracket valid True
+step ok 57.2s
+-rw-r--r--@ 1 zvika  staff   1452417 Dec  7 10:30 pinrose_v11_printables.zip
+-rw-r--r--@ 1 zvika  staff  28081033 Dec  7 10:30 pinrose_v11_step.zip
+
+../../print/1_unit_v11:
+total 14576
+drwxr-xr-x@ 13 zvika  staff      416 Dec  7 10:30 .
+drwxr-xr-x@  8 zvika  staff      256 Dec  7 10:30 ..
+-rw-r--r--@  1 zvika  staff   792384 Dec  7 10:30 cover_m14.stl
+-rw-r--r--@  1 zvika  staff   784684 Dec  7 10:30 cover_m27.stl
+-rw-r--r--@  1 zvika  staff   799684 Dec  7 10:30 cover_m40.stl
+-rw-r--r--@  1 zvika  staff   779684 Dec  7 10:30 cover_p12.stl
+-rw-r--r--@  1 zvika  staff   779784 Dec  7 10:30 cover_p25.stl
+-rw-r--r--@  1 zvika  staff   786784 Dec  7 10:30 cover_p38.stl
+-rw-r--r--@  1 zvika  staff   785884 Dec  7 10:30 cover_t0.stl
+-rw-r--r--@  1 zvika  staff    74884 Dec  7 10:30 motor_strap_v11.stl
+-rw-r--r--@  1 zvika  staff  1452417 Dec  7 10:30 pinrose_v11_printables.zip
+-rw-r--r--@  1 zvika  staff    19284 Dec  7 10:30 pinruso.stl
+-rw-r--r--@  1 zvika  staff   383884 Dec  7 10:30 pinruswall_v11.stl

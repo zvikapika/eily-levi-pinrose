@@ -84,12 +84,92 @@ export function buildUI(app) {
     panel.append(s.el);
   }
 
+  // ---------------------------------------------------------------- Version 4: square grid (channels + Pinroses)
+  {
+    const V = app.v4;
+    const s = section('Version 4 — square grid (channels + Pinroses)', true);
+    const show = h('input', { type: 'checkbox', onchange: (e) => { if (e.target.checked) { app.sponge.set({ on: false }); app.setOldLinesVisible(false); } V.set({ on: e.target.checked }); app.units.refresh(); ui.refreshV4(); ui.refreshSponge?.(); app.autosave(); } });
+    const hint = h('input', { type: 'checkbox', onchange: (e) => { V.set({ hint: e.target.checked }); app.autosave(); } });
+    const readout = h('div', { class: 'info readout' });
+    const types = h('div', { class: 'info readout' });
+    const selInfo = h('div', { class: 'props' });
+    const status = h('div', { class: 'help' });
+    const chanBtn = h('button', { class: 'hi', onclick: () => app.v4SetTool(app.v4Tool === 'channel' ? null : 'channel') });
+    const unitBtn = h('button', { class: 'hi', onclick: () => app.v4SetTool(app.v4Tool === 'unit' ? null : 'unit') });
+    const surf = h('select', { onchange: () => { app.v4Surf = surf.value; app.v4Start = null; V.setPreview(null); } },
+      h('option', { value: 'auto' }, 'walls + floor'), h('option', { value: 'ceiling' }, 'ceiling'));
+    const file = h('input', { type: 'file', accept: '.json,application/json', style: 'display:none', onchange: async (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      try { app.v4Import(await f.text()); } catch (err) { app.toast('Import failed: ' + err.message, true); }
+      file.value = '';
+    } });
+    const openBtn = h('button', { class: 'hi', onclick: () => app.openVersion4(false) }, 'Open Version 4');
+    const f2 = (v) => v.toFixed(1);
+    const sgn = (t) => (t > 0 ? '+' : t < 0 ? '−' : '') + Math.abs(t) + '°';
+    ui.refreshV4 = () => {
+      const on = !!V.state.on;
+      show.checked = on; hint.checked = !!V.state.hint; surf.value = app.v4Surf;
+      openBtn.style.display = on ? 'none' : '';
+      chanBtn.textContent = app.v4Tool === 'channel' ? '■ Stop adding channels (Esc)' : '+ Add channel';
+      unitBtn.textContent = app.v4Tool === 'unit' ? '■ Stop adding Pinroses (Esc)' : '+ Add Pinrose';
+      const R = V.readout();
+      readout.innerHTML = `<table class="rt"><tr><th></th><th>m</th></tr>` +
+        `<tr><td>Walls</td><td>${f2(R.wall)}</td></tr><tr><td>Ceiling</td><td>${f2(R.ceiling)}</td></tr><tr><td>Floor</td><td>${f2(R.floor)}</td></tr>` +
+        `<tr class="tot"><td>Total</td><td>${f2(R.total)}</td></tr><tr><td>+10% waste, 2 m lengths</td><td>${Math.ceil((R.total * 1.1) / 2)}</td></tr></table>` +
+        `<span class="dim">${R.n} channel pieces · all 17×17 mm white PVC</span>`;
+      const T = V.typeCounts(app.units.units);
+      let off = [];
+      try { if (on && app.units.geos) off = V.check().bad; } catch { off = []; }
+      types.innerHTML = `<table class="rt"><tr><th>printed type</th><th>Pinroses</th></tr>` +
+        Object.entries(T.by).sort((a, b) => +a[0] - +b[0]).map(([t, n]) => `<tr><td>${sgn(+t)}</td><td>${n}</td></tr>`).join('') +
+        `<tr class="tot"><td>Total</td><td>${T.n}</td></tr></table>` +
+        (off.length ? `<span class="warn">${off.length} Pinrose(s) not on a channel: ${off.join(', ')}</span>` : `<span class="dim">every Pinrose sits on a channel (it passes through both straight sides)</span>`);
+      status.textContent = app.v4Tool === 'channel' ? (app.v4Start ? 'Click the end point (snaps to the 90 cm squares, straight only) · same point again or Esc = stop' : 'Click a start point on a wall, the floor or the ceiling (see "Clicks go to")')
+        : app.v4Tool === 'unit' ? `Click on a channel: the Pinrose goes to the middle of that piece · tip at ${Math.round(((app.v4Brush - 90 + 540) % 360) - 180)}° (R / shift-R turns it) · F flips the tip side`
+        : 'Click a channel to select it (Delete removes it) · click a Pinrose to select it (Delete removes it) · drag a Pinrose: it jumps along the channels · R / shift-R: next / previous printed type · F: flip the tip · Ctrl+Z: undo';
+      selInfo.innerHTML = '';
+      const l = V.lineById(V.selected);
+      if (l) selInfo.append(h('div', { class: 'sub' }, `Channel ${l.id} · ${l.surf === 'wall' ? 'wall ' + l.wall : l.surf + ' (from ' + l.wall + ')'} · ${(V.lenCm(l) / 100).toFixed(2)} m`),
+        h('div', { class: 'btns' }, h('button', { onclick: () => app.v4RemoveSelected() }, '✕ Remove channel')));
+      const su = [...app.units.selected].map((i) => app.units.units[i]).filter((u) => V.isV4Unit(u));
+      if (su.length) selInfo.append(h('div', { class: 'sub' }, su.length === 1 ? `Pinrose ${su[0].id} · type ${sgn(su[0].tilt)} · ${su[0].wall === 'FLOOR' ? 'floor' : su[0].wall === 'CEIL' ? 'ceiling' : su[0].wall}` : `${su.length} Pinroses selected`),
+        h('div', { class: 'btns' },
+          h('button', { onclick: () => app.v4Rotate(-1) }, '⟲ type (shift-R)'), h('button', { onclick: () => app.v4Rotate(1) }, '⟳ type (R)'),
+          h('button', { onclick: () => app.v4Flip() }, '⇅ Flip (F)'), h('button', { onclick: () => app.v4RemoveUnits() }, '✕ Remove Pinrose')));
+    };
+    s.body.append(
+      h('div', { class: 'btns' }, openBtn),
+      h('label', { class: 'row chk' }, show, ' Show the Version 4 channels'),
+      h('label', { class: 'row chk', title: 'all channels are the same 17x17 white PVC; this only shows which lines continue the ceiling grid (darker) and which are the thin squares' }, hint, ' Colour hint: ceiling-grid lines darker'),
+      readout,
+      h('div', { class: 'btns' }, chanBtn, unitBtn),
+      h('label', { class: 'row' }, h('span', { class: 'lbl' }, 'Clicks go to'), surf),
+      h('div', { class: 'btns' },
+        h('button', { onclick: () => app.v4RemoveSelected() }, '✕ Remove channel'),
+        h('button', { onclick: () => app.v4RemoveUnits() }, '✕ Remove Pinrose(s)'),
+        h('button', { onclick: () => app.v4Undo() }, '↶ Undo (Ctrl+Z)')),
+      status,
+      selInfo,
+      types,
+      h('div', { class: 'btns' },
+        h('button', { onclick: () => app.v4Export(), title: 'the channels + Pinroses in the same format as the grid file (send it back)' }, '⬇ Export JSON'),
+        h('button', { onclick: () => file.click(), title: 'a Version 4 grid file (lines + units) or a whole layout file' }, '⬆ Import JSON'), file,
+        h('button', { onclick: () => { if (confirm('Start Version 4 again from the original grid file? (your changes to it are replaced)')) app.openVersion4(true); } }, 'Reset to the original')),
+      h('div', { class: 'help' }, 'Every change is kept in this browser under "Version 4 square grid" (Versions below). Versions 1, 2 and 3 open from the list; only one version is drawn at a time.'),
+    );
+    ui.refreshV4();
+    panel.append(s.el);
+  }
+
   // ---------------------------------------------------------------- sponge grid B (channels) + floor
   {
     const S = app.sponge, st = S.state;
-    const s = section('Sponge grid B — channels (walls + floor)', true);
+    const s = section('Sponge grid B — channels (walls + floor)', false);
     const chk = (label, key, title = '') => {
-      const c = h('input', { type: 'checkbox', checked: st[key], onchange: (e) => { S.set({ [key]: e.target.checked }); app.autosave(); } });
+      const c = h('input', { type: 'checkbox', checked: st[key], onchange: (e) => {
+        // the sponge grid and Version 4 are never drawn on top of each other
+        if (key === 'on' && e.target.checked && app.v4.state.on) { app.v4.set({ on: false }); app.units.refresh(); ui.refreshV4?.(); }
+        S.set({ [key]: e.target.checked }); app.autosave(); } });
       (ui.spongeChk ??= {})[key] = c;
       return h('label', { class: 'row chk', title }, c, label);
     };
@@ -598,7 +678,7 @@ export function buildUI(app) {
           list.append(h('div', { class: 'ver' },
             h('div', { class: 'vname' }, h('b', {}, n), h('span', { class: 'unit' }, ` · ${stamp(v.saved)} · ${v.units} units`)),
             h('div', { class: 'btns' },
-              h('button', { class: 'hi', onclick: () => { try { app.loadLayout(parseLayout(v.json)); app.toast(`Opened "${n}"`); } catch (err) { app.toast('Open failed: ' + err.message, true); } } }, 'Open'),
+              h('button', { class: 'hi', onclick: () => { try { app.openVersion(n, v.json); app.toast(`Opened "${n}"`); } catch (err) { app.toast('Open failed: ' + err.message, true); } } }, 'Open'),
               h('button', { onclick: () => { if (!confirm(`Replace "${n}" with the space as it is now?`)) return; const o2 = all(); o2[n] = { saved: Date.now(), units: app.units.units.length, json: layoutToJSON(app) }; put(o2); render(); app.toast(`"${n}" updated`); } }, 'Update'),
               h('button', { onclick: () => download(`pinrose-${n.replace(/[^\w\u0590-\u05ff-]+/g, '_')}.json`, v.json, 'application/json') }, '⬇ File'),
               h('button', { onclick: () => { if (!confirm(`Delete "${n}"?`)) return; const o2 = all(); delete o2[n]; put(o2); render(); } }, '✕'))));
@@ -610,6 +690,7 @@ export function buildUI(app) {
         if (o[n] && !confirm(`"${n}" exists — replace it?`)) return;
         o[n] = { saved: Date.now(), units: app.units.units.length, json: layoutToJSON(app) };
         try { put(o); } catch (err) { return app.toast('Could not save (browser storage full?) — use ⬇ File', true); }
+        app.versionName = n;
         name.value = ''; render(); app.toast(`Saved "${n}"`);
       };
       name.addEventListener('keydown', (e) => { if (e.key === 'Enter') save(); });
@@ -650,6 +731,7 @@ export function buildUI(app) {
     panel.append(s.el);
   }
 
+  { const rs = ui.refreshSelection; ui.refreshSelection = () => { rs(); ui.refreshV4?.(); }; }
   ui.refreshAll = () => { ui.renderArms?.(); ui.refreshProfiles?.(); ui.refreshPartitions?.(); ui.refreshSelection?.(); ui.renderFeatures?.(); };
   return ui;
 }

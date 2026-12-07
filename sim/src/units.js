@@ -152,14 +152,14 @@ export class Units {
     if (!w) return;
     u.rot = ((((u.rot + 180) % 360) + 360) % 360) - 180;
     u.rpm = Math.max(0, u.rpm);
-    if (w.kind === 'floor') {
+    if (w.kind === 'floor' || w.kind === 'ceiling') {
       // keep floor units inside the gallery floor polygon (fall back: leave as is if outside)
       const b = this.room.bounds();
       u.s = Math.max(b.minX + 10, Math.min(b.maxX - 10, u.s));
       u.h = Math.max(b.minY + 10, Math.min(b.maxY - 10, u.h));
       return;
     }
-    const m = u.seat ? 0 : UNIT_PARAMS.edgeMarginCm; // units seated on the sponge grid keep their exact place (may be near a corner)
+    const m = u.seat || (u.tilt !== undefined && u.tilt !== null) ? 0 : UNIT_PARAMS.edgeMarginCm; // seated sponge units and Version 4 units keep their exact place on the channel (may be near a corner)
     u.s = Math.max(Math.min(m, w.length / 2), Math.min(Math.max(w.length - m, w.length / 2), u.s));
     u.h = Math.max(m, Math.min(this.room.wallHeight - m, u.h));
   }
@@ -172,6 +172,14 @@ export class Units {
       const base = new THREE.Matrix4().makeBasis(new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0, -1), new THREE.Vector3(0, 1, 0));
       out.multiplyMatrices(base, new THREE.Matrix4().makeRotationZ(THREE.MathUtils.degToRad(u.rot)));
       out.setPosition(u.s * CM, gap0, u.h * CM);
+      return out;
+    }
+    if (u.wall === 'CEIL') {
+      // lying under the ceiling, funnel down; roll 0 = tip toward plan south (+y). Seen from below this has the same
+      // handedness as a wall unit seen from the room (the ceiling unfolds up from the wall top)
+      const base = new THREE.Matrix4().makeBasis(new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, -1, 0));
+      out.multiplyMatrices(base, new THREE.Matrix4().makeRotationZ(THREE.MathUtils.degToRad(u.rot)));
+      out.setPosition(u.s * CM, this.room.wallHeight * CM - gap0, u.h * CM);
       return out;
     }
     const w = this.room.wall(u.wall);

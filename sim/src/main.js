@@ -12,6 +12,8 @@ import { generateLayout, layoutToJSON, parseLayout, mulberry32 } from './layout.
 import V1_LAYOUT from '../layouts/eily_version_1_2026-11-28.json';
 import START_LAYOUT from '../layouts/eily_version_2_2026-12-02.json'; // Eily's latest arrangement: the sim opens with it (and it is listed under Versions)
 import { Sponge } from './sponge.js';
+import { V4Grid, V4_NAME } from './v4.js';
+import V4_DATA from '../tools/grid_ref/grid_v4_square_spill.json'; // Version 4: square grid + floor / ceiling spill, 50 units on 7 printed types
 import { buildUI } from './ui.js';
 import './style.css';
 
@@ -45,6 +47,10 @@ const partitions = new Partitions(room);
 scene.add(partitions.group);
 const sponge = new Sponge(room);
 scene.add(sponge.group);
+const v4 = new V4Grid(room, units);
+scene.add(v4.group);
+// the printed stubs follow the units
+{ const ur = units.refresh.bind(units); units.refresh = () => { ur(); v4.buildStubs(); }; }
 // the window cuts the channels: rebuild them whenever the wall features change
 { const bf = room.buildFeatures.bind(room); room.buildFeatures = () => { bf(); sponge.build(); ui?.refreshSponge?.(); }; }
 
@@ -135,6 +141,7 @@ const app = {
     lighting.applyShadows();
     grid.build();
     partitions.rebuild();
+    v4.build();
     applyCeiling();
     room.setOverlayVisible(app.mode === 'plan');
     units.refresh();
@@ -152,6 +159,8 @@ const app = {
   },
   setExcludedVisible(v) { room.wallMeshes.forEach((m) => { if (m.userData.kind === 'excluded') m.visible = v; }); },
   bulkRandomize, bulkDistribute,
+  v4, v4Tool: null, v4Surf: 'auto', v4Brush: 90, versionName: null,
+  v4SetTool, v4RemoveSelected, v4RemoveUnits, v4Undo, v4Rotate, v4Flip, v4Export, v4Import, openVersion4, openVersion,
 };
 let ceilingUser = false;
 let ui = null;
@@ -178,6 +187,11 @@ function loadLayout(d) {
   if (d.partitions) partitions.fromJSON(d.partitions);
   sponge.fromJSON(d.sponge);
   sponge.setFloorLines(d.floorLines ?? []);
+  // Version 4 square grid: on only in layouts that carry it; then the sponge grid and the older lines stay hidden
+  v4.fromJSON(d.v4);
+  app.v4Tool = null; v4.setPreview(null);
+  if (v4.state.on) { sponge.set({ on: false }); setOldLinesVisible(false); }
+  ui.refreshV4?.();
   ui.refreshSponge?.();
   if (d.led) { units.setLed({ ...units.led, ...d.led }); if (ui.ledOn) ui.ledOn.checked = !!units.led.on; }
   if (Array.isArray(d.wallFeatures)) {
@@ -211,7 +225,47 @@ function loadLayout(d) {
 let saveTimer = 0;
 function autosave() {
   clearTimeout(saveTimer);
-  saveTimer = setTimeout(() => localStorage.setItem('pinrose.autosave', layoutToJSON(app)), 400);
+  saveTimer = setTimeout(saveNow, 400);
+}
+// write the autosave (and the open Version 4's entry in the versions list) right away
+function saveNow() {
+  clearTimeout(saveTimer); saveTimer = 0;
+  {
+    const json = layoutToJSON(app);
+    localStorage.setItem('pinrose.autosave', json);
+    // a Version 4 layout keeps itself up to date in the versions list (her edits are never lost on reload)
+    if (v4.state.on && app.versionName) {
+      try {
+        const o = JSON.parse(localStorage.getItem('pinrose.versions') || '{}');
+        o[app.versionName] = { saved: Date.now(), units: units.units.length, json };
+        localStorage.setItem('pinrose.versions', JSON.stringify(o));
+        ui.renderVersions?.();
+      } catch { toast('Could not save the version (browser storage full?) — use Export JSON', true); }
+    }
+  }
+}
+function openVersion(name, json) {
+  if (saveTimer) { saveNow(); json = JSON.parse(localStorage.getItem('pinrose.versions') || '{}')[name]?.json ?? json; } // pending edits first
+  app.versionName = name;
+  loadLayout(parseLayout(json));
+  ui.refreshV4?.();
+}
+// Version 4 from the grid file (fresh), on top of Version 2's room settings (lights, wall tone, window, motors)
+function openVersion4(fresh = false) {
+  const o = JSON.parse(localStorage.getItem('pinrose.versions') || '{}');
+  if (!fresh && o[V4_NAME]) return openVersion(V4_NAME, o[V4_NAME].json);
+  app.versionName = null;
+  loadLayout(parseLayout(JSON.stringify(START_LAYOUT)));
+  const rpm = Object.fromEntries(START_LAYOUT.units.map((u) => [u.id, { rpm: u.rpm, dir: u.dir, on: u.on }]));
+  const list = v4.importData(V4_DATA, rpm);
+  v4.set({ on: true });
+  sponge.set({ on: false });
+  sponge.setFloorLines([]);
+  setOldLinesVisible(false);
+  setUnits(list);
+  app.versionName = V4_NAME;
+  saveVersion(V4_NAME);
+  ui.refreshSponge?.(); ui.refreshV4?.();
 }
 
 function select(idx, add = false) {
@@ -289,11 +343,13 @@ function setOldLinesVisible(v) {
   grid.setProfilesVisible(v);
   for (const c of ui.oldLinesChk ?? []) c.checked = v;
 }
-function seatWalls() {
+function seatWalls(quiet = false) {
+  if (v4.state.on) { toast('Version 4 is open - its Pinroses already sit on the square grid. Open Version 2 or 3 (Versions) to seat on the sponge grid.', true); return { placed: [], failed: [] }; }
   const r = sponge.seatWalls(units.units);
   sponge.set({ on: true });
   units.refresh(); ui.refreshSelection(); ui.refreshSponge?.(); autosave();
   saveVersion('Version 3 sponge grid');
+  if (quiet) return r;
   const t = {}; r.placed.forEach((p) => (t[p.tilt] = (t[p.tilt] ?? 0) + 1));
   toast(`${r.placed.length} units seated on the channels (tilt 0°: ${t[0] ?? 0}, +20°: ${t[20] ?? 0}, −20°: ${t[-20] ?? 0})${r.failed.length ? ` · ${r.failed.length} could not be placed` : ''} — saved as "Version 3 sponge grid"`, !!r.failed.length);
   return r;
@@ -329,9 +385,169 @@ function nextUnitId() {
   while (ids.has(`U${String(k).padStart(2, '0')}`)) k++;
   return `U${String(k).padStart(2, '0')}`;
 }
+
+// ------------------------------------------------------------------ Version 4: square grid tools
+// tool: 'channel' = click two grid nodes on one wall / the floor / the ceiling (snaps to the 90 cm squares, straight only);
+//       'unit' = click a channel: a Pinrose goes to the middle of that piece at the nearest of the 7 printed types
+function v4SetTool(t) {
+  if (t && app.draw.on) setDraw(false);
+  if (t && app.floorTool) setFloorTool(null);
+  if (t && !v4.state.on) { v4.set({ on: true }); sponge.set({ on: false }); ui.refreshSponge?.(); }
+  app.v4Tool = t; app.v4Start = null;
+  v4.setPreview(null);
+  canvas.style.cursor = t ? 'crosshair' : '';
+  ui.refreshV4?.();
+}
+const ceilPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 0);
+// what is under the cursor for the Version 4 tools: {surf: wall|floor|ceiling, wall?, point, line?}
+function v4Hit(x, y) {
+  ray.setFromCamera(toNDC(x, y), activeCam());
+  const far = (h) => app.mode !== 'wall' || h.distance > WALL_CAM_D - WALL_SLAB;
+  if (app.v4Surf === 'ceiling') {
+    const H = room.wallHeight * CM;
+    ceilPlane.constant = H;
+    const hc = v4.mesh ? ray.intersectObject(v4.mesh, false).filter(far).find((h) => v4.lines[v4.instLine[h.instanceId]]?.surf === 'ceiling') : null;
+    if (hc) return { surf: 'ceiling', point: hc.point, line: v4.lines[v4.instLine[hc.instanceId]] };
+    const p = ray.ray.intersectPlane(ceilPlane, new THREE.Vector3());
+    if (!p || !room.insideFloor(p.x / CM, p.z / CM)) return null;
+    return { surf: 'ceiling', point: p };
+  }
+  const walls = app.mode === 'wall' ? room.wallMeshes.filter((m) => m.userData.wallId === app.currentWall)
+    : room.wallMeshes.filter((m) => m.visible && m.material !== room.ghostMat && room.mountable(room.wall(m.userData.wallId)));
+  const targets = [...(v4.mesh && v4.state.on ? [v4.mesh] : []), ...walls, room.floorMesh];
+  const h = ray.intersectObjects(targets, false).filter(far)[0];
+  if (!h) return null;
+  if (h.object === v4.mesh) { const l = v4.lines[v4.instLine[h.instanceId]]; return { surf: l.surf, wall: l.wall, point: h.point, line: l }; }
+  if (h.object === room.floorMesh) return { surf: 'floor', point: h.point };
+  if (h.face && Math.abs(h.face.normal.y) > 0.5) return null; // wall top
+  return { surf: 'wall', wall: h.object.userData.wallId, point: h.point };
+}
+function v4Click(e) {
+  const hit = v4Hit(e.clientX, e.clientY);
+  if (app.v4Tool === 'unit') {
+    const l = hit && (hit.line ?? v4.nearestLine(hit.point, hit.surf, 15));
+    if (!l) return toast(hit ? 'Click on a channel (or right next to one)' : 'Click on a channel on a wall, the floor or the ceiling', true);
+    v4.pushUndo();
+    const u = { id: nextUnitId(), rpm: 5, dir: 'cw', on: true, hidden: false };
+    const a = (app.v4Brush * Math.PI) / 180;
+    v4.seat(u, l, v4.paramOn(l, hit.point), [Math.cos(a), Math.sin(a)]);
+    units.units.push(u);
+    units.setUnits(units.units);
+    select([units.units.length - 1]);
+    autosave(); ui.refreshV4?.();
+    toast(`${u.id} added on ${l.wall} (${l.surf}) · type ${u.tilt > 0 ? '+' : ''}${u.tilt}° · R / shift-R: next type · F: flip`);
+    return;
+  }
+  // channel tool
+  if (!hit) return toast(app.v4Surf === 'ceiling' ? 'Click on the ceiling (inside the gallery)' : 'Click on a wall or the floor (set "Clicks go to" = Ceiling for the ceiling)', true);
+  const st = app.v4Start;
+  const sameKind = st && st.surf === hit.surf;
+  const f = v4.frameOfHit({ ...hit, wall: hit.wall }, sameKind && hit.surf !== 'wall' ? st.wall : null);
+  if (!f) return toast('Too far from the walls', true);
+  if (!st) {
+    const p = v4.snap(f.wall, f.surf, f.s, f.y);
+    app.v4Start = { wall: f.wall, surf: f.surf, p };
+    v4.setPreview(p, null, f.wall, f.surf);
+    return;
+  }
+  if (!sameKind || (f.surf === 'wall' && f.wall !== st.wall)) return toast(`A channel stays on one surface: click again on ${st.surf === 'wall' ? 'wall ' + st.wall : 'the ' + st.surf} (Esc = stop)`, true);
+  const q = v4.snap(st.wall, st.surf, f.s, f.y, st.p);
+  if (Math.hypot(q[0] - st.p[0], q[1] - st.p[1]) < 1) { app.v4Start = null; v4.setPreview(null); return; } // same node again = stop
+  v4.pushUndo();
+  const l = v4.addLine(st.wall, st.surf, st.p, q);
+  app.v4Start = { ...st, p: q }; // continue from the end (a path); Esc / the same node again stops
+  v4.setPreview(q, null, st.wall, st.surf);
+  autosave(); ui.refreshV4?.();
+  toast(`Channel ${l.id} added · ${(v4.lenCm(l) / 100).toFixed(2)} m`);
+}
+function v4Move(e) {
+  const st = app.v4Start;
+  const hit = v4Hit(e.clientX, e.clientY);
+  if (app.v4Tool !== 'channel') return;
+  if (!hit) { if (st) v4.setPreview(st.p, null, st.wall, st.surf); else v4.setPreview(null); return; }
+  const sameKind = st && st.surf === hit.surf && (hit.surf !== 'wall' || hit.wall === st.wall);
+  const f = v4.frameOfHit(hit, sameKind && hit.surf !== 'wall' ? st.wall : null);
+  if (!f) return;
+  if (st && sameKind) v4.setPreview(st.p, v4.snap(st.wall, st.surf, f.s, f.y, st.p), st.wall, st.surf);
+  else if (st) v4.setPreview(st.p, null, st.wall, st.surf);
+  else v4.setPreview(v4.snap(f.wall, f.surf, f.s, f.y), null, f.wall, f.surf);
+}
+function v4PickLine(x, y) {
+  if (!v4.state.on || !v4.mesh) return null;
+  ray.setFromCamera(toNDC(x, y), activeCam());
+  const far = (h) => app.mode !== 'wall' || h.distance > WALL_CAM_D - WALL_SLAB;
+  const h = ray.intersectObject(v4.mesh, false).filter(far)[0];
+  if (h) return v4.lines[v4.instLine[h.instanceId]];
+  const s = v4Hit(x, y);
+  return s ? v4.nearestLine(s.point, s.surf, 5) : null;
+}
+function v4RemoveSelected() {
+  if (!v4.selected) return toast('Click a channel first to select it', true);
+  v4.pushUndo();
+  const id = v4.selected;
+  v4.removeLine(id);
+  autosave(); ui.refreshV4?.();
+  toast(`Channel ${id} removed · Ctrl+Z brings it back`);
+}
+function v4RemoveUnits() {
+  if (!units.selected.size) return toast('Select the Pinrose(s) to remove first', true);
+  v4.pushUndo();
+  const n = units.selected.size;
+  setUnits(units.units.filter((_, i) => !units.selected.has(i)));
+  ui.refreshV4?.();
+  toast(`${n} Pinrose(s) removed · Ctrl+Z brings them back`);
+}
+function v4Undo() {
+  const list = v4.undo();
+  if (!list) return toast('Nothing to undo', true);
+  units.selected.clear();
+  units.setUnits(list);
+  ui.refreshSelection(); ui.refreshV4?.(); autosave();
+  toast('Undone');
+}
+function v4Rotate(dir) {
+  const sel = [...units.selected].map((i) => units.units[i]).filter((u) => v4.isV4Unit(u));
+  if (!sel.length) {
+    app.v4Brush = (app.v4Brush + dir * 15 + 360) % 360;
+    ui.refreshV4?.();
+    return toast(`New Pinroses: tip at ${Math.round(app.v4Brush - 90)}° (select a Pinrose to step it through the 7 types)`);
+  }
+  v4.pushUndo();
+  for (const u of sel) v4.stepType(u, dir);
+  const f = v4.unitFrame(sel[sel.length - 1]); if (f) app.v4Brush = (Math.atan2(f.ax[1], f.ax[0]) * 180) / Math.PI;
+  units.refresh(); ui.refreshSelection(); ui.refreshV4?.(); autosave();
+  toast(sel.length === 1 ? `${sel[0].id}: type ${sel[0].tilt > 0 ? '+' : ''}${sel[0].tilt}°` : `${sel.length} Pinroses stepped to the ${dir > 0 ? 'next' : 'previous'} type`);
+}
+function v4Flip() {
+  const sel = [...units.selected].map((i) => units.units[i]).filter((u) => v4.isV4Unit(u));
+  if (!sel.length) return toast('Select a Pinrose first', true);
+  v4.pushUndo();
+  for (const u of sel) v4.flip(u);
+  units.refresh(); ui.refreshSelection(); ui.refreshV4?.(); autosave();
+}
+function v4Export() {
+  const d = v4.exportData(units.units);
+  const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-');
+  saveBlob(`pinrose-v4-square-grid-${stamp}.json`, JSON.stringify(d, null, 1), 'application/json');
+  toast(`Exported ${d.lines.length} channels + ${d.units.length} Pinroses`);
+  return d;
+}
+function v4Import(text) {
+  const d = JSON.parse(text);
+  if (d.format === 'pinrose-layout') { app.versionName = null; loadLayout(parseLayout(text)); return; }
+  v4.pushUndo();
+  const keep = Object.fromEntries(units.units.map((u) => [u.id, { rpm: u.rpm, dir: u.dir, on: u.on }]));
+  const list = v4.importData(d, keep);
+  v4.set({ on: true }); sponge.set({ on: false }); setOldLinesVisible(false);
+  if (!app.versionName) app.versionName = V4_NAME;
+  setUnits(list);
+  ui.refreshSponge?.(); ui.refreshV4?.();
+  toast(`Imported ${v4.lines.length} channels + ${list.length} Pinroses`);
+}
 // floor tools: 'unit' = click the floor to add a unit, 'channel' = click-click to draw floor channels
 function setFloorTool(t) {
   if (t && app.draw.on) setDraw(false);
+  if (t && app.v4Tool) v4SetTool(null);
   app.floorTool = t;
   app.floorStart = null;
   sponge.setPreview(null);
@@ -389,6 +605,7 @@ function editProfiles() {
 function setDraw(on, kind = app.draw.kind ?? 'line') {
   if (!on && app.draw.curve && app.draw.kind === 'curve') finishCurve();
   if (on && app.floorTool) setFloorTool(null);
+  if (on && app.v4Tool) v4SetTool(null);
   app.draw.on = on;
   app.draw.kind = kind;
   app.draw.start = null;
@@ -703,8 +920,16 @@ addEventListener('keydown', (e) => {
     if (e.code === 'Escape' && app.draw.on) { if (app.draw.curve && app.draw.kind === 'arc') { app.draw.curve = null; app.draw.start = null; grid.setPreview(null); } else if (app.draw.curve) finishCurve(); else if (app.draw.start) { app.draw.start = null; grid.setPreview(null); } else setDraw(false); }
     if ((e.code === 'Delete' || e.code === 'Backspace') && grid.selected) { e.preventDefault(); deleteSelectedLine(); }
     if ((e.code === 'Delete' || e.code === 'Backspace') && sponge.selectedLine) { e.preventDefault(); sponge.removeFloorLine(sponge.selectedLine); ui.refreshSponge?.(); autosave(); }
+    if ((e.code === 'Delete' || e.code === 'Backspace') && v4.state.on) {
+      // Version 4: removes the selected channel, else the selected Pinrose(s) (Ctrl+Z brings them back)
+      e.preventDefault();
+      if (v4.selected) v4RemoveSelected(); else if (units.selected.size) v4RemoveUnits();
+    }
+    if ((e.ctrlKey || e.metaKey) && e.code === 'KeyZ' && v4.state.on) { e.preventDefault(); v4Undo(); }
+    if (e.code === 'KeyR' && !(e.ctrlKey || e.metaKey) && v4.state.on) v4Rotate(e.shiftKey ? -1 : 1);
+    if (e.code === 'Escape' && app.v4Tool) { if (app.v4Start) { app.v4Start = null; v4.setPreview(null); } else v4SetTool(null); }
     if (e.code === 'KeyT' && !(e.ctrlKey || e.metaKey)) cycleTilt();
-    if (e.code === 'KeyF' && !(e.ctrlKey || e.metaKey)) flipTip();
+    if (e.code === 'KeyF' && !(e.ctrlKey || e.metaKey)) { if (v4.state.on && [...units.selected].some((i) => v4.isV4Unit(units.units[i]))) v4Flip(); else flipTip(); }
     if (e.code === 'Escape' && app.floorTool) { if (app.floorStart) { app.floorStart = null; sponge.setPreview(null); } else setFloorTool(null); }
   }
 });
@@ -799,6 +1024,7 @@ addEventListener('pointerdown', (e) => {
   }
   if (app.draw.on) { down = { x: e.clientX, y: e.clientY, unit: -1, moved: false, draw: true }; return; }
   if (app.floorTool) { down = { x: e.clientX, y: e.clientY, unit: -1, moved: false, floor: true }; return; }
+  if (app.v4Tool) { down = { x: e.clientX, y: e.clientY, unit: -1, moved: false, v4: true }; return; }
   const i = pick(e.clientX, e.clientY);
   down = { x: e.clientX, y: e.clientY, unit: i, moved: false, add: e.shiftKey || e.ctrlKey || e.metaKey };
   if (i >= 0) {
@@ -823,6 +1049,7 @@ canvas.addEventListener('dblclick', (e) => {
 addEventListener('pointermove', (e) => {
   if (app.draw.on && e.target === canvas) drawMove(e);
   if (app.floorTool && e.target === canvas) floorMove(e);
+  if (app.v4Tool && e.target === canvas) v4Move(e);
   if (!down) return;
   if (down.walk) {
     const dx = e.clientX - down.x, dy = e.clientY - down.y;
@@ -835,11 +1062,12 @@ addEventListener('pointermove', (e) => {
     }
     return;
   }
-  if (down.draw || down.floor) { if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 4) down.moved = true; return; }
+  if (down.draw || down.floor || down.v4) { if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 4) down.moved = true; return; }
   const dx = e.clientX - down.x, dy = e.clientY - down.y;
   if (!down.moved && Math.hypot(dx, dy) > 4) {
     down.moved = true;
     if (down.unit >= 0 && !units.selected.has(down.unit)) select([down.unit], down.add);
+    if (down.unit >= 0 && v4.state.on && v4.isV4Unit(units.units[down.unit])) v4.pushUndo();
   }
   if (!down.moved) return;
   if (down.box) {
@@ -861,6 +1089,7 @@ addEventListener('pointerup', (e) => {
   orbit.enabled = app.mode === 'overview';
   if (d.draw) { if (!d.moved) drawClick(e); return; }
   if (d.floor) { if (!d.moved) floorClick(e); return; }
+  if (d.v4) { if (!d.moved) v4Click(e); return; }
   if (d.box && d.moved) {
     boxEl.style.display = 'none';
     const r = canvas.getBoundingClientRect();
@@ -876,9 +1105,12 @@ addEventListener('pointerup', (e) => {
     select(hit, d.add);
     return;
   }
-  if (d.moved && d.unit >= 0) { autosave(); ui.refreshSelection(); return; }
+  if (d.moved && d.unit >= 0) { autosave(); ui.refreshSelection(); ui.refreshV4?.(); return; }
   if (d.moved) return; // orbit/pan gesture
-  if (d.unit >= 0) { d.add ? toggle(d.unit) : select([d.unit]); if (grid.selected) { grid.select(null); app.onLinesChanged?.(); } if (sponge.selectedLine) { sponge.selectFloorLine(null); ui.refreshSponge?.(); } return; }
+  if (d.unit >= 0) { d.add ? toggle(d.unit) : select([d.unit]); if (grid.selected) { grid.select(null); app.onLinesChanged?.(); } if (sponge.selectedLine) { sponge.selectFloorLine(null); ui.refreshSponge?.(); } if (v4.selected) { v4.select(null); ui.refreshV4?.(); } return; }
+  const vl = v4PickLine(e.clientX, e.clientY);
+  if (vl) { v4.select(vl.id); ui.refreshV4?.(); if (!d.add) select([]); return; }
+  if (v4.selected) { v4.select(null); ui.refreshV4?.(); }
   const fid = pickFloorLine(e.clientX, e.clientY);
   if (fid) { sponge.selectFloorLine(fid); ui.refreshSponge?.(); if (grid.selected) { grid.select(null); app.onLinesChanged?.(); } if (!d.add) select([]); return; }
   if (sponge.selectedLine) { sponge.selectFloorLine(null); ui.refreshSponge?.(); }
@@ -892,6 +1124,17 @@ addEventListener('pointerup', (e) => {
 const floorPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
 function dragUnit(i, x, y) {
   const u = units.units[i];
+  if (v4.state.on && v4.isV4Unit(u)) {
+    // Version 4: a Pinrose only moves along / between channels - it jumps to the middle of the piece under the cursor
+    const hit = v4Hit(x, y);
+    const l = hit && (hit.line ?? v4.nearestLine(hit.point, hit.surf, 20));
+    if (!l) return;
+    const f = v4.unitFrame(u);
+    v4.seat(u, l, v4.paramOn(l, hit.point), f ? f.ax : [0, 1]);
+    units.refresh();
+    ui.refreshSelection();
+    return;
+  }
   ray.setFromCamera(toNDC(x, y), activeCam());
   if (app.mode === 'plan') {
     floorPlane.constant = 0;
@@ -1023,14 +1266,14 @@ function tick(now) {
       added = true;
     }
     if (added) { localStorage.setItem(KEY, JSON.stringify(o)); ui.renderVersions?.(); }
-    // open on the sponge grid: Version 3 (her own if she already saved one, else seated fresh from Version 2),
-    // with the older drawn lines hidden so the two grids do not sit on top of each other
-    const v3 = o['Version 3 sponge grid'];
-    if (v3) loadLayout(parseLayout(v3.json));
-    else seatWalls();
-    sponge.set({ on: true });
+    // Version 3 (sponge grid) stays in the list: seated fresh from Version 2 the first time
+    if (!o['Version 3 sponge grid']) seatWalls(true);
+    // open on Version 4 square grid (her own if she already edited it, else fresh from the grid file), with the sponge
+    // grid and the older drawn lines hidden so two versions never sit on top of each other
+    openVersion4(false);
     setOldLinesVisible(false);
     ui.refreshSponge?.();
+    ui.refreshV4?.();
   } catch (err) { toast('Could not open the saved arrangement: ' + err.message, true); }
   ui.setMode('overview');
   units.dots.visible = app.unitDots;
@@ -1041,7 +1284,7 @@ function tick(now) {
 })();
 
 // test / console hooks
-window.__sim = { segment, app, sponge, seatWalls, seatFloor, setFloorTool, floorClick, grid, partitions, elev, elevCtl, viewWall, surfaceHit, snapUV, THREE, scene, persp, ortho, orbit, walk, units, room, lighting, setMode, select, mulberry32, renderer,
+window.__sim = { segment, app, sponge, v4, v4Hit, v4Click, v4PickLine, openVersion4, openVersion, seatWalls, seatFloor, setFloorTool, floorClick, grid, partitions, elev, elevCtl, viewWall, surfaceHit, snapUV, THREE, scene, persp, ortho, orbit, walk, units, room, lighting, setMode, select, mulberry32, renderer,
   // benchmark helper: n synchronous animate+render passes, returns ms per frame (includes GPU via readPixels sync)
   bench(n = 60) {
     const gl = renderer.getContext(), px = new Uint8Array(4);

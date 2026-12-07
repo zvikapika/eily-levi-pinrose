@@ -60,7 +60,9 @@ export function layoutToJSON(state) {
       seed: state.seed,
       units: state.units.units.filter((u) => u.wall !== 'FLOOR').map(({ zone, ...u }) => u),
       // v3: units lying on the floor (funnel up): x / z = plan x / plan y (cm), rot = turn about the vertical
-      floorUnits: state.units.units.filter((u) => u.wall === 'FLOOR').map(({ id, s, h, rot, rpm, dir, on, hidden, seat }) => ({ id, surf: 'floor', x: s, z: h, rot, rpm, dir, on, ...(hidden ? { hidden } : {}), ...(seat ? { seat } : {}) })),
+      floorUnits: state.units.units.filter((u) => u.wall === 'FLOOR').map(({ id, s, h, rot, rpm, dir, on, hidden, seat, tilt, ref, lk }) => ({ id, surf: 'floor', x: s, z: h, rot, rpm, dir, on, ...(hidden ? { hidden } : {}), ...(seat ? { seat } : {}), ...(tilt !== undefined ? { tilt, ref, lk } : {}) })),
+      // v4: the square grid (Version 4) - channels in wall frames + snap columns; its units carry tilt (printed type)
+      v4: state.v4?.toJSON(),
       // v3: channels on the floor, plan cm, kind thick (30x17) / thin (17x17)
       floorLines: state.sponge?.floorLines.map((l) => ({ id: l.id, a: [...l.a], b: [...l.b], kind: l.kind })) ?? [],
       sponge: state.sponge?.toJSON(),
@@ -81,7 +83,7 @@ export function parseLayout(text) {
   // v3 keeps floor units apart; inside the sim they are units on the 'FLOOR' surface (s = plan x, h = plan y)
   for (const f of d.floorUnits ?? []) {
     if (f.x === undefined || f.z === undefined) throw new Error(`floor unit ${f.id} missing "x" / "z"`);
-    d.units.push({ id: f.id, wall: 'FLOOR', s: f.x, h: f.z, rot: f.rot ?? 0, rpm: f.rpm ?? 5, dir: f.dir ?? 'cw', on: f.on ?? true, ...(f.hidden ? { hidden: true } : {}), ...(f.seat ? { seat: f.seat } : {}) });
+    d.units.push({ id: f.id, wall: 'FLOOR', s: f.x, h: f.z, rot: f.rot ?? 0, rpm: f.rpm ?? 5, dir: f.dir ?? 'cw', on: f.on ?? true, ...(f.hidden ? { hidden: true } : {}), ...(f.seat ? { seat: f.seat } : {}), ...(f.tilt !== undefined ? { tilt: f.tilt, ref: f.ref, lk: f.lk } : {}) });
   }
   delete d.floorUnits;
   for (const u of d.units) {

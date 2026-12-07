@@ -15,6 +15,9 @@ export class Room {
     const bb = this.bounds();
     this.floorSurface = { id: 'FLOOR', kind: 'floor', label: 'Floor', length: bb.maxX - bb.minX, segs: [], points: [] };
     this.byId.set('FLOOR', this.floorSurface);
+    // the ceiling as a surface for units lying under it (funnel down): s = plan x, h = plan y (cm)
+    this.ceilSurface = { id: 'CEIL', kind: 'ceiling', label: 'Ceiling', length: bb.maxX - bb.minX, segs: [], points: [] };
+    this.byId.set('CEIL', this.ceilSurface);
     this.group = new THREE.Group();
     this.group.name = 'room';
     this.wallMat = new THREE.MeshStandardMaterial({ color: 0xf2f0ea, roughness: 0.92, metalness: 0 });
@@ -30,7 +33,7 @@ export class Room {
 
   mountable(w) {
     if (!w) return false;
-    if (w.kind === 'floor') return true;
+    if (w.kind === 'floor' || w.kind === 'ceiling') return true;
     return w.kind === 'target' || (w.kind === 'optional' && this.optionalEnabled);
   }
   mountableWalls() {
@@ -42,7 +45,7 @@ export class Room {
 
   // plan position + face normal of a unit / surface point: walls use (s along, h up), the floor uses (x, y) in plan
   surfPoint(surf, a, b) {
-    if (surf === 'FLOOR') return { x: a, y: b, n: [0, 0], u: [1, 0], floor: true };
+    if (surf === 'FLOOR' || surf === 'CEIL') return { x: a, y: b, n: [0, 0], u: [1, 0], floor: surf === 'FLOOR', ceiling: surf === 'CEIL' };
     return this.pointAt(this.byId.get(surf), a);
   }
   unitPlan(u) { return this.surfPoint(u.wall, u.s, u.h); }

@@ -291,3 +291,44 @@ always cut square and butts the stub's end shoulder. Nothing of the real channel
   outside channels), `_front_<type>.png` + `_front_all7.png`, `_neck_closeup.png` + `_neck_section.png`, `_exploded.png`,
   `_inside_{p25,m40}.png`. `pinrose_v11_step.zip` = assembly (+25 cover with its 2 real channels) + 7 covers + bracket. Print set:
   `print/1_unit_v11/`.
+
+> **SUPERSEDED by v12 (Dec 9):** the stubs hang in the air when printed and the artist wants the channel to stay straight.
+
+## v12 — 7 complete unit sets (cover + its OWN bracket), exact notches, the real channel runs straight THROUGH the unit (`pinrose_v12.py`, `out_v12/`, `bash scripts/run_all_v12.sh`, ~15 min)
+
+Eily (Dec 9, final): 7 units, each a different angle, INCLUDING the wall bracket; matching notches that the channel goes into. The
+real straight 17 × 17 channel is **not cut at the unit at all**: it lies on the wall, enters one straight side and leaves the other in
+one line (like v9, but with printed notches instead of a knife band).
+- **Types** (v10 lines/offsets/sign): 0, +12, −14, +25, −27, +38, −40° → `cover_<type>.stl` + `pinruswall_<type>.stl`, type keys
+  `t0 p12 m14 p25 m27 p38 m40`. **+ = seen from the room with the channel horizontal, the unit is turned CCW.** Version 2 counts:
+  8 / 12 / 5 / 4 / 4 / 6 / 11 (= 50 units).
+- **Continuous for every type** (no fallback needed). The full channel (z 33–50, modelled 320 long) clears everything: 7.0 mm to the
+  motor, 4.5 mm (+38: 4.8) to the straps, ≥ 23 mm to the coupler/crank sweeps, 0.3 to the notch faces, 0.5 to the bracket; 0 overlap
+  with every part; it passes ≥ 5.2 mm from both wall-screw countersinks. The v6 y 95 screw sat under the channel for all 7 lines, so
+  the second screw moved per type (below).
+- **Cover:** v6/v8 shell + the v10 U-notch on each straight side (open to the rim, 17.5 deep, faces parallel to the channel, 0.3 a
+  side = 17.6 square to the channel; along the wall 17.7–33.9 mm by incidence, 2.1–56.1°). No fins, stops, stubs: nothing sticks out of
+  the outline. Type text embossed 0.6 on the inner floor in the tip (cap 8 mm, DejaVu Sans Bold, reads from the wall side). Outer face
+  vs v6 unchanged outside the notches; snap zone and motor housing identical.
+- **Bracket per type** = v6 plate + v9 stiffeners + v10 web, then the type's own relief (channel + 0.5 a side and over the front face:
+  **18.0 × 17.5 deep**) cut through, bridged by a **tunnel**: two 2.5 mm walls along the channel + a 3.0 mm roof at z 29.5–32.5 (3.5 mm
+  over the motor, 1.0 over the strap tops), stopping 0.3 inside the cover wall. A 12 mm **lead window** in the roof (nearest the motor's
+  end cap) lets the motor leads into the channel: open the channel lid there (hidden inside the unit). Cover-lock ribs split/slid ≥ 3.0
+  clear of the relief (2 × 12 mm per side = 24, as v9). Wall screws: y 15.5 (unchanged) + a **second screw per type** on the axis
+  6.5 mm clear of the tunnel: y 105.5 / 106.5 / 106.25 / 110.25 / 110.25 / 76.75 / 114 (0 / +12 / −14 / +25 / −27 / +38 / −40); the
+  old y 95 hole is filled. Type text embossed 0.6 on the inner face (cap 6, mirrored so it reads on that face). Weakest section is the
+  unchanged tip (I 24.6 mm⁴ = v9). Each bracket only fits its own channel line; the label says which.
+- **Wires** run inside the channel straight through the unit (bore 15 × 15 assumed, clear of every part); motor leads through the roof
+  window into the channel.
+- **Printing:** covers front face down, rim up: notches open upward, label on an upward face → no support, no bridge (0 mm² new
+  overhang, every type). Brackets wall face down: no support; the tunnel roof is an **18 mm bridge** between its two walls
+  (515–761 mm² per type, nothing else overhangs). Strap and ring as before.
+- **Install:** channel on the wall first (straight, uncut), bracket over it (the tunnel straddles it) with its screws, motor leads
+  into the channel through the lid, then press the cover on (the notches drop over the channel).
+- `checks_v12.py` → `out_v12/checks.json` (ALL_OK, ~8 min): STLs, cover × own bracket = v6 snap contact only, cover/bracket × motor,
+  straps, ring, sweeps = 0, channel × all = 0 and +0.25 grown = 0, notch rays 8.80 at 12 points per side, notch bottom z 32.5,
+  relief rays (roof at z 32.5, half width 9.0), lead window open, bracket insertion path, outer face/snap/motor housing vs v6, lock
+  ribs, screw holes + driver columns, labels (emboss volume), overhangs, bracket sections vs v9. `scripts/summary_v12.py` prints the
+  table. Renders: `pinrose_v12_front_all7.png` (+ `_front_<type>.png`), `_unit_<type>.png` (front / side / back, no outside channels),
+  `_exploded.png` (+25), `_inside_m40.png`. `pinrose_v12_step.zip` = assembly (+25 with its channel) + 7 covers + 7 brackets.
+  Print set: `print/1_unit_v12/type_<type>/` (cover + bracket) + `common/` (strap, ring) + `pinrose_v12_printables.zip`.

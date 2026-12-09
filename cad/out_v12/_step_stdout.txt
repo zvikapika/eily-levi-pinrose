@@ -1,0 +1,21 @@
+cover_p25 valid True vol 59408.7 5.5s
+bracket_p25 valid True vol 31816.1 8.7s
+strap valid True vol 1283.1 9.0s
+strap2 valid True vol 1283.1 9.3s
+ring valid True vol 844.2 9.4s
+assembly step 11.4s
+cover_t0 valid True 16.7s
+bracket_t0 valid True 20.6s
+cover_p12 valid True 26.8s
+bracket_p12 valid True 30.7s
+cover_m14 valid True 36.3s
+bracket_m14 valid True 40.1s
+cover_p25 valid True 45.9s
+bracket_p25 valid True 49.9s
+cover_m27 valid True 55.6s
+bracket_m27 valid True 59.5s
+cover_p38 valid True 65.8s
+bracket_p38 valid True 69.9s
+cover_m40 valid True 75.7s
+bracket_m40 valid True 79.6s
+step ok 80.0s

@@ -1,0 +1,2062 @@
+{
+ "stl": {
+  "cover_t0.stl": {
+   "watertight": true,
+   "bodies": 1,
+   "non_manifold_edges": 0,
+   "binary": true,
+   "volume": 59513.4,
+   "size": [
+    81.6,
+    166.03,
+    50.0
+   ],
+   "MB": 0.77,
+   "fits_UM2plus_223x223x205": true
+  },
+  "cover_p12.stl": {
+   "watertight": true,
+   "bodies": 1,
+   "non_manifold_edges": 0,
+   "binary": true,
+   "volume": 59505.2,
+   "size": [
+    81.6,
+    166.03,
+    50.0
+   ],
+   "MB": 0.77,
+   "fits_UM2plus_223x223x205": true
+  },
+  "cover_m14.stl": {
+   "watertight": true,
+   "bodies": 1,
+   "non_manifold_edges": 0,
+   "binary": true,
+   "volume": 59490.2,
+   "size": [
+    81.6,
+    166.03,
+    50.0
+   ],
+   "MB": 0.77,
+   "fits_UM2plus_223x223x205": true
+  },
+  "cover_p25.stl": {
+   "watertight": true,
+   "bodies": 1,
+   "non_manifold_edges": 0,
+   "binary": true,
+   "volume": 59408.7,
+   "size": [
+    81.6,
+    166.03,
+    50.0
+   ],
+   "MB": 0.78,
+   "fits_UM2plus_223x223x205": true
+  },
+  "cover_m27.stl": {
+   "watertight": true,
+   "bodies": 1,
+   "non_manifold_edges": 0,
+   "binary": true,
+   "volume": 59374.6,
+   "size": [
+    81.6,
+    166.03,
+    50.0
+   ],
+   "MB": 0.77,
+   "fits_UM2plus_223x223x205": true
+  },
+  "cover_p38.stl": {
+   "watertight": true,
+   "bodies": 1,
+   "non_manifold_edges": 0,
+   "binary": true,
+   "volume": 59193.4,
+   "size": [
+    81.6,
+    166.03,
+    50.0
+   ],
+   "MB": 0.81,
+   "fits_UM2plus_223x223x205": true
+  },
+  "cover_m40.stl": {
+   "watertight": true,
+   "bodies": 1,
+   "non_manifold_edges": 0,
+   "binary": true,
+   "volume": 59136.0,
+   "size": [
+    81.6,
+    166.03,
+    50.0
+   ],
+   "MB": 0.78,
+   "fits_UM2plus_223x223x205": true
+  },
+  "pinruswall_t0.stl": {
+   "watertight": true,
+   "bodies": 1,
+   "non_manifold_edges": 0,
+   "binary": true,
+   "volume": 31807.2,
+   "size": [
+    79.55,
+    162.63,
+    20.5
+   ],
+   "MB": 0.48,
+   "fits_UM2plus_223x223x205": true
+  },
+  "pinruswall_p12.stl": {
+   "watertight": true,
+   "bodies": 1,
+   "non_manifold_edges": 0,
+   "binary": true,
+   "volume": 31807.9,
+   "size": [
+    79.55,
+    162.63,
+    20.5
+   ],
+   "MB": 0.47,
+   "fits_UM2plus_223x223x205": true
+  },
+  "pinruswall_m14.stl": {
+   "watertight": true,
+   "bodies": 1,
+   "non_manifold_edges": 0,
+   "binary": true,
+   "volume": 31863.2,
+   "size": [
+    79.55,
+    162.63,
+    20.5
+   ],
+   "MB": 0.46,
+   "fits_UM2plus_223x223x205": true
+  },
+  "pinruswall_p25.stl": {
+   "watertight": true,
+   "bodies": 1,
+   "non_manifold_edges": 0,
+   "binary": true,
+   "volume": 31816.1,
+   "size": [
+    79.55,
+    162.63,
+    20.5
+   ],
+   "MB": 0.48,
+   "fits_UM2plus_223x223x205": true
+  },
+  "pinruswall_m27.stl": {
+   "watertight": true,
+   "bodies": 1,
+   "non_manifold_edges": 0,
+   "binary": true,
+   "volume": 31913.1,
+   "size": [
+    79.55,
+    162.63,
+    20.5
+   ],
+   "MB": 0.47,
+   "fits_UM2plus_223x223x205": true
+  },
+  "pinruswall_p38.stl": {
+   "watertight": true,
+   "bodies": 1,
+   "non_manifold_edges": 0,
+   "binary": true,
+   "volume": 32026.7,
+   "size": [
+    79.55,
+    162.63,
+    20.5
+   ],
+   "MB": 0.49,
+   "fits_UM2plus_223x223x205": true
+  },
+  "pinruswall_m40.stl": {
+   "watertight": true,
+   "bodies": 1,
+   "non_manifold_edges": 0,
+   "binary": true,
+   "volume": 32422.3,
+   "size": [
+    79.55,
+    162.63,
+    20.5
+   ],
+   "MB": 0.48,
+   "fits_UM2plus_223x223x205": true
+  },
+  "motor_strap_v12.stl": {
+   "watertight": true,
+   "bodies": 1,
+   "non_manifold_edges": 0,
+   "binary": true,
+   "volume": 1283.1,
+   "size": [
+    40.0,
+    13.0,
+    10.0
+   ],
+   "MB": 0.07,
+   "fits_UM2plus_223x223x205": true
+  },
+  "pinruso.stl": {
+   "watertight": true,
+   "bodies": 1,
+   "non_manifold_edges": 0,
+   "binary": true,
+   "volume": 844.2,
+   "size": [
+    40.3,
+    40.3,
+    3.0
+   ],
+   "MB": 0.02,
+   "fits_UM2plus_223x223x205": true
+  }
+ },
+ "interference": {
+  "coverxbracket_v6_ref_snap_contact_mm3": 0.912,
+  "t0": {
+   "cover_x_own_bracket": 0.912,
+   "cover_x_strap": 0.0,
+   "bracket_x_strap": 0.0,
+   "cover_x_strap2": 0.0,
+   "bracket_x_strap2": 0.0,
+   "cover_x_ring": 0.0,
+   "bracket_x_ring": 0.0,
+   "cover_x_motor": 0.0,
+   "bracket_x_motor": 0.0,
+   "cover_x_coupler_sweep": 0.0,
+   "bracket_x_coupler_sweep": 0.0,
+   "cover_x_crank_sweep": 0.0,
+   "bracket_x_crank_sweep": 0.0,
+   "gap_bracket_to_straps_mm": 1.004,
+   "gap_bracket_to_motor_mm": 3.503,
+   "gap_bracket_to_coupler_crank_sweeps_mm": 23.921
+  },
+  "p12": {
+   "cover_x_own_bracket": 0.912,
+   "cover_x_strap": 0.0,
+   "bracket_x_strap": 0.0,
+   "cover_x_strap2": 0.0,
+   "bracket_x_strap2": 0.0,
+   "cover_x_ring": 0.0,
+   "bracket_x_ring": 0.0,
+   "cover_x_motor": 0.0,
+   "bracket_x_motor": 0.0,
+   "cover_x_coupler_sweep": 0.0,
+   "bracket_x_coupler_sweep": 0.0,
+   "cover_x_crank_sweep": 0.0,
+   "bracket_x_crank_sweep": 0.0,
+   "gap_bracket_to_straps_mm": 1.004,
+   "gap_bracket_to_motor_mm": 3.503,
+   "gap_bracket_to_coupler_crank_sweeps_mm": 23.901
+  },
+  "m14": {
+   "cover_x_own_bracket": 0.912,
+   "cover_x_strap": 0.0,
+   "bracket_x_strap": 0.0,
+   "cover_x_strap2": 0.0,
+   "bracket_x_strap2": 0.0,
+   "cover_x_ring": 0.0,
+   "bracket_x_ring": 0.0,
+   "cover_x_motor": 0.0,
+   "bracket_x_motor": 0.0,
+   "cover_x_coupler_sweep": 0.0,
+   "bracket_x_coupler_sweep": 0.0,
+   "cover_x_crank_sweep": 0.0,
+   "bracket_x_crank_sweep": 0.0,
+   "gap_bracket_to_straps_mm": 1.004,
+   "gap_bracket_to_motor_mm": 3.503,
+   "gap_bracket_to_coupler_crank_sweeps_mm": 23.904
+  },
+  "p25": {
+   "cover_x_own_bracket": 0.912,
+   "cover_x_strap": 0.0,
+   "bracket_x_strap": 0.0,
+   "cover_x_strap2": 0.0,
+   "bracket_x_strap2": 0.0,
+   "cover_x_ring": 0.0,
+   "bracket_x_ring": 0.0,
+   "cover_x_motor": 0.0,
+   "bracket_x_motor": 0.0,
+   "cover_x_coupler_sweep": 0.0,
+   "bracket_x_coupler_sweep": 0.0,
+   "cover_x_crank_sweep": 0.0,
+   "bracket_x_crank_sweep": 0.0,
+   "gap_bracket_to_straps_mm": 1.004,
+   "gap_bracket_to_motor_mm": 3.503,
+   "gap_bracket_to_coupler_crank_sweeps_mm": 23.86
+  },
+  "m27": {
+   "cover_x_own_bracket": 0.912,
+   "cover_x_strap": 0.0,
+   "bracket_x_strap": 0.0,
+   "cover_x_strap2": 0.0,
+   "bracket_x_strap2": 0.0,
+   "cover_x_ring": 0.0,
+   "bracket_x_ring": 0.0,
+   "cover_x_motor": 0.0,
+   "bracket_x_motor": 0.0,
+   "cover_x_coupler_sweep": 0.0,
+   "bracket_x_coupler_sweep": 0.0,
+   "cover_x_crank_sweep": 0.0,
+   "bracket_x_crank_sweep": 0.0,
+   "gap_bracket_to_straps_mm": 1.004,
+   "gap_bracket_to_motor_mm": 3.503,
+   "gap_bracket_to_coupler_crank_sweeps_mm": 22.887
+  },
+  "p38": {
+   "cover_x_own_bracket": 0.912,
+   "cover_x_strap": 0.0,
+   "bracket_x_strap": 0.0,
+   "cover_x_strap2": 0.0,
+   "bracket_x_strap2": 0.0,
+   "cover_x_ring": 0.0,
+   "bracket_x_ring": 0.0,
+   "cover_x_motor": 0.0,
+   "bracket_x_motor": 0.0,
+   "cover_x_coupler_sweep": 0.0,
+   "bracket_x_coupler_sweep": 0.0,
+   "cover_x_crank_sweep": 0.0,
+   "bracket_x_crank_sweep": 0.0,
+   "gap_bracket_to_straps_mm": 1.004,
+   "gap_bracket_to_motor_mm": 3.503,
+   "gap_bracket_to_coupler_crank_sweeps_mm": 23.921
+  },
+  "m40": {
+   "cover_x_own_bracket": 0.912,
+   "cover_x_strap": 0.0,
+   "bracket_x_strap": 0.0,
+   "cover_x_strap2": 0.0,
+   "bracket_x_strap2": 0.0,
+   "cover_x_ring": 0.0,
+   "bracket_x_ring": 0.0,
+   "cover_x_motor": 0.0,
+   "bracket_x_motor": 0.0,
+   "cover_x_coupler_sweep": 0.0,
+   "bracket_x_coupler_sweep": 0.0,
+   "cover_x_crank_sweep": 0.0,
+   "bracket_x_crank_sweep": 0.0,
+   "gap_bracket_to_straps_mm": 1.004,
+   "gap_bracket_to_motor_mm": 3.503,
+   "gap_bracket_to_coupler_crank_sweeps_mm": 18.906
+  }
+ },
+ "channel": {
+  "t0": {
+   "mode": "continuous channel (not cut at the unit)",
+   "channel_length_modelled_mm": 320.0,
+   "channel_x_cover_mm3": 0.0,
+   "channel_x_bracket_mm3": 0.0,
+   "channel_x_strap_mm3": 0.0,
+   "channel_x_strap2_mm3": 0.0,
+   "channel_x_ring_mm3": 0.0,
+   "channel_x_motor_mm3": 0.0,
+   "channel_x_coupler_sweep_mm3": 0.0,
+   "channel_x_crank_sweep_mm3": 0.0,
+   "channel_grown0p25_x_cover_mm3": 0.0,
+   "channel_grown0p25_x_bracket_mm3": 0.0,
+   "gap_to_cover_mm": 0.3,
+   "gap_to_bracket_mm": 0.5,
+   "gap_to_motor_mm": 7.003,
+   "gap_to_straps_mm": 4.504,
+   "gap_to_coupler_crank_sweeps_mm": 29.323,
+   "channel_to_screw_csk_rims_mm": [
+    59.25,
+    5.25
+   ],
+   "line_crosses_outer_outline_times": 2,
+   "notches": {
+    "left": {
+     "incidence_deg": 16.09,
+     "opening_along_outer_face_s": [
+      -8.08,
+      10.69
+     ],
+     "opening_width_along_wall_mm": 18.78,
+     "opening_width_square_to_channel_mm": 17.6,
+     "front_view": "left",
+     "notch_half_width_rays_mm": [
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8
+     ],
+     "notch_bottom_z": 32.5
+    },
+    "right": {
+     "incidence_deg": 16.08,
+     "opening_along_outer_face_s": [
+      -9.11,
+      9.67
+     ],
+     "opening_width_along_wall_mm": 18.78,
+     "opening_width_square_to_channel_mm": 17.6,
+     "front_view": "right",
+     "notch_half_width_rays_mm": [
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8
+     ],
+     "notch_bottom_z": 32.5
+    }
+   },
+   "relief_depth_rays_first_hit_z": [
+    32.5,
+    32.5,
+    32.5,
+    32.5,
+    32.5,
+    32.5,
+    32.5,
+    32.5
+   ],
+   "relief_half_width_rays_mm(None = beyond the tunnel end, near the cover wall)": [
+    null,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    null,
+    9.0
+   ],
+   "lead_window_centre": [
+    -43.0,
+    87.5
+   ],
+   "lead_window_vertical_ray_hits_bracket": [],
+   "motor_cap_to_window_mm": 29.3,
+   "channel_bore_free_x_all_mm3": 0.0
+  },
+  "p12": {
+   "mode": "continuous channel (not cut at the unit)",
+   "channel_length_modelled_mm": 320.0,
+   "channel_x_cover_mm3": 0.0,
+   "channel_x_bracket_mm3": 0.0,
+   "channel_x_strap_mm3": 0.0,
+   "channel_x_strap2_mm3": 0.0,
+   "channel_x_ring_mm3": 0.0,
+   "channel_x_motor_mm3": 0.0,
+   "channel_x_coupler_sweep_mm3": 0.0,
+   "channel_x_crank_sweep_mm3": 0.0,
+   "channel_grown0p25_x_cover_mm3": 0.0,
+   "channel_grown0p25_x_bracket_mm3": 0.0,
+   "gap_to_cover_mm": 0.3,
+   "gap_to_bracket_mm": 0.5,
+   "gap_to_motor_mm": 7.003,
+   "gap_to_straps_mm": 4.504,
+   "gap_to_coupler_crank_sweeps_mm": 29.01,
+   "channel_to_screw_csk_rims_mm": [
+    58.19,
+    5.32
+   ],
+   "line_crosses_outer_outline_times": 2,
+   "notches": {
+    "left": {
+     "incidence_deg": 4.09,
+     "opening_along_outer_face_s": [
+      -2.53,
+      15.23
+     ],
+     "opening_width_along_wall_mm": 17.76,
+     "opening_width_square_to_channel_mm": 17.6,
+     "front_view": "left",
+     "notch_half_width_rays_mm": [
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8
+     ],
+     "notch_bottom_z": 32.5
+    },
+    "right": {
+     "incidence_deg": 28.08,
+     "opening_along_outer_face_s": [
+      -14.53,
+      6.27
+     ],
+     "opening_width_along_wall_mm": 20.8,
+     "opening_width_square_to_channel_mm": 17.6,
+     "front_view": "right",
+     "notch_half_width_rays_mm": [
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8
+     ],
+     "notch_bottom_z": 32.5
+    }
+   },
+   "relief_depth_rays_first_hit_z": [
+    32.5,
+    32.5,
+    32.5,
+    32.5,
+    32.5,
+    32.5,
+    32.5
+   ],
+   "relief_half_width_rays_mm(None = beyond the tunnel end, near the cover wall)": [
+    null,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0
+   ],
+   "lead_window_centre": [
+    -38.12,
+    89.06
+   ],
+   "lead_window_vertical_ray_hits_bracket": [],
+   "motor_cap_to_window_mm": 28.4,
+   "channel_bore_free_x_all_mm3": 0.0
+  },
+  "m14": {
+   "mode": "continuous channel (not cut at the unit)",
+   "channel_length_modelled_mm": 320.0,
+   "channel_x_cover_mm3": 0.0,
+   "channel_x_bracket_mm3": 0.0,
+   "channel_x_strap_mm3": 0.0,
+   "channel_x_strap2_mm3": 0.0,
+   "channel_x_ring_mm3": 0.0,
+   "channel_x_motor_mm3": 0.0,
+   "channel_x_coupler_sweep_mm3": 0.0,
+   "channel_x_crank_sweep_mm3": 0.0,
+   "channel_grown0p25_x_cover_mm3": 0.0,
+   "channel_grown0p25_x_bracket_mm3": 0.0,
+   "gap_to_cover_mm": 0.3,
+   "gap_to_bracket_mm": 0.5,
+   "gap_to_motor_mm": 7.003,
+   "gap_to_straps_mm": 4.504,
+   "gap_to_coupler_crank_sweeps_mm": 28.363,
+   "channel_to_screw_csk_rims_mm": [
+    57.13,
+    5.43
+   ],
+   "line_crosses_outer_outline_times": 2,
+   "notches": {
+    "left": {
+     "incidence_deg": 30.09,
+     "opening_along_outer_face_s": [
+      -15.39,
+      5.88
+     ],
+     "opening_width_along_wall_mm": 21.27,
+     "opening_width_square_to_channel_mm": 17.6,
+     "front_view": "left",
+     "notch_half_width_rays_mm": [
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8
+     ],
+     "notch_bottom_z": 32.5
+    },
+    "right": {
+     "incidence_deg": 2.08,
+     "opening_along_outer_face_s": [
+      -3.42,
+      14.25
+     ],
+     "opening_width_along_wall_mm": 17.67,
+     "opening_width_square_to_channel_mm": 17.6,
+     "front_view": "right",
+     "notch_half_width_rays_mm": [
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8
+     ],
+     "notch_bottom_z": 32.5
+    }
+   },
+   "relief_depth_rays_first_hit_z": [
+    32.5,
+    32.5,
+    32.5,
+    32.5,
+    32.5,
+    32.5,
+    32.5,
+    32.5
+   ],
+   "relief_half_width_rays_mm(None = beyond the tunnel end, near the cover wall)": [
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    null,
+    9.0
+   ],
+   "lead_window_centre": [
+    -48.75,
+    88.95
+   ],
+   "lead_window_vertical_ray_hits_bracket": [],
+   "motor_cap_to_window_mm": 28.6,
+   "channel_bore_free_x_all_mm3": 0.0
+  },
+  "p25": {
+   "mode": "continuous channel (not cut at the unit)",
+   "channel_length_modelled_mm": 320.0,
+   "channel_x_cover_mm3": 0.0,
+   "channel_x_bracket_mm3": 0.0,
+   "channel_x_strap_mm3": 0.0,
+   "channel_x_strap2_mm3": 0.0,
+   "channel_x_ring_mm3": 0.0,
+   "channel_x_motor_mm3": 0.0,
+   "channel_x_coupler_sweep_mm3": 0.0,
+   "channel_x_crank_sweep_mm3": 0.0,
+   "channel_grown0p25_x_cover_mm3": 0.0,
+   "channel_grown0p25_x_bracket_mm3": 0.0,
+   "gap_to_cover_mm": 0.3,
+   "gap_to_bracket_mm": 0.5,
+   "gap_to_motor_mm": 7.003,
+   "gap_to_straps_mm": 4.504,
+   "gap_to_coupler_crank_sweeps_mm": 28.161,
+   "channel_to_screw_csk_rims_mm": [
+    55.06,
+    5.33
+   ],
+   "line_crosses_outer_outline_times": 2,
+   "notches": {
+    "left": {
+     "incidence_deg": 8.91,
+     "opening_along_outer_face_s": [
+      4.15,
+      22.21
+     ],
+     "opening_width_along_wall_mm": 18.07,
+     "opening_width_square_to_channel_mm": 17.6,
+     "front_view": "left",
+     "notch_half_width_rays_mm": [
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8
+     ],
+     "notch_bottom_z": 32.5
+    },
+    "right": {
+     "incidence_deg": 41.08,
+     "opening_along_outer_face_s": [
+      -20.58,
+      4.16
+     ],
+     "opening_width_along_wall_mm": 24.75,
+     "opening_width_square_to_channel_mm": 17.6,
+     "front_view": "right",
+     "notch_half_width_rays_mm": [
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8
+     ],
+     "notch_bottom_z": 32.5
+    }
+   },
+   "relief_depth_rays_first_hit_z": [
+    32.5,
+    32.5,
+    32.5,
+    32.5,
+    32.5,
+    32.5,
+    32.5
+   ],
+   "relief_half_width_rays_mm(None = beyond the tunnel end, near the cover wall)": [
+    null,
+    9.0,
+    null,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0
+   ],
+   "lead_window_centre": [
+    -36.17,
+    93.5
+   ],
+   "lead_window_vertical_ray_hits_bracket": [],
+   "motor_cap_to_window_mm": 25.4,
+   "channel_bore_free_x_all_mm3": 0.0
+  },
+  "m27": {
+   "mode": "continuous channel (not cut at the unit)",
+   "channel_length_modelled_mm": 320.0,
+   "channel_x_cover_mm3": 0.0,
+   "channel_x_bracket_mm3": 0.0,
+   "channel_x_strap_mm3": 0.0,
+   "channel_x_strap2_mm3": 0.0,
+   "channel_x_ring_mm3": 0.0,
+   "channel_x_motor_mm3": 0.0,
+   "channel_x_coupler_sweep_mm3": 0.0,
+   "channel_x_crank_sweep_mm3": 0.0,
+   "channel_grown0p25_x_cover_mm3": 0.0,
+   "channel_grown0p25_x_bracket_mm3": 0.0,
+   "gap_to_cover_mm": 0.3,
+   "gap_to_bracket_mm": 0.5,
+   "gap_to_motor_mm": 7.003,
+   "gap_to_straps_mm": 4.504,
+   "gap_to_coupler_crank_sweeps_mm": 27.225,
+   "channel_to_screw_csk_rims_mm": [
+    53.46,
+    5.47
+   ],
+   "line_crosses_outer_outline_times": 2,
+   "notches": {
+    "left": {
+     "incidence_deg": 43.09,
+     "opening_along_outer_face_s": [
+      -22.19,
+      3.41
+     ],
+     "opening_width_along_wall_mm": 25.59,
+     "opening_width_square_to_channel_mm": 17.6,
+     "front_view": "left",
+     "notch_half_width_rays_mm": [
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8
+     ],
+     "notch_bottom_z": 32.5
+    },
+    "right": {
+     "incidence_deg": 10.92,
+     "opening_along_outer_face_s": [
+      3.04,
+      21.27
+     ],
+     "opening_width_along_wall_mm": 18.23,
+     "opening_width_square_to_channel_mm": 17.6,
+     "front_view": "right",
+     "notch_half_width_rays_mm": [
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8
+     ],
+     "notch_bottom_z": 32.5
+    }
+   },
+   "relief_depth_rays_first_hit_z": [
+    32.5,
+    32.5,
+    32.5,
+    32.5,
+    32.5,
+    32.5,
+    32.5,
+    32.5
+   ],
+   "relief_half_width_rays_mm(None = beyond the tunnel end, near the cover wall)": [
+    9.0,
+    null,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    null,
+    9.0,
+    null,
+    9.0
+   ],
+   "lead_window_centre": [
+    -49.45,
+    93.09
+   ],
+   "lead_window_vertical_ray_hits_bracket": [],
+   "motor_cap_to_window_mm": 25.6,
+   "channel_bore_free_x_all_mm3": 0.0
+  },
+  "p38": {
+   "mode": "continuous channel (not cut at the unit)",
+   "channel_length_modelled_mm": 320.0,
+   "channel_x_cover_mm3": 0.0,
+   "channel_x_bracket_mm3": 0.0,
+   "channel_x_strap_mm3": 0.0,
+   "channel_x_strap2_mm3": 0.0,
+   "channel_x_ring_mm3": 0.0,
+   "channel_x_motor_mm3": 0.0,
+   "channel_x_coupler_sweep_mm3": 0.0,
+   "channel_x_crank_sweep_mm3": 0.0,
+   "channel_grown0p25_x_cover_mm3": 0.0,
+   "channel_grown0p25_x_bracket_mm3": 0.0,
+   "gap_to_cover_mm": 0.3,
+   "gap_to_bracket_mm": 0.5,
+   "gap_to_motor_mm": 7.003,
+   "gap_to_straps_mm": 4.811,
+   "gap_to_coupler_crank_sweeps_mm": 30.243,
+   "channel_to_screw_csk_rims_mm": [
+    53.59,
+    5.33
+   ],
+   "line_crosses_outer_outline_times": 2,
+   "notches": {
+    "left": {
+     "incidence_deg": 21.91,
+     "opening_along_outer_face_s": [
+      16.27,
+      35.89
+     ],
+     "opening_width_along_wall_mm": 19.61,
+     "opening_width_square_to_channel_mm": 17.6,
+     "front_view": "left",
+     "notch_half_width_rays_mm": [
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8
+     ],
+     "notch_bottom_z": 32.5
+    },
+    "right": {
+     "incidence_deg": 54.08,
+     "opening_along_outer_face_s": [
+      -21.66,
+      10.55
+     ],
+     "opening_width_along_wall_mm": 32.21,
+     "opening_width_square_to_channel_mm": 17.6,
+     "front_view": "right",
+     "notch_half_width_rays_mm": [
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8
+     ],
+     "notch_bottom_z": 32.5
+    }
+   },
+   "relief_depth_rays_first_hit_z": [
+    32.5,
+    32.5,
+    32.5,
+    32.5,
+    32.5,
+    32.5,
+    32.5,
+    32.5
+   ],
+   "relief_half_width_rays_mm(None = beyond the tunnel end, near the cover wall)": [
+    null,
+    9.0,
+    null,
+    9.0,
+    null,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    null
+   ],
+   "lead_window_centre": [
+    -38.27,
+    103.39
+   ],
+   "lead_window_vertical_ray_hits_bracket": [],
+   "motor_cap_to_window_mm": 18.8,
+   "channel_bore_free_x_all_mm3": 0.0
+  },
+  "m40": {
+   "mode": "continuous channel (not cut at the unit)",
+   "channel_length_modelled_mm": 320.0,
+   "channel_x_cover_mm3": 0.0,
+   "channel_x_bracket_mm3": 0.0,
+   "channel_x_strap_mm3": 0.0,
+   "channel_x_strap2_mm3": 0.0,
+   "channel_x_ring_mm3": 0.0,
+   "channel_x_motor_mm3": 0.0,
+   "channel_x_coupler_sweep_mm3": 0.0,
+   "channel_x_crank_sweep_mm3": 0.0,
+   "channel_grown0p25_x_cover_mm3": 0.0,
+   "channel_grown0p25_x_bracket_mm3": 0.0,
+   "gap_to_cover_mm": 0.3,
+   "gap_to_bracket_mm": 0.5,
+   "gap_to_motor_mm": 7.003,
+   "gap_to_straps_mm": 4.504,
+   "gap_to_coupler_crank_sweeps_mm": 23.374,
+   "channel_to_screw_csk_rims_mm": [
+    44.52,
+    5.43
+   ],
+   "line_crosses_outer_outline_times": 2,
+   "notches": {
+    "left": {
+     "incidence_deg": 56.09,
+     "opening_along_outer_face_s": [
+      -36.9,
+      -2.98
+     ],
+     "opening_width_along_wall_mm": 33.92,
+     "opening_width_square_to_channel_mm": 17.6,
+     "front_view": "left",
+     "notch_half_width_rays_mm": [
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8
+     ],
+     "notch_bottom_z": 32.5
+    },
+    "right": {
+     "incidence_deg": 23.92,
+     "opening_along_outer_face_s": [
+      7.49,
+      27.45
+     ],
+     "opening_width_along_wall_mm": 19.96,
+     "opening_width_square_to_channel_mm": 17.6,
+     "front_view": "right",
+     "notch_half_width_rays_mm": [
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8,
+      8.8
+     ],
+     "notch_bottom_z": 32.5
+    }
+   },
+   "relief_depth_rays_first_hit_z": [
+    32.5,
+    32.5,
+    32.5,
+    32.5,
+    32.5,
+    32.5,
+    32.5,
+    32.5
+   ],
+   "relief_half_width_rays_mm(None = beyond the tunnel end, near the cover wall)": [
+    9.0,
+    null,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    9.0,
+    null,
+    9.0,
+    null,
+    9.0,
+    null,
+    9.0
+   ],
+   "lead_window_centre": [
+    -49.54,
+    95.75
+   ],
+   "lead_window_vertical_ray_hits_bracket": [],
+   "motor_cap_to_window_mm": 23.7,
+   "channel_bore_free_x_all_mm3": 0.0
+  }
+ },
+ "unchanged": {
+  "t0_outer_face_max_change_vs_v6_mm": 0.0,
+  "p12_outer_face_max_change_vs_v6_mm": 0.0,
+  "m14_outer_face_max_change_vs_v6_mm": 0.0,
+  "p25_outer_face_max_change_vs_v6_mm": 0.0,
+  "m27_outer_face_max_change_vs_v6_mm": 0.0,
+  "p38_outer_face_max_change_vs_v6_mm": 0.0,
+  "m40_outer_face_max_change_vs_v6_mm": 0.0,
+  "t0_cover_snap_zone_symdiff_vs_v6_mm3": 0.0,
+  "t0_bracket_snap_zone_symdiff_vs_v6_mm3": 0.0,
+  "p12_cover_snap_zone_symdiff_vs_v6_mm3": 0.0,
+  "p12_bracket_snap_zone_symdiff_vs_v6_mm3": 0.0,
+  "m14_cover_snap_zone_symdiff_vs_v6_mm3": 0.0,
+  "m14_bracket_snap_zone_symdiff_vs_v6_mm3": 0.0,
+  "p25_cover_snap_zone_symdiff_vs_v6_mm3": 0.0,
+  "p25_bracket_snap_zone_symdiff_vs_v6_mm3": 0.0,
+  "m27_cover_snap_zone_symdiff_vs_v6_mm3": 0.0,
+  "m27_bracket_snap_zone_symdiff_vs_v6_mm3": 0.0,
+  "p38_cover_snap_zone_symdiff_vs_v6_mm3": 0.0,
+  "p38_bracket_snap_zone_symdiff_vs_v6_mm3": 0.0,
+  "m40_cover_snap_zone_symdiff_vs_v6_mm3": 0.0,
+  "m40_bracket_snap_zone_symdiff_vs_v6_mm3": 0.0,
+  "t0_below_z26_symdiff_vs_v6_mm3(label zone excluded)": 0.0022,
+  "p12_below_z26_symdiff_vs_v6_mm3(label zone excluded)": 0.0015,
+  "m14_below_z26_symdiff_vs_v6_mm3(label zone excluded)": 0.0012,
+  "p25_below_z26_symdiff_vs_v6_mm3(label zone excluded)": 0.0016,
+  "m27_below_z26_symdiff_vs_v6_mm3(label zone excluded)": 0.0022,
+  "p38_below_z26_symdiff_vs_v6_mm3(label zone excluded)": 0.0014,
+  "m40_below_z26_symdiff_vs_v6_mm3(label zone excluded)": 0.0036,
+  "snap_insertion_overlap_by_dz[v6, then each type]": {
+   "0.3": [
+    1.318,
+    1.318,
+    1.318,
+    1.318,
+    1.318,
+    1.318,
+    1.318,
+    1.318
+   ],
+   "1": [
+    4.328,
+    4.328,
+    4.328,
+    4.328,
+    4.328,
+    4.328,
+    4.328,
+    4.328
+   ],
+   "2": [
+    3.872,
+    3.872,
+    3.872,
+    3.872,
+    3.872,
+    3.872,
+    3.872,
+    3.872
+   ],
+   "4": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "t0_insertion_path_overlap_dz6_12_20": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "p12_insertion_path_overlap_dz6_12_20": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "m14_insertion_path_overlap_dz6_12_20": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "p25_insertion_path_overlap_dz6_12_20": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "m27_insertion_path_overlap_dz6_12_20": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "p38_insertion_path_overlap_dz6_12_20": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "m40_insertion_path_overlap_dz6_12_20": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "print": {
+  "cover_t0": {
+   "orientation": "front face down, rim up",
+   "new_overhang_area_mm2": 0.0,
+   "support_needed": false,
+   "bridges": 0
+  },
+  "cover_p12": {
+   "orientation": "front face down, rim up",
+   "new_overhang_area_mm2": 0.0,
+   "support_needed": false,
+   "bridges": 0
+  },
+  "cover_m14": {
+   "orientation": "front face down, rim up",
+   "new_overhang_area_mm2": 0.0,
+   "support_needed": false,
+   "bridges": 0
+  },
+  "cover_p25": {
+   "orientation": "front face down, rim up",
+   "new_overhang_area_mm2": 0.0,
+   "support_needed": false,
+   "bridges": 0
+  },
+  "cover_m27": {
+   "orientation": "front face down, rim up",
+   "new_overhang_area_mm2": 0.0,
+   "support_needed": false,
+   "bridges": 0
+  },
+  "cover_p38": {
+   "orientation": "front face down, rim up",
+   "new_overhang_area_mm2": 0.0,
+   "support_needed": false,
+   "bridges": 0
+  },
+  "cover_m40": {
+   "orientation": "front face down, rim up",
+   "new_overhang_area_mm2": 0.0,
+   "support_needed": false,
+   "bridges": 0
+  },
+  "bracket_t0": {
+   "orientation": "wall face down (z 50 on the bed)",
+   "new_overhang_area_mm2": 515.06,
+   "of_which_tunnel_roof_bridge_mm2": 515.06,
+   "bridge_span_between_tunnel_walls_mm": 18.0,
+   "other_new_overhang_mm2": 0.0,
+   "other_new_overhang_where": [],
+   "support_needed": false
+  },
+  "bracket_p12": {
+   "orientation": "wall face down (z 50 on the bed)",
+   "new_overhang_area_mm2": 527.99,
+   "of_which_tunnel_roof_bridge_mm2": 527.99,
+   "bridge_span_between_tunnel_walls_mm": 18.0,
+   "other_new_overhang_mm2": 0.0,
+   "other_new_overhang_where": [],
+   "support_needed": false
+  },
+  "bracket_m14": {
+   "orientation": "wall face down (z 50 on the bed)",
+   "new_overhang_area_mm2": 541.95,
+   "of_which_tunnel_roof_bridge_mm2": 541.95,
+   "bridge_span_between_tunnel_walls_mm": 18.0,
+   "other_new_overhang_mm2": 0.0,
+   "other_new_overhang_where": [],
+   "support_needed": false
+  },
+  "bracket_p25": {
+   "orientation": "wall face down (z 50 on the bed)",
+   "new_overhang_area_mm2": 571.13,
+   "of_which_tunnel_roof_bridge_mm2": 571.13,
+   "bridge_span_between_tunnel_walls_mm": 18.0,
+   "other_new_overhang_mm2": 0.0,
+   "other_new_overhang_where": [],
+   "support_needed": false
+  },
+  "bracket_m27": {
+   "orientation": "wall face down (z 50 on the bed)",
+   "new_overhang_area_mm2": 596.83,
+   "of_which_tunnel_roof_bridge_mm2": 596.83,
+   "bridge_span_between_tunnel_walls_mm": 18.0,
+   "other_new_overhang_mm2": 0.0,
+   "other_new_overhang_where": [
+    [
+     -53.71,
+     85.16,
+     44.33
+    ]
+   ],
+   "support_needed": false
+  },
+  "bracket_p38": {
+   "orientation": "wall face down (z 50 on the bed)",
+   "new_overhang_area_mm2": 589.01,
+   "of_which_tunnel_roof_bridge_mm2": 588.98,
+   "bridge_span_between_tunnel_walls_mm": 18.0,
+   "other_new_overhang_mm2": 0.03,
+   "other_new_overhang_where": [
+    [
+     -41.17,
+     132.14,
+     47.3
+    ],
+    [
+     -41.17,
+     132.16,
+     47.3
+    ],
+    [
+     -41.17,
+     132.25,
+     47.3
+    ],
+    [
+     -41.17,
+     132.27,
+     47.3
+    ],
+    [
+     -41.17,
+     132.29,
+     47.3
+    ],
+    [
+     -41.18,
+     132.31,
+     47.3
+    ],
+    [
+     -41.18,
+     132.33,
+     47.3
+    ],
+    [
+     -41.17,
+     132.18,
+     47.3
+    ]
+   ],
+   "support_needed": false
+  },
+  "bracket_m40": {
+   "orientation": "wall face down (z 50 on the bed)",
+   "new_overhang_area_mm2": 761.27,
+   "of_which_tunnel_roof_bridge_mm2": 761.27,
+   "bridge_span_between_tunnel_walls_mm": 18.0,
+   "other_new_overhang_mm2": 0.0,
+   "other_new_overhang_where": [],
+   "support_needed": false
+  },
+  "note": "covers: notches open upward, label on the upward inner floor: no support, no bridge. brackets: the tunnel roof is an 18 mm bridge between its two walls (bridging, no support); everything else grows from the plate."
+ },
+ "bracket": {
+  "ribs_v9_z40": [
+   {
+    "side": "right",
+    "s": [
+     31.35,
+     43.35
+    ],
+    "length": 12.0,
+    "gap_to_relief_mm": null
+   },
+   {
+    "side": "right",
+    "s": [
+     -43.35,
+     -31.35
+    ],
+    "length": 12.0,
+    "gap_to_relief_mm": null
+   },
+   {
+    "side": "left",
+    "s": [
+     -43.42,
+     -31.42
+    ],
+    "length": 12.01,
+    "gap_to_relief_mm": null
+   },
+   {
+    "side": "left",
+    "s": [
+     31.42,
+     43.42
+    ],
+    "length": 12.01,
+    "gap_to_relief_mm": null
+   }
+  ],
+  "t0": {
+   "ribs_z40": [
+    {
+     "side": "left",
+     "s": [
+      -25.96,
+      -13.96
+     ],
+     "length": 12.01,
+     "gap_to_relief_mm": 6.25
+    },
+    {
+     "side": "right",
+     "s": [
+      -27.17,
+      -15.17
+     ],
+     "length": 12.0,
+     "gap_to_relief_mm": 6.41
+    },
+    {
+     "side": "left",
+     "s": [
+      15.74,
+      27.75
+     ],
+     "length": 12.01,
+     "gap_to_relief_mm": 3.0
+    },
+    {
+     "side": "right",
+     "s": [
+      14.7,
+      26.7
+     ],
+     "length": 12.0,
+     "gap_to_relief_mm": 3.0
+    }
+   ],
+   "lock_length_left_v9_v12_mm": [
+    24.02,
+    24.02
+   ],
+   "lock_length_right_v9_v12_mm": [
+    24.0,
+    24.0
+   ],
+   "screw_y15.5_axis_hits": [],
+   "screw_y15.5_driver_column_x_bracket_mm3": 0.0,
+   "screw_y105.5_axis_hits": [],
+   "screw_y105.5_driver_column_x_bracket_mm3": 0.0,
+   "second_screw_y": 105.5,
+   "csk_rims_to_relief_mm": [
+    58.75,
+    4.75
+   ],
+   "cover_label": {
+    "text": "0",
+    "cap_h": 8.0,
+    "centre": [
+     -43.0,
+     125.0
+    ],
+    "emboss_mm3": 17.94,
+    "expected_mm3": 17.94
+   },
+   "bracket_label": {
+    "text": "0",
+    "cap_h": 6.0,
+    "centre": [
+     -43.0,
+     45.0
+    ],
+    "emboss_mm3": 10.09,
+    "expected_mm3": 10.09,
+    "reads": "mirrored in the cover frame = reads correctly looking at the bracket's inner face (the side the cover goes on)"
+   },
+   "min_I_section(y, area, I)": [
+    140.0,
+    32.8,
+    24.6
+   ],
+   "min_area_section(y, area, I)": [
+    140.0,
+    32.8,
+    24.6
+   ],
+   "min_I_ratio_vs_v9": 1.0
+  },
+  "p12": {
+   "ribs_z40": [
+    {
+     "side": "left",
+     "s": [
+      18.86,
+      30.86
+     ],
+     "length": 12.01,
+     "gap_to_relief_mm": 3.0
+    },
+    {
+     "side": "left",
+     "s": [
+      -25.96,
+      -13.96
+     ],
+     "length": 12.01,
+     "gap_to_relief_mm": 11.41
+    },
+    {
+     "side": "right",
+     "s": [
+      14.5,
+      26.5
+     ],
+     "length": 12.0,
+     "gap_to_relief_mm": 4.28
+    },
+    {
+     "side": "right",
+     "s": [
+      -28.65,
+      -16.65
+     ],
+     "length": 12.0,
+     "gap_to_relief_mm": 3.0
+    }
+   ],
+   "lock_length_left_v9_v12_mm": [
+    24.02,
+    24.02
+   ],
+   "lock_length_right_v9_v12_mm": [
+    24.0,
+    24.0
+   ],
+   "screw_y15.5_axis_hits": [],
+   "screw_y15.5_driver_column_x_bracket_mm3": 0.0,
+   "screw_y106.5_axis_hits": [],
+   "screw_y106.5_driver_column_x_bracket_mm3": 0.0,
+   "second_screw_y": 106.5,
+   "csk_rims_to_relief_mm": [
+    57.69,
+    4.82
+   ],
+   "cover_label": {
+    "text": "+12",
+    "cap_h": 8.0,
+    "centre": [
+     -43.0,
+     111.5
+    ],
+    "emboss_mm3": 35.98,
+    "expected_mm3": 35.98
+   },
+   "bracket_label": {
+    "text": "+12",
+    "cap_h": 6.0,
+    "centre": [
+     -43.0,
+     39.0
+    ],
+    "emboss_mm3": 20.24,
+    "expected_mm3": 20.24,
+    "reads": "mirrored in the cover frame = reads correctly looking at the bracket's inner face (the side the cover goes on)"
+   },
+   "min_I_section(y, area, I)": [
+    140.0,
+    32.8,
+    24.6
+   ],
+   "min_area_section(y, area, I)": [
+    140.0,
+    32.8,
+    24.6
+   ],
+   "min_I_ratio_vs_v9": 1.0
+  },
+  "m14": {
+   "ribs_z40": [
+    {
+     "side": "right",
+     "s": [
+      -27.17,
+      -15.17
+     ],
+     "length": 12.0,
+     "gap_to_relief_mm": 11.65
+    },
+    {
+     "side": "right",
+     "s": [
+      17.67,
+      29.67
+     ],
+     "length": 12.0,
+     "gap_to_relief_mm": 3.0
+    },
+    {
+     "side": "left",
+     "s": [
+      -29.41,
+      -17.4
+     ],
+     "length": 12.01,
+     "gap_to_relief_mm": 3.0
+    },
+    {
+     "side": "left",
+     "s": [
+      14.8,
+      26.81
+     ],
+     "length": 12.01,
+     "gap_to_relief_mm": 4.53
+    }
+   ],
+   "lock_length_left_v9_v12_mm": [
+    24.02,
+    24.02
+   ],
+   "lock_length_right_v9_v12_mm": [
+    24.0,
+    24.0
+   ],
+   "screw_y15.5_axis_hits": [],
+   "screw_y15.5_driver_column_x_bracket_mm3": 0.0,
+   "screw_y106.25_axis_hits": [],
+   "screw_y106.25_driver_column_x_bracket_mm3": 0.0,
+   "second_screw_y": 106.25,
+   "csk_rims_to_relief_mm": [
+    56.63,
+    4.93
+   ],
+   "cover_label": {
+    "text": "-14",
+    "cap_h": 8.0,
+    "centre": [
+     -43.0,
+     117.5
+    ],
+    "emboss_mm3": 31.11,
+    "expected_mm3": 31.11
+   },
+   "bracket_label": {
+    "text": "-14",
+    "cap_h": 6.0,
+    "centre": [
+     -43.0,
+     39.0
+    ],
+    "emboss_mm3": 17.5,
+    "expected_mm3": 17.5,
+    "reads": "mirrored in the cover frame = reads correctly looking at the bracket's inner face (the side the cover goes on)"
+   },
+   "min_I_section(y, area, I)": [
+    140.0,
+    32.8,
+    24.6
+   ],
+   "min_area_section(y, area, I)": [
+    140.0,
+    32.8,
+    24.6
+   ],
+   "min_I_ratio_vs_v9": 1.0
+  },
+  "p25": {
+   "ribs_z40": [
+    {
+     "side": "left",
+     "s": [
+      -25.96,
+      -13.96
+     ],
+     "length": 12.01,
+     "gap_to_relief_mm": 16.76
+    },
+    {
+     "side": "left",
+     "s": [
+      25.0,
+      37.0
+     ],
+     "length": 12.01,
+     "gap_to_relief_mm": 3.0
+    },
+    {
+     "side": "right",
+     "s": [
+      17.51,
+      29.51
+     ],
+     "length": 12.0,
+     "gap_to_relief_mm": 5.98
+    },
+    {
+     "side": "right",
+     "s": [
+      -34.36,
+      -22.36
+     ],
+     "length": 12.0,
+     "gap_to_relief_mm": 3.0
+    }
+   ],
+   "lock_length_left_v9_v12_mm": [
+    24.02,
+    24.02
+   ],
+   "lock_length_right_v9_v12_mm": [
+    24.0,
+    24.0
+   ],
+   "screw_y15.5_axis_hits": [],
+   "screw_y15.5_driver_column_x_bracket_mm3": 0.0,
+   "screw_y110.25_axis_hits": [],
+   "screw_y110.25_driver_column_x_bracket_mm3": 0.0,
+   "second_screw_y": 110.25,
+   "csk_rims_to_relief_mm": [
+    54.56,
+    4.83
+   ],
+   "cover_label": {
+    "text": "+25",
+    "cap_h": 8.0,
+    "centre": [
+     -43.0,
+     111.0
+    ],
+    "emboss_mm3": 39.36,
+    "expected_mm3": 39.36
+   },
+   "bracket_label": {
+    "text": "+25",
+    "cap_h": 6.0,
+    "centre": [
+     -43.0,
+     39.0
+    ],
+    "emboss_mm3": 22.14,
+    "expected_mm3": 22.14,
+    "reads": "mirrored in the cover frame = reads correctly looking at the bracket's inner face (the side the cover goes on)"
+   },
+   "min_I_section(y, area, I)": [
+    140.0,
+    32.8,
+    24.6
+   ],
+   "min_area_section(y, area, I)": [
+    140.0,
+    32.8,
+    24.6
+   ],
+   "min_I_ratio_vs_v9": 1.0
+  },
+  "m27": {
+   "ribs_z40": [
+    {
+     "side": "right",
+     "s": [
+      23.98,
+      35.98
+     ],
+     "length": 12.0,
+     "gap_to_relief_mm": 3.0
+    },
+    {
+     "side": "left",
+     "s": [
+      17.71,
+      29.72
+     ],
+     "length": 12.01,
+     "gap_to_relief_mm": 6.17
+    },
+    {
+     "side": "right",
+     "s": [
+      -27.17,
+      -15.17
+     ],
+     "length": 12.0,
+     "gap_to_relief_mm": 16.56
+    },
+    {
+     "side": "left",
+     "s": [
+      -35.86,
+      -23.85
+     ],
+     "length": 12.01,
+     "gap_to_relief_mm": 3.0
+    }
+   ],
+   "lock_length_left_v9_v12_mm": [
+    24.02,
+    24.02
+   ],
+   "lock_length_right_v9_v12_mm": [
+    24.0,
+    24.0
+   ],
+   "screw_y15.5_axis_hits": [],
+   "screw_y15.5_driver_column_x_bracket_mm3": 0.0,
+   "screw_y110.25_axis_hits": [],
+   "screw_y110.25_driver_column_x_bracket_mm3": 0.0,
+   "second_screw_y": 110.25,
+   "csk_rims_to_relief_mm": [
+    52.96,
+    4.97
+   ],
+   "cover_label": {
+    "text": "-27",
+    "cap_h": 8.0,
+    "centre": [
+     -43.0,
+     116.0
+    ],
+    "emboss_mm3": 29.59,
+    "expected_mm3": 29.59
+   },
+   "bracket_label": {
+    "text": "-27",
+    "cap_h": 6.0,
+    "centre": [
+     -43.0,
+     39.0
+    ],
+    "emboss_mm3": 16.64,
+    "expected_mm3": 16.64,
+    "reads": "mirrored in the cover frame = reads correctly looking at the bracket's inner face (the side the cover goes on)"
+   },
+   "min_I_section(y, area, I)": [
+    140.0,
+    32.8,
+    24.6
+   ],
+   "min_area_section(y, area, I)": [
+    140.0,
+    32.8,
+    24.6
+   ],
+   "min_I_ratio_vs_v9": 1.0
+  },
+  "p38": {
+   "ribs_z40": [
+    {
+     "side": "left",
+     "s": [
+      -25.96,
+      -13.96
+     ],
+     "length": 12.01,
+     "gap_to_relief_mm": 25.62
+    },
+    {
+     "side": "left",
+     "s": [
+      38.17,
+      50.18
+     ],
+     "length": 12.01,
+     "gap_to_relief_mm": 3.0
+    },
+    {
+     "side": "right",
+     "s": [
+      -35.21,
+      -23.21
+     ],
+     "length": 12.0,
+     "gap_to_relief_mm": 3.0
+    },
+    {
+     "side": "right",
+     "s": [
+      31.6,
+      43.6
+     ],
+     "length": 12.0,
+     "gap_to_relief_mm": 7.37
+    }
+   ],
+   "lock_length_left_v9_v12_mm": [
+    24.02,
+    24.02
+   ],
+   "lock_length_right_v9_v12_mm": [
+    24.0,
+    24.0
+   ],
+   "screw_y15.5_axis_hits": [],
+   "screw_y15.5_driver_column_x_bracket_mm3": 0.0,
+   "screw_y76.75_axis_hits": [],
+   "screw_y76.75_driver_column_x_bracket_mm3": 0.0,
+   "second_screw_y": 76.75,
+   "csk_rims_to_relief_mm": [
+    53.09,
+    4.83
+   ],
+   "cover_label": {
+    "text": "+38",
+    "cap_h": 8.0,
+    "centre": [
+     -43.0,
+     111.0
+    ],
+    "emboss_mm3": 42.58,
+    "expected_mm3": 42.58
+   },
+   "bracket_label": {
+    "text": "+38",
+    "cap_h": 6.0,
+    "centre": [
+     -43.0,
+     39.0
+    ],
+    "emboss_mm3": 23.95,
+    "expected_mm3": 23.95,
+    "reads": "mirrored in the cover frame = reads correctly looking at the bracket's inner face (the side the cover goes on)"
+   },
+   "min_I_section(y, area, I)": [
+    140.0,
+    32.8,
+    24.6
+   ],
+   "min_area_section(y, area, I)": [
+    140.0,
+    32.8,
+    24.6
+   ],
+   "min_I_ratio_vs_v9": 1.0
+  },
+  "m40": {
+   "ribs_z40": [
+    {
+     "side": "left",
+     "s": [
+      -50.33,
+      -38.32
+     ],
+     "length": 12.01,
+     "gap_to_relief_mm": 3.0
+    },
+    {
+     "side": "right",
+     "s": [
+      29.69,
+      41.7
+     ],
+     "length": 12.0,
+     "gap_to_relief_mm": 3.0
+    },
+    {
+     "side": "right",
+     "s": [
+      -27.17,
+      -15.17
+     ],
+     "length": 12.0,
+     "gap_to_relief_mm": 18.12
+    },
+    {
+     "side": "left",
+     "s": [
+      19.69,
+      31.7
+     ],
+     "length": 12.01,
+     "gap_to_relief_mm": 7.5
+    }
+   ],
+   "lock_length_left_v9_v12_mm": [
+    24.02,
+    24.02
+   ],
+   "lock_length_right_v9_v12_mm": [
+    24.0,
+    24.0
+   ],
+   "screw_y15.5_axis_hits": [],
+   "screw_y15.5_driver_column_x_bracket_mm3": 0.0,
+   "screw_y114_axis_hits": [],
+   "screw_y114_driver_column_x_bracket_mm3": 0.0,
+   "second_screw_y": 114.0,
+   "csk_rims_to_relief_mm": [
+    44.02,
+    4.93
+   ],
+   "cover_label": {
+    "text": "-40",
+    "cap_h": 8.0,
+    "centre": [
+     -43.0,
+     117.5
+    ],
+    "emboss_mm3": 36.43,
+    "expected_mm3": 36.43
+   },
+   "bracket_label": {
+    "text": "-40",
+    "cap_h": 6.0,
+    "centre": [
+     -43.0,
+     39.0
+    ],
+    "emboss_mm3": 20.49,
+    "expected_mm3": 20.49,
+    "reads": "mirrored in the cover frame = reads correctly looking at the bracket's inner face (the side the cover goes on)"
+   },
+   "min_I_section(y, area, I)": [
+    140.0,
+    32.8,
+    24.6
+   ],
+   "min_area_section(y, area, I)": [
+    140.0,
+    32.8,
+    24.6
+   ],
+   "min_I_ratio_vs_v9": 1.0
+  },
+  "min_I_section_v9(y, area, I)": [
+   140.0,
+   32.8,
+   24.6
+  ]
+ },
+ "fails": [],
+ "ALL_OK": true
+}

@@ -1,0 +1,269 @@
+t0 built
+p12 built
+m14 built
+p25 built
+m27 built
+p38 built
+m40 built
+cover_t0     wt=True bodies=1 vol=59513 bounds=[[-83.79, -16.52, 0.0], [-2.19, 149.52, 50.0]]
+bracket_t0   wt=True bodies=1 vol=31807 bounds=[[-82.69, -14.92, 29.5], [-3.3, 147.92, 50.0]]
+cover_p12    wt=True bodies=1 vol=59505 bounds=[[-83.79, -16.52, 0.0], [-2.19, 149.52, 50.0]]
+bracket_p12  wt=True bodies=1 vol=31808 bounds=[[-82.69, -14.92, 29.5], [-3.3, 147.92, 50.0]]
+cover_m14    wt=True bodies=1 vol=59490 bounds=[[-83.79, -16.52, 0.0], [-2.19, 149.52, 50.0]]
+bracket_m14  wt=True bodies=1 vol=31863 bounds=[[-82.69, -14.92, 29.5], [-3.3, 147.92, 50.0]]
+cover_p25    wt=True bodies=1 vol=59409 bounds=[[-83.79, -16.52, 0.0], [-2.19, 149.52, 50.0]]
+bracket_p25  wt=True bodies=1 vol=31816 bounds=[[-82.69, -14.92, 29.5], [-3.3, 147.92, 50.0]]
+cover_m27    wt=True bodies=1 vol=59375 bounds=[[-83.79, -16.52, 0.0], [-2.19, 149.52, 50.0]]
+bracket_m27  wt=True bodies=1 vol=31913 bounds=[[-82.69, -14.92, 29.5], [-3.3, 147.92, 50.0]]
+cover_p38    wt=True bodies=1 vol=59193 bounds=[[-83.79, -16.52, 0.0], [-2.19, 149.52, 50.0]]
+bracket_p38  wt=True bodies=1 vol=32027 bounds=[[-82.69, -14.92, 29.5], [-3.3, 147.92, 50.0]]
+cover_m40    wt=True bodies=1 vol=59136 bounds=[[-83.79, -16.52, 0.0], [-2.19, 149.52, 50.0]]
+bracket_m40  wt=True bodies=1 vol=32422 bounds=[[-82.69, -14.92, 29.5], [-3.3, 147.92, 50.0]]
+{
+ "t0": {
+  "tau": 0.0,
+  "label": "0",
+  "units": 8,
+  "line_offset_mm": 0.5,
+  "q": [
+   -43.0,
+   87.5
+  ],
+  "d": [
+   1.0,
+   0.0
+  ],
+  "mode": "continuous channel (not cut at the unit)",
+  "channel_inside_run_mm": 41.23,
+  "line_crosses_axis_y": 87.5,
+  "notch_margin_to_straight_end_mm": 47.91,
+  "second_wall_screw_y": 105.5,
+  "screw2_to_tunnel_mm": 6.5,
+  "lead_window_centre": [
+   -43.0,
+   87.5
+  ],
+  "cover_label_centre": [
+   -43.0,
+   125.0,
+   8.0
+  ],
+  "bracket_label_centre": [
+   -43.0,
+   45.0,
+   6.0
+  ],
+  "bracket_islands_dropped_mm3": []
+ },
+ "p12": {
+  "tau": 12.0,
+  "label": "+12",
+  "units": 12,
+  "line_offset_mm": 1.0,
+  "q": [
+   -43.208,
+   87.978
+  ],
+  "d": [
+   0.97815,
+   0.20791
+  ],
+  "mode": "continuous channel (not cut at the unit)",
+  "channel_inside_run_mm": 41.97,
+  "line_crosses_axis_y": 88.02,
+  "notch_margin_to_straight_end_mm": 43.05,
+  "second_wall_screw_y": 106.5,
+  "screw2_to_tunnel_mm": 6.57,
+  "lead_window_centre": [
+   -38.12,
+   89.06
+  ],
+  "cover_label_centre": [
+   -43.0,
+   111.5,
+   8.0
+  ],
+  "bracket_label_centre": [
+   -43.0,
+   39.0,
+   6.0
+  ],
+  "bracket_islands_dropped_mm3": []
+ },
+ "m14": {
+  "tau": -14.0,
+  "label": "-14",
+  "units": 5,
+  "line_offset_mm": 0.5,
+  "q": [
+   -42.879,
+   87.485
+  ],
+  "d": [
+   0.9703,
+   -0.24192
+  ],
+  "mode": "continuous channel (not cut at the unit)",
+  "channel_inside_run_mm": 42.75,
+  "line_crosses_axis_y": 87.52,
+  "notch_margin_to_straight_end_mm": 43.33,
+  "second_wall_screw_y": 106.25,
+  "screw2_to_tunnel_mm": 6.68,
+  "lead_window_centre": [
+   -48.75,
+   88.95
+  ],
+  "cover_label_centre": [
+   -43.0,
+   117.5,
+   8.0
+  ],
+  "bracket_label_centre": [
+   -43.0,
+   39.0,
+   6.0
+  ],
+  "bracket_islands_dropped_mm3": []
+ },
+ "p25": {
+  "tau": 25.0,
+  "label": "+25",
+  "units": 4,
+  "line_offset_mm": 3.0,
+  "q": [
+   -44.268,
+   89.719
+  ],
+  "d": [
+   0.90631,
+   0.42262
+  ],
+  "mode": "continuous channel (not cut at the unit)",
+  "channel_inside_run_mm": 44.43,
+  "line_crosses_axis_y": 90.31,
+  "notch_margin_to_straight_end_mm": 36.51,
+  "second_wall_screw_y": 110.25,
+  "screw2_to_tunnel_mm": 6.57,
+  "lead_window_centre": [
+   -36.17,
+   93.5
+  ],
+  "cover_label_centre": [
+   -43.0,
+   111.0,
+   8.0
+  ],
+  "bracket_label_centre": [
+   -43.0,
+   39.0,
+   6.0
+  ],
+  "bracket_islands_dropped_mm3": []
+ },
+ "m27": {
+  "tau": -27.0,
+  "label": "-27",
+  "units": 4,
+  "line_offset_mm": 2.5,
+  "q": [
+   -41.865,
+   89.228
+  ],
+  "d": [
+   0.89101,
+   -0.45399
+  ],
+  "mode": "continuous channel (not cut at the unit)",
+  "channel_inside_run_mm": 45.87,
+  "line_crosses_axis_y": 89.81,
+  "notch_margin_to_straight_end_mm": 36.31,
+  "second_wall_screw_y": 110.25,
+  "screw2_to_tunnel_mm": 6.72,
+  "lead_window_centre": [
+   -49.45,
+   93.09
+  ],
+  "cover_label_centre": [
+   -43.0,
+   116.0,
+   8.0
+  ],
+  "bracket_label_centre": [
+   -43.0,
+   39.0,
+   6.0
+  ],
+  "bracket_islands_dropped_mm3": []
+ },
+ "p38": {
+  "tau": 38.0,
+  "label": "+38",
+  "units": 6,
+  "line_offset_mm": 10.0,
+  "q": [
+   -49.157,
+   94.88
+  ],
+  "d": [
+   0.78801,
+   0.61566
+  ],
+  "mode": "continuous channel (not cut at the unit)",
+  "channel_inside_run_mm": 45.56,
+  "line_crosses_axis_y": 99.69,
+  "notch_margin_to_straight_end_mm": 22.84,
+  "second_wall_screw_y": 76.75,
+  "screw2_to_tunnel_mm": 6.58,
+  "lead_window_centre": [
+   -38.27,
+   103.39
+  ],
+  "cover_label_centre": [
+   -43.0,
+   111.0,
+   8.0
+  ],
+  "bracket_label_centre": [
+   -43.0,
+   39.0,
+   6.0
+  ],
+  "bracket_islands_dropped_mm3": []
+ },
+ "m40": {
+  "tau": -40.0,
+  "label": "-40",
+  "units": 11,
+  "line_offset_mm": 2.5,
+  "q": [
+   -41.393,
+   88.915
+  ],
+  "d": [
+   0.76604,
+   -0.64279
+  ],
+  "mode": "continuous channel (not cut at the unit)",
+  "channel_inside_run_mm": 55.16,
+  "line_crosses_axis_y": 90.26,
+  "notch_margin_to_straight_end_mm": 21.83,
+  "second_wall_screw_y": 114.0,
+  "screw2_to_tunnel_mm": 6.68,
+  "lead_window_centre": [
+   -49.54,
+   95.75
+  ],
+  "cover_label_centre": [
+   -43.0,
+   117.5,
+   8.0
+  ],
+  "bracket_label_centre": [
+   -43.0,
+   39.0,
+   6.0
+  ],
+  "bracket_islands_dropped_mm3": []
+ }
+}
+done 6.7s

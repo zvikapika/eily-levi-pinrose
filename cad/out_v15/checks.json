@@ -1,0 +1,3300 @@
+{
+ "stl": {
+  "cover_t0.stl": {
+   "watertight": true,
+   "bodies": 1,
+   "non_manifold_edges": 0,
+   "binary": true,
+   "volume": 59428.7,
+   "size": [
+    81.6,
+    166.03,
+    50.0
+   ],
+   "MB": 0.77,
+   "fits_UM2plus_223x223x205": true
+  },
+  "cover_p12.stl": {
+   "watertight": true,
+   "bodies": 1,
+   "non_manifold_edges": 0,
+   "binary": true,
+   "volume": 59419.9,
+   "size": [
+    81.6,
+    166.03,
+    50.0
+   ],
+   "MB": 0.78,
+   "fits_UM2plus_223x223x205": true
+  },
+  "cover_m14.stl": {
+   "watertight": true,
+   "bodies": 1,
+   "non_manifold_edges": 0,
+   "binary": true,
+   "volume": 59404.6,
+   "size": [
+    81.6,
+    166.03,
+    50.0
+   ],
+   "MB": 0.77,
+   "fits_UM2plus_223x223x205": true
+  },
+  "cover_p25.stl": {
+   "watertight": true,
+   "bodies": 1,
+   "non_manifold_edges": 0,
+   "binary": true,
+   "volume": 59321.1,
+   "size": [
+    81.6,
+    166.03,
+    50.0
+   ],
+   "MB": 0.78,
+   "fits_UM2plus_223x223x205": true
+  },
+  "cover_m27.stl": {
+   "watertight": true,
+   "bodies": 1,
+   "non_manifold_edges": 0,
+   "binary": true,
+   "volume": 59286.5,
+   "size": [
+    81.6,
+    166.03,
+    50.0
+   ],
+   "MB": 0.77,
+   "fits_UM2plus_223x223x205": true
+  },
+  "cover_p38.stl": {
+   "watertight": true,
+   "bodies": 1,
+   "non_manifold_edges": 0,
+   "binary": true,
+   "volume": 59100.8,
+   "size": [
+    81.6,
+    166.03,
+    50.0
+   ],
+   "MB": 0.81,
+   "fits_UM2plus_223x223x205": true
+  },
+  "cover_m40.stl": {
+   "watertight": true,
+   "bodies": 1,
+   "non_manifold_edges": 0,
+   "binary": true,
+   "volume": 59042.3,
+   "size": [
+    81.6,
+    166.03,
+    50.0
+   ],
+   "MB": 0.78,
+   "fits_UM2plus_223x223x205": true
+  },
+  "pinruswall_t0.stl": {
+   "watertight": true,
+   "bodies": 1,
+   "non_manifold_edges": 0,
+   "binary": true,
+   "volume": 28121.9,
+   "size": [
+    77.8,
+    162.12,
+    14.0
+   ],
+   "MB": 0.3,
+   "fits_UM2plus_223x223x205": true
+  },
+  "pinruswall_p12.stl": {
+   "watertight": true,
+   "bodies": 1,
+   "non_manifold_edges": 0,
+   "binary": true,
+   "volume": 28153.2,
+   "size": [
+    77.8,
+    162.12,
+    14.0
+   ],
+   "MB": 0.3,
+   "fits_UM2plus_223x223x205": true
+  },
+  "pinruswall_m14.stl": {
+   "watertight": true,
+   "bodies": 1,
+   "non_manifold_edges": 0,
+   "binary": true,
+   "volume": 28153.2,
+   "size": [
+    77.8,
+    162.12,
+    14.0
+   ],
+   "MB": 0.29,
+   "fits_UM2plus_223x223x205": true
+  },
+  "pinruswall_p25.stl": {
+   "watertight": true,
+   "bodies": 1,
+   "non_manifold_edges": 0,
+   "binary": true,
+   "volume": 28316.7,
+   "size": [
+    77.8,
+    162.12,
+    14.0
+   ],
+   "MB": 0.3,
+   "fits_UM2plus_223x223x205": true
+  },
+  "pinruswall_m27.stl": {
+   "watertight": true,
+   "bodies": 1,
+   "non_manifold_edges": 0,
+   "binary": true,
+   "volume": 28335.3,
+   "size": [
+    77.8,
+    162.12,
+    14.0
+   ],
+   "MB": 0.31,
+   "fits_UM2plus_223x223x205": true
+  },
+  "pinruswall_p38.stl": {
+   "watertight": true,
+   "bodies": 1,
+   "non_manifold_edges": 0,
+   "binary": true,
+   "volume": 28168.6,
+   "size": [
+    77.8,
+    162.12,
+    14.0
+   ],
+   "MB": 0.32,
+   "fits_UM2plus_223x223x205": true
+  },
+  "pinruswall_m40.stl": {
+   "watertight": true,
+   "bodies": 1,
+   "non_manifold_edges": 0,
+   "binary": true,
+   "volume": 28163.5,
+   "size": [
+    77.8,
+    162.12,
+    14.0
+   ],
+   "MB": 0.32,
+   "fits_UM2plus_223x223x205": true
+  },
+  "motor_strap_v15.stl": {
+   "watertight": true,
+   "bodies": 1,
+   "non_manifold_edges": 0,
+   "binary": true,
+   "volume": 1283.1,
+   "size": [
+    40.0,
+    13.0,
+    10.0
+   ],
+   "MB": 0.07,
+   "fits_UM2plus_223x223x205": true
+  },
+  "pinruso.stl": {
+   "watertight": true,
+   "bodies": 1,
+   "non_manifold_edges": 0,
+   "binary": true,
+   "volume": 844.2,
+   "size": [
+    40.3,
+    40.3,
+    3.0
+   ],
+   "MB": 0.02,
+   "fits_UM2plus_223x223x205": true
+  }
+ },
+ "no_screws": {
+  "screw_files_in_out_v15": [],
+  "screw_entries_in_chans_json": [],
+  "t0": {
+   "v14_round_end_screw_axis_cover_hits": [
+    3.0,
+    4.6
+   ],
+   "v14_round_end_block_volume_left_mm3": 0.0,
+   "v14_tip_screw_axis_cover_hits": [
+    3.002,
+    4.602
+   ],
+   "v14_tip_block_volume_left_mm3": 60.896
+  },
+  "p12": {
+   "v14_round_end_screw_axis_cover_hits": [
+    3.0,
+    4.6
+   ],
+   "v14_round_end_block_volume_left_mm3": 0.0,
+   "v14_tip_screw_axis_cover_hits": [
+    3.002,
+    4.602
+   ],
+   "v14_tip_block_volume_left_mm3": 65.16
+  },
+  "m14": {
+   "v14_round_end_screw_axis_cover_hits": [
+    3.0,
+    4.6
+   ],
+   "v14_round_end_block_volume_left_mm3": 0.0,
+   "v14_tip_screw_axis_cover_hits": [
+    3.002,
+    4.602
+   ],
+   "v14_tip_block_volume_left_mm3": 55.124
+  },
+  "p25": {
+   "v14_round_end_screw_axis_cover_hits": [
+    3.0,
+    4.6
+   ],
+   "v14_round_end_block_volume_left_mm3": 0.0,
+   "v14_tip_screw_axis_cover_hits": [
+    3.002,
+    4.602
+   ],
+   "v14_tip_block_volume_left_mm3": 61.2
+  },
+  "m27": {
+   "v14_round_end_screw_axis_cover_hits": [
+    3.0,
+    4.6
+   ],
+   "v14_round_end_block_volume_left_mm3": 0.0,
+   "v14_tip_screw_axis_cover_hits": [
+    3.001,
+    4.601
+   ],
+   "v14_tip_block_volume_left_mm3": 50.973
+  },
+  "p38": {
+   "v14_round_end_screw_axis_cover_hits": [
+    3.0,
+    4.6
+   ],
+   "v14_round_end_block_volume_left_mm3": 0.0,
+   "v14_tip_screw_axis_cover_hits": [
+    3.002,
+    4.602
+   ],
+   "v14_tip_block_volume_left_mm3": 61.2
+  },
+  "m40": {
+   "v14_round_end_screw_axis_cover_hits": [
+    3.0,
+    4.6
+   ],
+   "v14_round_end_block_volume_left_mm3": 0.0,
+   "v14_tip_screw_axis_cover_hits": [
+    3.001,
+    4.601
+   ],
+   "v14_tip_block_volume_left_mm3": 50.973
+  }
+ },
+ "interference": {
+  "t0": {
+   "cover_x_own_bracket": 0.0,
+   "cover_x_strap": 0.0,
+   "bracket_x_strap": 0.0,
+   "cover_x_strap2": 0.0,
+   "bracket_x_strap2": 0.0,
+   "cover_x_ring": 0.0,
+   "bracket_x_ring": 0.0,
+   "cover_x_motor": 0.0,
+   "bracket_x_motor": 0.0,
+   "cover_x_coupler_sweep": 0.0,
+   "bracket_x_coupler_sweep": 0.0,
+   "cover_x_crank_sweep": 0.0,
+   "bracket_x_crank_sweep": 0.0,
+   "gap_bracket_to_straps_mm": 14.901,
+   "gap_bracket_to_motor_mm": 15.003
+  },
+  "p12": {
+   "cover_x_own_bracket": 0.0,
+   "cover_x_strap": 0.0,
+   "bracket_x_strap": 0.0,
+   "cover_x_strap2": 0.0,
+   "bracket_x_strap2": 0.0,
+   "cover_x_ring": 0.0,
+   "bracket_x_ring": 0.0,
+   "cover_x_motor": 0.0,
+   "bracket_x_motor": 0.0,
+   "cover_x_coupler_sweep": 0.0,
+   "bracket_x_coupler_sweep": 0.0,
+   "cover_x_crank_sweep": 0.0,
+   "bracket_x_crank_sweep": 0.0,
+   "gap_bracket_to_straps_mm": 14.901,
+   "gap_bracket_to_motor_mm": 15.003
+  },
+  "m14": {
+   "cover_x_own_bracket": 0.0,
+   "cover_x_strap": 0.0,
+   "bracket_x_strap": 0.0,
+   "cover_x_strap2": 0.0,
+   "bracket_x_strap2": 0.0,
+   "cover_x_ring": 0.0,
+   "bracket_x_ring": 0.0,
+   "cover_x_motor": 0.0,
+   "bracket_x_motor": 0.0,
+   "cover_x_coupler_sweep": 0.0,
+   "bracket_x_coupler_sweep": 0.0,
+   "cover_x_crank_sweep": 0.0,
+   "bracket_x_crank_sweep": 0.0,
+   "gap_bracket_to_straps_mm": 14.903,
+   "gap_bracket_to_motor_mm": 15.003
+  },
+  "p25": {
+   "cover_x_own_bracket": 0.0,
+   "cover_x_strap": 0.0,
+   "bracket_x_strap": 0.0,
+   "cover_x_strap2": 0.0,
+   "bracket_x_strap2": 0.0,
+   "cover_x_ring": 0.0,
+   "bracket_x_ring": 0.0,
+   "cover_x_motor": 0.0,
+   "bracket_x_motor": 0.0,
+   "cover_x_coupler_sweep": 0.0,
+   "bracket_x_coupler_sweep": 0.0,
+   "cover_x_crank_sweep": 0.0,
+   "bracket_x_crank_sweep": 0.0,
+   "gap_bracket_to_straps_mm": 14.906,
+   "gap_bracket_to_motor_mm": 11.696
+  },
+  "m27": {
+   "cover_x_own_bracket": 0.0,
+   "cover_x_strap": 0.0,
+   "bracket_x_strap": 0.0,
+   "cover_x_strap2": 0.0,
+   "bracket_x_strap2": 0.0,
+   "cover_x_ring": 0.0,
+   "bracket_x_ring": 0.0,
+   "cover_x_motor": 0.0,
+   "bracket_x_motor": 0.0,
+   "cover_x_coupler_sweep": 0.0,
+   "bracket_x_coupler_sweep": 0.0,
+   "cover_x_crank_sweep": 0.0,
+   "bracket_x_crank_sweep": 0.0,
+   "gap_bracket_to_straps_mm": 14.903,
+   "gap_bracket_to_motor_mm": 11.486
+  },
+  "p38": {
+   "cover_x_own_bracket": 0.0,
+   "cover_x_strap": 0.0,
+   "bracket_x_strap": 0.0,
+   "cover_x_strap2": 0.0,
+   "bracket_x_strap2": 0.0,
+   "cover_x_ring": 0.0,
+   "bracket_x_ring": 0.0,
+   "cover_x_motor": 0.0,
+   "bracket_x_motor": 0.0,
+   "cover_x_coupler_sweep": 0.0,
+   "bracket_x_coupler_sweep": 0.0,
+   "cover_x_crank_sweep": 0.0,
+   "bracket_x_crank_sweep": 0.0,
+   "gap_bracket_to_straps_mm": 14.906,
+   "gap_bracket_to_motor_mm": 11.672
+  },
+  "m40": {
+   "cover_x_own_bracket": 0.0,
+   "cover_x_strap": 0.0,
+   "bracket_x_strap": 0.0,
+   "cover_x_strap2": 0.0,
+   "bracket_x_strap2": 0.0,
+   "cover_x_ring": 0.0,
+   "bracket_x_ring": 0.0,
+   "cover_x_motor": 0.0,
+   "bracket_x_motor": 0.0,
+   "cover_x_coupler_sweep": 0.0,
+   "bracket_x_coupler_sweep": 0.0,
+   "cover_x_crank_sweep": 0.0,
+   "bracket_x_crank_sweep": 0.0,
+   "gap_bracket_to_straps_mm": 14.901,
+   "gap_bracket_to_motor_mm": 11.693
+  }
+ },
+ "channel": {
+  "t0": {
+   "end_gap_between_the_two_ends_mm": 21.54,
+   "left_right_channel_line_offset_mm": 0.0,
+   "left": {
+    "incidence_deg": 16.09,
+    "opening_along_outer_face_s": [
+     -8.85,
+     10.34
+    ],
+    "opening_width_along_wall_mm": 19.19,
+    "opening_width_square_to_channel_mm": 18.0,
+    "front_view": "left",
+    "insertion_centreline_past_inner_face_mm": 10.0,
+    "corner_insertion_past_inner_face_mm": [
+     7.55,
+     12.45
+    ],
+    "corner_insertion_past_outer_face_mm": [
+     9.21,
+     14.11
+    ],
+    "lengthened_for_short_corner": false,
+    "relief_depth_past_inner_face_on_centreline_mm": 10.5,
+    "notch_centre_distance_from_line_through_M_mm": -0.0002,
+    "channel_x_cover_mm3": 0.0,
+    "channel_x_bracket_mm3": 0.0,
+    "channel_x_others_mm3": 0.0,
+    "channel_grown0p4_x_cover_mm3": 0.0,
+    "channel_grown0p4_x_bracket_mm3": 0.0,
+    "gap_to_cover_mm": 0.5,
+    "gap_to_bracket_mm": 0.5,
+    "gap_to_motor_mm": 10.128,
+    "gap_to_straps_mm": 7.642,
+    "notch_half_width_rays_mm": [
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0
+    ],
+    "notch_bottom_z": 32.5,
+    "relief_beyond_end_face_plate_ray_mm": 0.5
+   },
+   "right": {
+    "incidence_deg": 16.08,
+    "opening_along_outer_face_s": [
+     -9.88,
+     9.31
+    ],
+    "opening_width_along_wall_mm": 19.19,
+    "opening_width_square_to_channel_mm": 18.0,
+    "front_view": "right",
+    "insertion_centreline_past_inner_face_mm": 10.0,
+    "corner_insertion_past_inner_face_mm": [
+     7.55,
+     12.45
+    ],
+    "corner_insertion_past_outer_face_mm": [
+     9.21,
+     14.12
+    ],
+    "lengthened_for_short_corner": false,
+    "relief_depth_past_inner_face_on_centreline_mm": 10.5,
+    "notch_centre_distance_from_line_through_M_mm": -0.0002,
+    "channel_x_cover_mm3": 0.0,
+    "channel_x_bracket_mm3": 0.0,
+    "channel_x_others_mm3": 0.0,
+    "channel_grown0p4_x_cover_mm3": 0.0,
+    "channel_grown0p4_x_bracket_mm3": 0.0,
+    "gap_to_cover_mm": 0.5,
+    "gap_to_bracket_mm": 0.5,
+    "gap_to_motor_mm": 9.831,
+    "gap_to_straps_mm": 7.332,
+    "notch_half_width_rays_mm": [
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0
+    ],
+    "notch_bottom_z": 32.5,
+    "relief_beyond_end_face_plate_ray_mm": 0.5
+   }
+  },
+  "p12": {
+   "end_gap_between_the_two_ends_mm": 22.64,
+   "left_right_channel_line_offset_mm": -0.0,
+   "left": {
+    "incidence_deg": 4.09,
+    "opening_along_outer_face_s": [
+     -3.86,
+     14.3
+    ],
+    "opening_width_along_wall_mm": 18.16,
+    "opening_width_square_to_channel_mm": 18.0,
+    "front_view": "left",
+    "insertion_centreline_past_inner_face_mm": 10.0,
+    "corner_insertion_past_inner_face_mm": [
+     9.39,
+     10.61
+    ],
+    "corner_insertion_past_outer_face_mm": [
+     10.99,
+     12.21
+    ],
+    "lengthened_for_short_corner": false,
+    "relief_depth_past_inner_face_on_centreline_mm": 10.5,
+    "notch_centre_distance_from_line_through_M_mm": -0.0003,
+    "channel_x_cover_mm3": 0.0,
+    "channel_x_bracket_mm3": 0.0,
+    "channel_x_others_mm3": 0.0,
+    "channel_grown0p4_x_cover_mm3": 0.0,
+    "channel_grown0p4_x_bracket_mm3": 0.0,
+    "gap_to_cover_mm": 0.5,
+    "gap_to_bracket_mm": 0.5,
+    "gap_to_motor_mm": 8.842,
+    "gap_to_straps_mm": 7.442,
+    "notch_half_width_rays_mm": [
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0
+    ],
+    "notch_bottom_z": 32.5,
+    "relief_beyond_end_face_plate_ray_mm": 0.5
+   },
+   "right": {
+    "incidence_deg": 28.08,
+    "opening_along_outer_face_s": [
+     -16.04,
+     5.22
+    ],
+    "opening_width_along_wall_mm": 21.26,
+    "opening_width_square_to_channel_mm": 18.0,
+    "front_view": "right",
+    "insertion_centreline_past_inner_face_mm": 10.0,
+    "corner_insertion_past_inner_face_mm": [
+     5.46,
+     14.54
+    ],
+    "corner_insertion_past_outer_face_mm": [
+     7.28,
+     16.35
+    ],
+    "lengthened_for_short_corner": false,
+    "relief_depth_past_inner_face_on_centreline_mm": 10.5,
+    "notch_centre_distance_from_line_through_M_mm": -0.0003,
+    "channel_x_cover_mm3": 0.0,
+    "channel_x_bracket_mm3": 0.0,
+    "channel_x_others_mm3": 0.0,
+    "channel_grown0p4_x_cover_mm3": 0.0,
+    "channel_grown0p4_x_bracket_mm3": 0.0,
+    "gap_to_cover_mm": 0.5,
+    "gap_to_bracket_mm": 0.5,
+    "gap_to_motor_mm": 9.754,
+    "gap_to_straps_mm": 7.254,
+    "notch_half_width_rays_mm": [
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0
+    ],
+    "notch_bottom_z": 32.5,
+    "relief_beyond_end_face_plate_ray_mm": 0.5
+   }
+  },
+  "m14": {
+   "end_gap_between_the_two_ends_mm": 23.01,
+   "left_right_channel_line_offset_mm": -0.0,
+   "left": {
+    "incidence_deg": 30.09,
+    "opening_along_outer_face_s": [
+     -16.12,
+     5.61
+    ],
+    "opening_width_along_wall_mm": 21.73,
+    "opening_width_square_to_channel_mm": 18.0,
+    "front_view": "left",
+    "insertion_centreline_past_inner_face_mm": 10.0,
+    "corner_insertion_past_inner_face_mm": [
+     5.08,
+     14.92
+    ],
+    "corner_insertion_past_outer_face_mm": [
+     6.92,
+     16.77
+    ],
+    "lengthened_for_short_corner": false,
+    "relief_depth_past_inner_face_on_centreline_mm": 10.5,
+    "notch_centre_distance_from_line_through_M_mm": -0.0002,
+    "channel_x_cover_mm3": 0.0,
+    "channel_x_bracket_mm3": 0.0,
+    "channel_x_others_mm3": 0.0,
+    "channel_grown0p4_x_cover_mm3": 0.0,
+    "channel_grown0p4_x_bracket_mm3": 0.0,
+    "gap_to_cover_mm": 0.5,
+    "gap_to_bracket_mm": 0.5,
+    "gap_to_motor_mm": 10.104,
+    "gap_to_straps_mm": 7.605,
+    "notch_half_width_rays_mm": [
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0
+    ],
+    "notch_bottom_z": 32.5,
+    "relief_beyond_end_face_plate_ray_mm": 0.5
+   },
+   "right": {
+    "incidence_deg": 2.08,
+    "opening_along_outer_face_s": [
+     -4.06,
+     14.01
+    ],
+    "opening_width_along_wall_mm": 18.07,
+    "opening_width_square_to_channel_mm": 18.0,
+    "front_view": "right",
+    "insertion_centreline_past_inner_face_mm": 10.0,
+    "corner_insertion_past_inner_face_mm": [
+     9.69,
+     10.31
+    ],
+    "corner_insertion_past_outer_face_mm": [
+     11.29,
+     11.91
+    ],
+    "lengthened_for_short_corner": false,
+    "relief_depth_past_inner_face_on_centreline_mm": 10.5,
+    "notch_centre_distance_from_line_through_M_mm": -0.0002,
+    "channel_x_cover_mm3": 0.0,
+    "channel_x_bracket_mm3": 0.0,
+    "channel_x_others_mm3": 0.0,
+    "channel_grown0p4_x_cover_mm3": 0.0,
+    "channel_grown0p4_x_bracket_mm3": 0.0,
+    "gap_to_cover_mm": 0.5,
+    "gap_to_bracket_mm": 0.5,
+    "gap_to_motor_mm": 8.479,
+    "gap_to_straps_mm": 7.157,
+    "notch_half_width_rays_mm": [
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0
+    ],
+    "notch_bottom_z": 32.5,
+    "relief_beyond_end_face_plate_ray_mm": 0.5
+   }
+  },
+  "p25": {
+   "end_gap_between_the_two_ends_mm": 26.72,
+   "left_right_channel_line_offset_mm": 0.0,
+   "left": {
+    "incidence_deg": 8.91,
+    "opening_along_outer_face_s": [
+     0.69,
+     19.16
+    ],
+    "opening_width_along_wall_mm": 18.47,
+    "opening_width_square_to_channel_mm": 18.0,
+    "front_view": "left",
+    "insertion_centreline_past_inner_face_mm": 10.0,
+    "corner_insertion_past_inner_face_mm": [
+     8.67,
+     11.33
+    ],
+    "corner_insertion_past_outer_face_mm": [
+     10.28,
+     12.95
+    ],
+    "lengthened_for_short_corner": false,
+    "relief_depth_past_inner_face_on_centreline_mm": 10.5,
+    "notch_centre_distance_from_line_through_M_mm": -0.0004,
+    "channel_x_cover_mm3": 0.0,
+    "channel_x_bracket_mm3": 0.0,
+    "channel_x_others_mm3": 0.0,
+    "channel_grown0p4_x_cover_mm3": 0.0,
+    "channel_grown0p4_x_bracket_mm3": 0.0,
+    "gap_to_cover_mm": 0.5,
+    "gap_to_bracket_mm": 0.5,
+    "gap_to_motor_mm": 7.977,
+    "gap_to_straps_mm": 7.941,
+    "notch_half_width_rays_mm": [
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0
+    ],
+    "notch_bottom_z": 32.5,
+    "relief_beyond_end_face_plate_ray_mm": 0.5
+   },
+   "right": {
+    "incidence_deg": 41.08,
+    "opening_along_outer_face_s": [
+     -25.11,
+     0.16
+    ],
+    "opening_width_along_wall_mm": 25.28,
+    "opening_width_square_to_channel_mm": 18.0,
+    "front_view": "right",
+    "insertion_centreline_past_inner_face_mm": 10.0,
+    "corner_insertion_past_inner_face_mm": [
+     2.59,
+     17.41
+    ],
+    "corner_insertion_past_outer_face_mm": [
+     4.71,
+     19.53
+    ],
+    "lengthened_for_short_corner": false,
+    "relief_depth_past_inner_face_on_centreline_mm": 10.5,
+    "notch_centre_distance_from_line_through_M_mm": -0.0004,
+    "channel_x_cover_mm3": 0.0,
+    "channel_x_bracket_mm3": 0.0,
+    "channel_x_others_mm3": 0.0,
+    "channel_grown0p4_x_cover_mm3": 0.0,
+    "channel_grown0p4_x_bracket_mm3": 0.0,
+    "gap_to_cover_mm": 0.5,
+    "gap_to_bracket_mm": 0.5,
+    "gap_to_motor_mm": 10.168,
+    "gap_to_straps_mm": 7.783,
+    "notch_half_width_rays_mm": [
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0
+    ],
+    "notch_bottom_z": 32.5,
+    "relief_beyond_end_face_plate_ray_mm": 0.5
+   }
+  },
+  "m27": {
+   "end_gap_between_the_two_ends_mm": 27.6,
+   "left_right_channel_line_offset_mm": -0.0,
+   "left": {
+    "incidence_deg": 43.09,
+    "opening_along_outer_face_s": [
+     -25.67,
+     0.48
+    ],
+    "opening_width_along_wall_mm": 26.14,
+    "opening_width_square_to_channel_mm": 18.0,
+    "front_view": "left",
+    "insertion_centreline_past_inner_face_mm": 10.0,
+    "corner_insertion_past_inner_face_mm": [
+     2.05,
+     17.95
+    ],
+    "corner_insertion_past_outer_face_mm": [
+     4.24,
+     20.14
+    ],
+    "lengthened_for_short_corner": false,
+    "relief_depth_past_inner_face_on_centreline_mm": 10.5,
+    "notch_centre_distance_from_line_through_M_mm": -0.0001,
+    "channel_x_cover_mm3": 0.0,
+    "channel_x_bracket_mm3": 0.0,
+    "channel_x_others_mm3": 0.0,
+    "channel_grown0p4_x_cover_mm3": 0.0,
+    "channel_grown0p4_x_bracket_mm3": 0.0,
+    "gap_to_cover_mm": 0.5,
+    "gap_to_bracket_mm": 0.5,
+    "gap_to_motor_mm": 10.651,
+    "gap_to_straps_mm": 8.202,
+    "notch_half_width_rays_mm": [
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0
+    ],
+    "notch_bottom_z": 32.5,
+    "relief_beyond_end_face_plate_ray_mm": 0.5
+   },
+   "right": {
+    "incidence_deg": 10.92,
+    "opening_along_outer_face_s": [
+     0.45,
+     19.09
+    ],
+    "opening_width_along_wall_mm": 18.64,
+    "opening_width_square_to_channel_mm": 18.0,
+    "front_view": "right",
+    "insertion_centreline_past_inner_face_mm": 10.0,
+    "corner_insertion_past_inner_face_mm": [
+     8.36,
+     11.64
+    ],
+    "corner_insertion_past_outer_face_mm": [
+     9.99,
+     13.27
+    ],
+    "lengthened_for_short_corner": false,
+    "relief_depth_past_inner_face_on_centreline_mm": 10.5,
+    "notch_centre_distance_from_line_through_M_mm": -0.0001,
+    "channel_x_cover_mm3": 0.0,
+    "channel_x_bracket_mm3": 0.0,
+    "channel_x_others_mm3": 0.0,
+    "channel_grown0p4_x_cover_mm3": 0.0,
+    "channel_grown0p4_x_bracket_mm3": 0.0,
+    "gap_to_cover_mm": 0.5,
+    "gap_to_bracket_mm": 0.5,
+    "gap_to_motor_mm": 7.743,
+    "gap_to_straps_mm": 7.838,
+    "notch_half_width_rays_mm": [
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0
+    ],
+    "notch_bottom_z": 32.5,
+    "relief_beyond_end_face_plate_ray_mm": 0.5
+   }
+  },
+  "p38": {
+   "end_gap_between_the_two_ends_mm": 31.88,
+   "left_right_channel_line_offset_mm": 0.0,
+   "left": {
+    "incidence_deg": 21.91,
+    "opening_along_outer_face_s": [
+     4.96,
+     25.01
+    ],
+    "opening_width_along_wall_mm": 20.04,
+    "opening_width_square_to_channel_mm": 18.0,
+    "front_view": "left",
+    "insertion_centreline_past_inner_face_mm": 10.0,
+    "corner_insertion_past_inner_face_mm": [
+     6.58,
+     13.42
+    ],
+    "corner_insertion_past_outer_face_mm": [
+     8.3,
+     15.14
+    ],
+    "lengthened_for_short_corner": false,
+    "relief_depth_past_inner_face_on_centreline_mm": 10.5,
+    "notch_centre_distance_from_line_through_M_mm": -0.0004,
+    "channel_x_cover_mm3": 0.0,
+    "channel_x_bracket_mm3": 0.0,
+    "channel_x_others_mm3": 0.0,
+    "channel_grown0p4_x_cover_mm3": 0.0,
+    "channel_grown0p4_x_bracket_mm3": 0.0,
+    "gap_to_cover_mm": 0.5,
+    "gap_to_bracket_mm": 0.5,
+    "gap_to_motor_mm": 7.491,
+    "gap_to_straps_mm": 9.334,
+    "notch_half_width_rays_mm": [
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0
+    ],
+    "notch_bottom_z": 32.5,
+    "relief_beyond_end_face_plate_ray_mm": 0.5
+   },
+   "right": {
+    "incidence_deg": 54.08,
+    "opening_along_outer_face_s": [
+     -39.55,
+     -6.66
+    ],
+    "opening_width_along_wall_mm": 32.9,
+    "opening_width_square_to_channel_mm": 18.0,
+    "front_view": "right",
+    "insertion_centreline_past_inner_face_mm": 13.74,
+    "corner_insertion_past_inner_face_mm": [
+     2.0,
+     25.47
+    ],
+    "corner_insertion_past_outer_face_mm": [
+     4.73,
+     28.2
+    ],
+    "lengthened_for_short_corner": true,
+    "relief_depth_past_inner_face_on_centreline_mm": 14.24,
+    "notch_centre_distance_from_line_through_M_mm": -0.0004,
+    "channel_x_cover_mm3": 0.0,
+    "channel_x_bracket_mm3": 0.0,
+    "channel_x_others_mm3": 0.0,
+    "channel_grown0p4_x_cover_mm3": 0.0,
+    "channel_grown0p4_x_bracket_mm3": 0.0,
+    "gap_to_cover_mm": 0.5,
+    "gap_to_bracket_mm": 0.5,
+    "gap_to_motor_mm": 9.895,
+    "gap_to_straps_mm": 7.397,
+    "notch_half_width_rays_mm": [
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0
+    ],
+    "notch_bottom_z": 32.5,
+    "relief_beyond_end_face_plate_ray_mm": 0.5
+   }
+  },
+  "m40": {
+   "end_gap_between_the_two_ends_mm": 32.86,
+   "left_right_channel_line_offset_mm": -0.0,
+   "left": {
+    "incidence_deg": 56.09,
+    "opening_along_outer_face_s": [
+     -41.3,
+     -6.66
+    ],
+    "opening_width_along_wall_mm": 34.64,
+    "opening_width_square_to_channel_mm": 18.0,
+    "front_view": "left",
+    "insertion_centreline_past_inner_face_mm": 14.64,
+    "corner_insertion_past_inner_face_mm": [
+     2.0,
+     27.29
+    ],
+    "corner_insertion_past_outer_face_mm": [
+     4.86,
+     30.15
+    ],
+    "lengthened_for_short_corner": true,
+    "relief_depth_past_inner_face_on_centreline_mm": 15.14,
+    "notch_centre_distance_from_line_through_M_mm": 0.0,
+    "channel_x_cover_mm3": 0.0,
+    "channel_x_bracket_mm3": 0.0,
+    "channel_x_others_mm3": 0.0,
+    "channel_grown0p4_x_cover_mm3": 0.0,
+    "channel_grown0p4_x_bracket_mm3": 0.0,
+    "gap_to_cover_mm": 0.5,
+    "gap_to_bracket_mm": 0.5,
+    "gap_to_motor_mm": 10.209,
+    "gap_to_straps_mm": 7.708,
+    "notch_half_width_rays_mm": [
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0
+    ],
+    "notch_bottom_z": 32.5,
+    "relief_beyond_end_face_plate_ray_mm": 0.5
+   },
+   "right": {
+    "incidence_deg": 23.92,
+    "opening_along_outer_face_s": [
+     4.8,
+     25.2
+    ],
+    "opening_width_along_wall_mm": 20.4,
+    "opening_width_square_to_channel_mm": 18.0,
+    "front_view": "right",
+    "insertion_centreline_past_inner_face_mm": 10.0,
+    "corner_insertion_past_inner_face_mm": [
+     6.23,
+     13.77
+    ],
+    "corner_insertion_past_outer_face_mm": [
+     7.98,
+     15.52
+    ],
+    "lengthened_for_short_corner": false,
+    "relief_depth_past_inner_face_on_centreline_mm": 10.5,
+    "notch_centre_distance_from_line_through_M_mm": 0.0,
+    "channel_x_cover_mm3": 0.0,
+    "channel_x_bracket_mm3": 0.0,
+    "channel_x_others_mm3": 0.0,
+    "channel_grown0p4_x_cover_mm3": 0.0,
+    "channel_grown0p4_x_bracket_mm3": 0.0,
+    "gap_to_cover_mm": 0.5,
+    "gap_to_bracket_mm": 0.5,
+    "gap_to_motor_mm": 7.347,
+    "gap_to_straps_mm": 9.414,
+    "notch_half_width_rays_mm": [
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0
+    ],
+    "notch_bottom_z": 32.5,
+    "relief_beyond_end_face_plate_ray_mm": 0.5
+   }
+  }
+ },
+ "unchanged": {
+  "t0_outer_face_max_change_vs_v6_mm(notches + 2 windows excluded)": 0.0,
+  "p12_outer_face_max_change_vs_v6_mm(notches + 2 windows excluded)": 0.0,
+  "m14_outer_face_max_change_vs_v6_mm(notches + 2 windows excluded)": 0.0,
+  "p25_outer_face_max_change_vs_v6_mm(notches + 2 windows excluded)": 0.0,
+  "m27_outer_face_max_change_vs_v6_mm(notches + 2 windows excluded)": 0.0,
+  "p38_outer_face_max_change_vs_v6_mm(notches + 2 windows excluded)": 0.0,
+  "m40_outer_face_max_change_vs_v6_mm(notches + 2 windows excluded)": 0.0,
+  "v6_snap_grooves_volume_removed_mm3": 19.29,
+  "t0_cover_round_end_symdiff_vs_plain_v6_shell_mm3": 0.0,
+  "p12_cover_round_end_symdiff_vs_plain_v6_shell_mm3": 0.0,
+  "m14_cover_round_end_symdiff_vs_plain_v6_shell_mm3": 0.0,
+  "p25_cover_round_end_symdiff_vs_plain_v6_shell_mm3": 0.0,
+  "m27_cover_round_end_symdiff_vs_plain_v6_shell_mm3": 0.0,
+  "p38_cover_round_end_symdiff_vs_plain_v6_shell_mm3": 0.0,
+  "m40_cover_round_end_symdiff_vs_plain_v6_shell_mm3": 0.0,
+  "t0_bracket_round_end_plate_solid_at_old_snap_slots": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "p12_bracket_round_end_plate_solid_at_old_snap_slots": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "m14_bracket_round_end_plate_solid_at_old_snap_slots": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "p25_bracket_round_end_plate_solid_at_old_snap_slots": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "m27_bracket_round_end_plate_solid_at_old_snap_slots": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "p38_bracket_round_end_plate_solid_at_old_snap_slots": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "m40_bracket_round_end_plate_solid_at_old_snap_slots": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "t0_below_z26_symdiff_vs_v6_mm3(label zone excluded)": 0.0033,
+  "p12_below_z26_symdiff_vs_v6_mm3(label zone excluded)": 0.0019,
+  "m14_below_z26_symdiff_vs_v6_mm3(label zone excluded)": 0.0025,
+  "p25_below_z26_symdiff_vs_v6_mm3(label zone excluded)": 0.0012,
+  "m27_below_z26_symdiff_vs_v6_mm3(label zone excluded)": 0.0012,
+  "p38_below_z26_symdiff_vs_v6_mm3(label zone excluded)": 0.0029,
+  "m40_below_z26_symdiff_vs_v6_mm3(label zone excluded)": 0.0044
+ },
+ "clips": {
+  "t0": {
+   "left": {
+    "at_piece": "tip",
+    "tooth_window_centre_s": 21.94,
+    "root_s": 42.94,
+    "free_end_s": 18.94,
+    "root_toward": "the tip",
+    "window_s": [
+     17.94,
+     25.94
+    ],
+    "clip_zone_s": [
+     17.74,
+     42.94
+    ],
+    "window_centre_y_cover": 107.11,
+    "zone_to_relief_mm": 4.74,
+    "window_to_notch_mm_along_wall": 7.6,
+    "window_to_notch_plan_mm": 7.16,
+    "zone_margin_to_inner_straight_end_mm": 15.66,
+    "window_margin_to_inner_straight_end_mm": 32.66,
+    "window_open_min_first_cover_hit_mm(> 3 + 1.6 + 1)": 36.173,
+    "window_outline_rays_first_hit_mm(= 3.0)": [
+     3.001,
+     3.001,
+     3.001,
+     3.001
+    ],
+    "window_mm": [
+     8.0,
+     3.15
+    ],
+    "lip_to_rim_mm": 1.5,
+    "tooth_protrusion_past_inner_wall_by_z(z: (mm, s range))": {
+     "47.85": [
+      1.171,
+      [
+       18.94,
+       24.94
+      ]
+     ],
+     "47.0": [
+      0.68,
+      [
+       18.94,
+       24.94
+      ]
+     ],
+     "48.25": [
+      0.85,
+      [
+       18.94,
+       24.94
+      ]
+     ]
+    },
+    "engagement_mm": 1.171,
+    "tooth_centre_minus_window_centre_s_mm": -0.0,
+    "tooth_side_clearance_in_window_mm": [
+     1.0,
+     1.0
+    ],
+    "tooth_tip_below_outer_surface_mm": 0.429,
+    "pull_off_overlap_by_dz_mm3": {
+     "0.1": 0.0,
+     "0.17": 0.0,
+     "0.35": 1.578,
+     "catch_at_window_0.35": true,
+     "1.0": 10.019,
+     "catch_at_window_1.0": true
+    },
+    "stop_gap_behind_tooth_mm": 1.55,
+    "slot_gap_mid_finger_mm": 2.1,
+    "released_tooth_x_cover_lifted_by_0_to_4mm_mm3": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "slot_and_end_cut_x_bracket_mm3": 0.0
+   },
+   "right": {
+    "at_piece": "tip",
+    "tooth_window_centre_s": 20.91,
+    "root_s": 41.91,
+    "free_end_s": 17.91,
+    "root_toward": "the tip",
+    "window_s": [
+     16.91,
+     24.91
+    ],
+    "clip_zone_s": [
+     16.71,
+     41.91
+    ],
+    "window_centre_y_cover": 107.1,
+    "zone_to_relief_mm": 4.74,
+    "window_to_notch_mm_along_wall": 7.6,
+    "window_to_notch_plan_mm": 7.16,
+    "zone_margin_to_inner_straight_end_mm": 15.67,
+    "window_margin_to_inner_straight_end_mm": 32.67,
+    "window_open_min_first_cover_hit_mm(> 3 + 1.6 + 1)": 36.173,
+    "window_outline_rays_first_hit_mm(= 3.0)": [
+     3.002,
+     3.002,
+     3.002,
+     3.002
+    ],
+    "window_mm": [
+     8.0,
+     3.15
+    ],
+    "lip_to_rim_mm": 1.5,
+    "tooth_protrusion_past_inner_wall_by_z(z: (mm, s range))": {
+     "47.85": [
+      1.171,
+      [
+       17.91,
+       23.91
+      ]
+     ],
+     "47.0": [
+      0.68,
+      [
+       17.91,
+       23.91
+      ]
+     ],
+     "48.25": [
+      0.85,
+      [
+       17.91,
+       23.91
+      ]
+     ]
+    },
+    "engagement_mm": 1.171,
+    "tooth_centre_minus_window_centre_s_mm": 0.0,
+    "tooth_side_clearance_in_window_mm": [
+     1.0,
+     1.0
+    ],
+    "tooth_tip_below_outer_surface_mm": 0.429,
+    "pull_off_overlap_by_dz_mm3": {
+     "0.1": 0.0,
+     "0.17": 0.0,
+     "0.35": 1.578,
+     "catch_at_window_0.35": true,
+     "1.0": 10.019,
+     "catch_at_window_1.0": true
+    },
+    "stop_gap_behind_tooth_mm": 1.55,
+    "slot_gap_mid_finger_mm": 2.1,
+    "released_tooth_x_cover_lifted_by_0_to_4mm_mm3": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "slot_and_end_cut_x_bracket_mm3": 0.0
+   },
+   "insertion_overlap_by_dz": {
+    "0.5": {
+     "mm3": 3.425,
+     "only_at_the_teeth": true,
+     "max_depth_past_inner_wall_mm": 1.1
+    },
+    "1.0": {
+     "mm3": 10.019,
+     "only_at_the_teeth": true,
+     "max_depth_past_inner_wall_mm": 1.2
+    },
+    "1.5": {
+     "mm3": 14.976,
+     "only_at_the_teeth": true,
+     "max_depth_past_inner_wall_mm": 1.2
+    },
+    "2.5": {
+     "mm3": 9.675,
+     "only_at_the_teeth": true,
+     "max_depth_past_inner_wall_mm": 0.969
+    },
+    "3.5": {
+     "mm3": 1.606,
+     "only_at_the_teeth": true,
+     "max_depth_past_inner_wall_mm": 0.392
+    },
+    "4.5": 0.0,
+    "6.0": 0.0,
+    "12.0": 0.0,
+    "20.0": 0.0
+   }
+  },
+  "p12": {
+   "left": {
+    "at_piece": "tip",
+    "tooth_window_centre_s": 24.66,
+    "root_s": 45.66,
+    "free_end_s": 21.66,
+    "root_toward": "the tip",
+    "window_s": [
+     20.66,
+     28.66
+    ],
+    "clip_zone_s": [
+     20.46,
+     45.66
+    ],
+    "window_centre_y_cover": 109.72,
+    "zone_to_relief_mm": 4.79,
+    "window_to_notch_mm_along_wall": 6.36,
+    "window_to_notch_plan_mm": 6.31,
+    "zone_margin_to_inner_straight_end_mm": 12.94,
+    "window_margin_to_inner_straight_end_mm": 29.94,
+    "window_open_min_first_cover_hit_mm(> 3 + 1.6 + 1)": 37.878,
+    "window_outline_rays_first_hit_mm(= 3.0)": [
+     3.001,
+     3.001,
+     3.001,
+     3.001
+    ],
+    "window_mm": [
+     8.0,
+     3.15
+    ],
+    "lip_to_rim_mm": 1.5,
+    "tooth_protrusion_past_inner_wall_by_z(z: (mm, s range))": {
+     "47.85": [
+      1.171,
+      [
+       21.662,
+       27.662
+      ]
+     ],
+     "47.0": [
+      0.68,
+      [
+       21.662,
+       27.662
+      ]
+     ],
+     "48.25": [
+      0.85,
+      [
+       21.662,
+       27.662
+      ]
+     ]
+    },
+    "engagement_mm": 1.171,
+    "tooth_centre_minus_window_centre_s_mm": 0.0,
+    "tooth_side_clearance_in_window_mm": [
+     1.0,
+     1.0
+    ],
+    "tooth_tip_below_outer_surface_mm": 0.429,
+    "pull_off_overlap_by_dz_mm3": {
+     "0.1": 0.0,
+     "0.17": 0.0,
+     "0.35": 1.577,
+     "catch_at_window_0.35": true,
+     "1.0": 10.019,
+     "catch_at_window_1.0": true
+    },
+    "stop_gap_behind_tooth_mm": 1.55,
+    "slot_gap_mid_finger_mm": 2.1,
+    "released_tooth_x_cover_lifted_by_0_to_4mm_mm3": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "slot_and_end_cut_x_bracket_mm3": 0.0
+   },
+   "right": {
+    "at_piece": "tip",
+    "tooth_window_centre_s": 17.78,
+    "root_s": 38.78,
+    "free_end_s": 14.78,
+    "root_toward": "the tip",
+    "window_s": [
+     13.78,
+     21.78
+    ],
+    "clip_zone_s": [
+     13.58,
+     38.78
+    ],
+    "window_centre_y_cover": 104.1,
+    "zone_to_relief_mm": 4.8,
+    "window_to_notch_mm_along_wall": 8.57,
+    "window_to_notch_plan_mm": 7.47,
+    "zone_margin_to_inner_straight_end_mm": 18.79,
+    "window_margin_to_inner_straight_end_mm": 35.79,
+    "window_open_min_first_cover_hit_mm(> 3 + 1.6 + 1)": 999.0,
+    "window_outline_rays_first_hit_mm(= 3.0)": [
+     3.001,
+     3.002,
+     3.002,
+     3.002
+    ],
+    "window_mm": [
+     8.0,
+     3.15
+    ],
+    "lip_to_rim_mm": 1.5,
+    "tooth_protrusion_past_inner_wall_by_z(z: (mm, s range))": {
+     "47.85": [
+      1.171,
+      [
+       14.785,
+       20.785
+      ]
+     ],
+     "47.0": [
+      0.68,
+      [
+       14.785,
+       20.785
+      ]
+     ],
+     "48.25": [
+      0.85,
+      [
+       14.785,
+       20.785
+      ]
+     ]
+    },
+    "engagement_mm": 1.171,
+    "tooth_centre_minus_window_centre_s_mm": 0.0,
+    "tooth_side_clearance_in_window_mm": [
+     1.0,
+     1.0
+    ],
+    "tooth_tip_below_outer_surface_mm": 0.429,
+    "pull_off_overlap_by_dz_mm3": {
+     "0.1": 0.0,
+     "0.17": 0.0,
+     "0.35": 1.577,
+     "catch_at_window_0.35": true,
+     "1.0": 10.019,
+     "catch_at_window_1.0": true
+    },
+    "stop_gap_behind_tooth_mm": 1.55,
+    "slot_gap_mid_finger_mm": 2.1,
+    "released_tooth_x_cover_lifted_by_0_to_4mm_mm3": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "slot_and_end_cut_x_bracket_mm3": 0.0
+   },
+   "insertion_overlap_by_dz": {
+    "0.5": {
+     "mm3": 3.425,
+     "only_at_the_teeth": true,
+     "max_depth_past_inner_wall_mm": 1.1
+    },
+    "1.0": {
+     "mm3": 10.019,
+     "only_at_the_teeth": true,
+     "max_depth_past_inner_wall_mm": 1.2
+    },
+    "1.5": {
+     "mm3": 14.976,
+     "only_at_the_teeth": true,
+     "max_depth_past_inner_wall_mm": 1.2
+    },
+    "2.5": {
+     "mm3": 9.674,
+     "only_at_the_teeth": true,
+     "max_depth_past_inner_wall_mm": 0.969
+    },
+    "3.5": {
+     "mm3": 1.606,
+     "only_at_the_teeth": true,
+     "max_depth_past_inner_wall_mm": 0.392
+    },
+    "4.5": 0.0,
+    "6.0": 0.0,
+    "12.0": 0.0,
+    "20.0": 0.0
+   }
+  },
+  "m14": {
+   "left": {
+    "at_piece": "tip",
+    "tooth_window_centre_s": 18.12,
+    "root_s": 39.12,
+    "free_end_s": 15.12,
+    "root_toward": "the tip",
+    "window_s": [
+     14.12,
+     22.12
+    ],
+    "clip_zone_s": [
+     13.92,
+     39.12
+    ],
+    "window_centre_y_cover": 103.44,
+    "zone_to_relief_mm": 4.8,
+    "window_to_notch_mm_along_wall": 8.51,
+    "window_to_notch_plan_mm": 7.32,
+    "zone_margin_to_inner_straight_end_mm": 19.48,
+    "window_margin_to_inner_straight_end_mm": 36.48,
+    "window_open_min_first_cover_hit_mm(> 3 + 1.6 + 1)": 999.0,
+    "window_outline_rays_first_hit_mm(= 3.0)": [
+     3.001,
+     3.001,
+     3.001,
+     3.001
+    ],
+    "window_mm": [
+     8.0,
+     3.15
+    ],
+    "lip_to_rim_mm": 1.5,
+    "tooth_protrusion_past_inner_wall_by_z(z: (mm, s range))": {
+     "47.85": [
+      1.171,
+      [
+       15.123,
+       21.123
+      ]
+     ],
+     "47.0": [
+      0.68,
+      [
+       15.123,
+       21.123
+      ]
+     ],
+     "48.25": [
+      0.85,
+      [
+       15.123,
+       21.123
+      ]
+     ]
+    },
+    "engagement_mm": 1.171,
+    "tooth_centre_minus_window_centre_s_mm": 0.0,
+    "tooth_side_clearance_in_window_mm": [
+     1.0,
+     1.0
+    ],
+    "tooth_tip_below_outer_surface_mm": 0.429,
+    "pull_off_overlap_by_dz_mm3": {
+     "0.1": 0.0,
+     "0.17": 0.0,
+     "0.35": 1.578,
+     "catch_at_window_0.35": true,
+     "1.0": 10.02,
+     "catch_at_window_1.0": true
+    },
+    "stop_gap_behind_tooth_mm": 1.55,
+    "slot_gap_mid_finger_mm": 2.1,
+    "released_tooth_x_cover_lifted_by_0_to_4mm_mm3": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "slot_and_end_cut_x_bracket_mm3": 0.0
+   },
+   "right": {
+    "at_piece": "tip",
+    "tooth_window_centre_s": 24.2,
+    "root_s": 45.2,
+    "free_end_s": 21.2,
+    "root_toward": "the tip",
+    "window_s": [
+     20.2,
+     28.2
+    ],
+    "clip_zone_s": [
+     20.0,
+     45.2
+    ],
+    "window_centre_y_cover": 110.26,
+    "zone_to_relief_mm": 4.8,
+    "window_to_notch_mm_along_wall": 6.18,
+    "window_to_notch_plan_mm": 6.16,
+    "zone_margin_to_inner_straight_end_mm": 12.38,
+    "window_margin_to_inner_straight_end_mm": 29.38,
+    "window_open_min_first_cover_hit_mm(> 3 + 1.6 + 1)": 37.69,
+    "window_outline_rays_first_hit_mm(= 3.0)": [
+     3.002,
+     3.002,
+     3.002,
+     3.002
+    ],
+    "window_mm": [
+     8.0,
+     3.15
+    ],
+    "lip_to_rim_mm": 1.5,
+    "tooth_protrusion_past_inner_wall_by_z(z: (mm, s range))": {
+     "47.85": [
+      1.171,
+      [
+       21.199,
+       27.199
+      ]
+     ],
+     "47.0": [
+      0.68,
+      [
+       21.199,
+       27.199
+      ]
+     ],
+     "48.25": [
+      0.85,
+      [
+       21.199,
+       27.199
+      ]
+     ]
+    },
+    "engagement_mm": 1.171,
+    "tooth_centre_minus_window_centre_s_mm": 0.0,
+    "tooth_side_clearance_in_window_mm": [
+     1.0,
+     1.0
+    ],
+    "tooth_tip_below_outer_surface_mm": 0.429,
+    "pull_off_overlap_by_dz_mm3": {
+     "0.1": 0.0,
+     "0.17": 0.0,
+     "0.35": 1.578,
+     "catch_at_window_0.35": true,
+     "1.0": 10.02,
+     "catch_at_window_1.0": true
+    },
+    "stop_gap_behind_tooth_mm": 1.55,
+    "slot_gap_mid_finger_mm": 2.1,
+    "released_tooth_x_cover_lifted_by_0_to_4mm_mm3": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "slot_and_end_cut_x_bracket_mm3": 0.0
+   },
+   "insertion_overlap_by_dz": {
+    "0.5": {
+     "mm3": 3.425,
+     "only_at_the_teeth": true,
+     "max_depth_past_inner_wall_mm": 1.1
+    },
+    "1.0": {
+     "mm3": 10.02,
+     "only_at_the_teeth": true,
+     "max_depth_past_inner_wall_mm": 1.2
+    },
+    "1.5": {
+     "mm3": 14.977,
+     "only_at_the_teeth": true,
+     "max_depth_past_inner_wall_mm": 1.2
+    },
+    "2.5": {
+     "mm3": 9.676,
+     "only_at_the_teeth": true,
+     "max_depth_past_inner_wall_mm": 0.969
+    },
+    "3.5": {
+     "mm3": 1.607,
+     "only_at_the_teeth": true,
+     "max_depth_past_inner_wall_mm": 0.392
+    },
+    "4.5": 0.0,
+    "6.0": 0.0,
+    "12.0": 0.0,
+    "20.0": 0.0
+   }
+  },
+  "p25": {
+   "left": {
+    "at_piece": "round_end",
+    "tooth_window_centre_s": -19.96,
+    "root_s": -40.96,
+    "free_end_s": -16.96,
+    "root_toward": "the round end",
+    "window_s": [
+     -23.96,
+     -15.96
+    ],
+    "clip_zone_s": [
+     -40.96,
+     -15.76
+    ],
+    "window_centre_y_cover": 66.84,
+    "zone_to_relief_mm": 14.49,
+    "window_to_notch_mm_along_wall": 16.65,
+    "window_to_notch_plan_mm": 16.37,
+    "zone_margin_to_inner_straight_end_mm": 17.76,
+    "window_margin_to_inner_straight_end_mm": 34.76,
+    "window_open_min_first_cover_hit_mm(> 3 + 1.6 + 1)": 62.533,
+    "window_outline_rays_first_hit_mm(= 3.0)": [
+     3.002,
+     3.002,
+     3.002,
+     3.002
+    ],
+    "window_mm": [
+     8.0,
+     3.15
+    ],
+    "lip_to_rim_mm": 1.5,
+    "tooth_protrusion_past_inner_wall_by_z(z: (mm, s range))": {
+     "47.85": [
+      1.171,
+      [
+       -22.961,
+       -16.961
+      ]
+     ],
+     "47.0": [
+      0.68,
+      [
+       -22.961,
+       -16.961
+      ]
+     ],
+     "48.25": [
+      0.85,
+      [
+       -22.961,
+       -16.961
+      ]
+     ]
+    },
+    "engagement_mm": 1.171,
+    "tooth_centre_minus_window_centre_s_mm": 0.0,
+    "tooth_side_clearance_in_window_mm": [
+     1.0,
+     1.0
+    ],
+    "tooth_tip_below_outer_surface_mm": 0.429,
+    "pull_off_overlap_by_dz_mm3": {
+     "0.1": 0.0,
+     "0.17": 0.0,
+     "0.35": 1.578,
+     "catch_at_window_0.35": true,
+     "1.0": 10.021,
+     "catch_at_window_1.0": true
+    },
+    "stop_gap_behind_tooth_mm": 1.55,
+    "slot_gap_mid_finger_mm": 2.1,
+    "released_tooth_x_cover_lifted_by_0_to_4mm_mm3": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "slot_and_end_cut_x_bracket_mm3": 0.0
+   },
+   "right": {
+    "at_piece": "tip",
+    "tooth_window_centre_s": 11.66,
+    "root_s": 32.66,
+    "free_end_s": 8.66,
+    "root_toward": "the tip",
+    "window_s": [
+     7.66,
+     15.66
+    ],
+    "clip_zone_s": [
+     7.46,
+     32.66
+    ],
+    "window_centre_y_cover": 98.22,
+    "zone_to_relief_mm": 4.8,
+    "window_to_notch_mm_along_wall": 7.5,
+    "window_to_notch_plan_mm": 5.8,
+    "zone_margin_to_inner_straight_end_mm": 24.92,
+    "window_margin_to_inner_straight_end_mm": 41.92,
+    "window_open_min_first_cover_hit_mm(> 3 + 1.6 + 1)": 45.176,
+    "window_outline_rays_first_hit_mm(= 3.0)": [
+     3.001,
+     3.001,
+     3.001,
+     3.001
+    ],
+    "window_mm": [
+     8.0,
+     3.15
+    ],
+    "lip_to_rim_mm": 1.5,
+    "tooth_protrusion_past_inner_wall_by_z(z: (mm, s range))": {
+     "47.85": [
+      1.171,
+      [
+       8.659,
+       14.659
+      ]
+     ],
+     "47.0": [
+      0.68,
+      [
+       8.659,
+       14.659
+      ]
+     ],
+     "48.25": [
+      0.85,
+      [
+       8.659,
+       14.659
+      ]
+     ]
+    },
+    "engagement_mm": 1.171,
+    "tooth_centre_minus_window_centre_s_mm": -0.0,
+    "tooth_side_clearance_in_window_mm": [
+     1.0,
+     1.0
+    ],
+    "tooth_tip_below_outer_surface_mm": 0.429,
+    "pull_off_overlap_by_dz_mm3": {
+     "0.1": 0.0,
+     "0.17": 0.0,
+     "0.35": 1.578,
+     "catch_at_window_0.35": true,
+     "1.0": 10.021,
+     "catch_at_window_1.0": true
+    },
+    "stop_gap_behind_tooth_mm": 1.55,
+    "slot_gap_mid_finger_mm": 2.1,
+    "released_tooth_x_cover_lifted_by_0_to_4mm_mm3": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "slot_and_end_cut_x_bracket_mm3": 0.0
+   },
+   "insertion_overlap_by_dz": {
+    "0.5": {
+     "mm3": 3.426,
+     "only_at_the_teeth": true,
+     "max_depth_past_inner_wall_mm": 1.1
+    },
+    "1.0": {
+     "mm3": 10.021,
+     "only_at_the_teeth": true,
+     "max_depth_past_inner_wall_mm": 1.2
+    },
+    "1.5": {
+     "mm3": 14.979,
+     "only_at_the_teeth": true,
+     "max_depth_past_inner_wall_mm": 1.2
+    },
+    "2.5": {
+     "mm3": 9.678,
+     "only_at_the_teeth": true,
+     "max_depth_past_inner_wall_mm": 0.969
+    },
+    "3.5": {
+     "mm3": 1.608,
+     "only_at_the_teeth": true,
+     "max_depth_past_inner_wall_mm": 0.392
+    },
+    "4.5": 0.0,
+    "6.0": 0.0,
+    "12.0": 0.0,
+    "20.0": 0.0
+   }
+  },
+  "m27": {
+   "left": {
+    "at_piece": "tip",
+    "tooth_window_centre_s": 11.63,
+    "root_s": 32.63,
+    "free_end_s": 8.63,
+    "root_toward": "the tip",
+    "window_s": [
+     7.63,
+     15.63
+    ],
+    "clip_zone_s": [
+     7.43,
+     32.63
+    ],
+    "window_centre_y_cover": 97.2,
+    "zone_to_relief_mm": 4.8,
+    "window_to_notch_mm_along_wall": 7.15,
+    "window_to_notch_plan_mm": 5.38,
+    "zone_margin_to_inner_straight_end_mm": 25.97,
+    "window_margin_to_inner_straight_end_mm": 42.97,
+    "window_open_min_first_cover_hit_mm(> 3 + 1.6 + 1)": 44.907,
+    "window_outline_rays_first_hit_mm(= 3.0)": [
+     3.001,
+     3.001,
+     3.001,
+     3.001
+    ],
+    "window_mm": [
+     8.0,
+     3.15
+    ],
+    "lip_to_rim_mm": 1.5,
+    "tooth_protrusion_past_inner_wall_by_z(z: (mm, s range))": {
+     "47.85": [
+      1.171,
+      [
+       8.631,
+       14.631
+      ]
+     ],
+     "47.0": [
+      0.68,
+      [
+       8.631,
+       14.631
+      ]
+     ],
+     "48.25": [
+      0.85,
+      [
+       8.631,
+       14.631
+      ]
+     ]
+    },
+    "engagement_mm": 1.171,
+    "tooth_centre_minus_window_centre_s_mm": -0.0,
+    "tooth_side_clearance_in_window_mm": [
+     1.0,
+     1.0
+    ],
+    "tooth_tip_below_outer_surface_mm": 0.429,
+    "pull_off_overlap_by_dz_mm3": {
+     "0.1": 0.0,
+     "0.17": 0.0,
+     "0.35": 1.577,
+     "catch_at_window_0.35": true,
+     "1.0": 10.016,
+     "catch_at_window_1.0": true
+    },
+    "stop_gap_behind_tooth_mm": 1.55,
+    "slot_gap_mid_finger_mm": 2.1,
+    "released_tooth_x_cover_lifted_by_0_to_4mm_mm3": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "slot_and_end_cut_x_bracket_mm3": 0.0
+   },
+   "right": {
+    "at_piece": "round_end",
+    "tooth_window_centre_s": -21.17,
+    "root_s": -42.17,
+    "free_end_s": -18.17,
+    "root_toward": "the round end",
+    "window_s": [
+     -25.17,
+     -17.17
+    ],
+    "clip_zone_s": [
+     -42.17,
+     -16.97
+    ],
+    "window_centre_y_cover": 66.67,
+    "zone_to_relief_mm": 15.17,
+    "window_to_notch_mm_along_wall": 17.62,
+    "window_to_notch_plan_mm": 17.23,
+    "zone_margin_to_inner_straight_end_mm": 15.48,
+    "window_margin_to_inner_straight_end_mm": 32.48,
+    "window_open_min_first_cover_hit_mm(> 3 + 1.6 + 1)": 62.645,
+    "window_outline_rays_first_hit_mm(= 3.0)": [
+     3.001,
+     3.001,
+     3.001,
+     3.001
+    ],
+    "window_mm": [
+     8.0,
+     3.15
+    ],
+    "lip_to_rim_mm": 1.5,
+    "tooth_protrusion_past_inner_wall_by_z(z: (mm, s range))": {
+     "47.85": [
+      1.171,
+      [
+       -24.173,
+       -18.173
+      ]
+     ],
+     "47.0": [
+      0.68,
+      [
+       -24.173,
+       -18.173
+      ]
+     ],
+     "48.25": [
+      0.85,
+      [
+       -24.173,
+       -18.173
+      ]
+     ]
+    },
+    "engagement_mm": 1.171,
+    "tooth_centre_minus_window_centre_s_mm": 0.0,
+    "tooth_side_clearance_in_window_mm": [
+     1.0,
+     1.0
+    ],
+    "tooth_tip_below_outer_surface_mm": 0.429,
+    "pull_off_overlap_by_dz_mm3": {
+     "0.1": 0.0,
+     "0.17": 0.0,
+     "0.35": 1.577,
+     "catch_at_window_0.35": true,
+     "1.0": 10.016,
+     "catch_at_window_1.0": true
+    },
+    "stop_gap_behind_tooth_mm": 1.55,
+    "slot_gap_mid_finger_mm": 2.1,
+    "released_tooth_x_cover_lifted_by_0_to_4mm_mm3": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "slot_and_end_cut_x_bracket_mm3": 0.0
+   },
+   "insertion_overlap_by_dz": {
+    "0.5": {
+     "mm3": 3.424,
+     "only_at_the_teeth": true,
+     "max_depth_past_inner_wall_mm": 1.1
+    },
+    "1.0": {
+     "mm3": 10.016,
+     "only_at_the_teeth": true,
+     "max_depth_past_inner_wall_mm": 1.2
+    },
+    "1.5": {
+     "mm3": 14.971,
+     "only_at_the_teeth": true,
+     "max_depth_past_inner_wall_mm": 1.2
+    },
+    "2.5": {
+     "mm3": 9.668,
+     "only_at_the_teeth": true,
+     "max_depth_past_inner_wall_mm": 0.969
+    },
+    "3.5": {
+     "mm3": 1.603,
+     "only_at_the_teeth": true,
+     "max_depth_past_inner_wall_mm": 0.392
+    },
+    "4.5": 0.0,
+    "6.0": 0.0,
+    "12.0": 0.0,
+    "20.0": 0.0
+   }
+  },
+  "p38": {
+   "left": {
+    "at_piece": "round_end",
+    "tooth_window_centre_s": -19.96,
+    "root_s": -40.96,
+    "free_end_s": -16.96,
+    "root_toward": "the round end",
+    "window_s": [
+     -23.96,
+     -15.96
+    ],
+    "clip_zone_s": [
+     -40.96,
+     -15.76
+    ],
+    "window_centre_y_cover": 66.84,
+    "zone_to_relief_mm": 17.26,
+    "window_to_notch_mm_along_wall": 20.93,
+    "window_to_notch_plan_mm": 19.94,
+    "zone_margin_to_inner_straight_end_mm": 17.76,
+    "window_margin_to_inner_straight_end_mm": 34.76,
+    "window_open_min_first_cover_hit_mm(> 3 + 1.6 + 1)": 64.923,
+    "window_outline_rays_first_hit_mm(= 3.0)": [
+     3.002,
+     3.002,
+     3.002,
+     3.002
+    ],
+    "window_mm": [
+     8.0,
+     3.15
+    ],
+    "lip_to_rim_mm": 1.5,
+    "tooth_protrusion_past_inner_wall_by_z(z: (mm, s range))": {
+     "47.85": [
+      1.171,
+      [
+       -22.961,
+       -16.961
+      ]
+     ],
+     "47.0": [
+      0.68,
+      [
+       -22.961,
+       -16.961
+      ]
+     ],
+     "48.25": [
+      0.85,
+      [
+       -22.961,
+       -16.961
+      ]
+     ]
+    },
+    "engagement_mm": 1.171,
+    "tooth_centre_minus_window_centre_s_mm": 0.0,
+    "tooth_side_clearance_in_window_mm": [
+     1.0,
+     1.0
+    ],
+    "tooth_tip_below_outer_surface_mm": 0.429,
+    "pull_off_overlap_by_dz_mm3": {
+     "0.1": 0.0,
+     "0.17": 0.0,
+     "0.35": 1.578,
+     "catch_at_window_0.35": true,
+     "1.0": 10.021,
+     "catch_at_window_1.0": true
+    },
+    "stop_gap_behind_tooth_mm": 1.55,
+    "slot_gap_mid_finger_mm": 2.1,
+    "released_tooth_x_cover_lifted_by_0_to_4mm_mm3": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "slot_and_end_cut_x_bracket_mm3": 0.0
+   },
+   "right": {
+    "at_piece": "tip",
+    "tooth_window_centre_s": 4.39,
+    "root_s": 25.39,
+    "free_end_s": 1.39,
+    "root_toward": "the tip",
+    "window_s": [
+     0.39,
+     8.39
+    ],
+    "clip_zone_s": [
+     0.19,
+     25.39
+    ],
+    "window_centre_y_cover": 91.23,
+    "zone_to_relief_mm": 4.8,
+    "window_to_notch_mm_along_wall": 7.05,
+    "window_to_notch_plan_mm": 4.79,
+    "zone_margin_to_inner_straight_end_mm": 32.19,
+    "window_margin_to_inner_straight_end_mm": 49.19,
+    "window_open_min_first_cover_hit_mm(> 3 + 1.6 + 1)": 46.563,
+    "window_outline_rays_first_hit_mm(= 3.0)": [
+     3.001,
+     3.001,
+     3.001,
+     3.001
+    ],
+    "window_mm": [
+     8.0,
+     3.15
+    ],
+    "lip_to_rim_mm": 1.5,
+    "tooth_protrusion_past_inner_wall_by_z(z: (mm, s range))": {
+     "47.85": [
+      1.171,
+      [
+       1.393,
+       7.393
+      ]
+     ],
+     "47.0": [
+      0.68,
+      [
+       1.393,
+       7.393
+      ]
+     ],
+     "48.25": [
+      0.85,
+      [
+       1.393,
+       7.393
+      ]
+     ]
+    },
+    "engagement_mm": 1.171,
+    "tooth_centre_minus_window_centre_s_mm": -0.0,
+    "tooth_side_clearance_in_window_mm": [
+     1.0,
+     1.0
+    ],
+    "tooth_tip_below_outer_surface_mm": 0.429,
+    "pull_off_overlap_by_dz_mm3": {
+     "0.1": 0.0,
+     "0.17": 0.0,
+     "0.35": 1.578,
+     "catch_at_window_0.35": true,
+     "1.0": 10.021,
+     "catch_at_window_1.0": true
+    },
+    "stop_gap_behind_tooth_mm": 1.55,
+    "slot_gap_mid_finger_mm": 2.1,
+    "released_tooth_x_cover_lifted_by_0_to_4mm_mm3": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "slot_and_end_cut_x_bracket_mm3": 0.0
+   },
+   "insertion_overlap_by_dz": {
+    "0.5": {
+     "mm3": 3.426,
+     "only_at_the_teeth": true,
+     "max_depth_past_inner_wall_mm": 1.1
+    },
+    "1.0": {
+     "mm3": 10.021,
+     "only_at_the_teeth": true,
+     "max_depth_past_inner_wall_mm": 1.2
+    },
+    "1.5": {
+     "mm3": 14.978,
+     "only_at_the_teeth": true,
+     "max_depth_past_inner_wall_mm": 1.2
+    },
+    "2.5": {
+     "mm3": 9.677,
+     "only_at_the_teeth": true,
+     "max_depth_past_inner_wall_mm": 0.969
+    },
+    "3.5": {
+     "mm3": 1.607,
+     "only_at_the_teeth": true,
+     "max_depth_past_inner_wall_mm": 0.392
+    },
+    "4.5": 0.0,
+    "6.0": 0.0,
+    "12.0": 0.0,
+    "20.0": 0.0
+   }
+  },
+  "m40": {
+   "left": {
+    "at_piece": "tip",
+    "tooth_window_centre_s": 4.36,
+    "root_s": 25.36,
+    "free_end_s": 1.36,
+    "root_toward": "the tip",
+    "window_s": [
+     0.36,
+     8.36
+    ],
+    "clip_zone_s": [
+     0.16,
+     25.36
+    ],
+    "window_centre_y_cover": 90.21,
+    "zone_to_relief_mm": 4.8,
+    "window_to_notch_mm_along_wall": 7.01,
+    "window_to_notch_plan_mm": 4.67,
+    "zone_margin_to_inner_straight_end_mm": 33.25,
+    "window_margin_to_inner_straight_end_mm": 50.25,
+    "window_open_min_first_cover_hit_mm(> 3 + 1.6 + 1)": 47.235,
+    "window_outline_rays_first_hit_mm(= 3.0)": [
+     3.002,
+     3.001,
+     3.002,
+     3.002
+    ],
+    "window_mm": [
+     8.0,
+     3.15
+    ],
+    "lip_to_rim_mm": 1.5,
+    "tooth_protrusion_past_inner_wall_by_z(z: (mm, s range))": {
+     "47.85": [
+      1.171,
+      [
+       1.356,
+       7.356
+      ]
+     ],
+     "47.0": [
+      0.68,
+      [
+       1.356,
+       7.356
+      ]
+     ],
+     "48.25": [
+      0.85,
+      [
+       1.356,
+       7.356
+      ]
+     ]
+    },
+    "engagement_mm": 1.171,
+    "tooth_centre_minus_window_centre_s_mm": 0.0,
+    "tooth_side_clearance_in_window_mm": [
+     1.0,
+     1.0
+    ],
+    "tooth_tip_below_outer_surface_mm": 0.429,
+    "pull_off_overlap_by_dz_mm3": {
+     "0.1": 0.0,
+     "0.17": 0.0,
+     "0.35": 1.577,
+     "catch_at_window_0.35": true,
+     "1.0": 10.017,
+     "catch_at_window_1.0": true
+    },
+    "stop_gap_behind_tooth_mm": 1.55,
+    "slot_gap_mid_finger_mm": 2.1,
+    "released_tooth_x_cover_lifted_by_0_to_4mm_mm3": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "slot_and_end_cut_x_bracket_mm3": 0.0
+   },
+   "right": {
+    "at_piece": "round_end",
+    "tooth_window_centre_s": -21.17,
+    "root_s": -42.17,
+    "free_end_s": -18.17,
+    "root_toward": "the round end",
+    "window_s": [
+     -25.17,
+     -17.17
+    ],
+    "clip_zone_s": [
+     -42.17,
+     -16.97
+    ],
+    "window_centre_y_cover": 66.67,
+    "zone_to_relief_mm": 18.24,
+    "window_to_notch_mm_along_wall": 21.98,
+    "window_to_notch_plan_mm": 20.88,
+    "zone_margin_to_inner_straight_end_mm": 15.48,
+    "window_margin_to_inner_straight_end_mm": 32.48,
+    "window_open_min_first_cover_hit_mm(> 3 + 1.6 + 1)": 66.231,
+    "window_outline_rays_first_hit_mm(= 3.0)": [
+     3.001,
+     3.001,
+     3.001,
+     3.001
+    ],
+    "window_mm": [
+     8.0,
+     3.15
+    ],
+    "lip_to_rim_mm": 1.5,
+    "tooth_protrusion_past_inner_wall_by_z(z: (mm, s range))": {
+     "47.85": [
+      1.171,
+      [
+       -24.173,
+       -18.173
+      ]
+     ],
+     "47.0": [
+      0.68,
+      [
+       -24.173,
+       -18.173
+      ]
+     ],
+     "48.25": [
+      0.85,
+      [
+       -24.173,
+       -18.173
+      ]
+     ]
+    },
+    "engagement_mm": 1.171,
+    "tooth_centre_minus_window_centre_s_mm": 0.0,
+    "tooth_side_clearance_in_window_mm": [
+     1.0,
+     1.0
+    ],
+    "tooth_tip_below_outer_surface_mm": 0.429,
+    "pull_off_overlap_by_dz_mm3": {
+     "0.1": 0.0,
+     "0.17": 0.0,
+     "0.35": 1.577,
+     "catch_at_window_0.35": true,
+     "1.0": 10.017,
+     "catch_at_window_1.0": true
+    },
+    "stop_gap_behind_tooth_mm": 1.55,
+    "slot_gap_mid_finger_mm": 2.1,
+    "released_tooth_x_cover_lifted_by_0_to_4mm_mm3": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "slot_and_end_cut_x_bracket_mm3": 0.0
+   },
+   "insertion_overlap_by_dz": {
+    "0.5": {
+     "mm3": 3.424,
+     "only_at_the_teeth": true,
+     "max_depth_past_inner_wall_mm": 1.1
+    },
+    "1.0": {
+     "mm3": 10.017,
+     "only_at_the_teeth": true,
+     "max_depth_past_inner_wall_mm": 1.2
+    },
+    "1.5": {
+     "mm3": 14.972,
+     "only_at_the_teeth": true,
+     "max_depth_past_inner_wall_mm": 1.2
+    },
+    "2.5": {
+     "mm3": 9.669,
+     "only_at_the_teeth": true,
+     "max_depth_past_inner_wall_mm": 0.969
+    },
+    "3.5": {
+     "mm3": 1.604,
+     "only_at_the_teeth": true,
+     "max_depth_past_inner_wall_mm": 0.392
+    },
+    "4.5": 0.0,
+    "6.0": 0.0,
+    "12.0": 0.0,
+    "20.0": 0.0
+   }
+  },
+  "strength": {
+   "material": "PETG (1.27 g/cm3)",
+   "assumed_motor_kg": 0.1,
+   "cover_and_straps_kg": 0.079,
+   "unit_weight_N": 1.75,
+   "dynamic_factor": 5.0,
+   "design_pull_per_clip_N": 4.38,
+   "clip": {
+    "finger_mm": {
+     "length": 24.0,
+     "width_bending": 2.6,
+     "height": 5.0,
+     "tooth_centre_from_root": 21.0
+    },
+    "material": "PETG (all parts)",
+    "E_MPa": 2000.0,
+    "engagement_mm": 1.2,
+    "flat_holding_face_past_wall_mm": 0.8,
+    "release_travel_to_stop_mm": 1.55,
+    "release_travel_minus_engagement_mm": 0.35,
+    "tip_deflection_at_stop_mm": 1.88,
+    "slot_mm": 2.1,
+    "strain_at_engagement_pct": 1.06,
+    "strain_at_stop_pct": 1.37,
+    "deflection_for_1p5pct_strain_mm": 1.7,
+    "spring_rate_N_per_mm": 4.74,
+    "spring_force_at_engagement_N": 5.7,
+    "spring_force_at_stop_N": 7.4,
+    "push_on_force_per_clip_N": 5.5,
+    "push_on_force_unit_N": 11.0,
+    "release_press_per_tooth_N": 5.9,
+    "holding_face": "90 deg (no cam-out); outer 0.4 mm chamfered 45 deg for printing",
+    "hold_tooth_shear_N": 239.0,
+    "hold_lip_shear_N": 72.0,
+    "hold_lip_bending_N": 24.0,
+    "hold_per_clip_N": 24.0
+   },
+   "min_safety_factor": 5.5,
+   "note": "worst case = unit hanging from the clips (ceiling / cover facing down), x5 for motor vibration and knocks; the holding face is 90 deg so the pull does not push the tooth in; the weakest link is the 1.5 mm lip above the window (bending, fixed-fixed over 8 mm). Motor torque and sideways loads go into the plate edge, ribs and notches, not the clips."
+  }
+ },
+ "fit": {
+  "t0": {
+   "plate_edge_to_cover_wall_mm_min_median": [
+    0.25,
+    0.25
+   ]
+  },
+  "p12": {
+   "plate_edge_to_cover_wall_mm_min_median": [
+    0.25,
+    0.25
+   ]
+  },
+  "m14": {
+   "plate_edge_to_cover_wall_mm_min_median": [
+    0.25,
+    0.25
+   ]
+  },
+  "p25": {
+   "plate_edge_to_cover_wall_mm_min_median": [
+    0.25,
+    0.25
+   ]
+  },
+  "m27": {
+   "plate_edge_to_cover_wall_mm_min_median": [
+    0.25,
+    0.25
+   ]
+  },
+  "p38": {
+   "plate_edge_to_cover_wall_mm_min_median": [
+    0.25,
+    0.25
+   ]
+  },
+  "m40": {
+   "plate_edge_to_cover_wall_mm_min_median": [
+    0.25,
+    0.25
+   ]
+  }
+ },
+ "print": {
+  "cover_t0": {
+   "orientation": "front face down, rim up",
+   "window_top_bridges_mm2": 25.6,
+   "bridge_span_mm": 8.0,
+   "other_new_overhang_mm2": 0.0,
+   "where": [],
+   "support_needed": false
+  },
+  "cover_p12": {
+   "orientation": "front face down, rim up",
+   "window_top_bridges_mm2": 25.6,
+   "bridge_span_mm": 8.0,
+   "other_new_overhang_mm2": 0.0,
+   "where": [],
+   "support_needed": false
+  },
+  "cover_m14": {
+   "orientation": "front face down, rim up",
+   "window_top_bridges_mm2": 25.6,
+   "bridge_span_mm": 8.0,
+   "other_new_overhang_mm2": 0.0,
+   "where": [],
+   "support_needed": false
+  },
+  "cover_p25": {
+   "orientation": "front face down, rim up",
+   "window_top_bridges_mm2": 25.6,
+   "bridge_span_mm": 8.0,
+   "other_new_overhang_mm2": 0.0,
+   "where": [],
+   "support_needed": false
+  },
+  "cover_m27": {
+   "orientation": "front face down, rim up",
+   "window_top_bridges_mm2": 25.6,
+   "bridge_span_mm": 8.0,
+   "other_new_overhang_mm2": 0.0,
+   "where": [],
+   "support_needed": false
+  },
+  "cover_p38": {
+   "orientation": "front face down, rim up",
+   "window_top_bridges_mm2": 25.6,
+   "bridge_span_mm": 8.0,
+   "other_new_overhang_mm2": 0.0,
+   "where": [],
+   "support_needed": false
+  },
+  "cover_m40": {
+   "orientation": "front face down, rim up",
+   "window_top_bridges_mm2": 25.6,
+   "bridge_span_mm": 8.0,
+   "other_new_overhang_mm2": 0.0,
+   "where": [],
+   "support_needed": false
+  },
+  "bracket_t0": {
+   "orientation": "wall face down (z 50 on the bed)",
+   "tooth_ledges_mm2": 12.62,
+   "tooth_ledge_overhang_depth_mm": [
+    1.05,
+    1.05
+   ],
+   "other_new_overhang_mm2": 0.0,
+   "where": [],
+   "support_needed": false
+  },
+  "bracket_p12": {
+   "orientation": "wall face down (z 50 on the bed)",
+   "tooth_ledges_mm2": 12.62,
+   "tooth_ledge_overhang_depth_mm": [
+    1.05,
+    1.05
+   ],
+   "other_new_overhang_mm2": 0.0,
+   "where": [],
+   "support_needed": false
+  },
+  "bracket_m14": {
+   "orientation": "wall face down (z 50 on the bed)",
+   "tooth_ledges_mm2": 12.62,
+   "tooth_ledge_overhang_depth_mm": [
+    1.05,
+    1.05
+   ],
+   "other_new_overhang_mm2": 0.0,
+   "where": [],
+   "support_needed": false
+  },
+  "bracket_p25": {
+   "orientation": "wall face down (z 50 on the bed)",
+   "tooth_ledges_mm2": 12.62,
+   "tooth_ledge_overhang_depth_mm": [
+    1.05,
+    1.05
+   ],
+   "other_new_overhang_mm2": 0.011,
+   "where": [
+    [
+     -18.98,
+     69.15,
+     47.01
+    ]
+   ],
+   "support_needed": false
+  },
+  "bracket_m27": {
+   "orientation": "wall face down (z 50 on the bed)",
+   "tooth_ledges_mm2": 12.61,
+   "tooth_ledge_overhang_depth_mm": [
+    1.05,
+    1.05
+   ],
+   "other_new_overhang_mm2": 0.023,
+   "where": [
+    [
+     -66.5,
+     68.97,
+     47.01
+    ],
+    [
+     -67.24,
+     69.18,
+     47.01
+    ]
+   ],
+   "support_needed": false
+  },
+  "bracket_p38": {
+   "orientation": "wall face down (z 50 on the bed)",
+   "tooth_ledges_mm2": 12.61,
+   "tooth_ledge_overhang_depth_mm": [
+    1.05,
+    1.05
+   ],
+   "other_new_overhang_mm2": 0.011,
+   "where": [
+    [
+     -18.98,
+     69.15,
+     47.01
+    ]
+   ],
+   "support_needed": false
+  },
+  "bracket_m40": {
+   "orientation": "wall face down (z 50 on the bed)",
+   "tooth_ledges_mm2": 12.61,
+   "tooth_ledge_overhang_depth_mm": [
+    1.05,
+    1.05
+   ],
+   "other_new_overhang_mm2": 0.023,
+   "where": [
+    [
+     -66.5,
+     68.97,
+     47.01
+    ],
+    [
+     -67.24,
+     69.18,
+     47.01
+    ]
+   ],
+   "support_needed": false
+  },
+  "note": "covers: notches open upward; each window top is a flat 8 mm bridge over the window (1.6 deep), sides vertical, sill faces up. brackets: the finger hangs straight up from the bed; the tooth's lead-in ramp faces up; its holding face is a ~1.05 mm flat ledge over air (+ a 45 deg chamfer) 1.7 mm above the bed - prints as an ordinary short overhang, no support."
+ },
+ "bracket": {
+  "t0": {
+   "lock_rib_pieces_z40": [
+    {
+     "side": "left",
+     "s": [
+      -25.96,
+      -13.96
+     ],
+     "length": 12.01,
+     "gap_to_wall_mm": 0.31,
+     "gap_to_relief_mm": 4.44
+    },
+    {
+     "side": "right",
+     "s": [
+      -27.17,
+      -15.17
+     ],
+     "length": 12.0,
+     "gap_to_wall_mm": 0.299,
+     "gap_to_relief_mm": 4.61
+    }
+   ],
+   "left: rib pieces kept + clip finger (both locate the cover sideways)": {
+    "rib_mm": 12.01,
+    "finger_mm": 24.0
+   },
+   "right: rib pieces kept + clip finger (both locate the cover sideways)": {
+    "rib_mm": 12.0,
+    "finger_mm": 24.0
+   },
+   "wall_screw_y15.5_driver_column_x_bracket_mm3": 0.0,
+   "wall_screw_y95_driver_column_x_bracket_mm3": 0.0,
+   "wall_screws": {
+    "y1": 15.5,
+    "y2": 95.0,
+    "moved": false,
+    "csk_rim_to_relief_mm": [
+     58.02,
+     5.73
+    ]
+   },
+   "cover_label": {
+    "text": "0",
+    "emboss_mm3": 17.94
+   },
+   "bracket_label": {
+    "text": "0",
+    "emboss_mm3": 10.09
+   },
+   "clip_zones_y": [
+    [
+     101.7,
+     127.7
+    ],
+    [
+     101.7,
+     127.7
+    ]
+   ],
+   "min_I_ratio_vs_v7_outside_clip_zones": 5.676,
+   "min_I_ratio_vs_v7_in_clip_zones": 6.857
+  },
+  "p12": {
+   "lock_rib_pieces_z40": [
+    {
+     "side": "left",
+     "s": [
+      -25.96,
+      -13.96
+     ],
+     "length": 12.01,
+     "gap_to_wall_mm": 0.31,
+     "gap_to_relief_mm": 9.21
+    },
+    {
+     "side": "right",
+     "s": [
+      -31.56,
+      -19.55
+     ],
+     "length": 12.0,
+     "gap_to_wall_mm": 0.299,
+     "gap_to_relief_mm": 3.0
+    }
+   ],
+   "left: rib pieces kept + clip finger (both locate the cover sideways)": {
+    "rib_mm": 12.01,
+    "finger_mm": 24.0
+   },
+   "right: rib pieces kept + clip finger (both locate the cover sideways)": {
+    "rib_mm": 12.0,
+    "finger_mm": 24.0
+   },
+   "wall_screw_y15.5_driver_column_x_bracket_mm3": 0.0,
+   "wall_screw_y95_driver_column_x_bracket_mm3": 0.0,
+   "wall_screws": {
+    "y1": 15.5,
+    "y2": 95.0,
+    "moved": false,
+    "csk_rim_to_relief_mm": [
+     55.56,
+     3.87
+    ]
+   },
+   "cover_label": {
+    "text": "+12",
+    "emboss_mm3": 35.98
+   },
+   "bracket_label": {
+    "text": "+12",
+    "emboss_mm3": 20.24
+   },
+   "clip_zones_y": [
+    [
+     98.7,
+     124.7
+    ],
+    [
+     104.3,
+     130.3
+    ]
+   ],
+   "min_I_ratio_vs_v7_outside_clip_zones": 5.627,
+   "min_I_ratio_vs_v7_in_clip_zones": 5.548
+  },
+  "m14": {
+   "lock_rib_pieces_z40": [
+    {
+     "side": "left",
+     "s": [
+      -31.64,
+      -19.63
+     ],
+     "length": 12.01,
+     "gap_to_wall_mm": 0.31,
+     "gap_to_relief_mm": 3.0
+    },
+    {
+     "side": "right",
+     "s": [
+      -27.17,
+      -15.17
+     ],
+     "length": 12.0,
+     "gap_to_wall_mm": 0.299,
+     "gap_to_relief_mm": 10.18
+    }
+   ],
+   "left: rib pieces kept + clip finger (both locate the cover sideways)": {
+    "rib_mm": 12.01,
+    "finger_mm": 24.0
+   },
+   "right: rib pieces kept + clip finger (both locate the cover sideways)": {
+    "rib_mm": 12.0,
+    "finger_mm": 24.0
+   },
+   "wall_screw_y15.5_driver_column_x_bracket_mm3": 0.0,
+   "wall_screw_y95_driver_column_x_bracket_mm3": 0.0,
+   "wall_screws": {
+    "y1": 15.5,
+    "y2": 95.0,
+    "moved": false,
+    "csk_rim_to_relief_mm": [
+     55.2,
+     3.0
+    ]
+   },
+   "cover_label": {
+    "text": "-14",
+    "emboss_mm3": 31.11
+   },
+   "bracket_label": {
+    "text": "-14",
+    "emboss_mm3": 17.5
+   },
+   "clip_zones_y": [
+    [
+     104.9,
+     130.9
+    ],
+    [
+     98.0,
+     124.1
+    ]
+   ],
+   "min_I_ratio_vs_v7_outside_clip_zones": 5.627,
+   "min_I_ratio_vs_v7_in_clip_zones": 4.98
+  },
+  "p25": {
+   "lock_rib_pieces_z40": [
+    {
+     "side": "left",
+     "s": [
+      22.91,
+      34.92
+     ],
+     "length": 12.01,
+     "gap_to_wall_mm": 0.299,
+     "gap_to_relief_mm": 3.0
+    },
+    {
+     "side": "right",
+     "s": [
+      -40.76,
+      -28.76
+     ],
+     "length": 12.0,
+     "gap_to_wall_mm": 0.3,
+     "gap_to_relief_mm": 3.0
+    }
+   ],
+   "left: rib pieces kept + clip finger (both locate the cover sideways)": {
+    "rib_mm": 12.01,
+    "finger_mm": 24.0
+   },
+   "right: rib pieces kept + clip finger (both locate the cover sideways)": {
+    "rib_mm": 12.0,
+    "finger_mm": 24.0
+   },
+   "wall_screw_y15.5_driver_column_x_bracket_mm3": 0.0,
+   "wall_screw_y95_driver_column_x_bracket_mm3": 0.0,
+   "wall_screws": {
+    "y1": 15.5,
+    "y2": 95.0,
+    "moved": false,
+    "csk_rim_to_relief_mm": [
+     50.34,
+     2.31
+    ]
+   },
+   "cover_label": {
+    "text": "+25",
+    "emboss_mm3": 39.36
+   },
+   "bracket_label": {
+    "text": "+25",
+    "emboss_mm3": 22.14
+   },
+   "clip_zones_y": [
+    [
+     92.8,
+     118.8
+    ],
+    [
+     45.3,
+     71.3
+    ]
+   ],
+   "min_I_ratio_vs_v7_outside_clip_zones": 5.627,
+   "min_I_ratio_vs_v7_in_clip_zones": 13.087
+  },
+  "m27": {
+   "lock_rib_pieces_z40": [
+    {
+     "side": "right",
+     "s": [
+      22.79,
+      34.8
+     ],
+     "length": 12.0,
+     "gap_to_wall_mm": 0.3,
+     "gap_to_relief_mm": 3.0
+    },
+    {
+     "side": "left",
+     "s": [
+      -41.36,
+      -29.35
+     ],
+     "length": 12.01,
+     "gap_to_wall_mm": 0.31,
+     "gap_to_relief_mm": 3.0
+    }
+   ],
+   "left: rib pieces kept + clip finger (both locate the cover sideways)": {
+    "rib_mm": 12.01,
+    "finger_mm": 24.0
+   },
+   "right: rib pieces kept + clip finger (both locate the cover sideways)": {
+    "rib_mm": 12.0,
+    "finger_mm": 24.0
+   },
+   "wall_screw_y15.5_driver_column_x_bracket_mm3": 0.0,
+   "wall_screw_y94.25_driver_column_x_bracket_mm3": 0.0,
+   "wall_screws": {
+    "y1": 15.5,
+    "y2": 94.25,
+    "moved": true,
+    "csk_rim_to_relief_mm": [
+     49.62,
+     2.02
+    ]
+   },
+   "cover_label": {
+    "text": "-27",
+    "emboss_mm3": 29.59
+   },
+   "bracket_label": {
+    "text": "-27",
+    "emboss_mm3": 16.64
+   },
+   "clip_zones_y": [
+    [
+     45.1,
+     71.1
+    ],
+    [
+     91.8,
+     117.8
+    ]
+   ],
+   "min_I_ratio_vs_v7_outside_clip_zones": 5.627,
+   "min_I_ratio_vs_v7_in_clip_zones": 11.882
+  },
+  "p38": {
+   "lock_rib_pieces_z40": [
+    {
+     "side": "left",
+     "s": [
+      28.55,
+      40.56
+     ],
+     "length": 12.01,
+     "gap_to_wall_mm": 0.299,
+     "gap_to_relief_mm": 3.0
+    },
+    {
+     "side": "right",
+     "s": [
+      -55.73,
+      -43.73
+     ],
+     "length": 12.0,
+     "gap_to_wall_mm": 0.3,
+     "gap_to_relief_mm": 2.99
+    }
+   ],
+   "left: rib pieces kept + clip finger (both locate the cover sideways)": {
+    "rib_mm": 12.01,
+    "finger_mm": 24.0
+   },
+   "right: rib pieces kept + clip finger (both locate the cover sideways)": {
+    "rib_mm": 12.0,
+    "finger_mm": 24.0
+   },
+   "wall_screw_y15.5_driver_column_x_bracket_mm3": 0.0,
+   "wall_screw_y95_driver_column_x_bracket_mm3": 0.0,
+   "wall_screws": {
+    "y1": 15.5,
+    "y2": 95.0,
+    "moved": false,
+    "csk_rim_to_relief_mm": [
+     41.8,
+     2.0
+    ]
+   },
+   "cover_label": {
+    "text": "+38",
+    "emboss_mm3": 42.58
+   },
+   "bracket_label": {
+    "text": "+38",
+    "emboss_mm3": 23.95
+   },
+   "clip_zones_y": [
+    [
+     85.8,
+     111.9
+    ],
+    [
+     45.3,
+     71.3
+    ]
+   ],
+   "min_I_ratio_vs_v7_outside_clip_zones": 5.907,
+   "min_I_ratio_vs_v7_in_clip_zones": 12.598
+  },
+  "m40": {
+   "lock_rib_pieces_z40": [
+    {
+     "side": "left",
+     "s": [
+      -57.6,
+      -45.59
+     ],
+     "length": 12.01,
+     "gap_to_wall_mm": 0.31,
+     "gap_to_relief_mm": 2.99
+    },
+    {
+     "side": "right",
+     "s": [
+      28.74,
+      40.74
+     ],
+     "length": 12.0,
+     "gap_to_wall_mm": 0.3,
+     "gap_to_relief_mm": 3.0
+    }
+   ],
+   "left: rib pieces kept + clip finger (both locate the cover sideways)": {
+    "rib_mm": 12.01,
+    "finger_mm": 24.0
+   },
+   "right: rib pieces kept + clip finger (both locate the cover sideways)": {
+    "rib_mm": 12.0,
+    "finger_mm": 24.0
+   },
+   "wall_screw_y15.5_driver_column_x_bracket_mm3": 0.0,
+   "wall_screw_y94.5_driver_column_x_bracket_mm3": 0.0,
+   "wall_screws": {
+    "y1": 15.5,
+    "y2": 94.5,
+    "moved": true,
+    "csk_rim_to_relief_mm": [
+     40.77,
+     2.06
+    ]
+   },
+   "cover_label": {
+    "text": "-40",
+    "emboss_mm3": 36.43
+   },
+   "bracket_label": {
+    "text": "-40",
+    "emboss_mm3": 20.49
+   },
+   "clip_zones_y": [
+    [
+     45.1,
+     71.1
+    ],
+    [
+     84.8,
+     110.8
+    ]
+   ],
+   "min_I_ratio_vs_v7_outside_clip_zones": 5.627,
+   "min_I_ratio_vs_v7_in_clip_zones": 12.423
+  },
+  "min_I_section_v7_y25_135": 26.5
+ },
+ "fails": [],
+ "ALL_OK": true
+}

@@ -397,3 +397,33 @@ line, both corners ≥ 2 inside (+38 right 13.74, −40 left 14.64, as v13). Not
   to the motor, ≥ 7.2 to the straps.
 - `checks_v14.py` (ALL_OK) adds: notch centre on the line through M (< 0.01), left/right collinear, opening ≥ 3 mm from the ends of the
   outer AND inner straight lines. Front views draw the line through M in red. `scripts/report_v14.py` prints the per-type table.
+
+> **SUPERSEDED by v15 (Dec 11):** the artist's final closure spec: no screws, no extra material, PETG, nothing at the round end.
+
+## v15 — v14 with a SCREW-FREE closure: one printed in-plane PETG clip per straight side + a small window (`pinrose_v15.py`, `out_v15/`, `bash scripts/run_all_v15.sh`, ~10 min)
+
+Everything from v14 (channel line through M, notches, reliefs, wall screws, labels, straps, ring) is kept. Removed: the 2 ST2.9 closure
+screws with their cover pads/countersinks and bracket blocks/pilots, and the v6 in-plane snaps at y 19.25 (finger slots, bumps, cover
+grooves) - nothing is left at the round end; the plate edge is now 0.25 off the cover wall all round.
+- **Clip** (bracket, one per straight side): spring finger cut into the plate edge, 24 long (root → free end) × 2.6 wide (bending) ×
+  5 tall (plate z 47–50 + 2 mm below it), printed flat (layers along the finger), flexes in the plate plane toward the axis. Slot 2.1
+  behind it, end cut 1.2, a stop land behind the tooth (gap 1.55 = engagement + 0.35 = hard stop). Tooth 6 long at the free end:
+  90° holding face at z 48.3, 30° lead-in, 1.2 past the cover's inner wall (flat 0.8 + 45° chamfer 0.4, so the ledge printed over air
+  is 1.05), tip 0.4 under the outer surface.
+- **Window** (cover): 8 × 3.15 through the side wall, top at z 48.5 (1.5 lip to the rim), 0.2 play over the tooth, 1.0 each side; the top
+  is an 8 mm bridge (cover prints front face down).
+- **Place:** per type and side, the v14 lock-rib piece whose centre is nearest the motor centre (−43, 84.5); tooth + window centred on it,
+  finger root away from the relief; the other rib piece stays (0.3 off the wall). Tip piece for 0/+12/−14 both sides, +25 right,
+  −27 left, +38 right, −40 left; round-end piece for +25 left, −27 right, +38 left, −40 right. Window ≥ 4.7 from a notch, clip zone
+  ≥ 4.7 from a relief and ≥ 12.4 from the end of the straight line.
+- **Numbers** (PETG E 2000, cantilever loaded at the tooth, 21 from the root): strain 1.06 % clicking on, 1.37 % at the stop (≤ 1.5 %);
+  4.7 N/mm, 5.7 N at the engagement; push-on 5.5 N per clip (μ 0.25); release ~6 N per tooth; hold ~24 N per clip (lip bending, the weakest
+  link) vs 4.4 N design pull per clip (1.75 N unit × 5 / 2) → SF 5.5. `out_v15/CLOSURE.md` = how to clip on / off + the table per type.
+- `checks_v15.py` (ALL_OK): no screw files/holes/blocks left, round end identical to the plain v6 shell (cover) and solid plate at the old
+  snap slots (bracket); per clip: window open + 8 × 3.15 by rays, tooth centred in the window (0.00) with 1.0 side clearance,
+  engagement by section, pull-off free for 0.17 and caught at the window at 0.35, stop 1.55 / slot 2.1 by rays, released tooth clears the
+  lip, slot free over the whole height, insertion overlap only at the teeth and never deeper than 1.2; v14 channel/notch/relief checks;
+  printability (window tops = 8 mm bridges, tooth ledges 1.05, nothing else new facing down). `scripts/report_v15.py` prints the table.
+- Renders: `pinrose_v15_front_all7.png` (cover see-through, clips red), `_unit_<type>.png` (front / left / right / back),
+  `_clip_closeup.png` (3D cut + section through the tooth + plan section), `_side_window.png`, `_exploded.png`. STEP zip: −40 assembly +
+  7 covers + 7 brackets. Print set `print/1_unit_v15/` (+ `common/CLOSURE.md`).

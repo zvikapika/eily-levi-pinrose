@@ -1,5 +1,10 @@
 # קבצים להדפסה (הגרסאות האחרונות)
-- `1_unit_v12`: היחידה, גרסה 12 - 7 סטים מלאים, סט לכל זווית (0, ‎+12, ‎-14, ‎+25, ‎-27, ‎+38, ‎-40 מעלות). בתיקייה `type_<סוג>`
+- `1_unit_v13`: היחידה, גרסה 13 - כמו גרסה 7 (התעלה נכנסת כ-1 ס"מ לתוך היחידה ונגמרת שם), עם חריץ פתוח בכיסוי בזווית של כל סוג,
+  ממורכז באמצע כל דופן ישרה. 7 סטים: 0, ‎+12, ‎-14, ‎+25, ‎-27, ‎+38, ‎-40. בתיקייה `type_<סוג>` כיסוי + תושבת קיר משלו;
+  ב-`common` רצועת המנוע, הטבעת ו-`SCREWS.md` (רשימת ברגים). הכיסוי נסגר לתושבת ב-2 ברגי פח ראש שקוע 2.9x9.5 (אחד בקצה
+  המעוגל, אחד בדופן ליד החוד). כמויות לפי Version 2: ‏0: 8, ‏+12: 12, ‏-14: 5, ‏+25: 4, ‏-27: 4, ‏+38: 6, ‏-40: 11 (סה"כ 50),
+  ועוד 100 רצועות מנוע, 50 טבעות ו-100 ברגי סגירה (+10%).
+- `1_unit_v12` (קודמת, לא להדפיס סדרה): היחידה, גרסה 12 - 7 סטים מלאים, סט לכל זווית (0, ‎+12, ‎-14, ‎+25, ‎-27, ‎+38, ‎-40 מעלות). בתיקייה `type_<סוג>`
   יש כיסוי (`cover_<סוג>.stl`) ותושבת קיר משלו (`pinruswall_<סוג>.stl`). בכיסוי יש חריצים מודפסים מדויקים, והתעלה האמיתית
   עוברת ישר דרך היחידה בלי שום חיתוך. בתיקייה `common`: רצועת המנוע והטבעת, משותפות לכל הסוגים. כל קובץ STL נמצא כאן בנפרד,
   וגם כולם יחד ב-`pinrose_v12_printables.zip`. על כל כיסוי ועל כל תושבת מוטבע הסוג מבפנים (למשל ‎"+25").
@@ -9,10 +14,20 @@
 - `2_cutting_jigs`: תבניות החיתוך לחריץ בדופן (צד ישר / קצה מעוגל)
 - `3_connectors`: מחברים לתעלות 17×17
 
-The originals are generated in cad/out_v12, cad/out_jig and cad/out_connectors; this folder holds copies of the latest
+The originals are generated in cad/out_v13, cad/out_jig and cad/out_connectors; this folder holds copies of the latest
 versions to print (each STL separately, plus the same files in one zip).
 
-v12 print notes (Ultimaker 2+, 0.4 nozzle):
+v13 print notes (Ultimaker 2+, 0.4 nozzle):
+- `type_<type>/cover_<type>.stl`: front face down, rim up. Open notches face up, the 2 screw pads have 45 deg undersides, the screw
+  holes are teardrops: **no supports, no bridges**.
+- `type_<type>/pinruswall_<type>.stl`: wall face down, **no supports** (screw blocks grow from the plate, teardrop pilot holes).
+- `common/motor_strap_v13.stl` (2 per unit), `common/pinruso.stl`, `common/SCREWS.md` (closure screws: ST2.9 x 9.5 countersunk,
+  2 per unit, positions and the tip-screw side per type).
+- Keep each cover with the bracket of the SAME type (type text embossed inside both).
+- Install: bracket on the wall (2 wall screws), channel ends into the reliefs (they end ~10 mm inside the unit; the left and right
+  channels are parallel but offset for angled types), cover on (light click), then the 2 closure screws from outside until flush.
+
+v12 print notes (old):
 - `type_<type>/cover_<type>.stl`: front face down, rim up, as before. The notches open upward: **no supports, no bridges** (every type).
 - `type_<type>/pinruswall_<type>.stl`: wall face down, **no supports**. The tunnel over the channel has an 18 mm roof that the printer
   bridges between the tunnel's two walls (normal bridging; Cura does it by default).

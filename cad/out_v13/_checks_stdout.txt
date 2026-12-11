@@ -1,0 +1,20 @@
+stl 1s
+/Users/zvika/the_other_room/cad/.venv/lib/python3.12/site-packages/trimesh/triangles.py:302: RuntimeWarning: invalid value encountered in divide
+  center_mass = integrated[1:4] / volume
+interference 119s
+channel t0 169s
+channel p12 220s
+channel m14 270s
+channel p25 320s
+channel m27 368s
+channel p38 417s
+channel m40 464s
+unchanged 494s
+closure 494s
+print 495s
+bracket 500s
+{
+ "fails": [],
+ "ALL_OK": true
+}
+checks done 500s

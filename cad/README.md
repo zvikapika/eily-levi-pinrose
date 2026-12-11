@@ -332,3 +332,39 @@ one line (like v9, but with printed notches instead of a knife band).
   table. Renders: `pinrose_v12_front_all7.png` (+ `_front_<type>.png`), `_unit_<type>.png` (front / side / back, no outside channels),
   `_exploded.png` (+25), `_inside_m40.png`. `pinrose_v12_step.zip` = assembly (+25 with its channel) + 7 covers + 7 brackets.
   Print set: `print/1_unit_v12/type_<type>/` (cover + bracket) + `common/` (strap, ring) + `pinrose_v12_printables.zip`.
+
+> **SUPERSEDED by v13 (Dec 11):** the artist wants v7 logic back (channel ends inside the unit), open notches per angle, and a closure that holds.
+
+## v13 — v7 logic per angle (open notches, channel ends 10 mm inside, v7 relief) + a SCREWED cover-to-bracket closure (`pinrose_v13.py`, `out_v13/`, `bash scripts/run_all_v13.sh`, ~15 min)
+
+Eily (Dec 11): "v12 is not good. A file like v7 but with the notch open in the cover, for the 7 angles. The snap does not close well
+(motor weight + motion + any position on the wall). Something small may show from outside."
+- **Types** 0, +12, −14, +25, −27, +38, −40° (keys `t0 p12 m14 p25 m27 p38 m40`, sign as v10: + = unit turned CCW seen from the room
+  with the channel horizontal); per type `cover_<type>.stl` + `pinruswall_<type>.stl`; strap + ring common. Counts 8/12/5/4/4/6/11.
+- **Notch position (artist correction, mid-run):** on both sides the notch is centred on the MIDDLE of the outer straight line
+  (v7 NOTCH_AT 0.5) for every type; only its angle changes. Each side therefore has its own channel line: left and right channels are
+  parallel but not collinear. Perpendicular offset between them: 0: −1.0, +12: −10.3, −14: +9.9, +25: −19.9, −27: +19.5,
+  +38: −28.4, −40: +28.1 mm (`left_right_channel_line_offset_mm`). (Even type 0 is 1.0 off: the two side middles differ by ~1 mm.)
+- **Cover:** v6 shell + an OPEN U-notch per straight side, faces parallel to the channel, 0.5 play a side (18.0 square to the channel),
+  17.5 deep from the rim. Channel end = square cut 10 mm past the inner wall face on its centre line; where the short-edge corner would
+  stop short of the inner face (the open notch would show a gap) that side goes deeper so both corners are ≥ 2.0 inside:
+  +38 right 13.74, −40 left 14.64. Corner insertion past the inner face per side is in `build_log.json` (`corner_insertion_past_inner_face_mm`).
+  The two ends stay 12.5–21.5 mm apart; channel ≥ 7.4 to the motor, ≥ 6.0 to the straps.
+- **Bracket per type** = v6 plate + v9 stiffeners + v10 web; relief per side (v7 style) = the channel end footprint + 1.0 side margin
+  over the 0.5 play (20 square to the channel) and 0.5 past the end face, through the plate and everything below. Lock ribs split
+  ≥ 3.0 clear of the relief (2 × 12 per side; on the tip-screw side of +38/−40 the screw block replaces the tip piece: 12 + 9).
+  Wall screws y 15.5 + y 95 (y 97 for +38/−40, where the relief came within 2 mm of the countersink). 2 tip ribs beside the wire gate
+  (y 124–146) give back the stiffness the 0.25 plate clearance took (min section I ≥ 5.6 × v7 in y 25–135).
+- **Closure:** 2 × ST2.9 × 9.5 countersunk self-tappers (ISO 7050, = #4 × 3/8" flat head) through the cover side wall into printed
+  bracket blocks, z 42 (8 mm in front of the wall): one at the round end on the axis, one 40 mm from the middle of a straight side
+  toward the tip (right side for 0/+12/−14/+25/+38, left for −27/−40: chosen so the screwdriver path is not crossed by that type's
+  channel, 100 mm free). Cover: pad 1.2 inside the wall (45° underside) → 2.8 mm under the head, teardrop Ø3.2 hole, Ø5.8 90°
+  countersink (head 0.15 under flush). Block 9 × 8.5 × 13.5, 0.2 off the pad, teardrop pilot Ø2.4 × 7.5 (6.65 mm of thread).
+  Strength: design load ~5.4 N per screw (unit 1.74 N × 5 + 0.15 N m motor torque), pull-out ~485 N, wall bearing ~325 N → SF > 60.
+  Fit: plate edge 0.25 off the cover wall (v6 0 = press fit once printed), lock ribs 0.3 off the wall (v6 1.2–1.3), snap bump 0.35
+  (v6 0.5): goes on without force, the screws take out the play. `out_v13/SCREWS.md` = screw list.
+- **Printing:** covers front face down (notches open upward, pads 45°, teardrop holes): no supports, no bridges. Brackets wall face
+  down: blocks grow from the plate, teardrop pilots: no supports.
+- `checks_v13.py` → `out_v13/checks.json` (ALL_OK, ~8 min). Renders `pinrose_v13_front_all7.png` (+ per type), `_unit_<type>.png`,
+  `_closure.png` (pads, blocks, sections through both screws), `_exploded.png` (−40). `pinrose_v13_step.zip` = −40 assembly + 7 covers +
+  7 brackets. Print set `print/1_unit_v13/`.

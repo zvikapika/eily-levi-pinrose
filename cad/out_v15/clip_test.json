@@ -1,0 +1,256 @@
+{
+ "numbers_per_width": {
+  "1.8": {
+   "width_mm": 1.8,
+   "spring_N_per_mm": 1.57,
+   "force_at_engagement_1p2_N": 1.89,
+   "force_at_stop_1p55_N": 2.44,
+   "strain_at_engagement_pct": 0.73,
+   "strain_at_stop_pct": 0.95,
+   "push_on_per_clip_N": 1.83,
+   "release_press_N": 1.97,
+   "finger_pull_bending_limit_N": 16.1,
+   "hold_per_clip_N": 16.1,
+   "hold_limited_by": "finger bending (pull)",
+   "safety_factor_vs_design_pull": 3.7,
+   "tooth_lift_at_design_pull_mm": 0.361
+  },
+  "2.2": {
+   "width_mm": 2.2,
+   "spring_N_per_mm": 2.87,
+   "force_at_engagement_1p2_N": 3.45,
+   "force_at_stop_1p55_N": 4.46,
+   "strain_at_engagement_pct": 0.9,
+   "strain_at_stop_pct": 1.16,
+   "push_on_per_clip_N": 3.34,
+   "release_press_N": 3.59,
+   "finger_pull_bending_limit_N": 19.6,
+   "hold_per_clip_N": 19.6,
+   "hold_limited_by": "finger bending (pull)",
+   "safety_factor_vs_design_pull": 4.5,
+   "tooth_lift_at_design_pull_mm": 0.295
+  },
+  "2.6": {
+   "width_mm": 2.6,
+   "spring_N_per_mm": 4.74,
+   "force_at_engagement_1p2_N": 5.69,
+   "force_at_stop_1p55_N": 7.35,
+   "strain_at_engagement_pct": 1.06,
+   "strain_at_stop_pct": 1.37,
+   "push_on_per_clip_N": 5.51,
+   "release_press_N": 5.93,
+   "finger_pull_bending_limit_N": 23.2,
+   "hold_per_clip_N": 23.2,
+   "hold_limited_by": "finger bending (pull)",
+   "safety_factor_vs_design_pull": 5.3,
+   "tooth_lift_at_design_pull_mm": 0.25
+  }
+ },
+ "clips": [
+  {
+   "width": 1.8,
+   "edge": 1,
+   "tooth_window_centre_s": 0.0,
+   "root_s": -21.0,
+   "free_end_s": 3.0
+  },
+  {
+   "width": 2.2,
+   "edge": 1,
+   "tooth_window_centre_s": 28.2,
+   "root_s": 7.199999999999999,
+   "free_end_s": 31.2
+  },
+  {
+   "width": 2.6,
+   "edge": 2,
+   "tooth_window_centre_s": 14.1,
+   "root_s": -6.899999999999999,
+   "free_end_s": 17.1
+  }
+ ],
+ "labels_A": {
+  "1.8": {
+   "centre": [
+    -14.0,
+    10.2
+   ],
+   "clear_of_clip_zones_mm": 3.45
+  },
+  "2.2": {
+   "centre": [
+    26.0,
+    10.4
+   ],
+   "clear_of_clip_zones_mm": 3.99
+  },
+  "2.6": {
+   "centre": [
+    5.7,
+    7.5
+   ],
+   "clear_of_clip_zones_mm": 1.21
+  }
+ },
+ "v15_constants": {
+  "CLIP_L": 24.0,
+  "height": 5.0,
+  "SLOT_G": 2.1,
+  "STOP_G": 1.55,
+  "TOOTH_W": 6.0,
+  "ENGAGE": 1.2,
+  "LEAD_DEG": 30.0,
+  "PLAY_Z": 0.2,
+  "WIN": [
+   8.0,
+   3.152
+  ],
+  "WIN_TOP_Z": 48.5,
+  "PLATE_CLR": 0.25,
+  "WALL_T": 1.6,
+  "PLATE_T": 3.0
+ },
+ "checks": {
+  "labels_1mm_clear_of_clip_zones": {
+   "ok": true,
+   "value": {
+    "1.8": 3.45,
+    "2.2": 3.99,
+    "2.6": 1.21
+   }
+  },
+  "clip_strip_watertight_1_body": {
+   "ok": true,
+   "value": {
+    "wt": true,
+    "bodies": 1,
+    "vol_mm3": 3869.4
+   }
+  },
+  "wall_strip_watertight_1_body": {
+   "ok": true,
+   "value": {
+    "wt": true,
+    "bodies": 1,
+    "vol_mm3": 2671.4
+   }
+  },
+  "seated_no_overlap": {
+   "ok": true,
+   "value": 0.0
+  },
+  "pull_play_0p15_free": {
+   "ok": true,
+   "value": 0.0
+  },
+  "pull_0p3_caught_at_window_top": {
+   "ok": true,
+   "value": 1.53
+  },
+  "insertion_overlap_only_at_teeth": {
+   "ok": true,
+   "value": {
+    "bad": [],
+    "teeth_touched": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  "insertion_depth_le_engagement": {
+   "ok": true,
+   "value": 1.2
+  },
+  "released_tooth_lifts_free": {
+   "ok": true,
+   "value": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "stop_gap_1p55_every_width": {
+   "ok": true,
+   "value": {
+    "1.8": {
+     "stop": 1.55,
+     "slot_root": 2.1
+    },
+    "2.2": {
+     "stop": 1.55,
+     "slot_root": 2.1
+    },
+    "2.6": {
+     "stop": 1.55,
+     "slot_root": 2.1
+    }
+   }
+  },
+  "plate_clearance_0p25_both_walls": {
+   "ok": true,
+   "value": {
+    "plate_y": [
+     0.25,
+     16.25
+    ],
+    "walls_inner_y": [
+     0.0,
+     16.5
+    ],
+    "clearance": [
+     0.25,
+     0.25
+    ]
+   }
+  },
+  "teeth_and_fingers_above_ties": {
+   "ok": true,
+   "value": {
+    "A_min_z": 45.0,
+    "tie_top": 44.0
+   }
+  },
+  "fits_bed": {
+   "ok": true,
+   "value": {
+    "A": [
+     85.0,
+     18.9,
+     5.0
+    ],
+    "B": [
+     65.0,
+     20.9,
+     8.0
+    ]
+   }
+  },
+  "clip_strip_stl_reload": {
+   "ok": true,
+   "value": {
+    "extents": [
+     85.0,
+     18.9,
+     5.0
+    ],
+    "vol_mm3": 3869.4,
+    "g_PETG": 4.9
+   }
+  },
+  "wall_strip_stl_reload": {
+   "ok": true,
+   "value": {
+    "extents": [
+     65.0,
+     20.9,
+     8.0
+    ],
+    "vol_mm3": 2671.4,
+    "g_PETG": 3.4
+   }
+  }
+ },
+ "fails": [],
+ "ALL_OK": true
+}

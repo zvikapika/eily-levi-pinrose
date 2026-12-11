@@ -1,0 +1,18 @@
+stl 1s
+interference 125s
+channel t0 178s
+channel p12 230s
+channel m14 279s
+channel p25 328s
+channel m27 376s
+channel p38 427s
+channel m40 475s
+unchanged 505s
+closure 505s
+print 506s
+bracket 512s
+{
+ "fails": [],
+ "ALL_OK": true
+}
+checks done 512s

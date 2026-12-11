@@ -368,3 +368,32 @@ Eily (Dec 11): "v12 is not good. A file like v7 but with the notch open in the c
 - `checks_v13.py` → `out_v13/checks.json` (ALL_OK, ~8 min). Renders `pinrose_v13_front_all7.png` (+ per type), `_unit_<type>.png`,
   `_closure.png` (pads, blocks, sections through both screws), `_exploded.png` (−40). `pinrose_v13_step.zip` = −40 assembly + 7 covers +
   7 brackets. Print set `print/1_unit_v13/`.
+
+> **SUPERSEDED by v14 (Dec 11):** the artist: "the channels always continue in a straight line, no zig-zag".
+
+## v14 — v13 with ONE straight channel line through the unit centre for every type (`pinrose_v14.py`, `out_v14/`, `bash scripts/run_all_v14.sh`, ~15 min)
+
+Only the notch placement changed from v13. Per type the channel is ONE line through M = midpoint between the middles of the two outer
+straight lines (cover frame M = (−42.57, 86.96)), at the type's angle. Both notches sit where that line crosses the straight sides
+(collinear, left/right line offset 0.000), faces parallel to the channel, 0.5 play, 17.5 deep; channel end 10 mm inside on the centre
+line, both corners ≥ 2 inside (+38 right 13.74, −40 left 14.64, as v13). Notch-centre move from the side middle (+ = toward the tip):
+
+| type | left | right | min margin of the opening to the end of the straight line |
+|---|---|---|---|
+| 0 | +0.52 | −0.52 | 47.7 |
+| +12 | +5.16 | −5.84 | 41.5 |
+| −14 | −5.72 | +4.95 | 42.6 |
+| +25 | +10.05 | −13.17 | 32.5 |
+| −27 | −13.34 | +9.92 | 33.1 |
+| +38 | +15.31 | −24.21 | 18.0 |
+| −40 | −25.17 | +15.36 | 17.4 |
+
+- At 0° the notches are 0.52 off the side middles: the two side middles are 1.04 mm apart square to a 0° line (the two straight
+  lines differ in length, 117.45 / 115.16), so one straight line through M passes 0.52 from each.
+- The sides converge toward the tip, so on angled types the side that meets the line nearer the round end moves more (e.g. +38: 15.3 / 24.2).
+- Reliefs, lock-rib split, tip screw and wall screw 2 are placed from the moved notches by the v13 rules: lock length 24 / 33 per side
+  (≥ 20), tip screw 40 mm from the side middle (right for 0/+12/−14/+25/+38, left for −27/−40), block ≥ 14.3 from a relief, pad ≥ 19.9
+  from a notch, screwdriver path 100 mm free; wall screw 2 at y 95 (94.25 for −27, 94.5 for −40). Ends 21.5–32.9 apart, channel ≥ 7.3
+  to the motor, ≥ 7.2 to the straps.
+- `checks_v14.py` (ALL_OK) adds: notch centre on the line through M (< 0.01), left/right collinear, opening ≥ 3 mm from the ends of the
+  outer AND inner straight lines. Front views draw the line through M in red. `scripts/report_v14.py` prints the per-type table.

@@ -1,0 +1,23 @@
+cover_m40 valid True vol 59337.0 6.0s
+bracket_m40 valid True vol 30965.9 8.9s
+screw_m40_round_end valid True vol 69.2 9.0s
+screw_m40_tip valid True vol 69.2 9.1s
+strap valid True vol 1283.1 9.4s
+strap2 valid True vol 1283.1 9.7s
+ring valid True vol 844.2 9.8s
+assembly step 11.9s
+cover_t0 valid True 17.7s
+bracket_t0 valid True 21.4s
+cover_p12 valid True 27.7s
+bracket_p12 valid True 31.4s
+cover_m14 valid True 37.6s
+bracket_m14 valid True 41.2s
+cover_p25 valid True 47.5s
+bracket_p25 valid True 51.2s
+cover_m27 valid True 57.4s
+bracket_m27 valid True 61.1s
+cover_p38 valid True 67.8s
+bracket_p38 valid True 71.5s
+cover_m40 valid True 78.2s
+bracket_m40 valid True 81.8s
+step ok 82.2s

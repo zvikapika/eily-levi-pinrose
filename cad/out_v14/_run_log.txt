@@ -1,0 +1,6 @@
+/Users/zvika/the_other_room/cad/.venv/lib/python3.12/site-packages/trimesh/triangles.py:302: RuntimeWarning: invalid value encountered in divide
+  center_mass = integrated[1:4] / volume
+ "ALL_OK": true
+-rw-r--r--@ 1 zvika  staff   2275198 Dec 11 12:47 ../../print/1_unit_v14/pinrose_v14_printables.zip
+-rw-r--r--@ 1 zvika  staff  45044886 Dec 11 12:47 pinrose_v14_step.zip
+EXIT 0

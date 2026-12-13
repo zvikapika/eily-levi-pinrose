@@ -196,3 +196,11 @@ That leaves plenty of headroom for 60 fps.
 - **Undo:** Ctrl+Z for add / remove of channels and Pinroses (and R / F / drag).
 - **Export / Import JSON:** same schema as the input file (`types`, `lines [{id, wall, kind, surf, a, b}]`, `units [{id, wall, surf, s, h|d, rot, tilt, line_kind, rpm, dir, on}]`, `nodesS`). Import takes that file or a whole layout. Layout JSON gains `v4: {on, hint, colour, lines, nodesS}`; floor units keep `tilt / ref / lk`.
 - **Check:** `npm run dev`, then `node tools/verify_v4.mjs` (40 checks; screenshots in `docs/v4/`). All 50 Pinroses: the line crosses both straight sides of the real cover outline (GLB hull through the unit's own matrix), on a line of the kind the file names; at least 31 mm of side left past the channel centre (−40° type). Metres: wall 309.7, ceiling 54.1, floor 74.5, total 438.3. Export round trip ≤ 0.005 cm.
+
+## Round 9 (Eily, 13.12): Version 5 - v9 cover (straight through, up to 20°)
+
+- Opens by default. Data: `tools/grid_ref/grid_v5_v9units.json` (picture `spread_v9.png`, generator `spread_v9.py`): the same 227 lines as Version 4, 50 Pinroses re-spread for the **version 9 cover** - the 17x17 channel runs straight through the unit (no printed stubs, no types), tilt continuous, |tilt| ≤ 20° (cut on site). Versions 1-4 stay in the Versions list ("Open Version 4 (7 types)" button too).
+- Same code as Version 4 (`src/v4.js`, `state.ver = 5`): all channel editing, undo, metres, per-version save, Export / Import (`cover: "v9"`, `tilt_max: 20`; a v5 file imports into Version 5, a v4 file into Version 4).
+- **+ Add Pinrose**: click a channel -> the unit is centred at the click, tilt 0°. **R / shift-R** tilt ±1° (**Alt**: ±5°) about the crossing, clamped to ±20°; **F** flips the tip side; drag slides it along its channel keeping its tilt.
+- Panel: total units, min / max / mean |tilt|, a warning badge for any unit beyond ±20°, and the on-a-channel check (the line crosses both straight sides of the real cover outline and runs inside the ±20° band, measured from the geometry).
+- Check: `node tools/verify_v5.mjs` (dev server on 5178) -> 37 checks, screenshots in `docs/v5/`. `verify_v4.mjs` now opens Version 4 itself.

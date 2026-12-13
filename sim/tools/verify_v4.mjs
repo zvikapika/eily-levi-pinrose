@@ -18,6 +18,9 @@ const URL0 = process.env.SIM_URL || 'http://127.0.0.1:5178/';
 const boot = async () => { await page.waitForFunction(() => document.body.classList.contains('ready'), null, { timeout: 30000 }); await page.waitForTimeout(700); };
 await page.goto(URL0);
 await boot();
+// the sim opens on Version 5 since round 9: open Version 4 fresh from its grid file
+await E(() => __sim.openVersion4(true));
+await page.waitForTimeout(500);
 // world point -> screen pixel with the active camera
 await E(() => {
   window.__scr = (p) => {
@@ -35,7 +38,7 @@ const st = await E(() => {
     v4units: s.units.units.filter((u) => V.isV4Unit(u)).length, vers: Object.keys(JSON.parse(localStorage.getItem('pinrose.versions') || '{}')),
     kinds: V.lines.reduce((a, l) => ((a[l.kind] = (a[l.kind] ?? 0) + 1), a), {}), mesh: V.mesh.count, stubs: V.stubs.count };
 });
-ok('opens on "Version 4 square grid"', st.ver === 'Version 4 square grid' && st.on, JSON.stringify({ ver: st.ver }));
+ok('opens Version 4 square grid (Versions list / Open Version 4)', st.ver === 'Version 4 square grid' && st.on, JSON.stringify({ ver: st.ver }));
 ok('sponge grid + older drawn lines hidden (one version drawn)', st.sponge === false && st.old === false);
 ok('227 channel lines loaded', st.lines === 227 && st.lines === DATA.lines.length, `${st.lines} lines, ${st.mesh} rendered boxes, kinds ${JSON.stringify(st.kinds)}`);
 ok('50 units loaded, all Version 4 units', st.units === 50 && st.v4units === 50);
@@ -230,6 +233,7 @@ await E(() => { const V = __sim.v4; V.select(V.lines.find((l) => l.kind === 'c')
 await page.waitForTimeout(700);
 await page.reload();
 await boot();
+await E(() => __sim.openVersion4(false)); // the sim opens on Version 5 now; Version 4 keeps its own saved entry
 const keep = await E(() => ({ ver: __sim.app.versionName, n: __sim.v4.lines.length, u: __sim.units.units.length }));
 ok('an edit is kept in localStorage for Version 4 (after reload: 226 lines, 50 units)', keep.ver === 'Version 4 square grid' && keep.n === 226 && keep.u === 50, JSON.stringify(keep));
 const [dl] = await Promise.all([page.waitForEvent('download'), E(() => __sim.app.v4Export())]);

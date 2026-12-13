@@ -10,6 +10,10 @@ import * as THREE from 'three';
 import { CM } from './room.js';
 
 export const V4_NAME = 'Version 4 square grid';
+// Version 5 = the same square grid, 50 Pinroses re-spread for the VERSION 9 cover: the channel passes straight through the
+// unit (no printed stubs, no types), tilt continuous |tilt| <= TMAX (cut on site). Same class, state.ver = 5.
+export const V5_NAME = 'Version 5 - v9 cover (straight through, up to 20°)';
+export const TMAX = 20;
 export const TYPES = [0, 12, -14, 25, -27, 38, -40];
 export const TYPES_SORTED = [...TYPES].sort((a, b) => a - b);
 export const CH = 7.0;            // cm, unit centre -> the channel (chord through the two straight-side middles, real cover)
@@ -26,7 +30,7 @@ export class V4Grid {
   constructor(room, units) {
     this.room = room;
     this.units = units;
-    this.state = { on: false, hint: false, colour: '#ffffff' };
+    this.state = { on: false, hint: false, colour: '#ffffff', ver: 4 };
     this.lines = [];              // {id, wall, kind, surf, a:{s,h|d}, b:{s,h|d}}
     this.nodesS = {};             // wall -> sorted s values of the square columns (snap targets)
     this.selected = null;         // line id
@@ -48,6 +52,9 @@ export class V4Grid {
   }
 
   get H() { return this.room.wallHeight; }
+  // Version 5 (v9 cover): continuous tilt, channel straight through, no printed stubs
+  get cont() { return this.state.ver === 5; }
+  get verName() { return this.cont ? V5_NAME : V4_NAME; }
   wallIds() { return [...new Set(this.lines.map((l) => l.wall))]; }
 
   // ------------------------------------------------------------------ frames
@@ -156,10 +163,25 @@ export class V4Grid {
       const pt = (p) => (surf === 'wall' ? { s: +p.s, h: +p.h } : { s: +p.s, d: +p.d });
       return { id: l.id ?? `L${String(i + 1).padStart(3, '0')}`, wall: l.wall, kind: l.kind ?? 'n', surf, a: pt(l.a), b: pt(l.b) };
     });
+    // a Version 5 file names the v9 cover / tilt_max; a Version 4 file carries the 7 printed types
+    if (d.cover === 'v9' || d.tilt_max !== undefined) this.state.ver = 5;
+    else if (Array.isArray(d.types)) this.state.ver = 4;
     this.setLines(lines, d.nodesS);
     return d.units.map((j) => this.fromJsonUnit(j, rpmById[j.id]));
   }
   exportData(units) {
+    if (this.cont) return {
+      _doc: [
+        'Pinrose Version 5 (v9 cover), exported from the gallery simulator. Same schema as sim/tools/grid_ref/grid_v5_v9units.json.',
+        'Wall coords: s = cm along the wall (room.json), h = cm up. Floor / ceiling: d = cm out from that wall into the room (floor h=0, ceiling h=wall height).',
+        `Every line is a 17x17 channel. Units: the channel passes straight through the v9 cover; tilt = deg between the channel and square-to-the-unit axis (continuous, |tilt| <= ${TMAX}).`,
+      ],
+      cover: 'v9',
+      tilt_max: TMAX,
+      lines: this.lines.map((l) => ({ id: l.id, wall: l.wall, kind: l.kind, surf: l.surf, a: { ...l.a }, b: { ...l.b } })),
+      units: units.filter((u) => this.isV4Unit(u) && !u.hidden).map((u) => this.toJsonUnit(u)).filter(Boolean),
+      nodesS: this.nodesS,
+    };
     return {
       _doc: [
         'Pinrose Version 4 square grid, exported from the gallery simulator. Same schema as sim/tools/grid_ref/grid_v4_square_spill.json.',
@@ -174,7 +196,7 @@ export class V4Grid {
   }
   toJSON() { return { ...this.state, lines: deepCopy(this.lines), nodesS: this.nodesS }; }
   fromJSON(d) {
-    this.state = { on: false, hint: false, colour: '#ffffff', ...(d ?? {}) };
+    this.state = { on: false, hint: false, colour: '#ffffff', ver: 4, ...(d ?? {}) };
     delete this.state.lines; delete this.state.nodesS;
     this.undoStack = [];
     this.setLines(d?.lines ?? [], d?.nodesS);
@@ -373,6 +395,7 @@ export class V4Grid {
   }
   // seat a unit on line l at the piece containing t, keeping axis `ax` as well as the 7 types allow (or a forced tilt)
   seat(u, l, t, ax, forceTilt = null) {
+    if (this.cont) return this.seatAt(u, l, t, ax, forceTilt);
     const { foot, dv } = this.pieceOf(l, t);
     let n = [-dv[1], dv[0]];
     const a0 = Math.atan2(ax[1], ax[0]) / D2R;
@@ -382,6 +405,38 @@ export class V4Grid {
     const an = Math.atan2(n[1], n[0]) + tilt * D2R, axn = [Math.cos(an), Math.sin(an)];
     u.tilt = tilt; u.lk = l.kind;
     return this.setUnitFrame(u, l.wall, l.surf, [foot[0] - axn[0] * CH, foot[1] - axn[1] * CH], axn);
+  }
+  // Version 5: the unit is centred where the channel was clicked / dragged (anywhere along it, kept 6 cm inside the
+  // ends); tilt = forced, else the unit's own angle to the channel clamped to +-TMAX
+  seatAt(u, l, t, ax, forceTilt = null) {
+    const [p, q] = this.ends(l), L = Math.hypot(q[0] - p[0], q[1] - p[1]);
+    const dv = [(q[0] - p[0]) / L, (q[1] - p[1]) / L];
+    const x = L > 12 ? Math.max(6, Math.min(L - 6, t * L)) : L / 2;
+    const foot = [p[0] + dv[0] * x, p[1] + dv[1] * x];
+    let n = [-dv[1], dv[0]];
+    const a0 = Math.atan2(ax[1], ax[0]) / D2R;
+    let diff = wrap180(a0 - Math.atan2(n[1], n[0]) / D2R);
+    if (Math.abs(diff) > 90) { n = [-n[0], -n[1]]; diff = wrap180(diff - 180); }
+    const tilt = Math.max(-TMAX, Math.min(TMAX, forceTilt ?? r2(diff)));
+    const an = Math.atan2(n[1], n[0]) + tilt * D2R, axn = [Math.cos(an), Math.sin(an)];
+    u.tilt = tilt; u.lk = l.kind;
+    return this.setUnitFrame(u, l.wall, l.surf, [foot[0] - axn[0] * CH, foot[1] - axn[1] * CH], axn);
+  }
+  // Version 5: R / shift-R turn the unit `deg` degrees about its crossing point, clamped to +-TMAX vs the channel
+  rotateTilt(u, deg) {
+    const f = this.unitFrame(u); if (!f) return false;
+    const foot = [f.c[0] + f.ax[0] * CH, f.c[1] + f.ax[1] * CH];
+    const an0 = Math.atan2(f.ax[1], f.ax[0]) - (u.tilt ?? 0) * D2R;
+    const t = Math.max(-TMAX, Math.min(TMAX, Math.round(((u.tilt ?? 0) + deg) * 100) / 100));
+    const an = an0 + t * D2R, axn = [Math.cos(an), Math.sin(an)];
+    u.tilt = t;
+    this.setUnitFrame(u, f.wall, f.surf, [foot[0] - axn[0] * CH, foot[1] - axn[1] * CH], axn);
+    return true;
+  }
+  tiltStats(units) {
+    const vs = units.filter((u) => this.isV4Unit(u) && !u.hidden), T = vs.map((u) => Math.abs(u.tilt));
+    return { n: T.length, min: T.length ? Math.min(...T) : 0, max: T.length ? Math.max(...T) : 0, mean: T.length ? T.reduce((a, b) => a + b, 0) / T.length : 0,
+      over: vs.filter((u) => Math.abs(u.tilt) > TMAX + 1e-6).map((u) => u.id) };
   }
   // R / shift-R: next / previous printed type about the same crossing point; F: tip to the other side (same type)
   stepType(u, dir) {
@@ -412,7 +467,7 @@ export class V4Grid {
   buildStubs() {
     const U = this.units, sides = U.geos ? U.coverSides() : null;
     let k = 0;
-    if (sides && this.state.on) {
+    if (sides && this.state.on && !this.cont) {
       const M = new THREE.Matrix4(), L = new THREE.Matrix4(), S = new THREE.Matrix4();
       U.units.forEach((u) => {
         if (!this.isV4Unit(u) || u.hidden) return;
@@ -463,10 +518,16 @@ export class V4Grid {
         const onSeg = hs.every((h) => h.t >= -0.01 && h.t <= L + 0.01);
         // mm from the side middle, and mm of side left past the channel on the short end
         const sd = hs.map((h, i) => { const sl = Math.hypot(S2[i][1][0] - S2[i][0][0], S2[i][1][1] - S2[i][0][1]); return { offMm: +((h.s - 0.5) * sl * 10).toFixed(1), endMm: +(Math.min(h.s, 1 - h.s) * sl * 10).toFixed(1) }; });
-        const rec = { line: l.id, kind: l.kind, onSeg, sides: sd, minEndMm: Math.min(...sd.map((x) => x.endMm)) };
-        if (onSeg && (!best || rec.minEndMm > best.minEndMm)) best = rec;
+        // the angle the line really makes with square-to-the-unit axis (from the geometry, not the stored tilt)
+        const nn = [-dv[1], dv[0]];
+        const realTilt = +wrap90(Math.atan2(f.ax[1], f.ax[0]) / D2R - Math.atan2(nn[1], nn[0]) / D2R).toFixed(2);
+        const rec = { line: l.id, kind: l.kind, onSeg, sides: sd, minEndMm: Math.min(...sd.map((x) => x.endMm)), realTilt };
+        rec.band = !this.cont || Math.abs(realTilt) <= TMAX + 0.05;
+        if (onSeg && (!best || rec.band > best.band || (rec.band === best.band && rec.minEndMm > best.minEndMm))) best = rec;
       }
-      out.push({ id: u.id, wall: f.wall, surf: f.surf, tilt: u.tilt, ok: !!best && best.minEndMm >= W_CM * 10 / 2, ...(best ?? { line: null }) });
+      // Version 5: the crossing line must also run inside the v9 band (within +-TMAX of square to the unit)
+      const inBand = !!best && best.band;
+      out.push({ id: u.id, wall: f.wall, surf: f.surf, tilt: u.tilt, ok: !!best && best.minEndMm >= W_CM * 10 / 2 && inBand, inBand, ...(best ?? { line: null }) });
     }
     return { n: out.length, bad: out.filter((r) => !r.ok).map((r) => r.id), minEndMm: out.length ? Math.min(...out.map((r) => r.minEndMm ?? -1)) : null, units: out };
   }

@@ -1,5 +1,6 @@
 // Side panel: view, selection + unit properties + bulk ops, room, lighting, layout I/O.
 import { generateLayout, layoutToJSON, parseLayout, layoutToCSV, download, GEN_DEFAULTS } from './layout.js';
+import { TMAX } from './v4.js';
 
 const h = (tag, attrs = {}, ...kids) => {
   const e = document.createElement(tag);
@@ -87,7 +88,8 @@ export function buildUI(app) {
   // ---------------------------------------------------------------- Version 4: square grid (channels + Pinroses)
   {
     const V = app.v4;
-    const s = section('Version 4 — square grid (channels + Pinroses)', true);
+    const s = section('Version 4 / 5 — square grid (channels + Pinroses)', true);
+    const title = s.el.querySelector('summary');
     const show = h('input', { type: 'checkbox', onchange: (e) => { if (e.target.checked) { app.sponge.set({ on: false }); app.setOldLinesVisible(false); } V.set({ on: e.target.checked }); app.units.refresh(); ui.refreshV4(); ui.refreshSponge?.(); app.autosave(); } });
     const hint = h('input', { type: 'checkbox', onchange: (e) => { V.set({ hint: e.target.checked }); app.autosave(); } });
     const readout = h('div', { class: 'info readout' });
@@ -103,13 +105,20 @@ export function buildUI(app) {
       try { app.v4Import(await f.text()); } catch (err) { app.toast('Import failed: ' + err.message, true); }
       file.value = '';
     } });
-    const openBtn = h('button', { class: 'hi', onclick: () => app.openVersion4(false) }, 'Open Version 4');
+    const openBtn = h('button', { class: 'hi', onclick: () => app.openVersion5(false) }, 'Open Version 5 (v9 cover)');
+    const open4Btn = h('button', { onclick: () => app.openVersion4(false) }, 'Open Version 4 (7 types)');
+    const showLbl = h('span', {}, ' Show the channels');
+    const resetBtn = h('button', { onclick: () => { const n = V.cont ? 5 : 4; if (confirm(`Start Version ${n} again from the original grid file? (your changes to it are replaced)`)) app.openGridVersion(n, true); } }, 'Reset to the original');
+    const keepHelp = h('div', { class: 'help' });
     const f2 = (v) => v.toFixed(1);
-    const sgn = (t) => (t > 0 ? '+' : t < 0 ? '−' : '') + Math.abs(t) + '°';
+    const sgn = (t) => (t > 0 ? '+' : t < 0 ? '−' : '') + (+Math.abs(t).toFixed(1)) + '°';
     ui.refreshV4 = () => {
-      const on = !!V.state.on;
+      const on = !!V.state.on, c5 = V.cont;
+      title.textContent = !on ? 'Version 4 / 5 — square grid (channels + Pinroses)' : c5 ? 'Version 5 — v9 cover (straight through, up to 20°)' : 'Version 4 — square grid, 7 printed types';
       show.checked = on; hint.checked = !!V.state.hint; surf.value = app.v4Surf;
-      openBtn.style.display = on ? 'none' : '';
+      openBtn.style.display = on && c5 ? 'none' : '';
+      open4Btn.style.display = on && !c5 ? 'none' : '';
+      keepHelp.textContent = `Every change is kept in this browser under "${V.verName}" (Versions below). Versions 1–5 open from the list; only one version is drawn at a time.`;
       chanBtn.textContent = app.v4Tool === 'channel' ? '■ Stop adding channels (Esc)' : '+ Add channel';
       unitBtn.textContent = app.v4Tool === 'unit' ? '■ Stop adding Pinroses (Esc)' : '+ Add Pinrose';
       const R = V.readout();
@@ -120,26 +129,38 @@ export function buildUI(app) {
       const T = V.typeCounts(app.units.units);
       let off = [];
       try { if (on && app.units.geos) off = V.check().bad; } catch { off = []; }
-      types.innerHTML = `<table class="rt"><tr><th>printed type</th><th>Pinroses</th></tr>` +
-        Object.entries(T.by).sort((a, b) => +a[0] - +b[0]).map(([t, n]) => `<tr><td>${sgn(+t)}</td><td>${n}</td></tr>`).join('') +
-        `<tr class="tot"><td>Total</td><td>${T.n}</td></tr></table>` +
-        (off.length ? `<span class="warn">${off.length} Pinrose(s) not on a channel: ${off.join(', ')}</span>` : `<span class="dim">every Pinrose sits on a channel (it passes through both straight sides)</span>`);
+      const onMsg = off.length ? `<span class="warn">${off.length} Pinrose(s) not on a channel: ${off.join(', ')}</span>` : `<span class="dim">every Pinrose sits on a channel (it passes through both straight sides)</span>`;
+      if (c5) {
+        const S = V.tiltStats(app.units.units);
+        types.innerHTML = `<table class="rt"><tr><th>v9 cover</th><th></th></tr>` +
+          `<tr class="tot"><td>Pinroses</td><td>${S.n}</td></tr>` +
+          `<tr><td>|tilt| min</td><td>${f2(S.min)}°</td></tr><tr><td>|tilt| max</td><td>${f2(S.max)}°</td></tr><tr><td>|tilt| mean</td><td>${f2(S.mean)}°</td></tr></table>` +
+          (S.over.length ? `<span class="warn badge">⚠ ${S.over.length} beyond ±${TMAX}°: ${S.over.join(', ')}</span><br>` : `<span class="dim">all within ±${TMAX}° (the channel goes straight through, cut on site)</span><br>`) + onMsg;
+      } else {
+        types.innerHTML = `<table class="rt"><tr><th>printed type</th><th>Pinroses</th></tr>` +
+          Object.entries(T.by).sort((a, b) => +a[0] - +b[0]).map(([t, n]) => `<tr><td>${sgn(+t)}</td><td>${n}</td></tr>`).join('') +
+          `<tr class="tot"><td>Total</td><td>${T.n}</td></tr></table>` + onMsg;
+      }
       status.textContent = app.v4Tool === 'channel' ? (app.v4Start ? 'Click the end point (snaps to the 90 cm squares, straight only) · same point again or Esc = stop' : 'Click a start point on a wall, the floor or the ceiling (see "Clicks go to")')
-        : app.v4Tool === 'unit' ? `Click on a channel: the Pinrose goes to the middle of that piece · tip at ${Math.round(((app.v4Brush - 90 + 540) % 360) - 180)}° (R / shift-R turns it) · F flips the tip side`
+        : app.v4Tool === 'unit' ? (c5 ? `Click on a channel: the Pinrose is centred there, square to the channel (tilt 0°) · tip side ${Math.round(((app.v4Brush - 90 + 540) % 360) - 180)}° (R / shift-R turns it) · then R / shift-R tilt it 1° (Alt 5°), F flips`
+          : `Click on a channel: the Pinrose goes to the middle of that piece · tip at ${Math.round(((app.v4Brush - 90 + 540) % 360) - 180)}° (R / shift-R turns it) · F flips the tip side`)
+        : c5 ? `Click a channel to select it (Delete removes it) · click a Pinrose to select it (Delete removes it) · drag a Pinrose: it slides along the channels · R / shift-R: tilt 1° (Alt: 5°), up to ±${TMAX}° · F: flip the tip · Ctrl+Z: undo`
         : 'Click a channel to select it (Delete removes it) · click a Pinrose to select it (Delete removes it) · drag a Pinrose: it jumps along the channels · R / shift-R: next / previous printed type · F: flip the tip · Ctrl+Z: undo';
       selInfo.innerHTML = '';
       const l = V.lineById(V.selected);
       if (l) selInfo.append(h('div', { class: 'sub' }, `Channel ${l.id} · ${l.surf === 'wall' ? 'wall ' + l.wall : l.surf + ' (from ' + l.wall + ')'} · ${(V.lenCm(l) / 100).toFixed(2)} m`),
         h('div', { class: 'btns' }, h('button', { onclick: () => app.v4RemoveSelected() }, '✕ Remove channel')));
       const su = [...app.units.selected].map((i) => app.units.units[i]).filter((u) => V.isV4Unit(u));
-      if (su.length) selInfo.append(h('div', { class: 'sub' }, su.length === 1 ? `Pinrose ${su[0].id} · type ${sgn(su[0].tilt)} · ${su[0].wall === 'FLOOR' ? 'floor' : su[0].wall === 'CEIL' ? 'ceiling' : su[0].wall}` : `${su.length} Pinroses selected`),
+      if (su.length) selInfo.append(h('div', { class: 'sub' }, su.length === 1 ? `Pinrose ${su[0].id} · ${c5 ? 'tilt' : 'type'} ${sgn(su[0].tilt)}${c5 && Math.abs(su[0].tilt) > TMAX ? ' ⚠ beyond ±' + TMAX + '°' : ''} · ${su[0].wall === 'FLOOR' ? 'floor' : su[0].wall === 'CEIL' ? 'ceiling' : su[0].wall}` : `${su.length} Pinroses selected`),
         h('div', { class: 'btns' },
-          h('button', { onclick: () => app.v4Rotate(-1) }, '⟲ type (shift-R)'), h('button', { onclick: () => app.v4Rotate(1) }, '⟳ type (R)'),
+          ...(c5 ? [h('button', { onclick: () => app.v4Rotate(-1) }, '⟲ −1° (shift-R)'), h('button', { onclick: () => app.v4Rotate(1) }, '⟳ +1° (R)'),
+            h('button', { onclick: () => app.v4Rotate(-1, true) }, '−5°'), h('button', { onclick: () => app.v4Rotate(1, true) }, '+5°')]
+            : [h('button', { onclick: () => app.v4Rotate(-1) }, '⟲ type (shift-R)'), h('button', { onclick: () => app.v4Rotate(1) }, '⟳ type (R)')]),
           h('button', { onclick: () => app.v4Flip() }, '⇅ Flip (F)'), h('button', { onclick: () => app.v4RemoveUnits() }, '✕ Remove Pinrose')));
     };
     s.body.append(
-      h('div', { class: 'btns' }, openBtn),
-      h('label', { class: 'row chk' }, show, ' Show the Version 4 channels'),
+      h('div', { class: 'btns' }, openBtn, open4Btn),
+      h('label', { class: 'row chk' }, show, showLbl),
       h('label', { class: 'row chk', title: 'all channels are the same 17x17 white PVC; this only shows which lines continue the ceiling grid (darker) and which are the thin squares' }, hint, ' Colour hint: ceiling-grid lines darker'),
       readout,
       h('div', { class: 'btns' }, chanBtn, unitBtn),
@@ -153,9 +174,9 @@ export function buildUI(app) {
       types,
       h('div', { class: 'btns' },
         h('button', { onclick: () => app.v4Export(), title: 'the channels + Pinroses in the same format as the grid file (send it back)' }, '⬇ Export JSON'),
-        h('button', { onclick: () => file.click(), title: 'a Version 4 grid file (lines + units) or a whole layout file' }, '⬆ Import JSON'), file,
-        h('button', { onclick: () => { if (confirm('Start Version 4 again from the original grid file? (your changes to it are replaced)')) app.openVersion4(true); } }, 'Reset to the original')),
-      h('div', { class: 'help' }, 'Every change is kept in this browser under "Version 4 square grid" (Versions below). Versions 1, 2 and 3 open from the list; only one version is drawn at a time.'),
+        h('button', { onclick: () => file.click(), title: 'a Version 4 / 5 grid file (lines + units) or a whole layout file' }, '⬆ Import JSON'), file,
+        resetBtn),
+      keepHelp,
     );
     ui.refreshV4();
     panel.append(s.el);

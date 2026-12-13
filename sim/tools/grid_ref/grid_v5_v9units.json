@@ -1,0 +1,3773 @@
+{
+ "_doc": [
+  "Version 5 = the square grid of Version 4 (same lines) with the 50 units re-spread for the VERSION 9 cover: the channel passes straight through the unit, tilted at most +-20 deg (continuous, cut on site), no printed angle types.",
+  "Coords as grid_v4_square_spill.json: wall s,h; floor/ceiling s,d (cm out from the wall). tilt = deg between the channel and square-to-the-unit axis (continuous, |tilt|<=20)."
+ ],
+ "cover": "v9",
+ "tilt_max": 20.0,
+ "lines": [
+  {
+   "wall": "W-chamfer",
+   "kind": "v",
+   "surf": "wall",
+   "a": {
+    "s": 113.0,
+    "h": 0.0
+   },
+   "b": {
+    "s": 113.0,
+    "h": 350.0
+   }
+  },
+  {
+   "wall": "W-chamfer",
+   "kind": "v",
+   "surf": "wall",
+   "a": {
+    "s": 254.0,
+    "h": 0.0
+   },
+   "b": {
+    "s": 254.0,
+    "h": 350.0
+   }
+  },
+  {
+   "wall": "W-chamfer",
+   "kind": "s",
+   "surf": "wall",
+   "a": {
+    "s": 183.5,
+    "h": 0.0
+   },
+   "b": {
+    "s": 183.5,
+    "h": 350.0
+   }
+  },
+  {
+   "wall": "W-chamfer",
+   "kind": "s",
+   "surf": "wall",
+   "a": {
+    "s": 42.5,
+    "h": 0.0
+   },
+   "b": {
+    "s": 42.5,
+    "h": 350.0
+   }
+  },
+  {
+   "wall": "W-chamfer",
+   "kind": "s",
+   "surf": "wall",
+   "a": {
+    "s": 324.5,
+    "h": 0.0
+   },
+   "b": {
+    "s": 324.5,
+    "h": 350.0
+   }
+  },
+  {
+   "wall": "W-chamfer",
+   "kind": "h",
+   "surf": "wall",
+   "a": {
+    "s": 0.0,
+    "h": 40.0
+   },
+   "b": {
+    "s": 367.6955262170047,
+    "h": 40.0
+   }
+  },
+  {
+   "wall": "W-chamfer",
+   "kind": "t",
+   "surf": "wall",
+   "a": {
+    "s": 0.0,
+    "h": 130.0
+   },
+   "b": {
+    "s": 367.6955262170047,
+    "h": 130.0
+   }
+  },
+  {
+   "wall": "W-chamfer",
+   "kind": "t",
+   "surf": "wall",
+   "a": {
+    "s": 0.0,
+    "h": 220.0
+   },
+   "b": {
+    "s": 367.6955262170047,
+    "h": 220.0
+   }
+  },
+  {
+   "wall": "W-chamfer",
+   "kind": "h",
+   "surf": "wall",
+   "a": {
+    "s": 0.0,
+    "h": 310.0
+   },
+   "b": {
+    "s": 367.6955262170047,
+    "h": 310.0
+   }
+  },
+  {
+   "wall": "W-chamfer",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 0.0,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 42.5,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "W-chamfer",
+   "kind": "c",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 0.0,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 42.5,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "W-chamfer",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 42.5,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 113.0,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "W-chamfer",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 42.5,
+    "d": 140.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 113.0,
+    "d": 140.0
+   }
+  },
+  {
+   "wall": "W-chamfer",
+   "kind": "c",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 42.5,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 113.0,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "W-chamfer",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 113.0,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 183.5,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "W-chamfer",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 113.0,
+    "d": 140.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 183.5,
+    "d": 140.0
+   }
+  },
+  {
+   "wall": "W-chamfer",
+   "kind": "c",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 113.0,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 183.5,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "W-chamfer",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 183.5,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 254.0,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "W-chamfer",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 183.5,
+    "d": 140.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 254.0,
+    "d": 140.0
+   }
+  },
+  {
+   "wall": "W-chamfer",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 254.0,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 324.5,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "W-chamfer",
+   "kind": "c",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 324.5,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 367.6955262170047,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "W-chamfer",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 42.5,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 42.5,
+    "d": 140.0
+   }
+  },
+  {
+   "wall": "W-chamfer",
+   "kind": "c",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 42.5,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 42.5,
+    "d": 80.0
+   }
+  },
+  {
+   "wall": "W-chamfer",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 113.0,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 113.0,
+    "d": 140.0
+   }
+  },
+  {
+   "wall": "W-chamfer",
+   "kind": "cv",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 113.0,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 113.0,
+    "d": 80.0
+   }
+  },
+  {
+   "wall": "W-chamfer",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 183.5,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 183.5,
+    "d": 140.0
+   }
+  },
+  {
+   "wall": "W-chamfer",
+   "kind": "c",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 183.5,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 183.5,
+    "d": 80.0
+   }
+  },
+  {
+   "wall": "W-chamfer",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 254.0,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 254.0,
+    "d": 140.0
+   }
+  },
+  {
+   "wall": "W-chamfer",
+   "kind": "cv",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 254.0,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 254.0,
+    "d": 80.0
+   }
+  },
+  {
+   "wall": "W-chamfer",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 324.5,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 324.5,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "W-chamfer",
+   "kind": "c",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 324.5,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 324.5,
+    "d": 80.0
+   }
+  },
+  {
+   "wall": "N-west",
+   "kind": "v",
+   "surf": "wall",
+   "a": {
+    "s": 53.0,
+    "h": 0.0
+   },
+   "b": {
+    "s": 53.0,
+    "h": 350.0
+   }
+  },
+  {
+   "wall": "N-west",
+   "kind": "v",
+   "surf": "wall",
+   "a": {
+    "s": 287.0,
+    "h": 0.0
+   },
+   "b": {
+    "s": 287.0,
+    "h": 350.0
+   }
+  },
+  {
+   "wall": "N-west",
+   "kind": "v",
+   "surf": "wall",
+   "a": {
+    "s": 520.0,
+    "h": 0.0
+   },
+   "b": {
+    "s": 520.0,
+    "h": 350.0
+   }
+  },
+  {
+   "wall": "N-west",
+   "kind": "s",
+   "surf": "wall",
+   "a": {
+    "s": 131.0,
+    "h": 0.0
+   },
+   "b": {
+    "s": 131.0,
+    "h": 350.0
+   }
+  },
+  {
+   "wall": "N-west",
+   "kind": "s",
+   "surf": "wall",
+   "a": {
+    "s": 209.0,
+    "h": 0.0
+   },
+   "b": {
+    "s": 209.0,
+    "h": 350.0
+   }
+  },
+  {
+   "wall": "N-west",
+   "kind": "s",
+   "surf": "wall",
+   "a": {
+    "s": 364.6666666666667,
+    "h": 0.0
+   },
+   "b": {
+    "s": 364.6666666666667,
+    "h": 350.0
+   }
+  },
+  {
+   "wall": "N-west",
+   "kind": "s",
+   "surf": "wall",
+   "a": {
+    "s": 442.33333333333337,
+    "h": 0.0
+   },
+   "b": {
+    "s": 442.33333333333337,
+    "h": 350.0
+   }
+  },
+  {
+   "wall": "N-west",
+   "kind": "h",
+   "surf": "wall",
+   "a": {
+    "s": 0.0,
+    "h": 40.0
+   },
+   "b": {
+    "s": 600.0,
+    "h": 40.0
+   }
+  },
+  {
+   "wall": "N-west",
+   "kind": "t",
+   "surf": "wall",
+   "a": {
+    "s": 0.0,
+    "h": 130.0
+   },
+   "b": {
+    "s": 600.0,
+    "h": 130.0
+   }
+  },
+  {
+   "wall": "N-west",
+   "kind": "t",
+   "surf": "wall",
+   "a": {
+    "s": 0.0,
+    "h": 220.0
+   },
+   "b": {
+    "s": 600.0,
+    "h": 220.0
+   }
+  },
+  {
+   "wall": "N-west",
+   "kind": "h",
+   "surf": "wall",
+   "a": {
+    "s": 0.0,
+    "h": 310.0
+   },
+   "b": {
+    "s": 600.0,
+    "h": 310.0
+   }
+  },
+  {
+   "wall": "N-west",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 0.0,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 53.0,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "N-west",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 0.0,
+    "d": 140.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 53.0,
+    "d": 140.0
+   }
+  },
+  {
+   "wall": "N-west",
+   "kind": "c",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 0.0,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 53.0,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "N-west",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 53.0,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 131.0,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "N-west",
+   "kind": "c",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 53.0,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 131.0,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "N-west",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 131.0,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 209.0,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "N-west",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 364.6666666666667,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 442.33333333333337,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "N-west",
+   "kind": "c",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 364.6666666666667,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 442.33333333333337,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "N-west",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 442.33333333333337,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 520.0,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "N-west",
+   "kind": "c",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 442.33333333333337,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 520.0,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "N-west",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 520.0,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 600.0,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "N-west",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 520.0,
+    "d": 140.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 600.0,
+    "d": 140.0
+   }
+  },
+  {
+   "wall": "N-west",
+   "kind": "c",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 520.0,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 600.0,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "N-west",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 53.0,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 53.0,
+    "d": 140.0
+   }
+  },
+  {
+   "wall": "N-west",
+   "kind": "cv",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 53.0,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 53.0,
+    "d": 80.0
+   }
+  },
+  {
+   "wall": "N-west",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 131.0,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 131.0,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "N-west",
+   "kind": "c",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 131.0,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 131.0,
+    "d": 80.0
+   }
+  },
+  {
+   "wall": "N-west",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 209.0,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 209.0,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "N-west",
+   "kind": "cv",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 287.0,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 287.0,
+    "d": 80.0
+   }
+  },
+  {
+   "wall": "N-west",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 364.6666666666667,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 364.6666666666667,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "N-west",
+   "kind": "c",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 364.6666666666667,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 364.6666666666667,
+    "d": 80.0
+   }
+  },
+  {
+   "wall": "N-west",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 442.33333333333337,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 442.33333333333337,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "N-west",
+   "kind": "c",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 442.33333333333337,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 442.33333333333337,
+    "d": 80.0
+   }
+  },
+  {
+   "wall": "N-west",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 520.0,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 520.0,
+    "d": 140.0
+   }
+  },
+  {
+   "wall": "N-west",
+   "kind": "cv",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 520.0,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 520.0,
+    "d": 80.0
+   }
+  },
+  {
+   "wall": "N-east",
+   "kind": "v",
+   "surf": "wall",
+   "a": {
+    "s": 80.0,
+    "h": 0.0
+   },
+   "b": {
+    "s": 80.0,
+    "h": 350.0
+   }
+  },
+  {
+   "wall": "N-east",
+   "kind": "v",
+   "surf": "wall",
+   "a": {
+    "s": 358.0,
+    "h": 0.0
+   },
+   "b": {
+    "s": 358.0,
+    "h": 350.0
+   }
+  },
+  {
+   "wall": "N-east",
+   "kind": "v",
+   "surf": "wall",
+   "a": {
+    "s": 636.0,
+    "h": 0.0
+   },
+   "b": {
+    "s": 636.0,
+    "h": 350.0
+   }
+  },
+  {
+   "wall": "N-east",
+   "kind": "v",
+   "surf": "wall",
+   "a": {
+    "s": 914.0,
+    "h": 0.0
+   },
+   "b": {
+    "s": 914.0,
+    "h": 350.0
+   }
+  },
+  {
+   "wall": "N-east",
+   "kind": "s",
+   "surf": "wall",
+   "a": {
+    "s": 172.66666666666669,
+    "h": 0.0
+   },
+   "b": {
+    "s": 172.66666666666669,
+    "h": 350.0
+   }
+  },
+  {
+   "wall": "N-east",
+   "kind": "s",
+   "surf": "wall",
+   "a": {
+    "s": 265.33333333333337,
+    "h": 0.0
+   },
+   "b": {
+    "s": 265.33333333333337,
+    "h": 350.0
+   }
+  },
+  {
+   "wall": "N-east",
+   "kind": "s",
+   "surf": "wall",
+   "a": {
+    "s": 450.6666666666667,
+    "h": 0.0
+   },
+   "b": {
+    "s": 450.6666666666667,
+    "h": 350.0
+   }
+  },
+  {
+   "wall": "N-east",
+   "kind": "s",
+   "surf": "wall",
+   "a": {
+    "s": 543.3333333333334,
+    "h": 0.0
+   },
+   "b": {
+    "s": 543.3333333333334,
+    "h": 350.0
+   }
+  },
+  {
+   "wall": "N-east",
+   "kind": "s",
+   "surf": "wall",
+   "a": {
+    "s": 728.6666666666666,
+    "h": 0.0
+   },
+   "b": {
+    "s": 728.6666666666666,
+    "h": 350.0
+   }
+  },
+  {
+   "wall": "N-east",
+   "kind": "s",
+   "surf": "wall",
+   "a": {
+    "s": 821.3333333333334,
+    "h": 0.0
+   },
+   "b": {
+    "s": 821.3333333333334,
+    "h": 350.0
+   }
+  },
+  {
+   "wall": "N-east",
+   "kind": "h",
+   "surf": "wall",
+   "a": {
+    "s": 0.0,
+    "h": 40.0
+   },
+   "b": {
+    "s": 994.0,
+    "h": 40.0
+   }
+  },
+  {
+   "wall": "N-east",
+   "kind": "t",
+   "surf": "wall",
+   "a": {
+    "s": 0.0,
+    "h": 130.0
+   },
+   "b": {
+    "s": 994.0,
+    "h": 130.0
+   }
+  },
+  {
+   "wall": "N-east",
+   "kind": "t",
+   "surf": "wall",
+   "a": {
+    "s": 0.0,
+    "h": 220.0
+   },
+   "b": {
+    "s": 994.0,
+    "h": 220.0
+   }
+  },
+  {
+   "wall": "N-east",
+   "kind": "h",
+   "surf": "wall",
+   "a": {
+    "s": 0.0,
+    "h": 310.0
+   },
+   "b": {
+    "s": 994.0,
+    "h": 310.0
+   }
+  },
+  {
+   "wall": "N-east",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 0.0,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 80.0,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "N-east",
+   "kind": "c",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 0.0,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 80.0,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "N-east",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 265.33333333333337,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 358.0,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "N-east",
+   "kind": "c",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 265.33333333333337,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 358.0,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "N-east",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 358.0,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 450.6666666666667,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "N-east",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 358.0,
+    "d": 140.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 450.6666666666667,
+    "d": 140.0
+   }
+  },
+  {
+   "wall": "N-east",
+   "kind": "c",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 358.0,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 450.6666666666667,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "N-east",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 450.6666666666667,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 543.3333333333334,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "N-east",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 450.6666666666667,
+    "d": 140.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 543.3333333333334,
+    "d": 140.0
+   }
+  },
+  {
+   "wall": "N-east",
+   "kind": "c",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 450.6666666666667,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 543.3333333333334,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "N-east",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 543.3333333333334,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 636.0,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "N-east",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 543.3333333333334,
+    "d": 140.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 636.0,
+    "d": 140.0
+   }
+  },
+  {
+   "wall": "N-east",
+   "kind": "c",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 543.3333333333334,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 636.0,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "N-east",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 636.0,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 728.6666666666666,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "N-east",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 914.0,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 994.0,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "N-east",
+   "kind": "c",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 914.0,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 994.0,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "N-east",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 80.0,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 80.0,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "N-east",
+   "kind": "cv",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 80.0,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 80.0,
+    "d": 80.0
+   }
+  },
+  {
+   "wall": "N-east",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 265.33333333333337,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 265.33333333333337,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "N-east",
+   "kind": "c",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 265.33333333333337,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 265.33333333333337,
+    "d": 80.0
+   }
+  },
+  {
+   "wall": "N-east",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 358.0,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 358.0,
+    "d": 140.0
+   }
+  },
+  {
+   "wall": "N-east",
+   "kind": "cv",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 358.0,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 358.0,
+    "d": 80.0
+   }
+  },
+  {
+   "wall": "N-east",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 450.6666666666667,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 450.6666666666667,
+    "d": 140.0
+   }
+  },
+  {
+   "wall": "N-east",
+   "kind": "c",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 450.6666666666667,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 450.6666666666667,
+    "d": 80.0
+   }
+  },
+  {
+   "wall": "N-east",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 543.3333333333334,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 543.3333333333334,
+    "d": 140.0
+   }
+  },
+  {
+   "wall": "N-east",
+   "kind": "c",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 543.3333333333334,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 543.3333333333334,
+    "d": 80.0
+   }
+  },
+  {
+   "wall": "N-east",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 636.0,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 636.0,
+    "d": 140.0
+   }
+  },
+  {
+   "wall": "N-east",
+   "kind": "cv",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 636.0,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 636.0,
+    "d": 80.0
+   }
+  },
+  {
+   "wall": "N-east",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 728.6666666666666,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 728.6666666666666,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "N-east",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 914.0,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 914.0,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "N-east",
+   "kind": "cv",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 914.0,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 914.0,
+    "d": 80.0
+   }
+  },
+  {
+   "wall": "E",
+   "kind": "v",
+   "surf": "wall",
+   "a": {
+    "s": 80.0,
+    "h": 0.0
+   },
+   "b": {
+    "s": 80.0,
+    "h": 350.0
+   }
+  },
+  {
+   "wall": "E",
+   "kind": "v",
+   "surf": "wall",
+   "a": {
+    "s": 318.0,
+    "h": 0.0
+   },
+   "b": {
+    "s": 318.0,
+    "h": 350.0
+   }
+  },
+  {
+   "wall": "E",
+   "kind": "v",
+   "surf": "wall",
+   "a": {
+    "s": 556.0,
+    "h": 0.0
+   },
+   "b": {
+    "s": 556.0,
+    "h": 350.0
+   }
+  },
+  {
+   "wall": "E",
+   "kind": "v",
+   "surf": "wall",
+   "a": {
+    "s": 794.0,
+    "h": 0.0
+   },
+   "b": {
+    "s": 794.0,
+    "h": 350.0
+   }
+  },
+  {
+   "wall": "E",
+   "kind": "s",
+   "surf": "wall",
+   "a": {
+    "s": 159.33333333333331,
+    "h": 0.0
+   },
+   "b": {
+    "s": 159.33333333333331,
+    "h": 350.0
+   }
+  },
+  {
+   "wall": "E",
+   "kind": "s",
+   "surf": "wall",
+   "a": {
+    "s": 238.66666666666666,
+    "h": 0.0
+   },
+   "b": {
+    "s": 238.66666666666666,
+    "h": 350.0
+   }
+  },
+  {
+   "wall": "E",
+   "kind": "s",
+   "surf": "wall",
+   "a": {
+    "s": 397.3333333333333,
+    "h": 0.0
+   },
+   "b": {
+    "s": 397.3333333333333,
+    "h": 350.0
+   }
+  },
+  {
+   "wall": "E",
+   "kind": "s",
+   "surf": "wall",
+   "a": {
+    "s": 476.66666666666663,
+    "h": 0.0
+   },
+   "b": {
+    "s": 476.66666666666663,
+    "h": 350.0
+   }
+  },
+  {
+   "wall": "E",
+   "kind": "s",
+   "surf": "wall",
+   "a": {
+    "s": 635.3333333333334,
+    "h": 0.0
+   },
+   "b": {
+    "s": 635.3333333333334,
+    "h": 350.0
+   }
+  },
+  {
+   "wall": "E",
+   "kind": "s",
+   "surf": "wall",
+   "a": {
+    "s": 714.6666666666666,
+    "h": 0.0
+   },
+   "b": {
+    "s": 714.6666666666666,
+    "h": 350.0
+   }
+  },
+  {
+   "wall": "E",
+   "kind": "h",
+   "surf": "wall",
+   "a": {
+    "s": 0.0,
+    "h": 40.0
+   },
+   "b": {
+    "s": 811.0,
+    "h": 40.0
+   }
+  },
+  {
+   "wall": "E",
+   "kind": "t",
+   "surf": "wall",
+   "a": {
+    "s": 0.0,
+    "h": 130.0
+   },
+   "b": {
+    "s": 811.0,
+    "h": 130.0
+   }
+  },
+  {
+   "wall": "E",
+   "kind": "t",
+   "surf": "wall",
+   "a": {
+    "s": 0.0,
+    "h": 220.0
+   },
+   "b": {
+    "s": 811.0,
+    "h": 220.0
+   }
+  },
+  {
+   "wall": "E",
+   "kind": "h",
+   "surf": "wall",
+   "a": {
+    "s": 0.0,
+    "h": 310.0
+   },
+   "b": {
+    "s": 811.0,
+    "h": 310.0
+   }
+  },
+  {
+   "wall": "E",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 159.33333333333331,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 238.66666666666666,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "E",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 159.33333333333331,
+    "d": 140.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 238.66666666666666,
+    "d": 140.0
+   }
+  },
+  {
+   "wall": "E",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 238.66666666666666,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 318.0,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "E",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 238.66666666666666,
+    "d": 140.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 318.0,
+    "d": 140.0
+   }
+  },
+  {
+   "wall": "E",
+   "kind": "c",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 238.66666666666666,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 318.0,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "E",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 318.0,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 397.3333333333333,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "E",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 318.0,
+    "d": 140.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 397.3333333333333,
+    "d": 140.0
+   }
+  },
+  {
+   "wall": "E",
+   "kind": "c",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 318.0,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 397.3333333333333,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "E",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 397.3333333333333,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 476.66666666666663,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "E",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 397.3333333333333,
+    "d": 140.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 476.66666666666663,
+    "d": 140.0
+   }
+  },
+  {
+   "wall": "E",
+   "kind": "c",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 397.3333333333333,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 476.66666666666663,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "E",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 635.3333333333334,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 714.6666666666666,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "E",
+   "kind": "c",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 635.3333333333334,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 714.6666666666666,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "E",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 714.6666666666666,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 794.0,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "E",
+   "kind": "c",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 714.6666666666666,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 794.0,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "E",
+   "kind": "cv",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 80.0,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 80.0,
+    "d": 80.0
+   }
+  },
+  {
+   "wall": "E",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 159.33333333333331,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 159.33333333333331,
+    "d": 140.0
+   }
+  },
+  {
+   "wall": "E",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 238.66666666666666,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 238.66666666666666,
+    "d": 140.0
+   }
+  },
+  {
+   "wall": "E",
+   "kind": "c",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 238.66666666666666,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 238.66666666666666,
+    "d": 80.0
+   }
+  },
+  {
+   "wall": "E",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 318.0,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 318.0,
+    "d": 140.0
+   }
+  },
+  {
+   "wall": "E",
+   "kind": "cv",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 318.0,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 318.0,
+    "d": 80.0
+   }
+  },
+  {
+   "wall": "E",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 397.3333333333333,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 397.3333333333333,
+    "d": 140.0
+   }
+  },
+  {
+   "wall": "E",
+   "kind": "c",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 397.3333333333333,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 397.3333333333333,
+    "d": 80.0
+   }
+  },
+  {
+   "wall": "E",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 476.66666666666663,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 476.66666666666663,
+    "d": 140.0
+   }
+  },
+  {
+   "wall": "E",
+   "kind": "c",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 476.66666666666663,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 476.66666666666663,
+    "d": 80.0
+   }
+  },
+  {
+   "wall": "E",
+   "kind": "cv",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 556.0,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 556.0,
+    "d": 80.0
+   }
+  },
+  {
+   "wall": "E",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 635.3333333333334,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 635.3333333333334,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "E",
+   "kind": "c",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 635.3333333333334,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 635.3333333333334,
+    "d": 80.0
+   }
+  },
+  {
+   "wall": "E",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 714.6666666666666,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 714.6666666666666,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "E",
+   "kind": "c",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 714.6666666666666,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 714.6666666666666,
+    "d": 80.0
+   }
+  },
+  {
+   "wall": "E",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 794.0,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 794.0,
+    "d": 140.0
+   }
+  },
+  {
+   "wall": "E",
+   "kind": "cv",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 794.0,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 794.0,
+    "d": 80.0
+   }
+  },
+  {
+   "wall": "S-west",
+   "kind": "v",
+   "surf": "wall",
+   "a": {
+    "s": 63.0,
+    "h": 0.0
+   },
+   "b": {
+    "s": 63.0,
+    "h": 350.0
+   }
+  },
+  {
+   "wall": "S-west",
+   "kind": "v",
+   "surf": "wall",
+   "a": {
+    "s": 297.0,
+    "h": 0.0
+   },
+   "b": {
+    "s": 297.0,
+    "h": 350.0
+   }
+  },
+  {
+   "wall": "S-west",
+   "kind": "v",
+   "surf": "wall",
+   "a": {
+    "s": 530.0,
+    "h": 0.0
+   },
+   "b": {
+    "s": 530.0,
+    "h": 350.0
+   }
+  },
+  {
+   "wall": "S-west",
+   "kind": "s",
+   "surf": "wall",
+   "a": {
+    "s": 141.0,
+    "h": 0.0
+   },
+   "b": {
+    "s": 141.0,
+    "h": 350.0
+   }
+  },
+  {
+   "wall": "S-west",
+   "kind": "s",
+   "surf": "wall",
+   "a": {
+    "s": 219.0,
+    "h": 0.0
+   },
+   "b": {
+    "s": 219.0,
+    "h": 350.0
+   }
+  },
+  {
+   "wall": "S-west",
+   "kind": "s",
+   "surf": "wall",
+   "a": {
+    "s": 374.6666666666667,
+    "h": 0.0
+   },
+   "b": {
+    "s": 374.6666666666667,
+    "h": 350.0
+   }
+  },
+  {
+   "wall": "S-west",
+   "kind": "s",
+   "surf": "wall",
+   "a": {
+    "s": 452.33333333333337,
+    "h": 0.0
+   },
+   "b": {
+    "s": 452.33333333333337,
+    "h": 350.0
+   }
+  },
+  {
+   "wall": "S-west",
+   "kind": "h",
+   "surf": "wall",
+   "a": {
+    "s": 0.0,
+    "h": 40.0
+   },
+   "b": {
+    "s": 610.0,
+    "h": 40.0
+   }
+  },
+  {
+   "wall": "S-west",
+   "kind": "t",
+   "surf": "wall",
+   "a": {
+    "s": 0.0,
+    "h": 130.0
+   },
+   "b": {
+    "s": 610.0,
+    "h": 130.0
+   }
+  },
+  {
+   "wall": "S-west",
+   "kind": "t",
+   "surf": "wall",
+   "a": {
+    "s": 0.0,
+    "h": 220.0
+   },
+   "b": {
+    "s": 610.0,
+    "h": 220.0
+   }
+  },
+  {
+   "wall": "S-west",
+   "kind": "h",
+   "surf": "wall",
+   "a": {
+    "s": 0.0,
+    "h": 310.0
+   },
+   "b": {
+    "s": 610.0,
+    "h": 310.0
+   }
+  },
+  {
+   "wall": "S-west",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 0.0,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 63.0,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "S-west",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 0.0,
+    "d": 140.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 63.0,
+    "d": 140.0
+   }
+  },
+  {
+   "wall": "S-west",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 63.0,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 141.0,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "S-west",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 63.0,
+    "d": 140.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 141.0,
+    "d": 140.0
+   }
+  },
+  {
+   "wall": "S-west",
+   "kind": "c",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 63.0,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 141.0,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "S-west",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 141.0,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 219.0,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "S-west",
+   "kind": "c",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 141.0,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 219.0,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "S-west",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 219.0,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 297.0,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "S-west",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 219.0,
+    "d": 140.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 297.0,
+    "d": 140.0
+   }
+  },
+  {
+   "wall": "S-west",
+   "kind": "c",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 219.0,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 297.0,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "S-west",
+   "kind": "c",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 297.0,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 374.6666666666667,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "S-west",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 452.33333333333337,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 530.0,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "S-west",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 530.0,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 610.0,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "S-west",
+   "kind": "c",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 530.0,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 610.0,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "S-west",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 63.0,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 63.0,
+    "d": 140.0
+   }
+  },
+  {
+   "wall": "S-west",
+   "kind": "cv",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 63.0,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 63.0,
+    "d": 80.0
+   }
+  },
+  {
+   "wall": "S-west",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 141.0,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 141.0,
+    "d": 140.0
+   }
+  },
+  {
+   "wall": "S-west",
+   "kind": "c",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 141.0,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 141.0,
+    "d": 80.0
+   }
+  },
+  {
+   "wall": "S-west",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 219.0,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 219.0,
+    "d": 140.0
+   }
+  },
+  {
+   "wall": "S-west",
+   "kind": "c",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 219.0,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 219.0,
+    "d": 80.0
+   }
+  },
+  {
+   "wall": "S-west",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 297.0,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 297.0,
+    "d": 140.0
+   }
+  },
+  {
+   "wall": "S-west",
+   "kind": "cv",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 297.0,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 297.0,
+    "d": 80.0
+   }
+  },
+  {
+   "wall": "S-west",
+   "kind": "c",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 374.6666666666667,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 374.6666666666667,
+    "d": 80.0
+   }
+  },
+  {
+   "wall": "S-west",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 452.33333333333337,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 452.33333333333337,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "S-west",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 530.0,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 530.0,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "S-west",
+   "kind": "cv",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 530.0,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 530.0,
+    "d": 80.0
+   }
+  },
+  {
+   "wall": "W-south",
+   "kind": "v",
+   "surf": "wall",
+   "a": {
+    "s": 80.0,
+    "h": 0.0
+   },
+   "b": {
+    "s": 80.0,
+    "h": 350.0
+   }
+  },
+  {
+   "wall": "W-south",
+   "kind": "v",
+   "surf": "wall",
+   "a": {
+    "s": 313.0,
+    "h": 0.0
+   },
+   "b": {
+    "s": 313.0,
+    "h": 350.0
+   }
+  },
+  {
+   "wall": "W-south",
+   "kind": "s",
+   "surf": "wall",
+   "a": {
+    "s": 157.66666666666669,
+    "h": 0.0
+   },
+   "b": {
+    "s": 157.66666666666669,
+    "h": 350.0
+   }
+  },
+  {
+   "wall": "W-south",
+   "kind": "s",
+   "surf": "wall",
+   "a": {
+    "s": 235.33333333333334,
+    "h": 0.0
+   },
+   "b": {
+    "s": 235.33333333333334,
+    "h": 350.0
+   }
+  },
+  {
+   "wall": "W-south",
+   "kind": "h",
+   "surf": "wall",
+   "a": {
+    "s": 0.0,
+    "h": 40.0
+   },
+   "b": {
+    "s": 370.0,
+    "h": 40.0
+   }
+  },
+  {
+   "wall": "W-south",
+   "kind": "t",
+   "surf": "wall",
+   "a": {
+    "s": 0.0,
+    "h": 130.0
+   },
+   "b": {
+    "s": 370.0,
+    "h": 130.0
+   }
+  },
+  {
+   "wall": "W-south",
+   "kind": "t",
+   "surf": "wall",
+   "a": {
+    "s": 0.0,
+    "h": 220.0
+   },
+   "b": {
+    "s": 370.0,
+    "h": 220.0
+   }
+  },
+  {
+   "wall": "W-south",
+   "kind": "h",
+   "surf": "wall",
+   "a": {
+    "s": 0.0,
+    "h": 310.0
+   },
+   "b": {
+    "s": 370.0,
+    "h": 310.0
+   }
+  },
+  {
+   "wall": "W-south",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 0.0,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 80.0,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "W-south",
+   "kind": "c",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 0.0,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 80.0,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "W-south",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 80.0,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 157.66666666666669,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "W-south",
+   "kind": "c",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 80.0,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 157.66666666666669,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "W-south",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 157.66666666666669,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 235.33333333333334,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "W-south",
+   "kind": "c",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 157.66666666666669,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 235.33333333333334,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "W-south",
+   "kind": "c",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 235.33333333333334,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 313.0,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "W-south",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 80.0,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 80.0,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "W-south",
+   "kind": "cv",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 80.0,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 80.0,
+    "d": 80.0
+   }
+  },
+  {
+   "wall": "W-south",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 157.66666666666669,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 157.66666666666669,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "W-south",
+   "kind": "c",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 157.66666666666669,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 157.66666666666669,
+    "d": 80.0
+   }
+  },
+  {
+   "wall": "W-south",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 235.33333333333334,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 235.33333333333334,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "W-south",
+   "kind": "c",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 235.33333333333334,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 235.33333333333334,
+    "d": 80.0
+   }
+  },
+  {
+   "wall": "W-south",
+   "kind": "cv",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 313.0,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 313.0,
+    "d": 80.0
+   }
+  },
+  {
+   "wall": "W-north",
+   "kind": "v",
+   "surf": "wall",
+   "a": {
+    "s": 87.0,
+    "h": 0.0
+   },
+   "b": {
+    "s": 87.0,
+    "h": 350.0
+   }
+  },
+  {
+   "wall": "W-north",
+   "kind": "h",
+   "surf": "wall",
+   "a": {
+    "s": 0.0,
+    "h": 40.0
+   },
+   "b": {
+    "s": 140.0,
+    "h": 40.0
+   }
+  },
+  {
+   "wall": "W-north",
+   "kind": "t",
+   "surf": "wall",
+   "a": {
+    "s": 0.0,
+    "h": 130.0
+   },
+   "b": {
+    "s": 140.0,
+    "h": 130.0
+   }
+  },
+  {
+   "wall": "W-north",
+   "kind": "t",
+   "surf": "wall",
+   "a": {
+    "s": 0.0,
+    "h": 220.0
+   },
+   "b": {
+    "s": 140.0,
+    "h": 220.0
+   }
+  },
+  {
+   "wall": "W-north",
+   "kind": "h",
+   "surf": "wall",
+   "a": {
+    "s": 0.0,
+    "h": 310.0
+   },
+   "b": {
+    "s": 140.0,
+    "h": 310.0
+   }
+  },
+  {
+   "wall": "W-north",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 0.0,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 87.0,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "W-north",
+   "kind": "c",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 0.0,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 87.0,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "W-north",
+   "kind": "c",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 87.0,
+    "d": 50.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 140.0,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "W-north",
+   "kind": "f",
+   "surf": "floor",
+   "a": {
+    "surf": "floor",
+    "s": 87.0,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "floor",
+    "s": 87.0,
+    "d": 50.0
+   }
+  },
+  {
+   "wall": "W-north",
+   "kind": "cv",
+   "surf": "ceiling",
+   "a": {
+    "surf": "ceiling",
+    "s": 87.0,
+    "d": 0.0
+   },
+   "b": {
+    "surf": "ceiling",
+    "s": 87.0,
+    "d": 80.0
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "U01",
+   "wall": "W-chamfer",
+   "surf": "wall",
+   "s": 76.4655372436685,
+   "h": 213.10634572891456,
+   "rot": 9.999999999999998,
+   "tilt": 10.0,
+   "line_kind": "t"
+  },
+  {
+   "id": "U03",
+   "wall": "W-chamfer",
+   "surf": "wall",
+   "s": 176.92215165449863,
+   "h": 89.89414100327969,
+   "rot": -110.00000000000001,
+   "tilt": -20.0,
+   "line_kind": "s"
+  },
+  {
+   "id": "U02",
+   "wall": "W-chamfer",
+   "surf": "wall",
+   "s": 331.37139028413367,
+   "h": 173.79547057761084,
+   "rot": 79.0,
+   "tilt": -11.0,
+   "line_kind": "s"
+  },
+  {
+   "id": "U04",
+   "wall": "W-chamfer",
+   "surf": "wall",
+   "s": 284.3558589967203,
+   "h": 136.57784834550137,
+   "rot": -160.0,
+   "tilt": 20.0,
+   "line_kind": "t"
+  },
+  {
+   "id": "U05",
+   "wall": "N-west",
+   "surf": "floor",
+   "s": 27.188266684282326,
+   "d": 133.2385192159765,
+   "rot": -165.0,
+   "tilt": 15.0,
+   "line_kind": "f"
+  },
+  {
+   "id": "U15",
+   "wall": "N-west",
+   "surf": "wall",
+   "s": 91.66311896062463,
+   "h": 136.65739561406605,
+   "rot": 162.0,
+   "tilt": -18.0,
+   "line_kind": "t"
+  },
+  {
+   "id": "U14",
+   "wall": "N-west",
+   "surf": "wall",
+   "s": 94.98829531620888,
+   "h": 213.01705164818125,
+   "rot": 4.000000000000002,
+   "tilt": 4.0,
+   "line_kind": "t"
+  },
+  {
+   "id": "U10",
+   "wall": "N-west",
+   "surf": "wall",
+   "s": 170.33688103937536,
+   "h": 136.65739561406608,
+   "rot": -162.0,
+   "tilt": 18.0,
+   "line_kind": "t"
+  },
+  {
+   "id": "U09",
+   "wall": "N-west",
+   "surf": "wall",
+   "s": 358.0888183211653,
+   "h": 179.89414100327969,
+   "rot": -110.00000000000001,
+   "tilt": -20.0,
+   "line_kind": "s"
+  },
+  {
+   "id": "U11",
+   "wall": "N-west",
+   "surf": "wall",
+   "s": 449.20472361746704,
+   "h": 86.16433703236419,
+   "rot": 79.0,
+   "tilt": -11.0,
+   "line_kind": "s"
+  },
+  {
+   "id": "U12",
+   "wall": "N-west",
+   "surf": "wall",
+   "s": 403.3941410032797,
+   "h": 226.57784834550137,
+   "rot": 160.00000000000003,
+   "tilt": -20.0,
+   "line_kind": "t"
+  },
+  {
+   "id": "U13",
+   "wall": "N-west",
+   "surf": "wall",
+   "s": 555.1058589967204,
+   "h": 226.57784834550137,
+   "rot": -160.0,
+   "tilt": 20.0,
+   "line_kind": "t"
+  },
+  {
+   "id": "U17",
+   "wall": "N-east",
+   "surf": "wall",
+   "s": 43.83566296763581,
+   "h": 123.12860971586636,
+   "rot": 11.0,
+   "tilt": 11.0,
+   "line_kind": "t"
+  },
+  {
+   "id": "U18",
+   "wall": "N-east",
+   "surf": "ceiling",
+   "s": 40.105858996720315,
+   "d": 56.577848345501366,
+   "rot": -160.0,
+   "tilt": 20.0,
+   "line_kind": "c"
+  },
+  {
+   "id": "U20",
+   "wall": "N-east",
+   "surf": "wall",
+   "s": 214.10585899672034,
+   "h": 136.57784834550137,
+   "rot": -160.0,
+   "tilt": 20.0,
+   "line_kind": "t"
+  },
+  {
+   "id": "U19",
+   "wall": "N-east",
+   "surf": "wall",
+   "s": 271.91118167883474,
+   "h": 260.1058589967203,
+   "rot": 70.0,
+   "tilt": -20.0,
+   "line_kind": "s"
+  },
+  {
+   "id": "U22",
+   "wall": "N-east",
+   "surf": "wall",
+   "s": 309.5330183603673,
+   "h": 136.99040674328202,
+   "rot": 177.0,
+   "tilt": -3.0,
+   "line_kind": "t"
+  },
+  {
+   "id": "U23",
+   "wall": "N-east",
+   "surf": "wall",
+   "s": 494.9882953162089,
+   "h": 136.98294835181878,
+   "rot": 176.0,
+   "tilt": -4.0,
+   "line_kind": "t"
+  },
+  {
+   "id": "U21",
+   "wall": "N-east",
+   "surf": "wall",
+   "s": 494.8663516937006,
+   "h": 213.00959325671798,
+   "rot": 3.0000000000000004,
+   "tilt": 3.0,
+   "line_kind": "t"
+  },
+  {
+   "id": "U16",
+   "wall": "N-east",
+   "surf": "wall",
+   "s": 584.7725256633871,
+   "h": 136.57784834550137,
+   "rot": -160.00000000000003,
+   "tilt": 20.0,
+   "line_kind": "t"
+  },
+  {
+   "id": "U25",
+   "wall": "N-east",
+   "surf": "floor",
+   "s": 629.086181615834,
+   "d": 66.40495874471839,
+   "rot": -99.0,
+   "tilt": -9.0,
+   "line_kind": "f"
+  },
+  {
+   "id": "U24",
+   "wall": "N-east",
+   "surf": "ceiling",
+   "s": 584.7725256633871,
+   "d": 56.577848345501366,
+   "rot": -160.0,
+   "tilt": 20.0,
+   "line_kind": "c"
+  },
+  {
+   "id": "U27",
+   "wall": "N-east",
+   "surf": "wall",
+   "s": 687.2274743366129,
+   "h": 213.42215165449863,
+   "rot": 20.00000000000001,
+   "tilt": 20.0,
+   "line_kind": "t"
+  },
+  {
+   "id": "U29",
+   "wall": "N-east",
+   "surf": "wall",
+   "s": 814.755484987832,
+   "h": 85.10585899672031,
+   "rot": -70.0,
+   "tilt": 20.0,
+   "line_kind": "s"
+  },
+  {
+   "id": "U28",
+   "wall": "N-east",
+   "surf": "wall",
+   "s": 814.6045014617652,
+   "h": 264.429461490719,
+   "rot": -106.0,
+   "tilt": -16.0,
+   "line_kind": "s"
+  },
+  {
+   "id": "U26",
+   "wall": "N-east",
+   "surf": "wall",
+   "s": 953.8941410032796,
+   "h": 226.57784834550137,
+   "rot": 160.00000000000003,
+   "tilt": -20.0,
+   "line_kind": "t"
+  },
+  {
+   "id": "U34",
+   "wall": "E",
+   "surf": "wall",
+   "s": 44.894141003279685,
+   "h": 226.57784834550137,
+   "rot": 160.00000000000003,
+   "tilt": -20.0,
+   "line_kind": "t"
+  },
+  {
+   "id": "U33",
+   "wall": "E",
+   "surf": "wall",
+   "s": 165.91118167883468,
+   "h": 85.10585899672031,
+   "rot": 70.0,
+   "tilt": -20.0,
+   "line_kind": "s"
+  },
+  {
+   "id": "U37",
+   "wall": "E",
+   "surf": "wall",
+   "s": 231.77301239558122,
+   "h": 261.2844627563315,
+   "rot": -80.0,
+   "tilt": 10.0,
+   "line_kind": "s"
+  },
+  {
+   "id": "U38",
+   "wall": "E",
+   "surf": "wall",
+   "s": 278.43919233005363,
+   "h": 136.57784834550137,
+   "rot": -160.00000000000003,
+   "tilt": 20.0,
+   "line_kind": "t"
+  },
+  {
+   "id": "U39",
+   "wall": "E",
+   "surf": "wall",
+   "s": 440.7155372436685,
+   "h": 123.10634572891455,
+   "rot": 9.999999999999998,
+   "tilt": 10.0,
+   "line_kind": "t"
+  },
+  {
+   "id": "U41",
+   "wall": "E",
+   "surf": "wall",
+   "s": 437.1058589967204,
+   "h": 213.42215165449863,
+   "rot": -20.000000000000007,
+   "tilt": -20.0,
+   "line_kind": "t"
+  },
+  {
+   "id": "U32",
+   "wall": "E",
+   "surf": "wall",
+   "s": 594.7413240470738,
+   "h": 213.17940954650334,
+   "rot": 13.000000000000002,
+   "tilt": 13.0,
+   "line_kind": "t"
+  },
+  {
+   "id": "U40",
+   "wall": "E",
+   "surf": "wall",
+   "s": 598.2888335117277,
+   "h": 136.99893386609475,
+   "rot": 179.0,
+   "tilt": -1.0,
+   "line_kind": "t"
+  },
+  {
+   "id": "U42",
+   "wall": "E",
+   "surf": "wall",
+   "s": 708.0888183211653,
+   "h": 264.8941410032797,
+   "rot": -110.0,
+   "tilt": -20.0,
+   "line_kind": "s"
+  },
+  {
+   "id": "U43",
+   "wall": "E",
+   "surf": "wall",
+   "s": 755.0216000176156,
+   "h": 136.7614807840235,
+   "rot": -165.0,
+   "tilt": 15.0,
+   "line_kind": "t"
+  },
+  {
+   "id": "U45",
+   "wall": "S-west",
+   "surf": "floor",
+   "s": 31.605858996720315,
+   "d": 146.57784834550137,
+   "rot": -20.000000000000007,
+   "tilt": -20.0,
+   "line_kind": "f"
+  },
+  {
+   "id": "U46",
+   "wall": "S-west",
+   "surf": "wall",
+   "s": 147.57784834550137,
+   "h": 85.10585899672031,
+   "rot": 70.0,
+   "tilt": -20.0,
+   "line_kind": "s"
+  },
+  {
+   "id": "U47",
+   "wall": "S-west",
+   "surf": "wall",
+   "s": 176.2844627563315,
+   "h": 226.89365427108547,
+   "rot": -170.0,
+   "tilt": 10.0,
+   "line_kind": "t"
+  },
+  {
+   "id": "U49",
+   "wall": "S-west",
+   "surf": "wall",
+   "s": 182.7442964769175,
+   "h": 123.00426421086632,
+   "rot": 1.9999999999999993,
+   "tilt": 2.0,
+   "line_kind": "t"
+  },
+  {
+   "id": "U50",
+   "wall": "S-west",
+   "surf": "wall",
+   "s": 381.6283199342446,
+   "h": 88.23169924287357,
+   "rot": 96.00000000000001,
+   "tilt": 6.0,
+   "line_kind": "s"
+  },
+  {
+   "id": "U52",
+   "wall": "S-west",
+   "surf": "wall",
+   "s": 336.87795149760905,
+   "h": 226.84703320513665,
+   "rot": -168.0,
+   "tilt": 12.0,
+   "line_kind": "t"
+  },
+  {
+   "id": "U56",
+   "wall": "S-west",
+   "surf": "wall",
+   "s": 445.40145685214236,
+   "h": 86.52578829327953,
+   "rot": -82.0,
+   "tilt": 8.0,
+   "line_kind": "s"
+  },
+  {
+   "id": "U51",
+   "wall": "S-west",
+   "surf": "wall",
+   "s": 569.8941410032796,
+   "h": 226.57784834550137,
+   "rot": 160.0,
+   "tilt": -20.0,
+   "line_kind": "t"
+  },
+  {
+   "id": "U53",
+   "wall": "W-south",
+   "surf": "wall",
+   "s": 44.89414100327963,
+   "h": 136.57784834550137,
+   "rot": 160.0,
+   "tilt": -20.0,
+   "line_kind": "t"
+  },
+  {
+   "id": "U55",
+   "wall": "W-south",
+   "surf": "wall",
+   "s": 121.33333333333334,
+   "h": 227.0,
+   "rot": -180.0,
+   "tilt": 0.0,
+   "line_kind": "t"
+  },
+  {
+   "id": "U57",
+   "wall": "W-south",
+   "surf": "wall",
+   "s": 201.39414100327969,
+   "h": 123.42215165449863,
+   "rot": 20.0,
+   "tilt": 20.0,
+   "line_kind": "t"
+  },
+  {
+   "id": "U58",
+   "wall": "W-north",
+   "surf": "wall",
+   "s": 48.394141003279685,
+   "h": 226.57784834550137,
+   "rot": 160.00000000000003,
+   "tilt": -20.0,
+   "line_kind": "t"
+  },
+  {
+   "id": "U59",
+   "wall": "W-north",
+   "surf": "floor",
+   "s": 48.39414100327968,
+   "d": 56.577848345501366,
+   "rot": 19.999999999999986,
+   "tilt": 20.0,
+   "line_kind": "f"
+  },
+  {
+   "id": "U60",
+   "wall": "W-north",
+   "surf": "ceiling",
+   "s": 113.60585899672031,
+   "d": 43.422151654498634,
+   "rot": -20.000000000000007,
+   "tilt": -20.0,
+   "line_kind": "c"
+  }
+ ]
+}

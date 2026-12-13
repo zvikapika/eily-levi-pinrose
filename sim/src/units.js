@@ -139,6 +139,33 @@ export class Units {
     for (const m of [this.ledCore, this.ledHalo]) { m.count = 0; m.frustumCulled = false; this.group.add(m); for (let i = 0; i < this.capacity; i++) m.setColorAt(i, new THREE.Color(0)); }
   }
 
+  // Version 5: the real v15 covers, one per printed angle type (assets/unit_v15.glb, nodes cover_t0 / p12 / m14 / ...).
+  // While v15On, a unit with a tilt of one of the 7 types is drawn with its own type's cover instead of the generic one.
+  async loadV15(url, meta) {
+    const gltf = await new GLTFLoader().loadAsync(url);
+    gltf.scene.updateMatrixWorld(true);
+    const byName = Object.fromEntries(Object.entries(meta.types).map(([t, v]) => [v.name, +t]));
+    this.v15 = {};
+    const mat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.55, metalness: 0 });
+    gltf.scene.traverse((o) => {
+      if (!o.isMesh) return;
+      const nm = [o.name, o.parent?.name].find((x) => x && /cover_/.test(x))?.match(/cover_(\w+)/)?.[1];
+      if (!nm || byName[nm] === undefined) return;
+      const g = o.geometry.clone(); g.applyMatrix4(o.matrixWorld);
+      const m = new THREE.InstancedMesh(g, mat, this.capacity);
+      m.name = 'v15cover_' + nm; m.count = 0; m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false;
+      m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+      for (let i = 0; i < this.capacity; i++) m.setColorAt(i, COLORS.normal);
+      m.userData.idx = []; // instance -> unit index (picking)
+      this.group.add(m);
+      this.v15[byName[nm]] = m;
+    });
+    if (Object.keys(this.v15).length !== 7) throw new Error(`unit_v15.glb: expected 7 covers, found ${Object.keys(this.v15).length}`);
+    this.v15On = false;
+  }
+  setV15(on) { this.v15On = !!on && !!this.v15; this.refresh(); }
+  v15Meshes() { return this.v15 ? Object.values(this.v15) : []; }
+
   setLed(p) { Object.assign(this.led, p); this.refresh(); }
 
   setUnits(units) {
@@ -226,6 +253,7 @@ export class Units {
   refresh() {
     const n = this.units.length;
     for (const mesh of [this.bracket, this.cover, this.ring, this.funnel, this.markers, this.dots, this.ledCore, this.ledHalo]) mesh.count = n;
+    for (const tm of this.v15Meshes()) tm.count = 0;
     const H = this.room.wallHeight * CM + 0.04;
     for (let i = 0; i < n; i++) {
       const u = this.units[i];
@@ -239,8 +267,14 @@ export class Units {
       this.ledCore.setMatrixAt(i, m); this.ledCore.setColorAt(i, glow ? lc.clone().multiplyScalar(2.5) : lc);
       this.ledHalo.setMatrixAt(i, m); this.ledHalo.setColorAt(i, lc);
       this.bracket.setMatrixAt(i, m);
-      this.cover.setMatrixAt(i, m);
       const sel = this.selected.has(i);
+      const tm = this.v15On && !u.hidden ? this.v15[u.tilt] : null;
+      if (tm) {
+        // Version 5: this unit's own printed v15 cover (the generic cover is collapsed)
+        const k = tm.count++;
+        tm.setMatrixAt(k, m); tm.setColorAt(k, sel ? COLORS.selected : COLORS.normal); tm.userData.idx[k] = i;
+        this.cover.setMatrixAt(i, this._m2.copy(m).multiply(this._zero ??= new THREE.Matrix4().makeScale(1e-6, 1e-6, 1e-6)));
+      } else this.cover.setMatrixAt(i, m);
       this.cover.setColorAt(i, sel ? COLORS.selected : u.on ? COLORS.normal : COLORS.off);
       const p = this.room.unitPlan(u);
       this._m2.makeTranslation((p.x + p.n[0] * 14) * CM, H, (p.y + p.n[1] * 14) * CM);
@@ -261,12 +295,12 @@ export class Units {
       this.halos.setMatrixAt(k++, this._m2);
     }
     this.halos.count = k;
-    for (const mesh of [this.bracket, this.cover, this.markers, this.halos, this.dots, this.ledCore, this.ledHalo]) {
+    for (const mesh of [this.bracket, this.cover, this.markers, this.halos, this.dots, this.ledCore, this.ledHalo, ...this.v15Meshes()]) {
       mesh.instanceMatrix.needsUpdate = true;
       if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
     }
     this.animate(0);
-    for (const mesh of [this.bracket, this.cover, this.ring, this.funnel, this.markers]) mesh.computeBoundingSphere();
+    for (const mesh of [this.bracket, this.cover, this.ring, this.funnel, this.markers, ...this.v15Meshes()]) mesh.computeBoundingSphere();
   }
 
   animate(dt) {

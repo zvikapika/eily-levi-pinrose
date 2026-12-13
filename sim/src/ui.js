@@ -1,6 +1,5 @@
 // Side panel: view, selection + unit properties + bulk ops, room, lighting, layout I/O.
 import { generateLayout, layoutToJSON, parseLayout, layoutToCSV, download, GEN_DEFAULTS } from './layout.js';
-import { TMAX } from './v4.js';
 
 const h = (tag, attrs = {}, ...kids) => {
   const e = document.createElement(tag);
@@ -105,63 +104,63 @@ export function buildUI(app) {
       try { app.v4Import(await f.text()); } catch (err) { app.toast('Import failed: ' + err.message, true); }
       file.value = '';
     } });
-    const openBtn = h('button', { class: 'hi', onclick: () => app.openVersion5(false) }, 'Open Version 5 (v9 cover)');
-    const open4Btn = h('button', { onclick: () => app.openVersion4(false) }, 'Open Version 4 (7 types)');
-    const showLbl = h('span', {}, ' Show the channels');
-    const resetBtn = h('button', { onclick: () => { const n = V.cont ? 5 : 4; if (confirm(`Start Version ${n} again from the original grid file? (your changes to it are replaced)`)) app.openGridVersion(n, true); } }, 'Reset to the original');
+    const openBtn = h('button', { class: 'hi', onclick: () => app.openVersion5(false) }, 'Open Version 5 (v15 units)');
+    const open4Btn = h('button', { onclick: () => app.openVersion4(false) }, 'Open Version 4');
+    // Version 5: the dark lines (ceiling-grid lines down the walls, 40 / 310 runs, ceiling links) as thick channels
+    const rebuildThick = () => { V.build(); app.units.refresh(); ui.refreshV4(); app.autosave(); };
+    const thickChk = h('input', { type: 'checkbox', onchange: (e) => { V.state.thick = e.target.checked; rebuildThick(); } });
+    const thickRange = h('input', { type: 'range', min: 17, max: 40, step: 1, oninput: (e) => { V.state.thickW = +e.target.value / 10; thickNum.value = e.target.value; rebuildThick(); } });
+    const thickNum = h('input', { type: 'number', class: 'num', min: 17, max: 40, step: 1, onchange: (e) => { const v = Math.max(17, Math.min(40, +e.target.value || 30)); V.state.thickW = v / 10; thickRange.value = v; rebuildThick(); } });
+    const thickBox = h('div', {},
+      h('label', { class: 'row chk', title: 'the ceiling-grid lines continued down the walls, the 40 / 310 cm runs and the short ceiling links' }, thickChk, ' Thick dark lines (ceiling-grid connection)'),
+      h('label', { class: 'row', title: 'width of the thick channels (depth off the wall / ceiling stays 20 mm)' }, h('span', { class: 'lbl' }, 'Thick width'), thickRange, thickNum, h('span', { class: 'unit' }, 'mm')));
+    const resetBtn = h('button', { onclick: () => { const n = V.v5 ? 5 : 4; if (confirm(`Start Version ${n} again from the original grid file? (your changes to it are replaced)`)) app.openGridVersion(n, true); } }, 'Reset to the original');
     const keepHelp = h('div', { class: 'help' });
     const f2 = (v) => v.toFixed(1);
-    const sgn = (t) => (t > 0 ? '+' : t < 0 ? '−' : '') + (+Math.abs(t).toFixed(1)) + '°';
+    const sgn = (t) => (t > 0 ? '+' : t < 0 ? '−' : '') + Math.abs(t) + '°';
     ui.refreshV4 = () => {
-      const on = !!V.state.on, c5 = V.cont;
-      title.textContent = !on ? 'Version 4 / 5 — square grid (channels + Pinroses)' : c5 ? 'Version 5 — v9 cover (straight through, up to 20°)' : 'Version 4 — square grid, 7 printed types';
+      const on = !!V.state.on, v5 = V.v5;
+      title.textContent = !on ? 'Version 4 / 5 — square grid (channels + Pinroses)' : v5 ? 'Version 5 — v15 units (7 angles) + thick ceiling-grid lines' : 'Version 4 — square grid (channels + Pinroses)';
       show.checked = on; hint.checked = !!V.state.hint; surf.value = app.v4Surf;
-      openBtn.style.display = on && c5 ? 'none' : '';
-      open4Btn.style.display = on && !c5 ? 'none' : '';
+      openBtn.style.display = on && v5 ? 'none' : '';
+      open4Btn.style.display = on && !v5 ? 'none' : '';
+      thickBox.style.display = v5 ? '' : 'none';
+      thickChk.checked = !!V.state.thick; thickRange.value = thickNum.value = Math.round((V.state.thickW ?? 3) * 10);
       keepHelp.textContent = `Every change is kept in this browser under "${V.verName}" (Versions below). Versions 1–5 open from the list; only one version is drawn at a time.`;
       chanBtn.textContent = app.v4Tool === 'channel' ? '■ Stop adding channels (Esc)' : '+ Add channel';
       unitBtn.textContent = app.v4Tool === 'unit' ? '■ Stop adding Pinroses (Esc)' : '+ Add Pinrose';
       const R = V.readout();
       readout.innerHTML = `<table class="rt"><tr><th></th><th>m</th></tr>` +
         `<tr><td>Walls</td><td>${f2(R.wall)}</td></tr><tr><td>Ceiling</td><td>${f2(R.ceiling)}</td></tr><tr><td>Floor</td><td>${f2(R.floor)}</td></tr>` +
-        `<tr class="tot"><td>Total</td><td>${f2(R.total)}</td></tr><tr><td>+10% waste, 2 m lengths</td><td>${Math.ceil((R.total * 1.1) / 2)}</td></tr></table>` +
-        `<span class="dim">${R.n} channel pieces · all 17×17 mm white PVC</span>`;
+        `<tr class="tot"><td>Total</td><td>${f2(R.total)}</td></tr>` +
+        (v5 ? `<tr><td>thin 17×17</td><td>${f2(R.thin)}</td></tr><tr><td>thick ${Math.round((V.state.thickW ?? 3) * 10)}×${Math.round((V.state.thickD ?? 2) * 10)} (${R.nThick} lines)</td><td>${f2(R.thick)}</td></tr>` : '') +
+        `<tr><td>+10% waste, 2 m lengths</td><td>${Math.ceil((R.total * 1.1) / 2)}</td></tr></table>` +
+        `<span class="dim">${R.n} channel pieces · ${v5 && V.state.thick ? 'dark ceiling-grid lines thick, the rest 17×17 mm white PVC' : 'all 17×17 mm white PVC'}</span>`;
       const T = V.typeCounts(app.units.units);
       let off = [];
       try { if (on && app.units.geos) off = V.check().bad; } catch { off = []; }
-      const onMsg = off.length ? `<span class="warn">${off.length} Pinrose(s) not on a channel: ${off.join(', ')}</span>` : `<span class="dim">every Pinrose sits on a channel (it passes through both straight sides)</span>`;
-      if (c5) {
-        const S = V.tiltStats(app.units.units);
-        types.innerHTML = `<table class="rt"><tr><th>v9 cover</th><th></th></tr>` +
-          `<tr class="tot"><td>Pinroses</td><td>${S.n}</td></tr>` +
-          `<tr><td>|tilt| min</td><td>${f2(S.min)}°</td></tr><tr><td>|tilt| max</td><td>${f2(S.max)}°</td></tr><tr><td>|tilt| mean</td><td>${f2(S.mean)}°</td></tr></table>` +
-          (S.over.length ? `<span class="warn badge">⚠ ${S.over.length} beyond ±${TMAX}°: ${S.over.join(', ')}</span><br>` : `<span class="dim">all within ±${TMAX}° (the channel goes straight through, cut on site)</span><br>`) + onMsg;
-      } else {
-        types.innerHTML = `<table class="rt"><tr><th>printed type</th><th>Pinroses</th></tr>` +
-          Object.entries(T.by).sort((a, b) => +a[0] - +b[0]).map(([t, n]) => `<tr><td>${sgn(+t)}</td><td>${n}</td></tr>`).join('') +
-          `<tr class="tot"><td>Total</td><td>${T.n}</td></tr></table>` + onMsg;
-      }
+      types.innerHTML = `<table class="rt"><tr><th>${v5 ? 'v15 printed type' : 'printed type'}</th><th>Pinroses</th></tr>` +
+        Object.entries(T.by).sort((a, b) => +a[0] - +b[0]).map(([t, n]) => `<tr><td>${sgn(+t)}</td><td>${n}</td></tr>`).join('') +
+        `<tr class="tot"><td>Total</td><td>${T.n}</td></tr></table>` +
+        (off.length ? `<span class="warn">${off.length} Pinrose(s) not on a channel: ${off.join(', ')}</span>` : v5 ? `<span class="dim">every Pinrose sits on a channel: one straight line through its centre at its type angle, going ~10 mm into each notch</span>` : `<span class="dim">every Pinrose sits on a channel (it passes through both straight sides)</span>`);
       status.textContent = app.v4Tool === 'channel' ? (app.v4Start ? 'Click the end point (snaps to the 90 cm squares, straight only) · same point again or Esc = stop' : 'Click a start point on a wall, the floor or the ceiling (see "Clicks go to")')
-        : app.v4Tool === 'unit' ? (c5 ? `Click on a channel: the Pinrose is centred there, square to the channel (tilt 0°) · tip side ${Math.round(((app.v4Brush - 90 + 540) % 360) - 180)}° (R / shift-R turns it) · then R / shift-R tilt it 1° (Alt 5°), F flips`
-          : `Click on a channel: the Pinrose goes to the middle of that piece · tip at ${Math.round(((app.v4Brush - 90 + 540) % 360) - 180)}° (R / shift-R turns it) · F flips the tip side`)
-        : c5 ? `Click a channel to select it (Delete removes it) · click a Pinrose to select it (Delete removes it) · drag a Pinrose: it slides along the channels · R / shift-R: tilt 1° (Alt: 5°), up to ±${TMAX}° · F: flip the tip · Ctrl+Z: undo`
+        : app.v4Tool === 'unit' ? `Click on a channel: the Pinrose goes to the middle of that piece · tip at ${Math.round(((app.v4Brush - 90 + 540) % 360) - 180)}° (R / shift-R turns it) · F flips the tip side`
         : 'Click a channel to select it (Delete removes it) · click a Pinrose to select it (Delete removes it) · drag a Pinrose: it jumps along the channels · R / shift-R: next / previous printed type · F: flip the tip · Ctrl+Z: undo';
       selInfo.innerHTML = '';
       const l = V.lineById(V.selected);
       if (l) selInfo.append(h('div', { class: 'sub' }, `Channel ${l.id} · ${l.surf === 'wall' ? 'wall ' + l.wall : l.surf + ' (from ' + l.wall + ')'} · ${(V.lenCm(l) / 100).toFixed(2)} m`),
         h('div', { class: 'btns' }, h('button', { onclick: () => app.v4RemoveSelected() }, '✕ Remove channel')));
       const su = [...app.units.selected].map((i) => app.units.units[i]).filter((u) => V.isV4Unit(u));
-      if (su.length) selInfo.append(h('div', { class: 'sub' }, su.length === 1 ? `Pinrose ${su[0].id} · ${c5 ? 'tilt' : 'type'} ${sgn(su[0].tilt)}${c5 && Math.abs(su[0].tilt) > TMAX ? ' ⚠ beyond ±' + TMAX + '°' : ''} · ${su[0].wall === 'FLOOR' ? 'floor' : su[0].wall === 'CEIL' ? 'ceiling' : su[0].wall}` : `${su.length} Pinroses selected`),
+      if (su.length) selInfo.append(h('div', { class: 'sub' }, su.length === 1 ? `Pinrose ${su[0].id} · type ${sgn(su[0].tilt)} · ${su[0].wall === 'FLOOR' ? 'floor' : su[0].wall === 'CEIL' ? 'ceiling' : su[0].wall}` : `${su.length} Pinroses selected`),
         h('div', { class: 'btns' },
-          ...(c5 ? [h('button', { onclick: () => app.v4Rotate(-1) }, '⟲ −1° (shift-R)'), h('button', { onclick: () => app.v4Rotate(1) }, '⟳ +1° (R)'),
-            h('button', { onclick: () => app.v4Rotate(-1, true) }, '−5°'), h('button', { onclick: () => app.v4Rotate(1, true) }, '+5°')]
-            : [h('button', { onclick: () => app.v4Rotate(-1) }, '⟲ type (shift-R)'), h('button', { onclick: () => app.v4Rotate(1) }, '⟳ type (R)')]),
+          h('button', { onclick: () => app.v4Rotate(-1) }, '⟲ type (shift-R)'), h('button', { onclick: () => app.v4Rotate(1) }, '⟳ type (R)'),
           h('button', { onclick: () => app.v4Flip() }, '⇅ Flip (F)'), h('button', { onclick: () => app.v4RemoveUnits() }, '✕ Remove Pinrose')));
     };
     s.body.append(
       h('div', { class: 'btns' }, openBtn, open4Btn),
-      h('label', { class: 'row chk' }, show, showLbl),
+      h('label', { class: 'row chk' }, show, ' Show the channels'),
       h('label', { class: 'row chk', title: 'all channels are the same 17x17 white PVC; this only shows which lines continue the ceiling grid (darker) and which are the thin squares' }, hint, ' Colour hint: ceiling-grid lines darker'),
+      thickBox,
       readout,
       h('div', { class: 'btns' }, chanBtn, unitBtn),
       h('label', { class: 'row' }, h('span', { class: 'lbl' }, 'Clicks go to'), surf),

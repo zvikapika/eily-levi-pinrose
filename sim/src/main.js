@@ -12,13 +12,14 @@ import { generateLayout, layoutToJSON, parseLayout, mulberry32 } from './layout.
 import V1_LAYOUT from '../layouts/eily_version_1_2026-11-28.json';
 import START_LAYOUT from '../layouts/eily_version_2_2026-12-02.json'; // Eily's latest arrangement: the sim opens with it (and it is listed under Versions)
 import { Sponge } from './sponge.js';
-import { V4Grid, V4_NAME, V5_NAME, TMAX } from './v4.js';
+import { V4Grid, V4_NAME, V5_NAME } from './v4.js';
+import V15_META from '../assets/unit_v15.json'; // v15 covers per printed type: notch line (M, d) + channel end points (tools/build_v15_covers.py)
 import V4_DATA from '../tools/grid_ref/grid_v4_square_spill.json'; // Version 4: square grid + floor / ceiling spill, 50 units on 7 printed types
-import V5_DATA from '../tools/grid_ref/grid_v5_v9units.json'; // Version 5: same lines, 50 units re-spread for the v9 cover (straight through, |tilt| <= 20)
 import { buildUI } from './ui.js';
 import './style.css';
 
 const UNIT_GLB = new URL('../assets/unit.glb', import.meta.url).href;
+const UNIT_V15_GLB = new URL('../assets/unit_v15.glb', import.meta.url).href;
 const EYE_HEIGHT_CM = 160;
 const WALK_SPEED = 1.4; // m/s
 
@@ -252,18 +253,17 @@ function openVersion(name, json) {
   ui.refreshV4?.();
 }
 // Version 4 from the grid file (fresh), on top of Version 2's room settings (lights, wall tone, window, motors)
-// Version 5 the same way from grid_v5_v9units.json (same lines, units for the v9 cover, continuous tilt)
+// Version 5 = the same grid file opened as v15 units (own cover per type, channel into the notches) + thick dark lines
 function openVersion4(fresh = false) { return openGridVersion(4, fresh); }
 function openVersion5(fresh = false) { return openGridVersion(5, fresh); }
 function openGridVersion(ver, fresh = false) {
-  const NAME = ver === 5 ? V5_NAME : V4_NAME, DATA = ver === 5 ? V5_DATA : V4_DATA;
+  const NAME = ver === 5 ? V5_NAME : V4_NAME;
   const o = JSON.parse(localStorage.getItem('pinrose.versions') || '{}');
   if (!fresh && o[NAME]) return openVersion(NAME, o[NAME].json);
   app.versionName = null;
   loadLayout(parseLayout(JSON.stringify(START_LAYOUT)));
   const rpm = Object.fromEntries(START_LAYOUT.units.map((u) => [u.id, { rpm: u.rpm, dir: u.dir, on: u.on }]));
-  const list = v4.importData(DATA, rpm);
-  v4.state.ver = ver;
+  const list = v4.importData(V4_DATA, rpm, ver);
   v4.set({ on: true });
   sponge.set({ on: false });
   sponge.setFloorLines([]);
@@ -350,7 +350,7 @@ function setOldLinesVisible(v) {
   for (const c of ui.oldLinesChk ?? []) c.checked = v;
 }
 function seatWalls(quiet = false) {
-  if (v4.state.on) { toast(`${v4.cont ? 'Version 5' : 'Version 4'} is open - its Pinroses already sit on the square grid. Open Version 2 or 3 (Versions) to seat on the sponge grid.`, true); return { placed: [], failed: [] }; }
+  if (v4.state.on) { toast(`${v4.v5 ? 'Version 5' : 'Version 4'} is open - its Pinroses already sit on the square grid. Open Version 2 or 3 (Versions) to seat on the sponge grid.`, true); return { placed: [], failed: [] }; }
   const r = sponge.seatWalls(units.units);
   sponge.set({ on: true });
   units.refresh(); ui.refreshSelection(); ui.refreshSponge?.(); autosave();
@@ -436,14 +436,12 @@ function v4Click(e) {
     v4.pushUndo();
     const u = { id: nextUnitId(), rpm: 5, dir: 'cw', on: true, hidden: false };
     const a = (app.v4Brush * Math.PI) / 180;
-    // Version 5: centred where she clicked, at tilt 0 (square to the channel); Version 4: middle of the piece, nearest type
-    v4.seat(u, l, v4.paramOn(l, hit.point), [Math.cos(a), Math.sin(a)], v4.cont ? 0 : null);
+    v4.seat(u, l, v4.paramOn(l, hit.point), [Math.cos(a), Math.sin(a)]);
     units.units.push(u);
     units.setUnits(units.units);
     select([units.units.length - 1]);
     autosave(); ui.refreshV4?.();
-    toast(v4.cont ? `${u.id} added on ${l.wall} (${l.surf}) · tilt 0° · R / shift-R: 1° (Alt: 5°), up to ±${TMAX}° · F: flip`
-      : `${u.id} added on ${l.wall} (${l.surf}) · type ${u.tilt > 0 ? '+' : ''}${u.tilt}° · R / shift-R: next type · F: flip`);
+    toast(`${u.id} added on ${l.wall} (${l.surf}) · type ${u.tilt > 0 ? '+' : ''}${u.tilt}° · R / shift-R: next type · F: flip`);
     return;
   }
   // channel tool
@@ -513,22 +511,14 @@ function v4Undo() {
   ui.refreshSelection(); ui.refreshV4?.(); autosave();
   toast('Undone');
 }
-function v4Rotate(dir, alt = false) {
+function v4Rotate(dir) {
   const sel = [...units.selected].map((i) => units.units[i]).filter((u) => v4.isV4Unit(u));
   if (!sel.length) {
     app.v4Brush = (app.v4Brush + dir * 15 + 360) % 360;
     ui.refreshV4?.();
-    return toast(`New Pinroses: tip at ${Math.round(app.v4Brush - 90)}° (select a Pinrose to ${v4.cont ? 'tilt it' : 'step it through the 7 types'})`);
+    return toast(`New Pinroses: tip at ${Math.round(app.v4Brush - 90)}° (select a Pinrose to step it through the 7 types)`);
   }
   v4.pushUndo();
-  if (v4.cont) {
-    // Version 5: 1° steps (Alt: 5°) about the crossing, never past ±TMAX
-    const step = dir * (alt ? 5 : 1);
-    for (const u of sel) v4.rotateTilt(u, step);
-    units.refresh(); ui.refreshSelection(); ui.refreshV4?.(); autosave();
-    const fmt = (t) => `${t > 0 ? '+' : ''}${+t.toFixed(1)}°`;
-    return toast(sel.length === 1 ? `${sel[0].id}: tilt ${fmt(sel[0].tilt)}${Math.abs(sel[0].tilt) >= TMAX ? ` (the limit, ±${TMAX}°)` : ''}` : `${sel.length} Pinroses tilted ${fmt(step)} (each stays within ±${TMAX}°)`);
-  }
   for (const u of sel) v4.stepType(u, dir);
   const f = v4.unitFrame(sel[sel.length - 1]); if (f) app.v4Brush = (Math.atan2(f.ax[1], f.ax[0]) * 180) / Math.PI;
   units.refresh(); ui.refreshSelection(); ui.refreshV4?.(); autosave();
@@ -544,7 +534,7 @@ function v4Flip() {
 function v4Export() {
   const d = v4.exportData(units.units);
   const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-');
-  saveBlob(v4.cont ? `pinrose-v5-v9-cover-${stamp}.json` : `pinrose-v4-square-grid-${stamp}.json`, JSON.stringify(d, null, 1), 'application/json');
+  saveBlob(v4.v5 ? `pinrose-v5-v15-units-${stamp}.json` : `pinrose-v4-square-grid-${stamp}.json`, JSON.stringify(d, null, 1), 'application/json');
   toast(`Exported ${d.lines.length} channels + ${d.units.length} Pinroses`);
   return d;
 }
@@ -555,7 +545,7 @@ function v4Import(text) {
   const keep = Object.fromEntries(units.units.map((u) => [u.id, { rpm: u.rpm, dir: u.dir, on: u.on }]));
   const list = v4.importData(d, keep);
   v4.set({ on: true }); sponge.set({ on: false }); setOldLinesVisible(false);
-  if (!app.versionName || app.versionName === V4_NAME || app.versionName === V5_NAME) app.versionName = v4.verName; // a v5 file lands in Version 5, a v4 file in Version 4
+  if (!app.versionName || app.versionName === V4_NAME || app.versionName === V5_NAME) app.versionName = v4.verName; // a file saying version 5 lands in Version 5
   setUnits(list);
   ui.refreshSponge?.(); ui.refreshV4?.();
   toast(`Imported ${v4.lines.length} channels + ${list.length} Pinroses`);
@@ -942,7 +932,7 @@ addEventListener('keydown', (e) => {
       if (v4.selected) v4RemoveSelected(); else if (units.selected.size) v4RemoveUnits();
     }
     if ((e.ctrlKey || e.metaKey) && e.code === 'KeyZ' && v4.state.on) { e.preventDefault(); v4Undo(); }
-    if (e.code === 'KeyR' && !(e.ctrlKey || e.metaKey) && v4.state.on) { if (e.altKey) e.preventDefault(); v4Rotate(e.shiftKey ? -1 : 1, e.altKey); }
+    if (e.code === 'KeyR' && !(e.ctrlKey || e.metaKey) && v4.state.on) v4Rotate(e.shiftKey ? -1 : 1);
     if (e.code === 'Escape' && app.v4Tool) { if (app.v4Start) { app.v4Start = null; v4.setPreview(null); } else v4SetTool(null); }
     if (e.code === 'KeyT' && !(e.ctrlKey || e.metaKey)) cycleTilt();
     if (e.code === 'KeyF' && !(e.ctrlKey || e.metaKey)) { if (v4.state.on && [...units.selected].some((i) => v4.isV4Unit(units.units[i]))) v4Flip(); else flipTip(); }
@@ -995,10 +985,11 @@ function pick(x, y, tol = 14) {
     ray.setFromCamera(toNDC(x, y), cam);
     const blockers = app.mode === 'wall' ? room.wallMeshes.filter((m) => m.userData.wallId === app.currentWall)
       : room.wallMeshes.filter((m) => m.visible && m.material !== room.ghostMat);
-    const hits = ray.intersectObjects([units.cover, units.bracket, units.funnel, ...blockers], false)
+    const hits = ray.intersectObjects([units.cover, units.bracket, units.funnel, ...units.v15Meshes(), ...blockers], false)
       .filter((h) => app.mode !== 'wall' || h.distance > WALL_CAM_D - WALL_SLAB);
     if (hits.length) {
-      if (hits[0].object.isInstancedMesh && !units.units[hits[0].instanceId]?.hidden) return hits[0].instanceId;
+      const h0 = hits[0], idx = h0.object.userData.idx ? h0.object.userData.idx[h0.instanceId] : h0.instanceId; // v15 covers map instance -> unit
+      if (h0.object.isInstancedMesh && !units.units[idx]?.hidden) return idx;
       maxDist = hits[0].distance + 0.1; // a wall is in front: only units before it are pickable
     }
   }
@@ -1263,6 +1254,9 @@ function tick(now) {
 (async () => {
   try {
     await units.load(UNIT_GLB);
+    // Version 5: the real v15 covers per printed type + their notch-line geometry
+    await units.loadV15(UNIT_V15_GLB, V15_META);
+    v4.v15 = V15_META;
     // seat offsets are solved for the real cover outline (its two straight sides), not elbow.py's ideal teardrop
     sponge.useUnitOutline(units.coverSides());
   } catch (err) {
@@ -1284,9 +1278,9 @@ function tick(now) {
     if (added) { localStorage.setItem(KEY, JSON.stringify(o)); ui.renderVersions?.(); }
     // Version 3 (sponge grid) stays in the list: seated fresh from Version 2 the first time
     if (!o['Version 3 sponge grid']) seatWalls(true);
-    // open on Version 5 (v9 cover; her own if she already edited it, else fresh from the grid file). Version 4 is put in
-    // the list first (fresh the first time). The sponge grid and the older drawn lines stay hidden so two versions never
-    // sit on top of each other
+    // open on Version 5 (v15 units + thick ceiling-grid lines; her own if she already edited it, else fresh from the
+    // grid file). Version 4 is put in the list first (fresh the first time). The sponge grid and the older drawn lines
+    // stay hidden so two versions never sit on top of each other
     if (!JSON.parse(localStorage.getItem(KEY) || '{}')[V4_NAME]) openVersion4(false);
     openVersion5(false);
     setOldLinesVisible(false);

@@ -10,10 +10,12 @@ import * as THREE from 'three';
 import { CM } from './room.js';
 
 export const V4_NAME = 'Version 4 square grid';
-// Version 5 = the same square grid, 50 Pinroses re-spread for the VERSION 9 cover: the channel passes straight through the
-// unit (no printed stubs, no types), tilt continuous |tilt| <= TMAX (cut on site). Same class, state.ver = 5.
-export const V5_NAME = 'Version 5 - v9 cover (straight through, up to 20°)';
-export const TMAX = 20;
+// Version 5 = the same square grid and the Version 4 units (7 printed types), drawn with the real v15 covers per type,
+// the channel line through the unit centre at the type angle going ~10 mm into each notch and stopping there (no stubs),
+// and the dark lines (ceiling-grid lines down the walls, the 40 / 310 runs, the ceiling links) as THICK channels.
+// Same class, state.ver = 5.
+export const V5_NAME = 'Version 5 - v15 units (7 angles) + thick ceiling-grid lines';
+export const FILE_CH = 7.0;       // cm: the grid files place the unit centre this far from the channel along the tip axis
 export const TYPES = [0, 12, -14, 25, -27, 38, -40];
 export const TYPES_SORTED = [...TYPES].sort((a, b) => a - b);
 export const CH = 7.0;            // cm, unit centre -> the channel (chord through the two straight-side middles, real cover)
@@ -30,7 +32,8 @@ export class V4Grid {
   constructor(room, units) {
     this.room = room;
     this.units = units;
-    this.state = { on: false, hint: false, colour: '#ffffff', ver: 4 };
+    this.state = { on: false, hint: false, colour: '#ffffff', ver: 4, thick: true, thickW: 3.0, thickD: 2.0 };
+    this.v15 = null;              // unit_v15.json (per type: M, d, channel end points; unit frame cm)
     this.lines = [];              // {id, wall, kind, surf, a:{s,h|d}, b:{s,h|d}}
     this.nodesS = {};             // wall -> sorted s values of the square columns (snap targets)
     this.selected = null;         // line id
@@ -52,9 +55,14 @@ export class V4Grid {
   }
 
   get H() { return this.room.wallHeight; }
-  // Version 5 (v9 cover): continuous tilt, channel straight through, no printed stubs
-  get cont() { return this.state.ver === 5; }
-  get verName() { return this.cont ? V5_NAME : V4_NAME; }
+  get v5() { return this.state.ver === 5; }
+  get verName() { return this.v5 ? V5_NAME : V4_NAME; }
+  // cm from the unit centre (funnel axis) to the channel along the tip axis: V5 = the v15 cover's notch line (M), V4 = CH
+  get ch() { return this.v5 && this.v15 ? this.v15.types['0'].M[1] : CH; }
+  // is line l drawn as a thick channel (V5: the dark lines v / h / cv)?
+  isThick(l) { return this.v5 && !!this.state.thick && DARK.has(l.kind); }
+  // [width across the line, depth off the surface] in cm
+  dims(l) { return this.isThick(l) ? [this.state.thickW ?? 3, this.state.thickD ?? 2] : [W_CM, W_CM]; }
   wallIds() { return [...new Set(this.lines.map((l) => l.wall))]; }
 
   // ------------------------------------------------------------------ frames
@@ -134,60 +142,51 @@ export class V4Grid {
     u.rot = r2((surf === 'floor' ? Math.atan2(-tip[0], -tip[1]) : Math.atan2(-tip[0], tip[1])) / D2R);
     return u;
   }
-  // JSON unit (input schema) -> sim unit
+  // JSON unit (input schema) -> sim unit. The files put the unit centre FILE_CH from the channel; the sim keeps it this.ch
+  // away (V5: the v15 notch line), so the centre moves along the tip axis and the crossing stays on the same channel point
   fromJsonUnit(j, extra = {}) {
     const surf = j.surf ?? 'wall';
     const r = (j.rot ?? 0) * D2R, sg = this.sg(j.wall);
     const ax = [-sg * Math.sin(r), Math.cos(r)];
-    const y = this.yOf(surf, j);
+    const y = this.yOf(surf, j), k = FILE_CH - this.ch;
     const u = { id: j.id, rpm: j.rpm ?? extra.rpm ?? 5, dir: j.dir ?? extra.dir ?? 'cw', on: j.on ?? extra.on ?? true, hidden: false, tilt: j.tilt ?? 0, lk: j.line_kind ?? j.lk };
-    return this.setUnitFrame(u, j.wall, surf, [j.s, y], ax);
+    return this.setUnitFrame(u, j.wall, surf, [j.s + ax[0] * k, y + ax[1] * k], ax);
   }
-  // sim unit -> JSON unit (input schema)
+  // sim unit -> JSON unit (input schema, centre FILE_CH from the channel as in the grid files)
   toJsonUnit(u) {
     const f = this.unitFrame(u);
     if (!f) return null;
-    const sg = this.sg(f.wall);
+    const sg = this.sg(f.wall), k = this.ch - FILE_CH;
     const rot = r2(Math.atan2(-sg * f.ax[0], f.ax[1]) / D2R);
-    return { id: u.id, wall: f.wall, surf: f.surf, ...this.pOf(f.surf, f.c[0], f.c[1]), rot, tilt: u.tilt, line_kind: u.lk ?? null, rpm: u.rpm, dir: u.dir, on: u.on };
+    return { id: u.id, wall: f.wall, surf: f.surf, ...this.pOf(f.surf, f.c[0] + f.ax[0] * k, f.c[1] + f.ax[1] * k), rot, tilt: u.tilt, line_kind: u.lk ?? null, rpm: u.rpm, dir: u.dir, on: u.on };
   }
 
   // ------------------------------------------------------------------ data in / out
   newId() { return 'L' + String(1 + Math.max(0, ...this.lines.map((l) => +String(l.id).replace(/\D/g, '') || 0))).padStart(3, '0'); }
-  // input schema {types, lines, units} -> lines (+ returns sim units)
-  importData(d, rpmById = {}) {
+  // input schema {types, lines, units} -> lines (+ returns sim units). ver: open as Version 4 or 5 (default: the file's
+  // own "version" if it says 5, else the one open now)
+  importData(d, rpmById = {}, ver = null) {
     if (!Array.isArray(d?.lines) || !Array.isArray(d?.units)) throw new Error('not a Version 4 grid file (needs "lines" and "units")');
+    this.state.ver = ver ?? (d.version === 5 ? 5 : d.version === 4 ? 4 : this.state.ver ?? 4);
     const lines = d.lines.map((l, i) => {
       if (!this.room.wall(l.wall)) throw new Error(`line ${i + 1}: unknown wall "${l.wall}"`);
       const surf = l.surf ?? 'wall';
       const pt = (p) => (surf === 'wall' ? { s: +p.s, h: +p.h } : { s: +p.s, d: +p.d });
       return { id: l.id ?? `L${String(i + 1).padStart(3, '0')}`, wall: l.wall, kind: l.kind ?? 'n', surf, a: pt(l.a), b: pt(l.b) };
     });
-    // a Version 5 file names the v9 cover / tilt_max; a Version 4 file carries the 7 printed types
-    if (d.cover === 'v9' || d.tilt_max !== undefined) this.state.ver = 5;
-    else if (Array.isArray(d.types)) this.state.ver = 4;
     this.setLines(lines, d.nodesS);
     return d.units.map((j) => this.fromJsonUnit(j, rpmById[j.id]));
   }
   exportData(units) {
-    if (this.cont) return {
-      _doc: [
-        'Pinrose Version 5 (v9 cover), exported from the gallery simulator. Same schema as sim/tools/grid_ref/grid_v5_v9units.json.',
-        'Wall coords: s = cm along the wall (room.json), h = cm up. Floor / ceiling: d = cm out from that wall into the room (floor h=0, ceiling h=wall height).',
-        `Every line is a 17x17 channel. Units: the channel passes straight through the v9 cover; tilt = deg between the channel and square-to-the-unit axis (continuous, |tilt| <= ${TMAX}).`,
-      ],
-      cover: 'v9',
-      tilt_max: TMAX,
-      lines: this.lines.map((l) => ({ id: l.id, wall: l.wall, kind: l.kind, surf: l.surf, a: { ...l.a }, b: { ...l.b } })),
-      units: units.filter((u) => this.isV4Unit(u) && !u.hidden).map((u) => this.toJsonUnit(u)).filter(Boolean),
-      nodesS: this.nodesS,
-    };
     return {
       _doc: [
-        'Pinrose Version 4 square grid, exported from the gallery simulator. Same schema as sim/tools/grid_ref/grid_v4_square_spill.json.',
+        `Pinrose ${this.verName}, exported from the gallery simulator. Same schema as sim/tools/grid_ref/grid_v4_square_spill.json.`,
         'Wall coords: s = cm along the wall (room.json), h = cm up. Floor / ceiling: d = cm out from that wall into the room (floor h=0, ceiling h=wall height).',
-        'Every line is a 17x17 channel (kind is only where it came from: v/h/cv dark, s/t thin squares, f floor spill, c ceiling spill, n new). Units: tilt = printed type (0, +12, -14, +25, -27, +38, -40).',
+        this.v5 ? `Lines: kind v/h/cv (ceiling-grid lines) = THICK channel ${Math.round((this.state.thickW ?? 3) * 10)} x ${Math.round((this.state.thickD ?? 2) * 10)} mm${this.state.thick ? '' : ' (drawn thin: thick lines off)'}; s/t/f/c/n = 17x17 thin channel. Units: v15 covers, tilt = printed type (0, +12, -14, +25, -27, +38, -40); unit centre 7 cm from the channel along the tip axis (as in the input).`
+          : 'Every line is a 17x17 channel (kind is only where it came from: v/h/cv dark, s/t thin squares, f floor spill, c ceiling spill, n new). Units: tilt = printed type (0, +12, -14, +25, -27, +38, -40).',
       ],
+      version: this.v5 ? 5 : 4,
+      ...(this.v5 ? { cover: 'v15', thick: { on: !!this.state.thick, width_mm: Math.round((this.state.thickW ?? 3) * 10), depth_mm: Math.round((this.state.thickD ?? 2) * 10), kinds: [...DARK] } } : {}),
       types: TYPES,
       lines: this.lines.map((l) => ({ id: l.id, wall: l.wall, kind: l.kind, surf: l.surf, a: { ...(l.surf === 'wall' ? {} : { surf: l.surf }), ...l.a }, b: { ...(l.surf === 'wall' ? {} : { surf: l.surf }), ...l.b } })),
       units: units.filter((u) => this.isV4Unit(u) && !u.hidden).map((u) => this.toJsonUnit(u)).filter(Boolean),
@@ -196,7 +195,7 @@ export class V4Grid {
   }
   toJSON() { return { ...this.state, lines: deepCopy(this.lines), nodesS: this.nodesS }; }
   fromJSON(d) {
-    this.state = { on: false, hint: false, colour: '#ffffff', ver: 4, ...(d ?? {}) };
+    this.state = { on: false, hint: false, colour: '#ffffff', ver: 4, thick: true, thickW: 3.0, thickD: 2.0, ...(d ?? {}) };
     delete this.state.lines; delete this.state.nodesS;
     this.undoStack = [];
     this.setLines(d?.lines ?? [], d?.nodesS);
@@ -215,52 +214,72 @@ export class V4Grid {
     this.build();
   }
   set(p) { Object.assign(this.state, p); this.applyVisibility(); this.colourise(); }
-  applyVisibility() { this.group.visible = !!this.state.on; }
+  applyVisibility() {
+    this.group.visible = !!this.state.on;
+    // Version 5 draws the units with their own v15 covers
+    if (this.units) this.units.v15On = !!this.state.on && this.v5 && !!this.units.v15;
+  }
 
   // ------------------------------------------------------------------ geometry of the lines
   ends(l) { return [[l.a.s, this.yOf(l.surf, l.a)], [l.b.s, this.yOf(l.surf, l.b)]]; }
   lenCm(l) { const [p, q] = this.ends(l); return Math.hypot(q[0] - p[0], q[1] - p[1]); }
   readout() {
-    const m = { wall: 0, ceiling: 0, floor: 0 };
-    for (const l of this.lines) m[l.surf] = (m[l.surf] ?? 0) + this.lenCm(l) / 100;
-    return { ...m, total: m.wall + m.ceiling + m.floor, n: this.lines.length };
+    const m = { wall: 0, ceiling: 0, floor: 0 }, k = { thin: 0, thick: 0, nThick: 0 };
+    for (const l of this.lines) {
+      const len = this.lenCm(l) / 100;
+      m[l.surf] = (m[l.surf] ?? 0) + len;
+      if (this.isThick(l)) { k.thick += len; k.nThick++; } else k.thin += len;
+    }
+    return { ...m, ...k, total: m.wall + m.ceiling + m.floor, n: this.lines.length };
   }
-  // world boxes of one line (split at wall bends): [{pos, X, Y, Z, len}]
-  boxesOf(l) {
+  // world boxes of one line (split at wall bends, and in Version 5 cut out inside each unit between the two notch ends):
+  // [{pos, X, Y, Z, len, w, d}]. gaps = [[t0, t1], ...] (0..1 along the line) where no channel is drawn.
+  boxesOf(l, gaps = []) {
     const [p, q] = this.ends(l);
     const w = this.room.wall(l.wall), out = [];
+    const [bw, bd] = this.dims(l), L = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1;
     // split points along s at the segment boundaries
     const cuts = [0, 1];
     if (Math.abs(q[0] - p[0]) > 1e-6) for (const g of w.segs.slice(1)) { const t = (g.s0 - p[0]) / (q[0] - p[0]); if (t > 1e-6 && t < 1 - 1e-6) cuts.push(t); }
+    const gEnd = new Set();
+    for (const [g0, g1] of gaps) for (const t of [g0, g1]) if (t > 1e-6 && t < 1 - 1e-6) { cuts.push(t); gEnd.add(t); }
     cuts.sort((a, b) => a - b);
-    const off = W_CM / 2 + 0.05;
+    const off = bd / 2 + 0.05;
     for (let i = 0; i < cuts.length - 1; i++) {
-      const t0 = cuts[i], t1 = cuts[i + 1];
+      let t0 = cuts[i], t1 = cuts[i + 1];
+      const mid = (t0 + t1) / 2;
+      if (gaps.some(([g0, g1]) => mid > g0 && mid < g1)) continue; // inside a unit: the channel stops in the notches
+      // a piece ending at a notch stops exactly there (the box matrix adds bw/2 at each end for the joints)
+      if (gEnd.has(t0)) t0 += bw / 2 / L;
+      if (gEnd.has(t1)) t1 -= bw / 2 / L;
+      if (t1 <= t0) continue;
       const A = [p[0] + (q[0] - p[0]) * t0, p[1] + (q[1] - p[1]) * t0], B = [p[0] + (q[0] - p[0]) * t1, p[1] + (q[1] - p[1]) * t1];
       // nudge the ends a hair into the piece so planOf picks the right segment
       const eps = 1e-4, Ae = [A[0] + (B[0] - A[0]) * eps, A[1] + (B[1] - A[1]) * eps], Be = [B[0] + (A[0] - B[0]) * eps, B[1] + (A[1] - B[1]) * eps];
       const wa = this.world(l.wall, l.surf, Ae[0], Ae[1], off), wb = this.world(l.wall, l.surf, Be[0], Be[1], off);
       const X = wb.clone().sub(wa); const len = X.length(); if (len < 1e-6) continue; X.normalize();
-      const mid = this.planOf(l.wall, (A[0] + B[0]) / 2);
-      const Z = l.surf === 'wall' ? new THREE.Vector3(mid.n[0], 0, mid.n[1]) : new THREE.Vector3(0, l.surf === 'floor' ? 1 : -1, 0);
+      const pm = this.planOf(l.wall, (A[0] + B[0]) / 2);
+      const Z = l.surf === 'wall' ? new THREE.Vector3(pm.n[0], 0, pm.n[1]) : new THREE.Vector3(0, l.surf === 'floor' ? 1 : -1, 0);
       const Y = new THREE.Vector3().crossVectors(Z, X).normalize();
-      out.push({ pos: wa.clone().add(wb).multiplyScalar(0.5), X, Y, Z, len: len / CM });
+      out.push({ pos: wa.clone().add(wb).multiplyScalar(0.5), X, Y, Z, len: len / CM, w: bw, d: bd });
     }
     return out;
   }
-  boxMatrix(b, extra = W_CM, M = new THREE.Matrix4()) {
+  boxMatrix(b, extra = b.w ?? W_CM, M = new THREE.Matrix4()) {
     M.makeBasis(b.X, b.Y, b.Z).setPosition(b.pos);
-    return M.multiply(new THREE.Matrix4().makeScale((b.len + extra) * CM, W_CM * CM, W_CM * CM));
+    return M.multiply(new THREE.Matrix4().makeScale((b.len + extra) * CM, (b.w ?? W_CM) * CM, (b.d ?? W_CM) * CM));
   }
   build() {
     if (this.mesh) { this.group.remove(this.mesh); this.mesh.dispose(); }
+    const gaps = this.unitGaps();
+    this._gapSig = gaps.sig;
     const items = [];
-    this.lines.forEach((l, li) => { for (const b of this.boxesOf(l)) items.push([li, b]); });
+    this.lines.forEach((l, li) => { for (const b of this.boxesOf(l, gaps.byLine.get(li) ?? [])) items.push([li, b]); });
     const m = new THREE.InstancedMesh(this.box, this.mat, Math.max(1, items.length));
     m.name = 'v4channels'; m.count = items.length; m.castShadow = true; m.receiveShadow = true;
     this.instLine = [];
     const M = new THREE.Matrix4();
-    items.forEach(([li, b], i) => { m.setMatrixAt(i, this.boxMatrix(b, W_CM, M)); this.instLine[i] = li; });
+    items.forEach(([li, b], i) => { m.setMatrixAt(i, this.boxMatrix(b, b.w, M)); this.instLine[i] = li; });
     m.instanceMatrix.needsUpdate = true;
     m.computeBoundingSphere(); m.computeBoundingBox?.();
     this.mesh = m;
@@ -395,7 +414,6 @@ export class V4Grid {
   }
   // seat a unit on line l at the piece containing t, keeping axis `ax` as well as the 7 types allow (or a forced tilt)
   seat(u, l, t, ax, forceTilt = null) {
-    if (this.cont) return this.seatAt(u, l, t, ax, forceTilt);
     const { foot, dv } = this.pieceOf(l, t);
     let n = [-dv[1], dv[0]];
     const a0 = Math.atan2(ax[1], ax[0]) / D2R;
@@ -404,56 +422,24 @@ export class V4Grid {
     const tilt = forceTilt ?? TYPES.reduce((b, x) => (Math.abs(diff - x) < Math.abs(diff - b) ? x : b), 0);
     const an = Math.atan2(n[1], n[0]) + tilt * D2R, axn = [Math.cos(an), Math.sin(an)];
     u.tilt = tilt; u.lk = l.kind;
-    return this.setUnitFrame(u, l.wall, l.surf, [foot[0] - axn[0] * CH, foot[1] - axn[1] * CH], axn);
-  }
-  // Version 5: the unit is centred where the channel was clicked / dragged (anywhere along it, kept 6 cm inside the
-  // ends); tilt = forced, else the unit's own angle to the channel clamped to +-TMAX
-  seatAt(u, l, t, ax, forceTilt = null) {
-    const [p, q] = this.ends(l), L = Math.hypot(q[0] - p[0], q[1] - p[1]);
-    const dv = [(q[0] - p[0]) / L, (q[1] - p[1]) / L];
-    const x = L > 12 ? Math.max(6, Math.min(L - 6, t * L)) : L / 2;
-    const foot = [p[0] + dv[0] * x, p[1] + dv[1] * x];
-    let n = [-dv[1], dv[0]];
-    const a0 = Math.atan2(ax[1], ax[0]) / D2R;
-    let diff = wrap180(a0 - Math.atan2(n[1], n[0]) / D2R);
-    if (Math.abs(diff) > 90) { n = [-n[0], -n[1]]; diff = wrap180(diff - 180); }
-    const tilt = Math.max(-TMAX, Math.min(TMAX, forceTilt ?? r2(diff)));
-    const an = Math.atan2(n[1], n[0]) + tilt * D2R, axn = [Math.cos(an), Math.sin(an)];
-    u.tilt = tilt; u.lk = l.kind;
-    return this.setUnitFrame(u, l.wall, l.surf, [foot[0] - axn[0] * CH, foot[1] - axn[1] * CH], axn);
-  }
-  // Version 5: R / shift-R turn the unit `deg` degrees about its crossing point, clamped to +-TMAX vs the channel
-  rotateTilt(u, deg) {
-    const f = this.unitFrame(u); if (!f) return false;
-    const foot = [f.c[0] + f.ax[0] * CH, f.c[1] + f.ax[1] * CH];
-    const an0 = Math.atan2(f.ax[1], f.ax[0]) - (u.tilt ?? 0) * D2R;
-    const t = Math.max(-TMAX, Math.min(TMAX, Math.round(((u.tilt ?? 0) + deg) * 100) / 100));
-    const an = an0 + t * D2R, axn = [Math.cos(an), Math.sin(an)];
-    u.tilt = t;
-    this.setUnitFrame(u, f.wall, f.surf, [foot[0] - axn[0] * CH, foot[1] - axn[1] * CH], axn);
-    return true;
-  }
-  tiltStats(units) {
-    const vs = units.filter((u) => this.isV4Unit(u) && !u.hidden), T = vs.map((u) => Math.abs(u.tilt));
-    return { n: T.length, min: T.length ? Math.min(...T) : 0, max: T.length ? Math.max(...T) : 0, mean: T.length ? T.reduce((a, b) => a + b, 0) / T.length : 0,
-      over: vs.filter((u) => Math.abs(u.tilt) > TMAX + 1e-6).map((u) => u.id) };
+    return this.setUnitFrame(u, l.wall, l.surf, [foot[0] - axn[0] * this.ch, foot[1] - axn[1] * this.ch], axn);
   }
   // R / shift-R: next / previous printed type about the same crossing point; F: tip to the other side (same type)
   stepType(u, dir) {
     const f = this.unitFrame(u); if (!f) return false;
-    const foot = [f.c[0] + f.ax[0] * CH, f.c[1] + f.ax[1] * CH];
+    const foot = [f.c[0] + f.ax[0] * this.ch, f.c[1] + f.ax[1] * this.ch];
     const an0 = Math.atan2(f.ax[1], f.ax[0]) - (u.tilt ?? 0) * D2R; // the channel normal on the tip side
     const k = TYPES_SORTED.indexOf(u.tilt ?? 0);
     const t = TYPES_SORTED[(Math.max(0, k) + dir + TYPES_SORTED.length) % TYPES_SORTED.length];
     const an = an0 + t * D2R, axn = [Math.cos(an), Math.sin(an)];
     u.tilt = t;
-    this.setUnitFrame(u, f.wall, f.surf, [foot[0] - axn[0] * CH, foot[1] - axn[1] * CH], axn);
+    this.setUnitFrame(u, f.wall, f.surf, [foot[0] - axn[0] * this.ch, foot[1] - axn[1] * this.ch], axn);
     return true;
   }
   flip(u) {
     const f = this.unitFrame(u); if (!f) return false;
-    const foot = [f.c[0] + f.ax[0] * CH, f.c[1] + f.ax[1] * CH], axn = [-f.ax[0], -f.ax[1]];
-    this.setUnitFrame(u, f.wall, f.surf, [foot[0] - axn[0] * CH, foot[1] - axn[1] * CH], axn);
+    const foot = [f.c[0] + f.ax[0] * this.ch, f.c[1] + f.ax[1] * this.ch], axn = [-f.ax[0], -f.ax[1]];
+    this.setUnitFrame(u, f.wall, f.surf, [foot[0] - axn[0] * this.ch, foot[1] - axn[1] * this.ch], axn);
     return true;
   }
   typeCounts(units) {
@@ -463,11 +449,14 @@ export class V4Grid {
     return { by: c, n };
   }
 
-  // printed stubs: 17x17, ~20 mm out of each straight side, along the channel through the unit at its type angle
+  // printed stubs: 17x17, ~20 mm out of each straight side, along the channel through the unit at its type angle.
+  // Version 5 has no stubs: the wall channel itself goes into the notches and stops; the channel boxes are rebuilt when a
+  // unit moves (its gap moves with it)
   buildStubs() {
     const U = this.units, sides = U.geos ? U.coverSides() : null;
     let k = 0;
-    if (sides && this.state.on && !this.cont) {
+    if (this.v5) { if (this.state.on && this.unitGaps().sig !== this._gapSig) this.build(); }
+    else if (sides && this.state.on) {
       const M = new THREE.Matrix4(), L = new THREE.Matrix4(), S = new THREE.Matrix4();
       U.units.forEach((u) => {
         if (!this.isV4Unit(u) || u.hidden) return;
@@ -492,9 +481,54 @@ export class V4Grid {
     this.stubs.computeBoundingSphere();
   }
 
+  // ------------------------------------------------------------------ Version 5: the v15 channel ends of every unit
+  // unit-frame point (cm) -> the unit's wall frame (unfolded s, y), through the unit's own instance matrix
+  unfolder(u, f = this.unitFrame(u)) {
+    const M = this.units.unitMatrix(u, new THREE.Matrix4()), v = new THREE.Vector3();
+    return (p) => {
+      v.set(p[0] / 100, p[1] / 100, 0).applyMatrix4(M);
+      const c = this.wallCoords(f.wall, v.x / CM, v.z / CM);
+      return [c.s, f.surf === 'wall' ? v.y / CM : f.surf === 'floor' ? -c.d : this.H + c.d];
+    };
+  }
+  // per v15 unit: its type's two channel END points (inside the notches) and M (the line point), unfolded
+  v15Ends(u) {
+    const T = this.v15?.types?.[String(u.tilt)];
+    const f = T && this.unitFrame(u);
+    if (!f) return null;
+    const to2 = this.unfolder(u, f);
+    return { f, ends: T.ends.map((e) => to2(e.p)), M: to2(T.M), d: T.d };
+  }
+  // the line a v15 unit sits on (both channel ends on it, within 1 mm) and the gap [t0, t1] (0..1) between those ends
+  unitGaps() {
+    const byLine = new Map(); let sig = '';
+    if (!this.v5 || !this.v15 || !this.units?.units) return { byLine, sig };
+    this.units.units.forEach((u) => {
+      if (!this.isV4Unit(u) || u.hidden) return;
+      const E = this.v15Ends(u); if (!E) return;
+      this.lines.forEach((l, li) => {
+        if (l.wall !== E.f.wall || l.surf !== E.f.surf) return;
+        const [p, q] = this.ends(l), L = Math.hypot(q[0] - p[0], q[1] - p[1]);
+        const dv = [(q[0] - p[0]) / L, (q[1] - p[1]) / L];
+        const ts = [];
+        for (const e of E.ends) {
+          const rx = e[0] - p[0], ry = e[1] - p[1], t = rx * dv[0] + ry * dv[1], dist = Math.abs(rx * dv[1] - ry * dv[0]);
+          if (dist > 0.1 || t < -0.5 || t > L + 0.5) return;
+          ts.push(t / L);
+        }
+        const g = [Math.max(0, Math.min(...ts)), Math.min(1, Math.max(...ts))];
+        (byLine.get(li) ?? byLine.set(li, []).get(li)).push(g);
+        sig += `${li}:${g[0].toFixed(5)},${g[1].toFixed(5)};`;
+      });
+    });
+    return { byLine, sig };
+  }
+
   // ------------------------------------------------------------------ check: does a channel pass through both straight
   // sides of the REAL cover outline of every unit? The two long edges of the GLB cover hull go through the unit's
   // instance matrix, into the unit's wall frame (unfolded), and are intersected with every line on that surface.
+  // Version 5 also: the unit's v15 notch line (through M at the type angle, cad/out_v15/chans.json) IS that channel -
+  // both channel end points inside the notches and M lie on it (<= 1 mm), and its measured angle = the type.
   check(units = this.units.units) {
     const U = this.units, sides = U.coverSides(), M = new THREE.Matrix4(), v = new THREE.Vector3();
     const out = [];
@@ -508,6 +542,7 @@ export class V4Grid {
         return [c.s, f.surf === 'wall' ? v.y / CM : f.surf === 'floor' ? -c.d : this.H + c.d];
       };
       const S2 = sides.map(([a, b]) => [to2(a), to2(b)]);
+      const E = this.v5 ? this.v15Ends(u) : null;
       let best = null;
       for (const l of this.lines) {
         if (l.wall !== f.wall || l.surf !== f.surf) continue;
@@ -518,16 +553,20 @@ export class V4Grid {
         const onSeg = hs.every((h) => h.t >= -0.01 && h.t <= L + 0.01);
         // mm from the side middle, and mm of side left past the channel on the short end
         const sd = hs.map((h, i) => { const sl = Math.hypot(S2[i][1][0] - S2[i][0][0], S2[i][1][1] - S2[i][0][1]); return { offMm: +((h.s - 0.5) * sl * 10).toFixed(1), endMm: +(Math.min(h.s, 1 - h.s) * sl * 10).toFixed(1) }; });
-        // the angle the line really makes with square-to-the-unit axis (from the geometry, not the stored tilt)
-        const nn = [-dv[1], dv[0]];
-        const realTilt = +wrap90(Math.atan2(f.ax[1], f.ax[0]) / D2R - Math.atan2(nn[1], nn[0]) / D2R).toFixed(2);
-        const rec = { line: l.id, kind: l.kind, onSeg, sides: sd, minEndMm: Math.min(...sd.map((x) => x.endMm)), realTilt };
-        rec.band = !this.cont || Math.abs(realTilt) <= TMAX + 0.05;
-        if (onSeg && (!best || rec.band > best.band || (rec.band === best.band && rec.minEndMm > best.minEndMm))) best = rec;
+        const rec = { line: l.id, kind: l.kind, onSeg, sides: sd, minEndMm: Math.min(...sd.map((x) => x.endMm)) };
+        // the angle the line really makes with square-to-the-unit axis (geometry, not the stored type)
+        rec.realTilt = +wrap90(Math.atan2(f.ax[1], f.ax[0]) / D2R - Math.atan2(dv[0], -dv[1]) / D2R).toFixed(2);
+        if (E) {
+          const dist = (pt) => Math.abs((pt[0] - p[0]) * dv[1] - (pt[1] - p[1]) * dv[0]) * 10;
+          rec.endDistMm = +Math.max(...E.ends.map(dist)).toFixed(2);
+          rec.mDistMm = +dist(E.M).toFixed(2);
+          rec.notch = rec.endDistMm <= 1 && rec.mDistMm <= 1 && Math.abs(Math.abs(rec.realTilt) - Math.abs(u.tilt)) < 0.1;
+        }
+        const score = (r) => (r.notch ? 1000 : 0) + r.minEndMm;
+        if (onSeg && (!best || score(rec) > score(best))) best = rec;
       }
-      // Version 5: the crossing line must also run inside the v9 band (within +-TMAX of square to the unit)
-      const inBand = !!best && best.band;
-      out.push({ id: u.id, wall: f.wall, surf: f.surf, tilt: u.tilt, ok: !!best && best.minEndMm >= W_CM * 10 / 2 && inBand, inBand, ...(best ?? { line: null }) });
+      const ok = !!best && best.minEndMm >= W_CM * 10 / 2 && (!this.v5 || !!best.notch);
+      out.push({ id: u.id, wall: f.wall, surf: f.surf, tilt: u.tilt, ok, ...(best ?? { line: null }) });
     }
     return { n: out.length, bad: out.filter((r) => !r.ok).map((r) => r.id), minEndMm: out.length ? Math.min(...out.map((r) => r.minEndMm ?? -1)) : null, units: out };
   }

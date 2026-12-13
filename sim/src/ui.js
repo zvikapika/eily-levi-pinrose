@@ -113,7 +113,7 @@ export function buildUI(app) {
     const thickNum = h('input', { type: 'number', class: 'num', min: 17, max: 40, step: 1, onchange: (e) => { const v = Math.max(17, Math.min(40, +e.target.value || 30)); V.state.thickW = v / 10; thickRange.value = v; rebuildThick(); } });
     const thickBox = h('div', {},
       h('label', { class: 'row chk', title: 'the ceiling-grid lines continued down the walls, the 40 / 310 cm runs and the short ceiling links' }, thickChk, ' Thick dark lines (ceiling-grid connection)'),
-      h('label', { class: 'row', title: 'width of the thick channels (depth off the wall / ceiling stays 20 mm)' }, h('span', { class: 'lbl' }, 'Thick width'), thickRange, thickNum, h('span', { class: 'unit' }, 'mm')));
+      h('label', { class: 'row', title: 'width of the thick channels (depth off the wall / ceiling stays 17 mm)' }, h('span', { class: 'lbl' }, 'Thick width'), thickRange, thickNum, h('span', { class: 'unit' }, 'mm')));
     const resetBtn = h('button', { onclick: () => { const n = V.v5 ? 5 : 4; if (confirm(`Start Version ${n} again from the original grid file? (your changes to it are replaced)`)) app.openGridVersion(n, true); } }, 'Reset to the original');
     const keepHelp = h('div', { class: 'help' });
     const f2 = (v) => v.toFixed(1);
@@ -133,8 +133,15 @@ export function buildUI(app) {
       readout.innerHTML = `<table class="rt"><tr><th></th><th>m</th></tr>` +
         `<tr><td>Walls</td><td>${f2(R.wall)}</td></tr><tr><td>Ceiling</td><td>${f2(R.ceiling)}</td></tr><tr><td>Floor</td><td>${f2(R.floor)}</td></tr>` +
         `<tr class="tot"><td>Total</td><td>${f2(R.total)}</td></tr>` +
-        (v5 ? `<tr><td>thin 17×17</td><td>${f2(R.thin)}</td></tr><tr><td>thick ${Math.round((V.state.thickW ?? 3) * 10)}×${Math.round((V.state.thickD ?? 2) * 10)} (${R.nThick} lines)</td><td>${f2(R.thick)}</td></tr>` : '') +
-        `<tr><td>+10% waste, 2 m lengths</td><td>${Math.ceil((R.total * 1.1) / 2)}</td></tr></table>` +
+        (v5 ? (() => {
+          const tw = Math.round((V.state.thickW ?? 3) * 10), td = Math.round((V.state.thickD ?? 1.7) * 10);
+          const kinds = (o) => Object.entries(o).sort().map(([k, v]) => `${k} ${f2(v)}`).join(' · ');
+          return `</table><table class="rt v5m"><tr><th>size</th><th>m</th><th>2 m lengths (+10%)</th></tr>` +
+            `<tr><td>thin 17×17</td><td>${f2(R.thin)}</td><td>${R.thinBars}</td></tr>` +
+            `<tr><td>thick ${tw}×${td} (${R.nThick} lines)</td><td>${f2(R.thick)}</td><td>${R.thickBars}</td></tr>` +
+            `<tr class="tot"><td>Total</td><td>${f2(R.thin + R.thick)}</td><td>${R.totalBars}</td></tr></table>` +
+            `<span class="dim">thin m: ${kinds(R.byKind.thin)}<br>thick m: ${kinds(R.byKind.thick) || '—'}</span><br>`;
+        })() : `<tr><td>+10% waste, 2 m lengths</td><td>${Math.ceil((R.total * 1.1) / 2)}</td></tr></table>`) +
         `<span class="dim">${R.n} channel pieces · ${v5 && V.state.thick ? 'dark ceiling-grid lines thick, the rest 17×17 mm white PVC' : 'all 17×17 mm white PVC'}</span>`;
       const T = V.typeCounts(app.units.units);
       let off = [];

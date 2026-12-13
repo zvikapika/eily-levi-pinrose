@@ -32,7 +32,7 @@ export class V4Grid {
   constructor(room, units) {
     this.room = room;
     this.units = units;
-    this.state = { on: false, hint: false, colour: '#ffffff', ver: 4, thick: true, thickW: 3.0, thickD: 2.0 };
+    this.state = { on: false, hint: false, colour: '#ffffff', ver: 4, thick: true, thickW: 3.0, thickD: 1.7 };
     this.v15 = null;              // unit_v15.json (per type: M, d, channel end points; unit frame cm)
     this.lines = [];              // {id, wall, kind, surf, a:{s,h|d}, b:{s,h|d}}
     this.nodesS = {};             // wall -> sorted s values of the square columns (snap targets)
@@ -62,7 +62,7 @@ export class V4Grid {
   // is line l drawn as a thick channel (V5: the dark lines v / h / cv)?
   isThick(l) { return this.v5 && !!this.state.thick && DARK.has(l.kind); }
   // [width across the line, depth off the surface] in cm
-  dims(l) { return this.isThick(l) ? [this.state.thickW ?? 3, this.state.thickD ?? 2] : [W_CM, W_CM]; }
+  dims(l) { return this.isThick(l) ? [this.state.thickW ?? 3, this.state.thickD ?? 1.7] : [W_CM, W_CM]; }
   wallIds() { return [...new Set(this.lines.map((l) => l.wall))]; }
 
   // ------------------------------------------------------------------ frames
@@ -182,11 +182,11 @@ export class V4Grid {
       _doc: [
         `Pinrose ${this.verName}, exported from the gallery simulator. Same schema as sim/tools/grid_ref/grid_v4_square_spill.json.`,
         'Wall coords: s = cm along the wall (room.json), h = cm up. Floor / ceiling: d = cm out from that wall into the room (floor h=0, ceiling h=wall height).',
-        this.v5 ? `Lines: kind v/h/cv (ceiling-grid lines) = THICK channel ${Math.round((this.state.thickW ?? 3) * 10)} x ${Math.round((this.state.thickD ?? 2) * 10)} mm${this.state.thick ? '' : ' (drawn thin: thick lines off)'}; s/t/f/c/n = 17x17 thin channel. Units: v15 covers, tilt = printed type (0, +12, -14, +25, -27, +38, -40); unit centre 7 cm from the channel along the tip axis (as in the input).`
+        this.v5 ? `Lines: kind v/h/cv (ceiling-grid lines) = THICK channel ${Math.round((this.state.thickW ?? 3) * 10)} x ${Math.round((this.state.thickD ?? 1.7) * 10)} mm${this.state.thick ? '' : ' (drawn thin: thick lines off)'}; s/t/f/c/n = 17x17 thin channel. Units: v15 covers, tilt = printed type (0, +12, -14, +25, -27, +38, -40); unit centre 7 cm from the channel along the tip axis (as in the input).`
           : 'Every line is a 17x17 channel (kind is only where it came from: v/h/cv dark, s/t thin squares, f floor spill, c ceiling spill, n new). Units: tilt = printed type (0, +12, -14, +25, -27, +38, -40).',
       ],
       version: this.v5 ? 5 : 4,
-      ...(this.v5 ? { cover: 'v15', thick: { on: !!this.state.thick, width_mm: Math.round((this.state.thickW ?? 3) * 10), depth_mm: Math.round((this.state.thickD ?? 2) * 10), kinds: [...DARK] } } : {}),
+      ...(this.v5 ? { cover: 'v15', thick: { on: !!this.state.thick, width_mm: Math.round((this.state.thickW ?? 3) * 10), depth_mm: Math.round((this.state.thickD ?? 1.7) * 10), kinds: [...DARK] } } : {}),
       types: TYPES,
       lines: this.lines.map((l) => ({ id: l.id, wall: l.wall, kind: l.kind, surf: l.surf, a: { ...(l.surf === 'wall' ? {} : { surf: l.surf }), ...l.a }, b: { ...(l.surf === 'wall' ? {} : { surf: l.surf }), ...l.b } })),
       units: units.filter((u) => this.isV4Unit(u) && !u.hidden).map((u) => this.toJsonUnit(u)).filter(Boolean),
@@ -195,7 +195,9 @@ export class V4Grid {
   }
   toJSON() { return { ...this.state, lines: deepCopy(this.lines), nodesS: this.nodesS }; }
   fromJSON(d) {
-    this.state = { on: false, hint: false, colour: '#ffffff', ver: 4, thick: true, thickW: 3.0, thickD: 2.0, ...(d ?? {}) };
+    this.state = { on: false, hint: false, colour: '#ffffff', ver: 4, thick: true, thickW: 3.0, ...(d ?? {}) };
+    // the thick channel is always 17 mm deep off the surface (artist: 30 wide x 17 deep); older saves had 20
+    this.state.thickD = 1.7;
     delete this.state.lines; delete this.state.nodesS;
     this.undoStack = [];
     this.setLines(d?.lines ?? [], d?.nodesS);
@@ -224,13 +226,17 @@ export class V4Grid {
   ends(l) { return [[l.a.s, this.yOf(l.surf, l.a)], [l.b.s, this.yOf(l.surf, l.b)]]; }
   lenCm(l) { const [p, q] = this.ends(l); return Math.hypot(q[0] - p[0], q[1] - p[1]); }
   readout() {
-    const m = { wall: 0, ceiling: 0, floor: 0 }, k = { thin: 0, thick: 0, nThick: 0 };
+    const m = { wall: 0, ceiling: 0, floor: 0 }, k = { thin: 0, thick: 0, nThick: 0 }, byKind = { thin: {}, thick: {} };
     for (const l of this.lines) {
       const len = this.lenCm(l) / 100;
       m[l.surf] = (m[l.surf] ?? 0) + len;
-      if (this.isThick(l)) { k.thick += len; k.nThick++; } else k.thin += len;
+      const sz = this.isThick(l) ? 'thick' : 'thin', key = `${l.surf} ${l.kind}`;
+      byKind[sz][key] = (byKind[sz][key] ?? 0) + len;
+      if (sz === 'thick') { k.thick += len; k.nThick++; } else k.thin += len;
     }
-    return { ...m, ...k, total: m.wall + m.ceiling + m.floor, n: this.lines.length };
+    // stock: 2 m lengths per size, with 10% waste
+    const bars = (x) => Math.ceil((x * 1.1) / 2 - 1e-9);
+    return { ...m, ...k, byKind, total: m.wall + m.ceiling + m.floor, n: this.lines.length, thinBars: bars(k.thin), thickBars: bars(k.thick), totalBars: bars(k.thin) + bars(k.thick) };
   }
   // world boxes of one line (split at wall bends, and in Version 5 cut out inside each unit between the two notch ends):
   // [{pos, X, Y, Z, len, w, d}]. gaps = [[t0, t1], ...] (0..1 along the line) where no channel is drawn.

@@ -63,12 +63,21 @@ const R = await E(() => {
 });
 const nDark = DATA.lines.filter((l) => DARK.has(l.kind)).length;
 ok(`thick lines = exactly the dark lines v / h / cv (${nDark} of 227)`, R.nThick === nDark && JSON.stringify(R.kinds) === JSON.stringify(['cv', 'h', 'v']) && !R.thinKinds.some((k) => DARK.has(k)), `thick kinds ${R.kinds} · thin kinds ${R.thinKinds}`);
-ok('rendered sizes: thick 30 x 20 mm (width x depth), thin 17 x 17 mm', JSON.stringify(R.dims.thick) === '["30x20"]' && JSON.stringify(R.dims.thin) === '["17x17"]', JSON.stringify(R.dims));
+ok('rendered sizes: thick 30 x 17 mm (width x depth, artist spec), thin 17 x 17 mm', JSON.stringify(R.dims.thick) === '["30x17"]' && JSON.stringify(R.dims.thin) === '["17x17"]', JSON.stringify(R.dims));
 const near = (v, t, tol) => Math.abs(v - t) <= tol;
 ok('metres same as Version 4: total ≈ 438.3 (wall 309.7 / ceiling 54.1 / floor 74.5)', near(R.R.total, 438.3, 0.2) && near(R.R.wall, 309.7, 0.2) && near(R.R.ceiling, 54.05, 0.2) && near(R.R.floor, 74.54, 0.2), `total ${R.R.total.toFixed(1)}`);
 ok('metres split thin / thick (sum = total)', near(R.R.thin + R.R.thick, R.R.total, 0.01) && R.R.thick > 0, `thin ${R.R.thin.toFixed(1)} m · thick ${R.R.thick.toFixed(1)} m (${R.R.nThick} lines)`);
 const panelM = await E(() => [...document.querySelectorAll('.readout')].map((x) => x.textContent).join(' | '));
-ok('panel shows the thin / thick metres', /thin 17×17/.test(panelM) && /thick 30×20/.test(panelM), panelM.slice(0, 160));
+ok('panel shows the thin / thick metres', /thin 17×17/.test(panelM) && /thick 30×17/.test(panelM), panelM.slice(0, 160));
+// artist's expected per-kind metres (comment on t_e259f04d)
+const BK = R.R.byKind, EXP = { thick: { 'wall v': 66.5, 'wall h': 77.9, 'ceiling cv': 15.2 }, thin: { 'wall s': 87.5, 'wall t': 77.9, 'ceiling c': 38.9, 'floor f': 74.5 } };
+const kOk = Object.entries(EXP).every(([sz, o]) => Object.entries(o).every(([k, v]) => near(BK[sz][k] ?? 0, v, 0.1)));
+ok('per-kind metres = artist data: thick wall v 66.5 / wall h 77.9 / ceiling cv 15.2 (159.6); thin wall s 87.5 / wall t 77.9 / ceiling c 38.9 / floor f 74.5 (278.7)', kOk && near(R.R.thick, 159.6, 0.1) && near(R.R.thin, 278.7, 0.1), JSON.stringify(Object.fromEntries(Object.entries(BK).map(([s, o]) => [s, Object.fromEntries(Object.entries(o).map(([k, v]) => [k, +v.toFixed(2)]))]))));
+const barsE = (x) => Math.ceil((x * 1.1) / 2 - 1e-9);
+ok('2 m lengths with 10% waste per size (thin / thick / total) in readout + panel', R.R.thinBars === barsE(R.R.thin) && R.R.thickBars === barsE(R.R.thick) && R.R.totalBars === R.R.thinBars + R.R.thickBars && /2 m lengths \(\+10%\)/.test(panelM) && panelM.includes(`${R.R.thin.toFixed(1)}${R.R.thinBars}`) && panelM.includes(`${R.R.thick.toFixed(1)}${R.R.thickBars}`), `thin ${R.R.thinBars} · thick ${R.R.thickBars} · total ${R.R.totalBars}`);
+// an older save with depth 20 mm loads as 17 mm
+const mig = await E(() => { const V = __sim.v4, j = V.toJSON(); j.thickD = 2.0; V.fromJSON(j); __sim.app.units.refresh(); const d = V.state.thickD; return d; });
+ok('older saves (thick depth 20) load with depth 17 mm', mig === 1.7, String(mig));
 
 // ---------------------------------------------------------------- 3. every unit on a channel, notch line through its centre at its type angle
 const C = await E(() => {
@@ -102,7 +111,7 @@ const rt = await E((D) => {
   }
   return { miss, dmax, rmax, nl: x.lines.length, nu: x.units.length, version: x.version, cover: x.cover, thick: x.thick, types: x.types };
 }, DATA);
-ok('Export JSON = the grid-file schema (+ version 5, cover v15, thick settings), round trip ≤ 0.01 cm / 0.01°', rt.miss === 0 && rt.dmax <= 0.01 && rt.rmax <= 0.01 && rt.nl === 227 && rt.nu === 50 && rt.version === 5 && rt.cover === 'v15' && rt.thick.width_mm === 30 && rt.thick.depth_mm === 20 && rt.types.length === 7,
+ok('Export JSON = the grid-file schema (+ version 5, cover v15, thick settings), round trip ≤ 0.01 cm / 0.01°', rt.miss === 0 && rt.dmax <= 0.01 && rt.rmax <= 0.01 && rt.nl === 227 && rt.nu === 50 && rt.version === 5 && rt.cover === 'v15' && rt.thick.width_mm === 30 && rt.thick.depth_mm === 17 && rt.types.length === 7,
   JSON.stringify({ ...rt, types: undefined }));
 
 // ---------------------------------------------------------------- screenshots

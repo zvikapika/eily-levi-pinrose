@@ -12,14 +12,14 @@ import { generateLayout, layoutToJSON, parseLayout, mulberry32 } from './layout.
 import V1_LAYOUT from '../layouts/eily_version_1_2026-11-28.json';
 import START_LAYOUT from '../layouts/eily_version_2_2026-12-02.json'; // Eily's latest arrangement: the sim opens with it (and it is listed under Versions)
 import { Sponge } from './sponge.js';
-import { V4Grid, V4_NAME, V5_NAME } from './v4.js';
+import { V4Grid, V4_NAME, V5_NAME, snapAngle, ALLOWED } from './v4.js';
 import V15_META from '../assets/unit_v15.json'; // v15 covers per printed type: notch line (M, d) + channel end points (tools/build_v15_covers.py)
 import V4_DATA from '../tools/grid_ref/grid_v4_square_spill.json'; // Version 4: square grid + floor / ceiling spill, 50 units on 7 printed types
 import { buildUI } from './ui.js';
 import './style.css';
 
 const UNIT_GLB = new URL('../assets/unit.glb', import.meta.url).href;
-const UNIT_V15_GLB = new URL('../assets/unit_v15.glb', import.meta.url).href;
+const UNIT_V15_GLB = new URL('../assets/unit_v15_uncut.glb', import.meta.url).href; // Version 5: uncut v15 cover (free placement)
 const EYE_HEIGHT_CM = 160;
 const WALK_SPEED = 1.4; // m/s
 
@@ -428,8 +428,36 @@ function v4Hit(x, y) {
   if (h.face && Math.abs(h.face.normal.y) > 0.5) return null; // wall top
   return { surf: 'wall', wall: h.object.userData.wallId, point: h.point };
 }
+// Version 5 (free placement): the surface under the cursor = v4Hit, plus the ceiling plane when the eye is below the
+// ceiling (walk / low views: look up and drop a Pinrose on the ceiling) and the ceiling is nearer than the wall / floor hit
+function v5Hit(x, y) {
+  const h = v4Hit(x, y);
+  if (app.v4Surf === 'ceiling') return h;
+  const cam = activeCam(), H = room.wallHeight * CM;
+  if (app.mode === 'plan' || cam.position.y >= H - 0.01) return h;
+  ray.setFromCamera(toNDC(x, y), cam);
+  ceilPlane.constant = H;
+  const p = ray.ray.intersectPlane(ceilPlane, new THREE.Vector3());
+  if (!p || !room.insideFloor(p.x / CM, p.z / CM)) return h;
+  if (h && h.point.distanceTo(cam.position) <= p.distanceTo(cam.position) + 1e-6) return h;
+  return { surf: 'ceiling', point: p };
+}
 function v4Click(e) {
-  const hit = v4Hit(e.clientX, e.clientY);
+  const hit = v4.free && app.v4Tool === 'unit' ? v5Hit(e.clientX, e.clientY) : v4Hit(e.clientX, e.clientY);
+  if (app.v4Tool === 'unit' && v4.free) {
+    // Version 5: the Pinrose goes exactly where clicked (any point on a wall / the floor / the ceiling), at the brush angle
+    const f = hit && v4.frameOfHit(hit);
+    if (!f) return toast('Click on a wall, the floor or the ceiling', true);
+    v4.pushUndo();
+    const u = { id: nextUnitId(), rpm: 5, dir: 'cw', on: true, hidden: false };
+    v4.placeFree(u, f.wall, f.surf, [f.s, f.y], app.v4Brush);
+    units.units.push(u);
+    units.setUnits(units.units);
+    select([units.units.length - 1]);
+    autosave(); ui.refreshV4?.();
+    toast(`${u.id} added on ${f.surf === 'wall' ? f.wall : f.surf} · type ${u.tilt > 0 ? '+' : ''}${u.tilt}° · drag to move · R / shift-R: next angle · F: flip`);
+    return;
+  }
   if (app.v4Tool === 'unit') {
     const l = hit && (hit.line ?? v4.nearestLine(hit.point, hit.surf, 15));
     if (!l) return toast(hit ? 'Click on a channel (or right next to one)' : 'Click on a channel on a wall, the floor or the ceiling', true);
@@ -513,6 +541,21 @@ function v4Undo() {
 }
 function v4Rotate(dir) {
   const sel = [...units.selected].map((i) => units.units[i]).filter((u) => v4.isV4Unit(u));
+  if (v4.free) {
+    // Version 5: next / previous allowed angle (type + k*90) about the unit's own centre
+    const ang = (a) => { const s = snapAngle(a), k = ALLOWED.indexOf(s); return ALLOWED[(k + dir + ALLOWED.length) % ALLOWED.length]; };
+    if (!sel.length) {
+      app.v4Brush = ang(app.v4Brush);
+      ui.refreshV4?.();
+      return toast(`New Pinroses: tip at ${Math.round(((app.v4Brush - 90 + 540) % 360) - 180)}° to the grid (select a Pinrose to turn it)`);
+    }
+    v4.pushUndo();
+    for (const u of sel) v4.stepAngle(u, dir);
+    app.v4Brush = v4.unitAngle(sel[sel.length - 1]) ?? app.v4Brush;
+    units.refresh(); ui.refreshSelection(); ui.refreshV4?.(); autosave();
+    const a = v4.unitAngle(sel[0]);
+    return toast(sel.length === 1 ? `${sel[0].id}: ${Math.round(((a - 90 + 540) % 360) - 180)}° to the grid · type ${sel[0].tilt > 0 ? '+' : ''}${sel[0].tilt}°` : `${sel.length} Pinroses turned to the ${dir > 0 ? 'next' : 'previous'} angle`);
+  }
   if (!sel.length) {
     app.v4Brush = (app.v4Brush + dir * 15 + 360) % 360;
     ui.refreshV4?.();
@@ -528,7 +571,7 @@ function v4Flip() {
   const sel = [...units.selected].map((i) => units.units[i]).filter((u) => v4.isV4Unit(u));
   if (!sel.length) return toast('Select a Pinrose first', true);
   v4.pushUndo();
-  for (const u of sel) v4.flip(u);
+  for (const u of sel) v4.free ? v4.flipFree(u) : v4.flip(u);
   units.refresh(); ui.refreshSelection(); ui.refreshV4?.(); autosave();
 }
 function v4Export() {
@@ -911,6 +954,13 @@ function setMode(m) {
 const keys = {};
 addEventListener('keydown', (e) => {
   if (e.target.closest?.('input, select, textarea')) return;
+  // Version 5: arrow keys nudge the selected Pinroses (1 cm, Shift 10 cm) instead of moving the view (not in walk mode)
+  if (e.code.startsWith('Arrow') && v4.state.on && v4.free && app.mode !== 'walk' && [...units.selected].some((i) => v4.isV4Unit(units.units[i]))) {
+    e.preventDefault();
+    if (!e.repeat) v4.pushUndo();
+    v5Nudge(e.code, e.shiftKey);
+    return;
+  }
   keys[e.code] = true;
   if (true) {
     if (e.code === 'Digit1') setMode('overview');
@@ -1033,7 +1083,7 @@ addEventListener('pointerdown', (e) => {
   if (app.floorTool) { down = { x: e.clientX, y: e.clientY, unit: -1, moved: false, floor: true }; return; }
   if (app.v4Tool) { down = { x: e.clientX, y: e.clientY, unit: -1, moved: false, v4: true }; return; }
   const i = pick(e.clientX, e.clientY);
-  down = { x: e.clientX, y: e.clientY, unit: i, moved: false, add: e.shiftKey || e.ctrlKey || e.metaKey };
+  down = { x: e.clientX, y: e.clientY, unit: i, moved: false, add: e.shiftKey || e.ctrlKey || e.metaKey, alt: e.altKey };
   if (i >= 0) {
     orbit.enabled = false; // grabbing a unit: don't orbit
   } else if (app.mode === 'plan') {
@@ -1131,6 +1181,7 @@ addEventListener('pointerup', (e) => {
 const floorPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
 function dragUnit(i, x, y) {
   const u = units.units[i];
+  if (v4.state.on && v4.free && v4.isV4Unit(u)) { dragFree(u, x, y); return; }
   if (v4.state.on && v4.isV4Unit(u)) {
     // Version 4: a Pinrose only moves along / between channels - it jumps to the middle of the piece under the cursor
     const hit = v4Hit(x, y);
@@ -1161,6 +1212,72 @@ function dragUnit(i, x, y) {
   if (!(snap && sponge.snapUnit(u, units.units))) delete u.seat;
   units.refresh();
   ui.refreshSelection();
+}
+
+// ------------------------------------------------------------------ Version 5: free move / rotate of a Pinrose
+// drag: the unit's centre follows the cursor on whatever surface is under it (wall / floor / ceiling, across walls), no
+// snapping; it keeps its angle relative to the grid (so its type). Alt+drag: turn it - the tip points at the cursor,
+// snapped to the allowed angles (type + k*90).
+function dragFree(u, x, y) {
+  const f0 = v4.unitFrame(u);
+  if (!f0) return;
+  const a0 = v4.unitAngle(u, f0);
+  // the surface point (unfolded frame) under screen (x, y)
+  const frameAt = (x, y) => {
+    if (app.mode === 'plan') {
+      ray.setFromCamera(toNDC(x, y), ortho);
+      floorPlane.constant = 0;
+      const p = ray.ray.intersectPlane(floorPlane, tmpV);
+      if (!p) return null;
+      const c = v4.wallCoords(f0.wall, p.x / CM, p.z / CM);
+      return f0.surf === 'wall' ? { wall: f0.wall, surf: 'wall', s: c.s, y: f0.c[1] } // along its wall, same height
+        : { wall: f0.wall, surf: f0.surf, s: c.s, y: f0.surf === 'floor' ? -c.d : v4.H + c.d };
+    }
+    const hit = v5Hit(x, y);
+    if (!hit) return null;
+    // floor / ceiling keep the wall frame the unit came from (its grid), else the nearest wall
+    return v4.frameOfHit(hit, hit.surf !== 'wall' && (f0.surf === hit.surf || f0.surf === 'wall') ? f0.wall : null);
+  };
+  const f = frameAt(x, y);
+  if (!f) return;
+  if (down?.alt) {
+    // rotate in place: tip toward the cursor (same surface frame only)
+    if (f.wall !== f0.wall || f.surf !== f0.surf) return;
+    const dx = f.s - f0.c[0], dy = f.y - f0.c[1];
+    if (Math.hypot(dx, dy) < 2) return;
+    v4.placeFree(u, f0.wall, f0.surf, f0.c, (Math.atan2(dy, dx) * 180) / Math.PI);
+  } else {
+    // grab offset = unit centre - the surface point where the button went down (kept while on that surface), so the
+    // unit moves exactly with the cursor; on another surface its centre goes to the cursor
+    if (down && !down.grab) {
+      const g0 = frameAt(down.x, down.y), off = g0 ? [f0.c[0] - g0.s, f0.c[1] - g0.y] : [0, 0];
+      down.grab = g0 && g0.wall === f0.wall && g0.surf === f0.surf && Math.hypot(...off) < 30 ? { wall: g0.wall, surf: g0.surf, off } : { off: [0, 0] };
+    }
+    const g = down?.grab;
+    const same = g && g.wall === f.wall && g.surf === f.surf;
+    v4.placeFree(u, f.wall, f.surf, [f.s + (same ? g.off[0] : 0), f.y + (same ? g.off[1] : 0)], a0);
+  }
+  units.refresh();
+  ui.refreshSelection(); ui.refreshV4?.();
+}
+// arrow keys (Version 5): nudge the selected Pinroses 1 cm (Shift 10 cm) along the surface, in the screen direction of the
+// key snapped to the surface's grid axes (along the wall / up-down; on the floor / ceiling along / away from its wall)
+function v5Nudge(code, big) {
+  const sel = [...units.selected].map((i) => units.units[i]).filter((u) => v4.isV4Unit(u) && !u.hidden);
+  if (!sel.length) return false;
+  const cam = activeCam(), e = cam.matrixWorld.elements;
+  const R = new THREE.Vector3(e[0], e[1], e[2]), Up = new THREE.Vector3(e[4], e[5], e[6]);
+  const dir = code === 'ArrowRight' ? R : code === 'ArrowLeft' ? R.negate() : code === 'ArrowUp' ? Up : Up.negate();
+  const step = big ? 10 : 1;
+  for (const u of sel) {
+    const f = v4.unitFrame(u); if (!f) continue;
+    const p0 = v4.world(f.wall, f.surf, f.c[0], f.c[1]), es = v4.world(f.wall, f.surf, f.c[0] + 1, f.c[1]).sub(p0).normalize(), ey = v4.world(f.wall, f.surf, f.c[0], f.c[1] + 1).sub(p0).normalize();
+    const a = dir.dot(es), b = dir.dot(ey);
+    if (Math.abs(a) < 1e-3 && Math.abs(b) < 1e-3) continue;
+    if (Math.abs(a) >= Math.abs(b)) v4.nudge(u, Math.sign(a) * step, 0); else v4.nudge(u, 0, Math.sign(b) * step);
+  }
+  units.refresh(); ui.refreshSelection(); ui.refreshV4?.(); autosave();
+  return true;
 }
 
 // ------------------------------------------------------------------ loop
@@ -1254,8 +1371,8 @@ function tick(now) {
 (async () => {
   try {
     await units.load(UNIT_GLB);
-    // Version 5: the real v15 covers per printed type + their notch-line geometry
-    await units.loadV15(UNIT_V15_GLB, V15_META);
+    // Version 5: the uncut v15 cover (free placement) + the v15 meta (kept for the line geometry)
+    await units.loadV15(UNIT_V15_GLB);
     v4.v15 = V15_META;
     // seat offsets are solved for the real cover outline (its two straight sides), not elbow.py's ideal teardrop
     sponge.useUnitOutline(units.coverSides());
@@ -1296,7 +1413,7 @@ function tick(now) {
 })();
 
 // test / console hooks
-window.__sim = { segment, app, sponge, v4, v4Hit, v4Click, v4PickLine, openVersion4, openVersion5, openVersion, seatWalls, seatFloor, setFloorTool, floorClick, grid, partitions, elev, elevCtl, viewWall, surfaceHit, snapUV, THREE, scene, persp, ortho, orbit, walk, units, room, lighting, setMode, select, mulberry32, renderer,
+window.__sim = { segment, app, sponge, v4, v4Hit, v5Hit, v5Nudge, v4Click, v4PickLine, openVersion4, openVersion5, openVersion, seatWalls, seatFloor, setFloorTool, floorClick, grid, partitions, elev, elevCtl, viewWall, surfaceHit, snapUV, THREE, scene, persp, ortho, orbit, walk, units, room, lighting, setMode, select, mulberry32, renderer,
   // benchmark helper: n synchronous animate+render passes, returns ms per frame (includes GPU via readPixels sync)
   bench(n = 60) {
     const gl = renderer.getContext(), px = new Uint8Array(4);

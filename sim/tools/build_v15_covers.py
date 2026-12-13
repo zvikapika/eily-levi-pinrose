@@ -12,6 +12,9 @@ Nodes: cover_t0, cover_p12, cover_m14, cover_p25, cover_m27, cover_p38, cover_m4
 unit_v15.json, per type (unit frame, cm): M = the point the channel line runs through (middle of the two straight-side
 middles), d = the line direction, ends = the two channel END points (c0 + din * a_end from cad/out_v15/chans.json: the
 17x17 channel goes ~10 mm into each open notch and stops there).
+
+Also writes unit_v15_uncut.glb (node cover_uncut): the uncut v15 cover shell (no notches / windows / label), which
+Version 5 draws for every unit since the artist asked for free placement (Dec 13).
 """
 import argparse, json
 import numpy as np
@@ -54,4 +57,13 @@ for tn, tilt in TYPES.items():
 scene.export(a.out)
 with open(a.out.replace('.glb', '.json'), 'w') as fh:
     json.dump(meta, fh, indent=1)
+# the UNCUT v15 cover (Version 5 free placement, artist Dec 13: no notches drawn): the v6 shell without snap grooves that
+# every v15 type is cut from (pinrose_v15.export -> asm/cover_base_v6_nosnap.stl) - no notches, no clip windows, no label.
+# Same outer shape for all 7 types, so one node: cover_uncut.
+un = trimesh.load(f'{a.src}/asm/cover_base_v6_nosnap.stl', force='mesh')
+um = trimesh.Trimesh(vertices=to_unit(un.vertices) / 1000.0, faces=un.faces, process=True)
+um.fix_normals()
+su = trimesh.Scene(); su.add_geometry(um, node_name='cover_uncut', geom_name='cover_uncut')
+su.export(a.out.replace('.glb', '_uncut.glb'))
+print('uncut cover', len(um.faces), 'tris', (um.bounds * 1000).round(2).tolist(), '->', a.out.replace('.glb', '_uncut.glb'))
 print(json.dumps({k: (v['name'], v['tris'], v['M'], v['angle_deg'], [e['p'] for e in v['ends']]) for k, v in meta['types'].items()}, indent=1))

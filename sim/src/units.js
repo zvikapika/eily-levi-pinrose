@@ -139,28 +139,23 @@ export class Units {
     for (const m of [this.ledCore, this.ledHalo]) { m.count = 0; m.frustumCulled = false; this.group.add(m); for (let i = 0; i < this.capacity; i++) m.setColorAt(i, new THREE.Color(0)); }
   }
 
-  // Version 5: the real v15 covers, one per printed angle type (assets/unit_v15.glb, nodes cover_t0 / p12 / m14 / ...).
-  // While v15On, a unit with a tilt of one of the 7 types is drawn with its own type's cover instead of the generic one.
-  async loadV15(url, meta) {
+  // Version 5: the UNCUT v15 cover (assets/unit_v15_uncut.glb, node cover_uncut: the shell every v15 type is cut from - no
+  // notches, no clip windows; artist Dec 13: free placement, units not cut). While v15On, every unit with a printed type
+  // (tilt) is drawn with it instead of the generic cover; the type shows in its angle and in the panel.
+  async loadV15(url) {
     const gltf = await new GLTFLoader().loadAsync(url);
     gltf.scene.updateMatrixWorld(true);
-    const byName = Object.fromEntries(Object.entries(meta.types).map(([t, v]) => [v.name, +t]));
-    this.v15 = {};
+    let g = null;
+    gltf.scene.traverse((o) => { if (o.isMesh && !g && [o.name, o.parent?.name].some((x) => x && /cover_uncut/.test(x))) { g = o.geometry.clone(); g.applyMatrix4(o.matrixWorld); } });
+    if (!g) throw new Error('unit_v15_uncut.glb: node "cover_uncut" missing');
     const mat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.55, metalness: 0 });
-    gltf.scene.traverse((o) => {
-      if (!o.isMesh) return;
-      const nm = [o.name, o.parent?.name].find((x) => x && /cover_/.test(x))?.match(/cover_(\w+)/)?.[1];
-      if (!nm || byName[nm] === undefined) return;
-      const g = o.geometry.clone(); g.applyMatrix4(o.matrixWorld);
-      const m = new THREE.InstancedMesh(g, mat, this.capacity);
-      m.name = 'v15cover_' + nm; m.count = 0; m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false;
-      m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-      for (let i = 0; i < this.capacity; i++) m.setColorAt(i, COLORS.normal);
-      m.userData.idx = []; // instance -> unit index (picking)
-      this.group.add(m);
-      this.v15[byName[nm]] = m;
-    });
-    if (Object.keys(this.v15).length !== 7) throw new Error(`unit_v15.glb: expected 7 covers, found ${Object.keys(this.v15).length}`);
+    const m = new THREE.InstancedMesh(g, mat, this.capacity);
+    m.name = 'v15cover_uncut'; m.count = 0; m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false;
+    m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    for (let i = 0; i < this.capacity; i++) m.setColorAt(i, COLORS.normal);
+    m.userData.idx = []; // instance -> unit index (picking)
+    this.group.add(m);
+    this.v15 = { uncut: m };
     this.v15On = false;
   }
   setV15(on) { this.v15On = !!on && !!this.v15; this.refresh(); }
@@ -268,9 +263,9 @@ export class Units {
       this.ledHalo.setMatrixAt(i, m); this.ledHalo.setColorAt(i, lc);
       this.bracket.setMatrixAt(i, m);
       const sel = this.selected.has(i);
-      const tm = this.v15On && !u.hidden ? this.v15[u.tilt] : null;
+      const tm = this.v15On && !u.hidden && u.tilt !== undefined && u.tilt !== null ? this.v15.uncut : null;
       if (tm) {
-        // Version 5: this unit's own printed v15 cover (the generic cover is collapsed)
+        // Version 5: the uncut v15 cover (the generic cover is collapsed)
         const k = tm.count++;
         tm.setMatrixAt(k, m); tm.setColorAt(k, sel ? COLORS.selected : COLORS.normal); tm.userData.idx[k] = i;
         this.cover.setMatrixAt(i, this._m2.copy(m).multiply(this._zero ??= new THREE.Matrix4().makeScale(1e-6, 1e-6, 1e-6)));

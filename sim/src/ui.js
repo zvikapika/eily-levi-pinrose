@@ -145,22 +145,30 @@ export function buildUI(app) {
         `<span class="dim">${R.n} channel pieces · ${v5 && V.state.thick ? 'dark ceiling-grid lines thick, the rest 17×17 mm white PVC' : 'all 17×17 mm white PVC'}</span>`;
       const T = V.typeCounts(app.units.units);
       let off = [];
-      try { if (on && app.units.geos) off = V.check().bad; } catch { off = []; }
+      try { if (on && app.units.geos) off = V.free ? V.checkFree().bad : V.check().bad; } catch { off = []; }
       types.innerHTML = `<table class="rt"><tr><th>${v5 ? 'v15 printed type' : 'printed type'}</th><th>Pinroses</th></tr>` +
         Object.entries(T.by).sort((a, b) => +a[0] - +b[0]).map(([t, n]) => `<tr><td>${sgn(+t)}</td><td>${n}</td></tr>`).join('') +
         `<tr class="tot"><td>Total</td><td>${T.n}</td></tr></table>` +
-        (off.length ? `<span class="warn">${off.length} Pinrose(s) not on a channel: ${off.join(', ')}</span>` : v5 ? `<span class="dim">every Pinrose sits on a channel: one straight line through its centre at its type angle, going ~10 mm into each notch</span>` : `<span class="dim">every Pinrose sits on a channel (it passes through both straight sides)</span>`);
+        (V.free ? (off.length ? `<span class="warn">${off.length} Pinrose(s) at an angle that is not one of the 7: ${off.join(', ')}</span>` : `<span class="dim">Pinroses move freely (no channel needed); every one is turned to one of the 7 angles to the grid (type + 0 / 90 / 180 / 270°). Drawn uncut (no notches).</span>`)
+          : off.length ? `<span class="warn">${off.length} Pinrose(s) not on a channel: ${off.join(', ')}</span>` : `<span class="dim">every Pinrose sits on a channel (it passes through both straight sides)</span>`);
+      const ga = (a) => Math.round((((a - 90 + 540) % 360) - 180) * 10) / 10;
       status.textContent = app.v4Tool === 'channel' ? (app.v4Start ? 'Click the end point (snaps to the 90 cm squares, straight only) · same point again or Esc = stop' : 'Click a start point on a wall, the floor or the ceiling (see "Clicks go to")')
-        : app.v4Tool === 'unit' ? `Click on a channel: the Pinrose goes to the middle of that piece · tip at ${Math.round(((app.v4Brush - 90 + 540) % 360) - 180)}° (R / shift-R turns it) · F flips the tip side`
+        : app.v4Tool === 'unit' ? (V.free ? `Click anywhere on a wall, the floor or the ceiling: the Pinrose goes exactly there · tip at ${ga(app.v4Brush)}° to the grid, type ${sgn(V.typeOfAngle(app.v4Brush))} (R / shift-R: next / previous angle) · F flips the tip side`
+          : `Click on a channel: the Pinrose goes to the middle of that piece · tip at ${Math.round(((app.v4Brush - 90 + 540) % 360) - 180)}° (R / shift-R turns it) · F flips the tip side`)
+        : V.free ? 'Drag a Pinrose: it moves freely (also onto another wall, the floor, the ceiling) · arrow keys nudge 1 cm (Shift 10 cm) · Alt+drag or R / shift-R: turn it - only the 7 angles to the grid · F: flip the tip · click a channel to select it · Delete removes · Ctrl+Z: undo'
         : 'Click a channel to select it (Delete removes it) · click a Pinrose to select it (Delete removes it) · drag a Pinrose: it jumps along the channels · R / shift-R: next / previous printed type · F: flip the tip · Ctrl+Z: undo';
       selInfo.innerHTML = '';
       const l = V.lineById(V.selected);
       if (l) selInfo.append(h('div', { class: 'sub' }, `Channel ${l.id} · ${l.surf === 'wall' ? 'wall ' + l.wall : l.surf + ' (from ' + l.wall + ')'} · ${(V.lenCm(l) / 100).toFixed(2)} m`),
         h('div', { class: 'btns' }, h('button', { onclick: () => app.v4RemoveSelected() }, '✕ Remove channel')));
       const su = [...app.units.selected].map((i) => app.units.units[i]).filter((u) => V.isV4Unit(u));
-      if (su.length) selInfo.append(h('div', { class: 'sub' }, su.length === 1 ? `Pinrose ${su[0].id} · type ${sgn(su[0].tilt)} · ${su[0].wall === 'FLOOR' ? 'floor' : su[0].wall === 'CEIL' ? 'ceiling' : su[0].wall}` : `${su.length} Pinroses selected`),
+      const where = (u) => (u.wall === 'FLOOR' ? 'floor' : u.wall === 'CEIL' ? 'ceiling' : u.wall);
+      const pos = (u) => { const f = V.unitFrame(u); if (!f) return ''; return f.surf === 'wall' ? ` · s ${f.c[0].toFixed(1)} h ${f.c[1].toFixed(1)} cm` : ` · s ${f.c[0].toFixed(1)} d ${Math.abs(f.surf === 'floor' ? f.c[1] : f.c[1] - V.H).toFixed(1)} cm from ${f.wall}`; };
+      if (su.length) selInfo.append(h('div', { class: 'sub' }, su.length === 1
+        ? (V.free ? `Pinrose ${su[0].id} · type ${sgn(su[0].tilt)} · tip ${ga(V.unitAngle(su[0]))}° to the grid · ${where(su[0])}${pos(su[0])}` : `Pinrose ${su[0].id} · type ${sgn(su[0].tilt)} · ${where(su[0])}`)
+        : `${su.length} Pinroses selected`),
         h('div', { class: 'btns' },
-          h('button', { onclick: () => app.v4Rotate(-1) }, '⟲ type (shift-R)'), h('button', { onclick: () => app.v4Rotate(1) }, '⟳ type (R)'),
+          h('button', { onclick: () => app.v4Rotate(-1) }, V.free ? '⟲ angle (shift-R)' : '⟲ type (shift-R)'), h('button', { onclick: () => app.v4Rotate(1) }, V.free ? '⟳ angle (R)' : '⟳ type (R)'),
           h('button', { onclick: () => app.v4Flip() }, '⇅ Flip (F)'), h('button', { onclick: () => app.v4RemoveUnits() }, '✕ Remove Pinrose')));
     };
     s.body.append(

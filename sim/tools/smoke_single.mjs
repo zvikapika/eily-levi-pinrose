@@ -10,9 +10,9 @@ await page.waitForTimeout(800);
 const r = await page.evaluate(() => {
   const s = __sim, V = s.v4;
   const grid = () => { const R = V.readout(), C = V.check(); return { version: s.app.versionName, v5: V.v5, on: V.state.on, sponge: s.sponge.state.on, lines: V.lines.length, units: s.units.units.length, total: R.total.toFixed(1), thin: R.thin.toFixed(1), thick: R.thick.toFixed(1), nThick: R.nThick, onChannel: C.n - C.bad.length, minEndMm: C.minEndMm, stubs: V.stubs.count, types: V.typeCounts(s.units.units).by }; };
-  // opens on Version 5: v15 covers per type, the channel into the notches, thick ceiling-grid lines
-  const C5 = V.check();
-  const v5 = { ...grid(), v15On: s.units.v15On, v15: Object.fromEntries(Object.entries(s.units.v15).map(([t, m]) => [t, m.count])), maxEndMm: Math.max(...C5.units.map((u) => u.endDistMm)), gaps: [...V.unitGaps().byLine.values()].flat().length };
+  // opens on Version 5: free placement, uncut v15 cover, thick ceiling-grid lines
+  const CF = V.checkFree();
+  const v5 = { ...grid(), free: V.free, v15On: s.units.v15On, uncut: s.units.v15.uncut.count, anglesOk: CF.n - CF.bad.length, maxAngleErr: CF.maxErrDeg, gaps: V.unitGaps().byLine.size };
   const o = JSON.parse(localStorage.getItem('pinrose.versions'));
   // Version 4 (7 printed types, stubs) still opens
   s.app.openVersion('Version 4 square grid', o['Version 4 square grid'].json);

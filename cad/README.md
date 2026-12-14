@@ -445,3 +445,22 @@ Artist (Dec 14): "Why is it without the small inner grippers in the arc? I want 
   release-lift overlaps only at the teeth and the arc bumps, bumps never deeper than 0.5; no new overhangs.
 - Renders: `pinrose_v16_front_all7.png` (clips red, arc snaps blue), `_arc_snap_closeup.png`, `_exploded.png`, `_unit_<type>.png`,
   `_clip_closeup.png`, `_side_window.png`. Print set `print/1_unit_v16/` (+ `sample_m40/` and `pinrose_v16_sample_m40.zip`).
+
+## v17 — v16 + types +45 / +50, whole channel end ≥ 5 mm inside in ALL types (`pinrose_v17.py`, `out_v17/`, `bash scripts/run_all_v17.sh`, ~35 min)
+
+Artist (Dec 14): "OK, do also 50 (and 45), but the channel must go in at least 5 mm inside - ALL of it - in all the angles."
+- **9 types**: 0, +12, −14, +25, −27, +38, −40, **+45, +50** (same sign; +45/+50 quantities not set yet). Added by updating the shared
+  `P10.TYPES / COUNTS`, `P12.LABEL` dicts in place (every older module holds the same dict objects).
+- **Insertion rule** (`end_data_v17`, monkeypatched into `P14.end_data`): a_end = max(centre entry + 10, deepest corner entry + 5.0 + 0.5),
+  entries taken on the REAL inner outline (35 lines across the 17 mm). Raised on p12 R 10.04, m14 L 10.43, p25 R 12.91, m27 L 13.45,
+  p38 R 17.24, m40 L 18.15, p45 L 10.20 / R 20.89, p50 L 11.22 / R 24.67 (centre line); every shortest corner ≥ 5.5. Reliefs follow (end + 0.5).
+- **Notch onto the arc** (`notch_plan_v17`): cut from where the faces enter the real outer outline to past where they enter the real inner
+  outline; identical to v14 on the straight part. p50 right (steep side) opening 44.7 along the outer surface, 8.1 of it on the arc.
+- `_build15` = v15 build copied + lock-rib pieces pushed off the straight side by a wide relief move to the far side of the clip (p45 R, p50 R).
+  `_build16` = v16 build with the arc snap placed per type and side (`snap_place`: v6 y 19.25 unless < 3.0 from that type's notch /
+  relief / clip / gate, then 0.25 steps toward the round end): **p50 right arc snap at y 15.0 (moved 4.25)**, all others at 19.25.
+- `checks_v17.py` (ALL_OK) = v16 checks + section 11: per type/side the whole end face 5 mm back lies inside the inner outline (69 lines),
+  min corner ≥ 5.0, clearances (3D motor/coupler/crank/straps, plan clip/snap/gate) ≥ 2 (min 4.5 = p50 R to its arc snap); notch face rays
+  on the real crossings; round end = v6 shell − that type's grooves (notch excluded where it reaches y < 40). `scripts/report_v17.py` prints the table.
+- Renders: `pinrose_v17_front_all9.png`, `_unit_<type>.png` (incl. p45, p50), `_insertion_p50.png` (3D + plan sections with the 5 mm line),
+  `_exploded.png` (p50), `_arc_snap_closeup.png`, `_clip_closeup.png`, `_side_window.png`. Print set `print/1_unit_v17/` (+ `sample_p50/`, zips).

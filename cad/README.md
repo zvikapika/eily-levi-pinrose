@@ -427,3 +427,21 @@ grooves) - nothing is left at the round end; the plate edge is now 0.25 off the 
 - Renders: `pinrose_v15_front_all7.png` (cover see-through, clips red), `_unit_<type>.png` (front / left / right / back),
   `_clip_closeup.png` (3D cut + section through the tooth + plan section), `_side_window.png`, `_exploded.png`. STEP zip: −40 assembly +
   7 covers + 7 brackets. Print set `print/1_unit_v15/` (+ `common/CLOSURE.md`).
+
+## v16 — v15 + the v6 in-plane arc snaps restored at the round end (`pinrose_v16.py`, `out_v16/`, `bash scripts/run_all_v16.sh`, ~15 min)
+
+Artist (Dec 14): "Why is it without the small inner grippers in the arc? I want them too." Everything of v15 stays (2 side clips 2.6 mm,
+8 × 3.15 windows, channel/notches/reliefs/wall screws/labels/straps/ring). Added back at the v6 place (y 19.25, widest point of the arc), both sides:
+- **Arc snap** (bracket): v6 finger 20 × 3 × plate 3, slot 1.0 + end cut, root toward the round end; cut 0.25 in from the wall line (the
+  v15 plate clearance), so the bump reaches **0.5 past the cover's inner wall** (= v6 BUMP_P; note pinrose_v14 sets `P6.BUMP_P` to 0.35
+  on import, so v16 hard-codes the v6 values). Bump 5 long, 32° ramps both ways (lead-in + release), top 0.2 under the groove top
+  (same play as the side clips), swept along the real arc (v6 used a straight prism).
+- **Groove** (cover): inside the wall only, 0.6 deep (1.0 wall left, outside unchanged), z 46.5–49.0, 6 long, 40° top (no ledge).
+- Numbers (PETG, load at the bump 16.5 from the root): 0.83 % strain clicking on, 1.25 % at the slot stop; 9.0 N/mm; push-on = pull-off
+  ~4.7 N per snap. Release unchanged: press the 2 side-clip teeth, lift; the arc snaps cam out.
+- `checks_v16.py` (ALL_OK) = v15 checks + round end = v6 shell minus exactly the 2 grooves; per snap: engagement 0.50 by section,
+  groove 0.6 / wall 1.0 / lip 1.0 by rays, outer face closed, bump seated free (gap 0.10), slot 1.0 + finger free (nothing below),
+  ≥ 13.7 from reliefs, ≥ 21 from notches, ≥ 22.4 from the side clips, 112 from the wire gate, 52 from the straps; insertion / pull-off /
+  release-lift overlaps only at the teeth and the arc bumps, bumps never deeper than 0.5; no new overhangs.
+- Renders: `pinrose_v16_front_all7.png` (clips red, arc snaps blue), `_arc_snap_closeup.png`, `_exploded.png`, `_unit_<type>.png`,
+  `_clip_closeup.png`, `_side_window.png`. Print set `print/1_unit_v16/` (+ `sample_m40/` and `pinrose_v16_sample_m40.zip`).

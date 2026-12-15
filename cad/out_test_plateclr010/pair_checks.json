@@ -1,0 +1,218 @@
+{
+ "A_cover_rebuilt_vs_v16_cover_m40_symdiff_mm3": 0.0,
+ "B_v16_vs_v17_cover_m40": {
+  "symdiff_mm3": 29.34,
+  "only_in_v16_bounds": [
+   [
+    -24.8,
+    77.8,
+    0.0
+   ],
+   [
+    -17.6,
+    97.4,
+    50.0
+   ]
+  ],
+  "only_in_v17_bounds": [
+   [
+    -27.2,
+    77.8,
+    0.0
+   ],
+   [
+    -17.6,
+    105.3,
+    50.0
+   ]
+  ],
+  "v16_vol": 59026.7,
+  "v17_vol": 59026.7,
+  "pairs_with": "v16 cover_m40 (the printed one)"
+ },
+ "C_rebuild_at_0p25_vs_v16_pinruswall_m40_symdiff_mm3": 0.0,
+ "D_changed_vs_v16_bracket": {
+  "added_mm3": 208.43,
+  "removed_mm3": 55.12,
+  "changed_z_range": [
+   43.5,
+   50.0
+  ],
+  "band_from_wall_mm": 5.5,
+  "changed_section_area_outside_band_mm2_by_z": {
+   "49.5": 0.0,
+   "48.5": 0.0,
+   "47.5": 0.0,
+   "46.0": 0.0,
+   "44.0": 0.0,
+   "40.0": 0.0,
+   "30.0": 0.0
+  }
+ },
+ "D_plate_edge_gap_to_cover_wall_z49.5": {
+  "test": {
+   "min": 0.1,
+   "median": 0.1,
+   "p90": 6.068
+  },
+  "v16": {
+   "min": 0.25,
+   "median": 0.25,
+   "p90": 5.281
+  },
+  "side_to_side_play_mm": {
+   "y30": {
+    "cover_inner_width": 74.555,
+    "play_v16": 0.522,
+    "play_test": 0.205
+   },
+   "y40": {
+    "cover_inner_width": 68.621,
+    "play_v16": 0.515,
+    "play_test": 0.202
+   },
+   "y50": {
+    "cover_inner_width": 62.854,
+    "play_v16": 3.039,
+    "play_test": 2.882
+   },
+   "y60": {
+    "cover_inner_width": 57.086,
+    "play_v16": 12.072,
+    "play_test": 11.916
+   },
+   "y70": {
+    "cover_inner_width": 51.319,
+    "play_v16": 15.747,
+    "play_test": 15.747
+   },
+   "y80": {
+    "cover_inner_width": 45.551,
+    "play_v16": 2.119,
+    "play_test": 1.963
+   },
+   "y90": {
+    "cover_inner_width": 39.784,
+    "play_v16": 0.515,
+    "play_test": 0.202
+   },
+   "y100": {
+    "cover_inner_width": 34.016,
+    "play_v16": 13.354,
+    "play_test": 13.198
+   },
+   "y110": {
+    "cover_inner_width": 28.249,
+    "play_v16": 2.613,
+    "play_test": 2.457
+   },
+   "y120": {
+    "cover_inner_width": 22.481,
+    "play_v16": 0.515,
+    "play_test": 0.202
+   },
+   "y130": {
+    "cover_inner_width": 16.714,
+    "play_v16": 0.515,
+    "play_test": 0.202
+   }
+  },
+  "note": "median = the plain plate edge; larger values are the clip / snap end cuts and the channel reliefs"
+ },
+ "E_finger_widths": {
+  "side_clip_right": {
+   "width_mm": 2.599,
+   "outer_edge_from_wall_mm": 0.101
+  },
+  "side_clip_left": {
+   "width_mm": 2.599,
+   "outer_edge_from_wall_mm": 0.101
+  },
+  "arc_finger_right": {
+   "width_mm": 3.0,
+   "outer_edge_from_wall_mm": 0.1
+  },
+  "arc_finger_left": {
+   "width_mm": 3.0,
+   "outer_edge_from_wall_mm": 0.1
+  }
+ },
+ "E_engagement_past_inner_wall_mm": {
+  "tooth_left": {
+   "test": 1.171,
+   "v16": 1.171
+  },
+  "arc_bump_left": {
+   "test": 0.5,
+   "v16": 0.5
+  },
+  "tooth_right": {
+   "test": 1.171,
+   "v16": 1.171
+  },
+  "arc_bump_right": {
+   "test": 0.5,
+   "v16": 0.5
+  }
+ },
+ "E_slot_gaps": {
+  "left": {
+   "stop": 1.55,
+   "slot": 2.1
+  },
+  "right": {
+   "stop": 1.55,
+   "slot": 2.1
+  }
+ },
+ "E_arc_slot_gaps": {
+  "left": 1.0,
+  "right": 1.0
+ },
+ "print": {
+  "orientation": "wall face down (z 50 on the bed)",
+  "tooth_ledges_mm2": 10.82,
+  "tooth_ledge_overhang_depth_mm": [
+   0.9,
+   0.9
+  ],
+  "other_new_overhang_mm2": 0.012,
+  "where": [
+   [
+    -82.09,
+    19.09,
+    48.96
+   ],
+   [
+    -82.09,
+    19.29,
+    48.96
+   ],
+   [
+    -66.69,
+    69.02,
+    47.01
+   ],
+   [
+    -65.95,
+    68.81,
+    47.01
+   ],
+   [
+    -3.9,
+    19.09,
+    48.96
+   ],
+   [
+    -3.9,
+    19.29,
+    48.96
+   ]
+  ],
+  "support_needed": false
+ },
+ "checks_v16_suite_ALL_OK": true,
+ "checks_v16_suite_fails": [],
+ "fails": [],
+ "ALL_OK": true
+}

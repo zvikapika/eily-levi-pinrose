@@ -13,3 +13,9 @@ out_v14/*.step
 out_v15/*.step
 out_v16/*.step
 out_v17/*.step
+out_test_plateclr025/
+out_test_plateclr010/asm/
+out_test_plateclr010/_*
+out_test_plateclr010/cover_m40.stl
+out_test_plateclr010/motor_strap_v16.stl
+out_test_plateclr010/pinruso.stl

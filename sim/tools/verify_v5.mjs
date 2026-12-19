@@ -31,6 +31,7 @@ await boot();
 // fresh start: drop any saved Version 5 so the grid file is what opens
 await E(() => { const o = JSON.parse(localStorage.getItem('pinrose.versions') || '{}'); for (const k of Object.keys(o)) if (k.startsWith('Version 5')) delete o[k]; localStorage.setItem('pinrose.versions', JSON.stringify(o)); });
 await page.reload(); await boot();
+await page.evaluate(() => __sim.openVersion5(false)); // the sim opens on Version 6 since Dec 19: open Version 5 (fresh from its grid file here)
 const helpers = () => E(() => {
   window.__scr = (p) => {
     const s = __sim, cam = s.app.mode === 'plan' ? s.ortho : s.app.mode === 'wall' ? s.elev : s.persp;
@@ -52,14 +53,14 @@ await helpers();
 const st = await E(() => {
   const s = __sim, V = s.v4, m = s.units.v15.uncut;
   return { ver: s.app.versionName, v5: V.v5, free: V.free, on: V.state.on, sponge: s.sponge.state.on, old: s.grid.profilesVisible, lines: V.lines.length, units: s.units.units.length,
-    vers: Object.keys(JSON.parse(localStorage.getItem('pinrose.versions') || '{}')), stubs: V.stubs.count, v15On: s.units.v15On, meshes: Object.keys(s.units.v15),
+    vers: Object.keys(JSON.parse(localStorage.getItem('pinrose.versions') || '{}')), stubs: V.stubs.count, v15On: s.units.v15On, meshes: Object.keys(s.units.v15), others: Object.entries(s.units.v15).filter(([k]) => k !== 'uncut').reduce((a, [, m]) => a + m.count, 0),
     uncut: { n: m.count, tris: m.geometry.index ? m.geometry.index.count / 3 : m.geometry.attributes.position.count / 3, name: m.name } };
 });
 ok('opens on "Version 5 - v15 units (7 angles) + thick ceiling-grid lines" (free placement)', st.ver === V5 && st.v5 && st.free && st.on, JSON.stringify({ ver: st.ver }));
 ok('sponge grid + older drawn lines hidden (one version drawn)', st.sponge === false && st.old === false);
 ok('Versions 1-5 all in the list', ['Version 1 (Eily, 28.11)', 'Version 2 (Eily, 2.12)', 'Version 3 sponge grid', 'Version 4 square grid', V5].every((n) => st.vers.includes(n)), st.vers.join(' | '));
 ok('227 lines = the Version 4 grid file, 50 units on the 7 types', st.lines === 227 && st.units === 50);
-ok('every unit drawn with the UNCUT v15 cover (one mesh, no per-type notched covers): 50 instances, 15220 tris (cad/out_v15/asm/cover_base_v6_nosnap.stl)', st.v15On && st.meshes.length === 1 && st.uncut.n === 50 && st.uncut.tris === 15220, JSON.stringify(st.uncut));
+ok('every unit drawn with the UNCUT v15 cover (one mesh, no per-type notched covers): 50 instances, 15220 tris (cad/out_v15/asm/cover_base_v6_nosnap.stl)', st.v15On && st.others === 0 && st.uncut.n === 50 && st.uncut.tris === 15220, JSON.stringify(st.uncut));
 ok('no printed stub boxes', st.stubs === 0, `${st.stubs}`);
 
 // ---------------------------------------------------------------- 2. thick lines + metres (unchanged)
@@ -300,6 +301,7 @@ await E(() => { const V = __sim.v4; V.select(V.lines.find((l) => l.kind === 'c')
 await page.waitForTimeout(700);
 await page.reload();
 await boot(); await helpers();
+await page.evaluate(() => __sim.openVersion5(false)); // Version 5 keeps its own saved entry (the sim opens on Version 6)
 const keep = await E(() => ({ ver: __sim.app.versionName, v5: __sim.v4.v5, n: __sim.v4.lines.length, u: __sim.units.units.length, w: __sim.v4.state.thickW, U05: __u(__sim.units.units.find((q) => q.id === 'U05')) }));
 ok('edits kept for Version 5 after reload (226 lines, 52 units, thick 34 mm) and a moved Pinrose keeps its exact place + angle', keep.ver === V5 && keep.v5 && keep.n === 226 && keep.u === 52 && keep.w === 3.4 && Math.abs(keep.U05.c[0] - mv.c[0]) <= 0.01 && Math.abs(keep.U05.c[1] - mv.c[1]) <= 0.01 && Math.abs(w180(keep.U05.a - mv.a)) < 0.01 && keep.U05.tilt === mv.tilt,
   JSON.stringify({ n: keep.n, u: keep.u, U05: keep.U05 }));

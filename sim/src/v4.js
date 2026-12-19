@@ -20,9 +20,20 @@ export const V4_NAME = 'Version 4 square grid';
 // unfolded frame = type + k*90 deg (k = 0..3; 0, +12, -14, +25, -27, +38, -40 are all different mod 90, so the angle
 // alone tells the type). The channels stay their own objects.
 export const V5_NAME = 'Version 5 - v15 units (7 angles) + thick ceiling-grid lines';
+// Version 6 (artist, Dec 16: "make me a simulation of this in the space" on grid_v6_inner.png): all V4 lines + kind 'i'
+// = the inner squares (middle third of each Pinrose's cell) and the Pinrose's side run on to the cell frame
+// (grid_v6_inner_square.json). 60 units on 9 printed v17 types. A V6 unit's file point is the CHANNEL POINT (where the
+// 'i' line crosses the cover between its two straight sides = the v17 notch line point M, 7.15 cm from the funnel axis
+// toward the tip); its tip axis = the line's normal toward tip_toward, turned +tau CCW in the unfolded frame. Free move
+// as V5; rotation only to the 9 types x 4 directions (36 states: +50 and -40 share an angle but sit on the other line,
+// so the type is kept on the unit, not read off the angle); R / F turn about the channel point.
+export const V6_NAME = 'Version 6 - inner squares (60 Pinroses, 9 angles)';
 export const FILE_CH = 7.0;       // cm: the grid files place the unit centre this far from the channel along the tip axis
 export const TYPES = [0, 12, -14, 25, -27, 38, -40];
 export const TYPES_SORTED = [...TYPES].sort((a, b) => a - b);
+export const TYPES9 = [0, 12, -14, 25, -27, 38, -40, 45, 50];
+export const TYPES9_SORTED = [...TYPES9].sort((a, b) => a - b);
+export const V17_M = 7.1462;      // cm, funnel axis -> channel point along the tip axis (cad/out_v17/chans.json, all 9 types)
 export const CH = 7.0;            // cm, unit centre -> the channel (chord through the two straight-side middles, real cover)
 export const W_CM = 1.7;          // channel 17 x 17 mm
 const HB = 40, HM = 90;           // square rows: 40 + 90 k (wall), spill rows continue the same lattice
@@ -40,6 +51,17 @@ export function typeOfAngle(a) { return TYPES.reduce((b, t) => { const d = Math.
 export function snapAngle(a) { return ALLOWED.reduce((b, x) => (Math.abs(wrap180(a - x)) < Math.abs(wrap180(a - b)) ? x : b), ALLOWED[0]); }
 // deg from the nearest allowed angle
 export function angleErr(a) { return Math.abs(wrap180(a - snapAngle(a))); }
+// Version 6: the 36 (angle, type) states = 9 types x 4 line normals (0 = +s, 90 = up, 180, -90), sorted by angle then type
+export const STATES9 = TYPES9.flatMap((t) => [0, 90, 180, -90].map((n) => ({ a: wrap180(n + t), t, n }))).sort((p, q) => p.a - q.a || p.t - q.t);
+// the nearest state to angle a; among states at the same angle the one of type `pref` (if it is one of them)
+export function snapState9(a, pref = null) {
+  let best = null;
+  for (const st of STATES9) {
+    const d = Math.abs(wrap180(a - st.a)), bd = best ? Math.abs(wrap180(a - best.a)) : 1e9;
+    if (d < bd - 1e-6 || (Math.abs(d - bd) <= 1e-6 && st.t === pref)) best = st;
+  }
+  return best;
+}
 const deepCopy = (o) => JSON.parse(JSON.stringify(o));
 
 export class V4Grid {
@@ -69,8 +91,12 @@ export class V4Grid {
   }
 
   get H() { return this.room.wallHeight; }
-  get v5() { return this.state.ver === 5; }
-  get verName() { return this.v5 ? V5_NAME : V4_NAME; }
+  // v5 = the free-placement / thick-channel behaviour (Versions 5 and 6); v6 = Version 6 (9 types, channel point)
+  get v5() { return this.state.ver >= 5; }
+  get v6() { return this.state.ver === 6; }
+  get verName() { return this.v6 ? V6_NAME : this.v5 ? V5_NAME : V4_NAME; }
+  get types() { return this.v6 ? TYPES9 : TYPES; }
+  get nTypes() { return this.types.length; }
   // cm from the unit centre (funnel axis) to the channel along the tip axis: V5 = the v15 cover's notch line (M), V4 = CH
   get ch() { return this.v5 && this.v15 ? this.v15.types['0'].M[1] : CH; }
   // is line l drawn as a thick channel (V5: the dark lines v / h / cv)?
@@ -183,7 +209,8 @@ export class V4Grid {
   // own "version" if it says 5, else the one open now)
   importData(d, rpmById = {}, ver = null) {
     if (!Array.isArray(d?.lines) || !Array.isArray(d?.units)) throw new Error('not a Version 4 grid file (needs "lines" and "units")');
-    this.state.ver = ver ?? (d.version === 5 ? 5 : d.version === 4 ? 4 : this.state.ver ?? 4);
+    const isV6 = d.version === 6 || d.units.some((j) => j.tau !== undefined && j.line);
+    this.state.ver = ver ?? (isV6 ? 6 : d.version === 5 ? 5 : d.version === 4 ? 4 : this.state.ver ?? 4);
     const lines = d.lines.map((l, i) => {
       if (!this.room.wall(l.wall)) throw new Error(`line ${i + 1}: unknown wall "${l.wall}"`);
       const surf = l.surf ?? 'wall';
@@ -193,9 +220,67 @@ export class V4Grid {
     this.setLines(lines, d.nodesS);
     // Version 5 (free): a 'centre' file has the exact unit centres; every rotation is snapped to the allowed angles
     const centre = d.placement === 'centre';
-    return d.units.map((j) => { const u = this.fromJsonUnit(j, rpmById[j.id], centre); if (this.free) this.snapUnitAngle(u); return u; });
+    return d.units.map((j) => {
+      if (this.v6 && j.tau !== undefined && j.line) return this.fromV6Unit(j, rpmById[j.id]);
+      const u = this.fromJsonUnit(j, rpmById[j.id], centre); if (this.free) this.snapUnitAngle(u); return u;
+    });
+  }
+  // ------------------------------------------------------------------ Version 6: channel point + line + tau + tip
+  // the v17 channel point M of a unit (unit frame cm), from the v17 meta (same for all 9 types)
+  get v17M() { return this.v17?.types?.['0']?.M ?? [-0.0427, V17_M]; }
+  // the unit's channel point in its unfolded frame (through the unit's own instance matrix: exact, any surface)
+  anchorOf(u, f = this.unitFrame(u)) { return f ? this.unfolder(u, f)(this.v17M) : null; }
+  // put the unit so its channel point is exactly at p (unfolded), tip axis at angle a (deg), type t
+  placeAnchor(u, wall, surf, p, a, t) {
+    const ax = [Math.cos(a * D2R), Math.sin(a * D2R)], m = this.v17M[1];
+    u.tilt = t; delete u.lk;
+    this.setUnitFrame(u, wall, surf, [p[0] - ax[0] * m, p[1] - ax[1] * m], ax);
+    // the rigid unit frame also has M's tiny across-offset (0.4 mm): one exact correction through the instance matrix
+    const q = this.anchorOf(u);
+    if (q) this.setUnitFrame(u, wall, surf, [p[0] - ax[0] * m + (p[0] - q[0]), p[1] - ax[1] * m + (p[1] - q[1])], ax);
+    return u;
+  }
+  // tip axis angle (deg, unfolded) of a V6 file unit: the line's normal toward tip_toward, turned +tau CCW
+  static v6Angle(j) {
+    const tt = j.tip_toward ?? {};
+    const n = (j.surf ?? 'wall') === 'wall' ? [tt.ds ?? 0, tt.dh ?? 0] : [tt.ds ?? 0, (j.surf === 'floor' ? -1 : 1) * (tt.dd ?? 0)];
+    return Math.atan2(n[1], n[0]) / D2R + j.tau;
+  }
+  fromV6Unit(j, extra = {}) {
+    const surf = j.surf ?? 'wall';
+    const u = { id: j.id, rpm: j.rpm ?? extra?.rpm ?? 5, dir: j.dir ?? extra?.dir ?? 'cw', on: j.on ?? extra?.on ?? true, hidden: false };
+    const st = snapState9(V4Grid.v6Angle(j), j.tau);
+    return this.placeAnchor(u, j.wall, surf, [j.s, this.yOf(surf, j)], st.a, st.t);
+  }
+  // line ('h' along s / 'v' across) and tip side of a V6 unit, from its angle and type
+  v6LineOf(u, f = this.unitFrame(u)) {
+    const n = Math.round(wrap180(this.unitAngle(u, f) - (u.tilt ?? 0)) / 90) * 90;
+    const nv = [Math.round(Math.cos(n * D2R)), Math.round(Math.sin(n * D2R))];
+    const tip = f.surf === 'wall' ? { ds: nv[0], dh: nv[1] } : { ds: nv[0], dd: (f.surf === 'floor' ? -1 : 1) * nv[1] };
+    return { line: nv[0] === 0 ? 'h' : 'v', tip_toward: tip, normal: wrap180(n) };
+  }
+  toV6Unit(u) {
+    const f = this.unitFrame(u); if (!f) return null;
+    const p = this.anchorOf(u, f), L = this.v6LineOf(u, f), sg = this.sg(f.wall);
+    return { id: u.id, wall: f.wall, surf: f.surf, ...this.pOf(f.surf, p[0], p[1]), line: L.line, tau: u.tilt, tip_toward: L.tip_toward,
+      grid_angle: r2(wrap180(this.unitAngle(u, f) - 90)), funnel: this.pOf(f.surf, f.c[0], f.c[1]), rot: r2(Math.atan2(-sg * f.ax[0], f.ax[1]) / D2R),
+      rpm: u.rpm, dir: u.dir, on: u.on };
   }
   exportData(units) {
+    if (this.v6) return {
+      _doc: [
+        `Pinrose ${this.verName}, exported from the gallery simulator. Same schema as sim/tools/grid_ref/grid_v6_inner_square.json.`,
+        'Wall coords: s = cm along the wall (room.json), h = cm up. Floor / ceiling: d = cm out from that wall into the room (floor h=0, ceiling h=wall height).',
+        `Lines: kind v/h/cv (ceiling-grid lines) = THICK channel ${Math.round((this.state.thickW ?? 3) * 10)} x ${Math.round((this.state.thickD ?? 1.7) * 10)} mm${this.state.thick ? '' : ' (drawn thin: thick lines off)'}; s/t/f/c/i/n = 17x17 thin channel (i = inner squares + their runs to the cell frame).`,
+        'Units (placement "channel_point"): s/h (or s/d) = the CHANNEL POINT = where the channel crosses the v17 cover between its straight sides (7.15 cm from the funnel axis toward the tip); line = h / v (the direction of that channel on the surface); tau = printed v17 type (0, +12, -14, +25, -27, +38, -40, +45, +50); tip_toward = the side of the line the tip points to; the tip axis = that normal turned +tau counter-clockwise in the unfolded front view (floor: s right, d down). funnel = the funnel axis point; grid_angle = tip direction in deg from "up the wall". Units are placed freely: a moved unit keeps its line/tau/tip but its point need not be on a line.',
+      ],
+      version: 6, cover: 'v17', placement: 'channel_point',
+      thick: { on: !!this.state.thick, width_mm: Math.round((this.state.thickW ?? 3) * 10), depth_mm: Math.round((this.state.thickD ?? 1.7) * 10), kinds: [...DARK] },
+      types: TYPES9,
+      lines: this.lines.map((l) => ({ id: l.id, wall: l.wall, kind: l.kind, surf: l.surf, a: { ...l.a }, b: { ...l.b } })),
+      units: units.filter((u) => this.isV4Unit(u) && !u.hidden).map((u) => this.toV6Unit(u)).filter(Boolean),
+      nodesS: this.nodesS,
+    };
     return {
       _doc: [
         `Pinrose ${this.verName}, exported from the gallery simulator. Same schema as sim/tools/grid_ref/grid_v4_square_spill.json.`,
@@ -236,8 +321,12 @@ export class V4Grid {
   set(p) { Object.assign(this.state, p); this.applyVisibility(); this.colourise(); }
   applyVisibility() {
     this.group.visible = !!this.state.on;
-    // Version 5 draws the units with their own v15 covers
-    if (this.units) this.units.v15On = !!this.state.on && this.v5 && !!this.units.v15;
+    // Version 5 draws the units with their own v15 covers; Version 6 with the v17 covers (uncut shell, or the printed
+    // cover of each type with its notches when "printed covers" is on)
+    if (this.units) {
+      this.units.v15On = !!this.state.on && this.v5 && !!this.units.v15;
+      this.units.coverSet = this.v6 ? (this.state.printed ? 'v17p' : 'v17') : 'v15';
+    }
   }
 
   // ------------------------------------------------------------------ geometry of the lines
@@ -468,26 +557,48 @@ export class V4Grid {
   }
   // ------------------------------------------------------------------ Version 5: free placement
   get free() { return this.v5; }
-  typeOfAngle(a) { return typeOfAngle(a); }
+  typeOfAngle(a, pref = null) { return this.v6 ? snapState9(a, pref).t : typeOfAngle(a); }
+  // the snapped tip angle for a requested angle (V6: also the type, preferring `pref` where two types share the angle)
+  snapFree(a, pref = null) { if (this.v6) { const st = snapState9(a, pref); return { a: st.a, t: st.t }; } const s = snapAngle(a); return { a: s, t: typeOfAngle(s) }; }
+  // the allowed states in order (R / shift-R step through them): V5 28 angles, V6 36 (angle, type) states
+  states() { return this.v6 ? STATES9 : ALLOWED.map((a) => ({ a, t: typeOfAngle(a) })); }
+  stepState(a, t, dir) {
+    const S = this.states(), cur = this.snapFree(a, t);
+    let k = S.findIndex((s) => Math.abs(wrap180(s.a - cur.a)) < 1e-6 && s.t === cur.t); if (k < 0) k = 0;
+    return S[(k + dir + S.length) % S.length];
+  }
   // the unit's tip-axis angle in its unfolded frame (deg)
   unitAngle(u, f = this.unitFrame(u)) { return f ? Math.atan2(f.ax[1], f.ax[0]) / D2R : null; }
   // put a unit with its centre exactly at unfolded c on (wall, surf), tip angle snapped to the allowed ones; type follows
-  placeFree(u, wall, surf, c, angleDeg) {
-    const a = snapAngle(angleDeg);
-    u.tilt = typeOfAngle(a); delete u.lk;
+  // (V6: c is the funnel centre too - drag / nudge keep the grab; turning goes through turnFree about the channel point)
+  placeFree(u, wall, surf, c, angleDeg, pref = u.tilt ?? null) {
+    const { a, t } = this.snapFree(angleDeg, pref);
+    u.tilt = t; delete u.lk;
     return this.setUnitFrame(u, wall, surf, c, [Math.cos(a * D2R), Math.sin(a * D2R)]);
+  }
+  // a NEW Pinrose at the clicked point p: V5 its centre there, V6 its channel point there (click on a line = on the line)
+  placeNew(u, wall, surf, p, angleDeg, pref = null) {
+    if (!this.v6) return this.placeFree(u, wall, surf, p, angleDeg);
+    const { a, t } = this.snapFree(angleDeg, pref);
+    return this.placeAnchor(u, wall, surf, p, a, t);
+  }
+  // turn to (angle, type) about the pivot: V5 the centre, V6 the channel point (the unit stays on its channel)
+  turnFree(u, a, t) {
+    const f = this.unitFrame(u); if (!f) return false;
+    if (this.v6) this.placeAnchor(u, f.wall, f.surf, this.anchorOf(u, f), a, t);
+    else this.placeFree(u, f.wall, f.surf, f.c, a);
+    return true;
   }
   // snap an existing unit's rotation to the allowed angles (about its centre)
   snapUnitAngle(u) { const f = this.unitFrame(u); if (!f) return false; this.placeFree(u, f.wall, f.surf, f.c, this.unitAngle(u, f)); return true; }
-  // R / shift-R (free): next / previous allowed angle about the centre (the type changes with it)
+  // R / shift-R (free): next / previous allowed angle (V6: state) about the pivot (the type changes with it)
   stepAngle(u, dir) {
     const f = this.unitFrame(u); if (!f) return false;
-    const a = snapAngle(this.unitAngle(u, f)), k = ALLOWED.indexOf(a);
-    this.placeFree(u, f.wall, f.surf, f.c, ALLOWED[(k + dir + ALLOWED.length) % ALLOWED.length]);
-    return true;
+    const s = this.stepState(this.unitAngle(u, f), u.tilt, dir);
+    return this.turnFree(u, s.a, s.t);
   }
-  // F (free): tip to the other side about the centre (+180, same type)
-  flipFree(u) { const f = this.unitFrame(u); if (!f) return false; this.placeFree(u, f.wall, f.surf, f.c, this.unitAngle(u, f) + 180); return true; }
+  // F (free): tip to the other side about the pivot (+180, same type)
+  flipFree(u) { const f = this.unitFrame(u); if (!f) return false; const s = this.snapFree(this.unitAngle(u, f) + 180, u.tilt); return this.turnFree(u, s.a, s.t); }
   // move by (ds, dy) cm in the unit's unfolded frame
   nudge(u, ds, dy) { const f = this.unitFrame(u); if (!f) return false; this.placeFree(u, f.wall, f.surf, [f.c[0] + ds, f.c[1] + dy], this.unitAngle(u, f)); return true; }
   // check (free): every unit's angle is one of the allowed ones and its type matches the angle
@@ -495,14 +606,18 @@ export class V4Grid {
     const out = [];
     for (const u of units) {
       if (!this.isV4Unit(u) || u.hidden) continue;
-      const a = this.unitAngle(u), err = angleErr(a), t = typeOfAngle(a);
-      out.push({ id: u.id, tilt: u.tilt, angle: +a.toFixed(3), gridAngle: +wrap180(a - 90).toFixed(2), errDeg: +err.toFixed(4), ok: err <= 0.01 && t === u.tilt });
+      const a = this.unitAngle(u);
+      let err, ok;
+      if (this.v6) {
+        const st = snapState9(a, u.tilt); err = Math.abs(wrap180(a - st.a)); ok = err <= 0.01 && st.t === u.tilt && TYPES9.includes(u.tilt);
+      } else { err = angleErr(a); ok = err <= 0.01 && typeOfAngle(a) === u.tilt; }
+      out.push({ id: u.id, tilt: u.tilt, angle: +a.toFixed(3), gridAngle: +wrap180(a - 90).toFixed(2), errDeg: +err.toFixed(4), ok });
     }
     return { n: out.length, bad: out.filter((r) => !r.ok).map((r) => r.id), maxErrDeg: out.length ? Math.max(...out.map((r) => r.errDeg)) : 0, units: out };
   }
 
   typeCounts(units) {
-    const c = Object.fromEntries(TYPES_SORTED.map((t) => [t, 0]));
+    const c = Object.fromEntries((this.v6 ? TYPES9_SORTED : TYPES_SORTED).map((t) => [t, 0]));
     let n = 0;
     for (const u of units) if (this.isV4Unit(u) && !u.hidden) { c[u.tilt] = (c[u.tilt] ?? 0) + 1; n++; }
     return { by: c, n };

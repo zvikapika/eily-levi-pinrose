@@ -87,7 +87,7 @@ export function buildUI(app) {
   // ---------------------------------------------------------------- Version 4: square grid (channels + Pinroses)
   {
     const V = app.v4;
-    const s = section('Version 4 / 5 — square grid (channels + Pinroses)', true);
+    const s = section('Version 4 / 5 / 6 — square grid (channels + Pinroses)', true);
     const title = s.el.querySelector('summary');
     const show = h('input', { type: 'checkbox', onchange: (e) => { if (e.target.checked) { app.sponge.set({ on: false }); app.setOldLinesVisible(false); } V.set({ on: e.target.checked }); app.units.refresh(); ui.refreshV4(); ui.refreshSponge?.(); app.autosave(); } });
     const hint = h('input', { type: 'checkbox', onchange: (e) => { V.set({ hint: e.target.checked }); app.autosave(); } });
@@ -104,8 +104,12 @@ export function buildUI(app) {
       try { app.v4Import(await f.text()); } catch (err) { app.toast('Import failed: ' + err.message, true); }
       file.value = '';
     } });
-    const openBtn = h('button', { class: 'hi', onclick: () => app.openVersion5(false) }, 'Open Version 5 (v15 units)');
+    const open6Btn = h('button', { class: 'hi', onclick: () => app.openVersion6(false) }, 'Open Version 6 (inner squares)');
+    const openBtn = h('button', { onclick: () => app.openVersion5(false) }, 'Open Version 5 (v15 units)');
     const open4Btn = h('button', { onclick: () => app.openVersion4(false) }, 'Open Version 4');
+    // Version 6: draw each Pinrose with its printed v17 cover (notches for the channel) instead of the uncut shell
+    const printedChk = h('input', { type: 'checkbox', onchange: (e) => { V.set({ printed: e.target.checked }); app.units.refresh(); ui.refreshV4(); app.autosave(); } });
+    const printedBox = h('label', { class: 'row chk', title: 'off = the uncut v17 shell (as Version 5); on = the real printed v17 cover of each type, with the notches the channel goes through' }, printedChk, ' Show the printed v17 covers (with the channel notches)');
     // Version 5: the dark lines (ceiling-grid lines down the walls, 40 / 310 runs, ceiling links) as thick channels
     const rebuildThick = () => { V.build(); app.units.refresh(); ui.refreshV4(); app.autosave(); };
     const thickChk = h('input', { type: 'checkbox', onchange: (e) => { V.state.thick = e.target.checked; rebuildThick(); } });
@@ -114,19 +118,21 @@ export function buildUI(app) {
     const thickBox = h('div', {},
       h('label', { class: 'row chk', title: 'the ceiling-grid lines continued down the walls, the 40 / 310 cm runs and the short ceiling links' }, thickChk, ' Thick dark lines (ceiling-grid connection)'),
       h('label', { class: 'row', title: 'width of the thick channels (depth off the wall / ceiling stays 17 mm)' }, h('span', { class: 'lbl' }, 'Thick width'), thickRange, thickNum, h('span', { class: 'unit' }, 'mm')));
-    const resetBtn = h('button', { onclick: () => { const n = V.v5 ? 5 : 4; if (confirm(`Start Version ${n} again from the original grid file? (your changes to it are replaced)`)) app.openGridVersion(n, true); } }, 'Reset to the original');
+    const resetBtn = h('button', { onclick: () => { const n = V.state.ver ?? 4; if (confirm(`Start Version ${n} again from the original grid file? (your changes to it are replaced)`)) app.openGridVersion(n, true); } }, 'Reset to the original');
     const keepHelp = h('div', { class: 'help' });
     const f2 = (v) => v.toFixed(1);
     const sgn = (t) => (t > 0 ? '+' : t < 0 ? '−' : '') + Math.abs(t) + '°';
     ui.refreshV4 = () => {
-      const on = !!V.state.on, v5 = V.v5;
-      title.textContent = !on ? 'Version 4 / 5 — square grid (channels + Pinroses)' : v5 ? 'Version 5 — v15 units (7 angles) + thick ceiling-grid lines' : 'Version 4 — square grid (channels + Pinroses)';
+      const on = !!V.state.on, v5 = V.v5, v6 = V.v6, nT = V.nTypes;
+      title.textContent = !on ? 'Version 4 / 5 / 6 — square grid (channels + Pinroses)' : v6 ? 'Version 6 — inner squares (60 Pinroses, 9 angles)' : v5 ? 'Version 5 — v15 units (7 angles) + thick ceiling-grid lines' : 'Version 4 — square grid (channels + Pinroses)';
       show.checked = on; hint.checked = !!V.state.hint; surf.value = app.v4Surf;
-      openBtn.style.display = on && v5 ? 'none' : '';
+      open6Btn.style.display = on && v6 ? 'none' : '';
+      openBtn.style.display = on && v5 && !v6 ? 'none' : '';
       open4Btn.style.display = on && !v5 ? 'none' : '';
       thickBox.style.display = v5 ? '' : 'none';
+      printedBox.style.display = v6 ? '' : 'none'; printedChk.checked = !!V.state.printed;
       thickChk.checked = !!V.state.thick; thickRange.value = thickNum.value = Math.round((V.state.thickW ?? 3) * 10);
-      keepHelp.textContent = `Every change is kept in this browser under "${V.verName}" (Versions below). Versions 1–5 open from the list; only one version is drawn at a time.`;
+      keepHelp.textContent = `Every change is kept in this browser under "${V.verName}" (Versions below). Versions 1–6 open from the list; only one version is drawn at a time.`;
       chanBtn.textContent = app.v4Tool === 'channel' ? '■ Stop adding channels (Esc)' : '+ Add channel';
       unitBtn.textContent = app.v4Tool === 'unit' ? '■ Stop adding Pinroses (Esc)' : '+ Add Pinrose';
       const R = V.readout();
@@ -146,16 +152,16 @@ export function buildUI(app) {
       const T = V.typeCounts(app.units.units);
       let off = [];
       try { if (on && app.units.geos) off = V.free ? V.checkFree().bad : V.check().bad; } catch { off = []; }
-      types.innerHTML = `<table class="rt"><tr><th>${v5 ? 'v15 printed type' : 'printed type'}</th><th>Pinroses</th></tr>` +
+      types.innerHTML = `<table class="rt"><tr><th>${v6 ? 'v17 printed type' : v5 ? 'v15 printed type' : 'printed type'}</th><th>Pinroses</th></tr>` +
         Object.entries(T.by).sort((a, b) => +a[0] - +b[0]).map(([t, n]) => `<tr><td>${sgn(+t)}</td><td>${n}</td></tr>`).join('') +
         `<tr class="tot"><td>Total</td><td>${T.n}</td></tr></table>` +
-        (V.free ? (off.length ? `<span class="warn">${off.length} Pinrose(s) at an angle that is not one of the 7: ${off.join(', ')}</span>` : `<span class="dim">Pinroses move freely (no channel needed); every one is turned to one of the 7 angles to the grid (type + 0 / 90 / 180 / 270°). Drawn uncut (no notches).</span>`)
+        (V.free ? (off.length ? `<span class="warn">${off.length} Pinrose(s) at an angle that is not one of the ${nT}: ${off.join(', ')}</span>` : `<span class="dim">Pinroses move freely (no channel needed); every one is turned to one of the ${nT} angles to the grid (type + 0 / 90 / 180 / 270°${v6 ? '; +50° and −40° point the same way but sit on the other line' : ''}). ${v6 && V.state.printed ? 'Drawn with the printed v17 covers.' : 'Drawn uncut (no notches).'}</span>`)
           : off.length ? `<span class="warn">${off.length} Pinrose(s) not on a channel: ${off.join(', ')}</span>` : `<span class="dim">every Pinrose sits on a channel (it passes through both straight sides)</span>`);
       const ga = (a) => Math.round((((a - 90 + 540) % 360) - 180) * 10) / 10;
       status.textContent = app.v4Tool === 'channel' ? (app.v4Start ? 'Click the end point (snaps to the 90 cm squares, straight only) · same point again or Esc = stop' : 'Click a start point on a wall, the floor or the ceiling (see "Clicks go to")')
-        : app.v4Tool === 'unit' ? (V.free ? `Click anywhere on a wall, the floor or the ceiling: the Pinrose goes exactly there · tip at ${ga(app.v4Brush)}° to the grid, type ${sgn(V.typeOfAngle(app.v4Brush))} (R / shift-R: next / previous angle) · F flips the tip side`
+        : app.v4Tool === 'unit' ? (V.free ? `Click anywhere on a wall, the floor or the ceiling: the Pinrose goes exactly there${v6 ? ' (its channel point - click on a line to put it on that line)' : ''} · tip at ${ga(app.v4Brush)}° to the grid, type ${sgn(V.typeOfAngle(app.v4Brush, app.v4BrushTilt))} (R / shift-R: next / previous angle) · F flips the tip side`
           : `Click on a channel: the Pinrose goes to the middle of that piece · tip at ${Math.round(((app.v4Brush - 90 + 540) % 360) - 180)}° (R / shift-R turns it) · F flips the tip side`)
-        : V.free ? 'Drag a Pinrose: it moves freely (also onto another wall, the floor, the ceiling) · arrow keys nudge 1 cm (Shift 10 cm) · Alt+drag or R / shift-R: turn it - only the 7 angles to the grid · F: flip the tip · click a channel to select it · Delete removes · Ctrl+Z: undo'
+        : V.free ? `Drag a Pinrose: it moves freely (also onto another wall, the floor, the ceiling) · arrow keys nudge 1 cm (Shift 10 cm) · Alt+drag or R / shift-R: turn it - only the ${nT} angles to the grid${v6 ? ' (it turns about its channel point)' : ''} · F: flip the tip · click a channel to select it · Delete removes · Ctrl+Z: undo`
         : 'Click a channel to select it (Delete removes it) · click a Pinrose to select it (Delete removes it) · drag a Pinrose: it jumps along the channels · R / shift-R: next / previous printed type · F: flip the tip · Ctrl+Z: undo';
       selInfo.innerHTML = '';
       const l = V.lineById(V.selected);
@@ -163,7 +169,7 @@ export function buildUI(app) {
         h('div', { class: 'btns' }, h('button', { onclick: () => app.v4RemoveSelected() }, '✕ Remove channel')));
       const su = [...app.units.selected].map((i) => app.units.units[i]).filter((u) => V.isV4Unit(u));
       const where = (u) => (u.wall === 'FLOOR' ? 'floor' : u.wall === 'CEIL' ? 'ceiling' : u.wall);
-      const pos = (u) => { const f = V.unitFrame(u); if (!f) return ''; return f.surf === 'wall' ? ` · s ${f.c[0].toFixed(1)} h ${f.c[1].toFixed(1)} cm` : ` · s ${f.c[0].toFixed(1)} d ${Math.abs(f.surf === 'floor' ? f.c[1] : f.c[1] - V.H).toFixed(1)} cm from ${f.wall}`; };
+      const pos = (u) => { const f = V.unitFrame(u); if (!f) return ''; const c = v6 ? V.anchorOf(u, f) : f.c; const lab = v6 ? ` · ${V.v6LineOf(u, f).line === 'h' ? 'on an along-line' : 'on an up-line'}, channel point` : ''; return lab + (f.surf === 'wall' ? ` · s ${c[0].toFixed(1)} h ${c[1].toFixed(1)} cm` : ` · s ${c[0].toFixed(1)} d ${Math.abs(f.surf === 'floor' ? c[1] : c[1] - V.H).toFixed(1)} cm from ${f.wall}`); };
       if (su.length) selInfo.append(h('div', { class: 'sub' }, su.length === 1
         ? (V.free ? `Pinrose ${su[0].id} · type ${sgn(su[0].tilt)} · tip ${ga(V.unitAngle(su[0]))}° to the grid · ${where(su[0])}${pos(su[0])}` : `Pinrose ${su[0].id} · type ${sgn(su[0].tilt)} · ${where(su[0])}`)
         : `${su.length} Pinroses selected`),
@@ -172,10 +178,11 @@ export function buildUI(app) {
           h('button', { onclick: () => app.v4Flip() }, '⇅ Flip (F)'), h('button', { onclick: () => app.v4RemoveUnits() }, '✕ Remove Pinrose')));
     };
     s.body.append(
-      h('div', { class: 'btns' }, openBtn, open4Btn),
+      h('div', { class: 'btns' }, open6Btn, openBtn, open4Btn),
       h('label', { class: 'row chk' }, show, ' Show the channels'),
       h('label', { class: 'row chk', title: 'all channels are the same 17x17 white PVC; this only shows which lines continue the ceiling grid (darker) and which are the thin squares' }, hint, ' Colour hint: ceiling-grid lines darker'),
       thickBox,
+      printedBox,
       readout,
       h('div', { class: 'btns' }, chanBtn, unitBtn),
       h('label', { class: 'row' }, h('span', { class: 'lbl' }, 'Clicks go to'), surf),

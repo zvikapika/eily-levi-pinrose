@@ -160,6 +160,38 @@ export class Units {
   }
   setV15(on) { this.v15On = !!on && !!this.v15; this.refresh(); }
   v15Meshes() { return this.v15 ? Object.values(this.v15) : []; }
+  // Version 6: the v17 covers - the uncut v17 shell (unit_v17_uncut.glb, cover_uncut) and the 9 printed covers
+  // (unit_v17.glb, cover_t0 ... cover_p50, decimated) - added to the same instanced-cover set (v15 map) as 'v17' and
+  // 'v17:<tilt>'. coverSet picks which one a typed unit is drawn with: 'v15' (V5), 'v17' (V6 uncut), 'v17p' (V6 printed).
+  async loadV17(uncutUrl, typesUrl, typeNames) {
+    const mk = (g, name) => {
+      const mat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.55, metalness: 0 });
+      const m = new THREE.InstancedMesh(g, mat, this.capacity);
+      m.name = name; m.count = 0; m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false;
+      m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+      for (let i = 0; i < this.capacity; i++) m.setColorAt(i, COLORS.normal);
+      m.userData.idx = [];
+      this.group.add(m);
+      return m;
+    };
+    const geoOf = async (url, re) => {
+      const gltf = await new GLTFLoader().loadAsync(url);
+      gltf.scene.updateMatrixWorld(true);
+      let g = null;
+      gltf.scene.traverse((o) => { if (o.isMesh && !g && [o.name, o.parent?.name].some((x) => x && re.test(x))) { g = o.geometry.clone(); g.applyMatrix4(o.matrixWorld); } });
+      if (!g) throw new Error(`${url}: node ${re} missing`);
+      return g;
+    };
+    this.v15 ??= {};
+    this.v15.v17 = mk(await geoOf(uncutUrl, /cover_uncut/), 'v17cover_uncut');
+    for (const [tilt, name] of Object.entries(typeNames)) this.v15[`v17:${tilt}`] = mk(await geoOf(typesUrl, new RegExp(`^cover_${name}$`)), `v17cover_${name}`);
+  }
+  coverMeshFor(u) {
+    const set = this.coverSet ?? 'v15';
+    if (set === 'v17p') return this.v15[`v17:${u.tilt}`] ?? this.v15.v17 ?? this.v15.uncut;
+    if (set === 'v17') return this.v15.v17 ?? this.v15.uncut;
+    return this.v15.uncut;
+  }
 
   setLed(p) { Object.assign(this.led, p); this.refresh(); }
 
@@ -263,7 +295,7 @@ export class Units {
       this.ledHalo.setMatrixAt(i, m); this.ledHalo.setColorAt(i, lc);
       this.bracket.setMatrixAt(i, m);
       const sel = this.selected.has(i);
-      const tm = this.v15On && !u.hidden && u.tilt !== undefined && u.tilt !== null ? this.v15.uncut : null;
+      const tm = this.v15On && !u.hidden && u.tilt !== undefined && u.tilt !== null ? this.coverMeshFor(u) : null;
       if (tm) {
         // Version 5: the uncut v15 cover (the generic cover is collapsed)
         const k = tm.count++;

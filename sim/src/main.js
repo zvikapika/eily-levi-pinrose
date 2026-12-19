@@ -12,14 +12,19 @@ import { generateLayout, layoutToJSON, parseLayout, mulberry32 } from './layout.
 import V1_LAYOUT from '../layouts/eily_version_1_2026-11-28.json';
 import START_LAYOUT from '../layouts/eily_version_2_2026-12-02.json'; // Eily's latest arrangement: the sim opens with it (and it is listed under Versions)
 import { Sponge } from './sponge.js';
-import { V4Grid, V4_NAME, V5_NAME, snapAngle, ALLOWED } from './v4.js';
+import { V4Grid, V4_NAME, V5_NAME, V6_NAME } from './v4.js';
 import V15_META from '../assets/unit_v15.json'; // v15 covers per printed type: notch line (M, d) + channel end points (tools/build_v15_covers.py)
+import V17_META from '../assets/unit_v17.json'; // v17 covers (9 types): channel point M + line per type (tools/build_v17_covers.py)
 import V4_DATA from '../tools/grid_ref/grid_v4_square_spill.json'; // Version 4: square grid + floor / ceiling spill, 50 units on 7 printed types
+import V6_DATA from '../tools/grid_ref/grid_v6_inner_square.json'; // Version 6: V4 grid + inner squares, 60 units on 9 printed types
 import { buildUI } from './ui.js';
 import './style.css';
 
 const UNIT_GLB = new URL('../assets/unit.glb', import.meta.url).href;
 const UNIT_V15_GLB = new URL('../assets/unit_v15_uncut.glb', import.meta.url).href; // Version 5: uncut v15 cover (free placement)
+const UNIT_V17_UNCUT_GLB = new URL('../assets/unit_v17_uncut.glb', import.meta.url).href; // Version 6: uncut v17 cover
+const UNIT_V17_GLB = new URL('../assets/unit_v17.glb', import.meta.url).href; // Version 6: the 9 printed v17 covers (decimated)
+const VER_NAME = { 4: V4_NAME, 5: V5_NAME, 6: V6_NAME };
 const EYE_HEIGHT_CM = 160;
 const WALK_SPEED = 1.4; // m/s
 
@@ -161,8 +166,8 @@ const app = {
   },
   setExcludedVisible(v) { room.wallMeshes.forEach((m) => { if (m.userData.kind === 'excluded') m.visible = v; }); },
   bulkRandomize, bulkDistribute,
-  v4, v4Tool: null, v4Surf: 'auto', v4Brush: 90, versionName: null,
-  v4SetTool, v4RemoveSelected, v4RemoveUnits, v4Undo, v4Rotate, v4Flip, v4Export, v4Import, openVersion4, openVersion5, openGridVersion, openVersion,
+  v4, v4Tool: null, v4Surf: 'auto', v4Brush: 90, v4BrushTilt: 0, versionName: null,
+  v4SetTool, v4RemoveSelected, v4RemoveUnits, v4Undo, v4Rotate, v4Flip, v4Export, v4Import, openVersion4, openVersion5, openVersion6, openGridVersion, openVersion,
 };
 let ceilingUser = false;
 let ui = null;
@@ -256,14 +261,16 @@ function openVersion(name, json) {
 // Version 5 = the same grid file opened as v15 units (own cover per type, channel into the notches) + thick dark lines
 function openVersion4(fresh = false) { return openGridVersion(4, fresh); }
 function openVersion5(fresh = false) { return openGridVersion(5, fresh); }
+// Version 6 = grid_v6_inner_square.json: the V4 lines + inner squares, 60 units on the 9 v17 types (channel point on the line)
+function openVersion6(fresh = false) { return openGridVersion(6, fresh); }
 function openGridVersion(ver, fresh = false) {
-  const NAME = ver === 5 ? V5_NAME : V4_NAME;
+  const NAME = VER_NAME[ver] ?? V4_NAME;
   const o = JSON.parse(localStorage.getItem('pinrose.versions') || '{}');
   if (!fresh && o[NAME]) return openVersion(NAME, o[NAME].json);
   app.versionName = null;
   loadLayout(parseLayout(JSON.stringify(START_LAYOUT)));
   const rpm = Object.fromEntries(START_LAYOUT.units.map((u) => [u.id, { rpm: u.rpm, dir: u.dir, on: u.on }]));
-  const list = v4.importData(V4_DATA, rpm, ver);
+  const list = v4.importData(ver === 6 ? V6_DATA : V4_DATA, rpm, ver);
   v4.set({ on: true });
   sponge.set({ on: false });
   sponge.setFloorLines([]);
@@ -350,7 +357,7 @@ function setOldLinesVisible(v) {
   for (const c of ui.oldLinesChk ?? []) c.checked = v;
 }
 function seatWalls(quiet = false) {
-  if (v4.state.on) { toast(`${v4.v5 ? 'Version 5' : 'Version 4'} is open - its Pinroses already sit on the square grid. Open Version 2 or 3 (Versions) to seat on the sponge grid.`, true); return { placed: [], failed: [] }; }
+  if (v4.state.on) { toast(`${v4.verName} is open - its Pinroses already sit on the square grid. Open Version 2 or 3 (Versions) to seat on the sponge grid.`, true); return { placed: [], failed: [] }; }
   const r = sponge.seatWalls(units.units);
   sponge.set({ on: true });
   units.refresh(); ui.refreshSelection(); ui.refreshSponge?.(); autosave();
@@ -450,7 +457,7 @@ function v4Click(e) {
     if (!f) return toast('Click on a wall, the floor or the ceiling', true);
     v4.pushUndo();
     const u = { id: nextUnitId(), rpm: 5, dir: 'cw', on: true, hidden: false };
-    v4.placeFree(u, f.wall, f.surf, [f.s, f.y], app.v4Brush);
+    v4.placeNew(u, f.wall, f.surf, [f.s, f.y], app.v4Brush, app.v4BrushTilt);
     units.units.push(u);
     units.setUnits(units.units);
     select([units.units.length - 1]);
@@ -542,16 +549,16 @@ function v4Undo() {
 function v4Rotate(dir) {
   const sel = [...units.selected].map((i) => units.units[i]).filter((u) => v4.isV4Unit(u));
   if (v4.free) {
-    // Version 5: next / previous allowed angle (type + k*90) about the unit's own centre
-    const ang = (a) => { const s = snapAngle(a), k = ALLOWED.indexOf(s); return ALLOWED[(k + dir + ALLOWED.length) % ALLOWED.length]; };
+    // Version 5 / 6: next / previous allowed angle (type + k*90; V6: the 36 type x direction states) about the pivot
     if (!sel.length) {
-      app.v4Brush = ang(app.v4Brush);
+      const s = v4.stepState(app.v4Brush, app.v4BrushTilt, dir);
+      app.v4Brush = s.a; app.v4BrushTilt = s.t;
       ui.refreshV4?.();
-      return toast(`New Pinroses: tip at ${Math.round(((app.v4Brush - 90 + 540) % 360) - 180)}° to the grid (select a Pinrose to turn it)`);
+      return toast(`New Pinroses: tip at ${Math.round(((app.v4Brush - 90 + 540) % 360) - 180)}° to the grid · type ${s.t > 0 ? '+' : ''}${s.t}° (select a Pinrose to turn it)`);
     }
     v4.pushUndo();
     for (const u of sel) v4.stepAngle(u, dir);
-    app.v4Brush = v4.unitAngle(sel[sel.length - 1]) ?? app.v4Brush;
+    app.v4Brush = v4.unitAngle(sel[sel.length - 1]) ?? app.v4Brush; app.v4BrushTilt = sel[sel.length - 1].tilt ?? 0;
     units.refresh(); ui.refreshSelection(); ui.refreshV4?.(); autosave();
     const a = v4.unitAngle(sel[0]);
     return toast(sel.length === 1 ? `${sel[0].id}: ${Math.round(((a - 90 + 540) % 360) - 180)}° to the grid · type ${sel[0].tilt > 0 ? '+' : ''}${sel[0].tilt}°` : `${sel.length} Pinroses turned to the ${dir > 0 ? 'next' : 'previous'} angle`);
@@ -577,7 +584,7 @@ function v4Flip() {
 function v4Export() {
   const d = v4.exportData(units.units);
   const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-');
-  saveBlob(v4.v5 ? `pinrose-v5-v15-units-${stamp}.json` : `pinrose-v4-square-grid-${stamp}.json`, JSON.stringify(d, null, 1), 'application/json');
+  saveBlob(v4.v6 ? `pinrose-v6-inner-squares-${stamp}.json` : v4.v5 ? `pinrose-v5-v15-units-${stamp}.json` : `pinrose-v4-square-grid-${stamp}.json`, JSON.stringify(d, null, 1), 'application/json');
   toast(`Exported ${d.lines.length} channels + ${d.units.length} Pinroses`);
   return d;
 }
@@ -588,7 +595,7 @@ function v4Import(text) {
   const keep = Object.fromEntries(units.units.map((u) => [u.id, { rpm: u.rpm, dir: u.dir, on: u.on }]));
   const list = v4.importData(d, keep);
   v4.set({ on: true }); sponge.set({ on: false }); setOldLinesVisible(false);
-  if (!app.versionName || app.versionName === V4_NAME || app.versionName === V5_NAME) app.versionName = v4.verName; // a file saying version 5 lands in Version 5
+  if (!app.versionName || app.versionName === V4_NAME || app.versionName === V5_NAME || app.versionName === V6_NAME) app.versionName = v4.verName; // a file saying version 5 / 6 lands in that version
   setUnits(list);
   ui.refreshSponge?.(); ui.refreshV4?.();
   toast(`Imported ${v4.lines.length} channels + ${list.length} Pinroses`);
@@ -1245,7 +1252,9 @@ function dragFree(u, x, y) {
     if (f.wall !== f0.wall || f.surf !== f0.surf) return;
     const dx = f.s - f0.c[0], dy = f.y - f0.c[1];
     if (Math.hypot(dx, dy) < 2) return;
-    v4.placeFree(u, f0.wall, f0.surf, f0.c, (Math.atan2(dy, dx) * 180) / Math.PI);
+    const s = v4.snapFree((Math.atan2(dy, dx) * 180) / Math.PI, u.tilt);
+    if (v4.v6) v4.turnFree(u, s.a, s.t); // about the channel point
+    else v4.placeFree(u, f0.wall, f0.surf, f0.c, s.a);
   } else {
     // grab offset = unit centre - the surface point where the button went down (kept while on that surface), so the
     // unit moves exactly with the cursor; on another surface its centre goes to the cursor
@@ -1374,6 +1383,9 @@ function tick(now) {
     // Version 5: the uncut v15 cover (free placement) + the v15 meta (kept for the line geometry)
     await units.loadV15(UNIT_V15_GLB);
     v4.v15 = V15_META;
+    // Version 6: the v17 covers (uncut shell + the 9 printed types) + the v17 meta (channel point M)
+    await units.loadV17(UNIT_V17_UNCUT_GLB, UNIT_V17_GLB, Object.fromEntries(Object.entries(V17_META.types).map(([t, v]) => [t, v.name])));
+    v4.v17 = V17_META;
     // seat offsets are solved for the real cover outline (its two straight sides), not elbow.py's ideal teardrop
     sponge.useUnitOutline(units.coverSides());
   } catch (err) {
@@ -1395,11 +1407,12 @@ function tick(now) {
     if (added) { localStorage.setItem(KEY, JSON.stringify(o)); ui.renderVersions?.(); }
     // Version 3 (sponge grid) stays in the list: seated fresh from Version 2 the first time
     if (!o['Version 3 sponge grid']) seatWalls(true);
-    // open on Version 5 (v15 units + thick ceiling-grid lines; her own if she already edited it, else fresh from the
-    // grid file). Version 4 is put in the list first (fresh the first time). The sponge grid and the older drawn lines
-    // stay hidden so two versions never sit on top of each other
+    // open on Version 6 (inner squares, 60 Pinroses on the 9 v17 types; her own if she already edited it, else fresh
+    // from the grid file). Versions 4 and 5 are put in the list first (fresh the first time). The sponge grid and the
+    // older drawn lines stay hidden so two versions never sit on top of each other
     if (!JSON.parse(localStorage.getItem(KEY) || '{}')[V4_NAME]) openVersion4(false);
-    openVersion5(false);
+    if (!JSON.parse(localStorage.getItem(KEY) || '{}')[V5_NAME]) openVersion5(false);
+    openVersion6(false);
     setOldLinesVisible(false);
     ui.refreshSponge?.();
     ui.refreshV4?.();
@@ -1413,7 +1426,7 @@ function tick(now) {
 })();
 
 // test / console hooks
-window.__sim = { segment, app, sponge, v4, v4Hit, v5Hit, v5Nudge, v4Click, v4PickLine, openVersion4, openVersion5, openVersion, seatWalls, seatFloor, setFloorTool, floorClick, grid, partitions, elev, elevCtl, viewWall, surfaceHit, snapUV, THREE, scene, persp, ortho, orbit, walk, units, room, lighting, setMode, select, mulberry32, renderer,
+window.__sim = { segment, app, sponge, v4, v4Hit, v5Hit, v5Nudge, v4Click, v4PickLine, openVersion4, openVersion5, openVersion6, openVersion, seatWalls, seatFloor, setFloorTool, floorClick, grid, partitions, elev, elevCtl, viewWall, surfaceHit, snapUV, THREE, scene, persp, ortho, orbit, walk, units, room, lighting, setMode, select, mulberry32, renderer,
   // benchmark helper: n synchronous animate+render passes, returns ms per frame (includes GPU via readPixels sync)
   bench(n = 60) {
     const gl = renderer.getContext(), px = new Uint8Array(4);

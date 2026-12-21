@@ -1,0 +1,469 @@
+{
+ "t0": {
+  "fit_max_residual_mm": 8e-06,
+  "print_vs_asm_symdiff_mm3": 0.0,
+  "print_volume": 28012.9,
+  "overlap_total_mm3": 0.5438,
+  "overlap_bodies": [
+   {
+    "vol": 0.2719,
+    "bounds": [
+     [
+      -82.77,
+      16.31,
+      48.32
+     ],
+     [
+      -81.97,
+      22.19,
+      49.08
+     ]
+    ]
+   },
+   {
+    "vol": 0.2719,
+    "bounds": [
+     [
+      -4.01,
+      16.31,
+      48.32
+     ],
+     [
+      -3.22,
+      22.19,
+      49.08
+     ]
+    ]
+   }
+  ],
+  "cover_watertight": true,
+  "bracket_watertight": true
+ },
+ "p12": {
+  "fit_max_residual_mm": 8e-06,
+  "print_vs_asm_symdiff_mm3": 0.0,
+  "print_volume": 28041.35,
+  "overlap_total_mm3": 0.5438,
+  "overlap_bodies": [
+   {
+    "vol": 0.2719,
+    "bounds": [
+     [
+      -82.77,
+      16.31,
+      48.32
+     ],
+     [
+      -81.97,
+      22.19,
+      49.08
+     ]
+    ]
+   },
+   {
+    "vol": 0.2719,
+    "bounds": [
+     [
+      -4.01,
+      16.31,
+      48.32
+     ],
+     [
+      -3.22,
+      22.19,
+      49.08
+     ]
+    ]
+   }
+  ],
+  "cover_watertight": true,
+  "bracket_watertight": true
+ },
+ "m14": {
+  "fit_max_residual_mm": 8e-06,
+  "print_vs_asm_symdiff_mm3": 0.0,
+  "print_volume": 27993.1,
+  "overlap_total_mm3": 0.5438,
+  "overlap_bodies": [
+   {
+    "vol": 0.2719,
+    "bounds": [
+     [
+      -82.77,
+      16.31,
+      48.32
+     ],
+     [
+      -81.97,
+      22.19,
+      49.08
+     ]
+    ]
+   },
+   {
+    "vol": 0.2719,
+    "bounds": [
+     [
+      -4.01,
+      16.31,
+      48.32
+     ],
+     [
+      -3.22,
+      22.19,
+      49.08
+     ]
+    ]
+   }
+  ],
+  "cover_watertight": true,
+  "bracket_watertight": true
+ },
+ "p25": {
+  "fit_max_residual_mm": 8e-06,
+  "print_vs_asm_symdiff_mm3": 0.0,
+  "print_volume": 27839.99,
+  "overlap_total_mm3": 0.5438,
+  "overlap_bodies": [
+   {
+    "vol": 0.2719,
+    "bounds": [
+     [
+      -82.77,
+      16.31,
+      48.32
+     ],
+     [
+      -81.97,
+      22.19,
+      49.08
+     ]
+    ]
+   },
+   {
+    "vol": 0.2719,
+    "bounds": [
+     [
+      -4.01,
+      16.31,
+      48.32
+     ],
+     [
+      -3.22,
+      22.19,
+      49.08
+     ]
+    ]
+   }
+  ],
+  "cover_watertight": true,
+  "bracket_watertight": true
+ },
+ "m27": {
+  "fit_max_residual_mm": 8e-06,
+  "print_vs_asm_symdiff_mm3": 0.0,
+  "print_volume": 27800.45,
+  "overlap_total_mm3": 0.5438,
+  "overlap_bodies": [
+   {
+    "vol": 0.2719,
+    "bounds": [
+     [
+      -82.77,
+      16.31,
+      48.32
+     ],
+     [
+      -81.97,
+      22.19,
+      49.08
+     ]
+    ]
+   },
+   {
+    "vol": 0.2719,
+    "bounds": [
+     [
+      -4.01,
+      16.31,
+      48.32
+     ],
+     [
+      -3.22,
+      22.19,
+      49.08
+     ]
+    ]
+   }
+  ],
+  "cover_watertight": true,
+  "bracket_watertight": true
+ },
+ "p38": {
+  "fit_max_residual_mm": 8e-06,
+  "print_vs_asm_symdiff_mm3": 0.0,
+  "print_volume": 27633.88,
+  "overlap_total_mm3": 0.5438,
+  "overlap_bodies": [
+   {
+    "vol": 0.2719,
+    "bounds": [
+     [
+      -82.77,
+      16.31,
+      48.32
+     ],
+     [
+      -81.97,
+      22.19,
+      49.08
+     ]
+    ]
+   },
+   {
+    "vol": 0.2719,
+    "bounds": [
+     [
+      -4.01,
+      16.31,
+      48.32
+     ],
+     [
+      -3.22,
+      22.19,
+      49.08
+     ]
+    ]
+   }
+  ],
+  "cover_watertight": true,
+  "bracket_watertight": true
+ },
+ "m40": {
+  "fit_max_residual_mm": 8e-06,
+  "print_vs_asm_symdiff_mm3": 0.0001,
+  "print_volume": 27631.91,
+  "overlap_total_mm3": 0.5438,
+  "overlap_bodies": [
+   {
+    "vol": 0.2719,
+    "bounds": [
+     [
+      -82.77,
+      16.31,
+      48.32
+     ],
+     [
+      -81.97,
+      22.19,
+      49.08
+     ]
+    ]
+   },
+   {
+    "vol": 0.2719,
+    "bounds": [
+     [
+      -4.01,
+      16.31,
+      48.32
+     ],
+     [
+      -3.22,
+      22.19,
+      49.08
+     ]
+    ]
+   }
+  ],
+  "cover_watertight": true,
+  "bracket_watertight": true
+ },
+ "p45": {
+  "fit_max_residual_mm": 8e-06,
+  "print_vs_asm_symdiff_mm3": 0.0,
+  "print_volume": 27419.61,
+  "overlap_total_mm3": 0.5438,
+  "overlap_bodies": [
+   {
+    "vol": 0.2719,
+    "bounds": [
+     [
+      -82.77,
+      16.31,
+      48.32
+     ],
+     [
+      -81.97,
+      22.19,
+      49.08
+     ]
+    ]
+   },
+   {
+    "vol": 0.2719,
+    "bounds": [
+     [
+      -4.01,
+      16.31,
+      48.32
+     ],
+     [
+      -3.22,
+      22.19,
+      49.08
+     ]
+    ]
+   }
+  ],
+  "cover_watertight": true,
+  "bracket_watertight": true
+ },
+ "p50": {
+  "fit_max_residual_mm": 8e-06,
+  "print_vs_asm_symdiff_mm3": 0.0,
+  "print_volume": 27205.41,
+  "overlap_total_mm3": 0.5466,
+  "overlap_bodies": [
+   {
+    "vol": 0.2747,
+    "bounds": [
+     [
+      -82.68,
+      11.97,
+      48.32
+     ],
+     [
+      -81.26,
+      17.9,
+      49.08
+     ]
+    ]
+   },
+   {
+    "vol": 0.2719,
+    "bounds": [
+     [
+      -4.01,
+      16.31,
+      48.32
+     ],
+     [
+      -3.22,
+      22.19,
+      49.08
+     ]
+    ]
+   }
+  ],
+  "cover_watertight": true,
+  "bracket_watertight": true
+ },
+ "sample_m40_vs_printed_v16_cover": {
+  "fit_max_residual_mm": 8e-06,
+  "print_vs_asm_symdiff_mm3": 0.0001,
+  "print_volume": 28045.04,
+  "overlap_total_mm3": 0.5438,
+  "overlap_bodies": [
+   {
+    "vol": 0.2719,
+    "bounds": [
+     [
+      -82.77,
+      16.31,
+      48.32
+     ],
+     [
+      -81.97,
+      22.19,
+      49.08
+     ]
+    ]
+   },
+   {
+    "vol": 0.2719,
+    "bounds": [
+     [
+      -4.01,
+      16.31,
+      48.32
+     ],
+     [
+      -3.22,
+      22.19,
+      49.08
+     ]
+    ]
+   }
+  ],
+  "cover_watertight": true,
+  "bracket_watertight": true
+ },
+ "control_typeset_m40_on_v16_cover": {
+  "fit_max_residual_mm": 8e-06,
+  "print_vs_asm_symdiff_mm3": 0.0001,
+  "print_volume": 27631.91,
+  "overlap_total_mm3": 4.3699,
+  "overlap_bodies": [
+   {
+    "vol": 0.2719,
+    "bounds": [
+     [
+      -82.77,
+      16.31,
+      48.32
+     ],
+     [
+      -81.97,
+      22.19,
+      49.08
+     ]
+    ]
+   },
+   {
+    "vol": 0.2719,
+    "bounds": [
+     [
+      -4.01,
+      16.31,
+      48.32
+     ],
+     [
+      -3.22,
+      22.19,
+      49.08
+     ]
+    ]
+   },
+   {
+    "vol": 3.8261,
+    "bounds": [
+     [
+      -24.52,
+      94.05,
+      45.78
+     ],
+     [
+      -22.64,
+      96.28,
+      48.3
+     ]
+    ]
+   }
+  ],
+  "cover_watertight": true,
+  "bracket_watertight": true
+ },
+ "shipped_cover_vs_build_reference_symdiff_mm3": {
+  "t0": 0.0,
+  "p12": 0.0,
+  "m14": 0.0,
+  "p25": 0.0,
+  "m27": 0.0,
+  "p38": 0.0,
+  "m40": 0.0,
+  "p45": 0.0,
+  "p50": 0.0,
+  "v16_m40": 0.0
+ }
+}

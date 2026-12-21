@@ -464,3 +464,25 @@ Artist (Dec 14): "OK, do also 50 (and 45), but the channel must go in at least 5
   on the real crossings; round end = v6 shell − that type's grooves (notch excluded where it reaches y < 40). `scripts/report_v17.py` prints the table.
 - Renders: `pinrose_v17_front_all9.png`, `_unit_<type>.png` (incl. p45, p50), `_insertion_p50.png` (3D + plan sections with the 5 mm line),
   `_exploded.png` (p50), `_arc_snap_closeup.png`, `_clip_closeup.png`, `_side_window.png`. Print set `print/1_unit_v17/` (+ `sample_p50/`, zips).
+
+## v18 — BRACKET-ONLY grip update, covers unchanged (`pinrose_v18.py`, `out_v18/` + `out_v18_m40_for_v16_cover/`, `bash scripts/run_all_v18.sh`, ~12 min)
+
+Artist (Dec 21): "The brackets don't grip well enough ... the small pins don't catch well", then "For now DON'T touch the cover. Changes
+only in the wall part." (A first attempt with a deeper groove + inner cover pad was dropped before delivery.)
+- Two builds of the same bracket rules: `V18_BASE=v17` = 9 brackets for the v17 covers (`out_v18`); `V18_BASE=v16` = the m40 TEST SAMPLE
+  for the v16 cover_m40 she printed (v16 clip/window places + v16 notch/relief; `out_v18_m40_for_v16_cover`). The covers are rebuilt
+  only to assert symdiff 0 vs out_v17 / out_v16 and are NOT delivered. `scripts/pair_check_v18_sample.py` intersects the sample with
+  `print/1_unit_v16/type_m40/cover_m40.stl` itself: only the intended arc preload (0.54 mm³) overlaps.
+- PLATE_CLR 0.10 (set on P14 before v15/v16/v17 import).
+- Arc snaps in the EXISTING groove (0.6 deep, 6 long, 40.6° top chamfer): crest 0.58 past the wall (v17 0.5, 0.1 free), bump 5.8 long,
+  holding flank parallel to the groove top with PRELOAD_Z 0.08 (finger preloaded 0.07 -> no z play), lead-in 32°; finger 23.3 (y) /
+  23.9 on the arc x 3.4, slot 1.25 = hard stop sized from the real arc (tip factor); strain 0.89 % insertion / 1.31 % stop; pull-off
+  ~7.9 N PETG / ~13.8 N PLA per snap (v17 ~4.7 PETG). Bump placed at each type's existing groove y (`snap_place` monkeypatched to the
+  v17 log: p50 right 15.0). END_EXTRA 0.3 keeps the p50 right snap zone 3.06 from its relief.
+- Side clips: ENGAGE 1.4 (tip 0.2 under the outside of the 1.6 wall), same window / HOLD_Z / TOOTH_Z0 (LEAD_DEG solved 36°), ledge
+  chamfer 0.6 (flat ledge 0.9), CLIP_L 25, STOP_G 1.7, SLOT_G 2.3; strain 1.13 % / 1.37 %.
+- `checks_v18.py` (ALL_OK both bases): against the EXISTING covers; seated overlap only in the arc-snap columns (preload, gone when the
+  bump moves in PRELOAD_U + 0.02), clip hold measured as overlap inside the clip columns (the bumps cam meanwhile), insertion / release
+  zone-classified (snap zone buffer 0.8 because the bump reaches 0.58), tooth reachable through the window by a ray, overhangs.
+- Renders: `pinrose_v18_arc_snap_closeup_m40.png`, `_arc_snap_click_m40.png`, `_side_clip_closeup_m40.png`, `_print_orientation_m40.png`,
+  `_front_all9.png`. Print set `print/1_unit_v18/` (brackets only + `sample_m40_for_v16_cover/`, zips).

@@ -1,0 +1,12 @@
+{
+ "print_file_vs_asm_volume_mm3": [
+  28045.04,
+  28045.04
+ ],
+ "printed_cover_vs_rebuilt_reference_symdiff_mm3": 0.0,
+ "overlap_total_mm3": 0.5438,
+ "overlap_intended_arc_preload_mm3": 0.5438,
+ "overlap_elsewhere_mm3": 0.0,
+ "elsewhere_bodies": [],
+ "ALL_OK": true
+}

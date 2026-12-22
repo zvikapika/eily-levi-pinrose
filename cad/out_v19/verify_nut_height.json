@@ -1,0 +1,1749 @@
+{
+ "source": "shipped STLs in print/1_unit_v17 and print/1_unit_v19",
+ "types": {
+  "t0": {
+   "md5_equals_out_v19": true,
+   "max_z_v17": 50.0,
+   "max_z_v19": 50.0,
+   "added_above_z15_mm3": -0.0005,
+   "added_total_mm3": 3183.6,
+   "removed_total_mm3": 56.0,
+   "bosses": [
+    {
+     "screw_xy": [
+      -59.0,
+      66.0
+     ],
+     "boss_top_z_v17": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "boss_top_z_v19": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "v19_boss_footprint_max_top_z": 15.0,
+     "slot_roof_z_v17": 12.4,
+     "slot_floor_z_v17": 9.6,
+     "cap_above_nut_v17": 2.6,
+     "hole_axis_hits_v17": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v17": 5.9,
+     "slot_roof_z_v19": 12.4,
+     "slot_floor_z_v19": 9.3,
+     "cap_above_nut_v19": 2.6,
+     "hole_axis_hits_v19": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v19": 6.0,
+     "cap_inside_v17_D10_vol_v17_v19": [
+      172.47,
+      172.48
+     ],
+     "added_above_nut_seat_mm3": 131.94,
+     "added_above_nut_seat_sliver_polys_ignored": 101,
+     "grid_cells_with_new_top": 2876,
+     "added_above_nut_seat_max_z": 15.0,
+     "added_above_nut_seat_min_dist_from_axis_at_z13.7": 5.0,
+     "ok": true
+    },
+    {
+     "screw_xy": [
+      -27.0,
+      66.0
+     ],
+     "boss_top_z_v17": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "boss_top_z_v19": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "v19_boss_footprint_max_top_z": 15.0,
+     "slot_roof_z_v17": 12.4,
+     "slot_floor_z_v17": 9.6,
+     "cap_above_nut_v17": 2.6,
+     "hole_axis_hits_v17": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v17": 5.9,
+     "slot_roof_z_v19": 12.4,
+     "slot_floor_z_v19": 9.3,
+     "cap_above_nut_v19": 2.6,
+     "hole_axis_hits_v19": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v19": 6.0,
+     "cap_inside_v17_D10_vol_v17_v19": [
+      172.47,
+      172.48
+     ],
+     "added_above_nut_seat_mm3": 131.94,
+     "added_above_nut_seat_sliver_polys_ignored": 97,
+     "grid_cells_with_new_top": 2879,
+     "added_above_nut_seat_max_z": 15.0,
+     "added_above_nut_seat_min_dist_from_axis_at_z13.7": 5.0,
+     "ok": true
+    },
+    {
+     "screw_xy": [
+      -59.0,
+      81.0
+     ],
+     "boss_top_z_v17": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "boss_top_z_v19": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "v19_boss_footprint_max_top_z": 15.0,
+     "slot_roof_z_v17": 12.4,
+     "slot_floor_z_v17": 9.6,
+     "cap_above_nut_v17": 2.6,
+     "hole_axis_hits_v17": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v17": 5.9,
+     "slot_roof_z_v19": 12.4,
+     "slot_floor_z_v19": 9.3,
+     "cap_above_nut_v19": 2.6,
+     "hole_axis_hits_v19": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v19": 6.0,
+     "cap_inside_v17_D10_vol_v17_v19": [
+      172.47,
+      172.48
+     ],
+     "added_above_nut_seat_mm3": 140.51,
+     "added_above_nut_seat_sliver_polys_ignored": 97,
+     "grid_cells_with_new_top": 2450,
+     "added_above_nut_seat_max_z": 15.0,
+     "added_above_nut_seat_min_dist_from_axis_at_z13.7": 5.0,
+     "ok": true
+    },
+    {
+     "screw_xy": [
+      -27.0,
+      81.0
+     ],
+     "boss_top_z_v17": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "boss_top_z_v19": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "v19_boss_footprint_max_top_z": 15.0,
+     "slot_roof_z_v17": 12.4,
+     "slot_floor_z_v17": 9.6,
+     "cap_above_nut_v17": 2.6,
+     "hole_axis_hits_v17": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v17": 5.9,
+     "slot_roof_z_v19": 12.4,
+     "slot_floor_z_v19": 9.3,
+     "cap_above_nut_v19": 2.6,
+     "hole_axis_hits_v19": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v19": 6.0,
+     "cap_inside_v17_D10_vol_v17_v19": [
+      172.47,
+      172.48
+     ],
+     "added_above_nut_seat_mm3": 156.52,
+     "added_above_nut_seat_sliver_polys_ignored": 96,
+     "grid_cells_with_new_top": 2579,
+     "added_above_nut_seat_max_z": 15.0,
+     "added_above_nut_seat_min_dist_from_axis_at_z13.7": 5.0,
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  "p12": {
+   "md5_equals_out_v19": true,
+   "max_z_v17": 50.0,
+   "max_z_v19": 50.0,
+   "added_above_z15_mm3": 0.0,
+   "added_total_mm3": 3183.6,
+   "removed_total_mm3": 56.0,
+   "bosses": [
+    {
+     "screw_xy": [
+      -59.0,
+      66.0
+     ],
+     "boss_top_z_v17": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "boss_top_z_v19": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "v19_boss_footprint_max_top_z": 15.0,
+     "slot_roof_z_v17": 12.4,
+     "slot_floor_z_v17": 9.6,
+     "cap_above_nut_v17": 2.6,
+     "hole_axis_hits_v17": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v17": 5.9,
+     "slot_roof_z_v19": 12.4,
+     "slot_floor_z_v19": 9.3,
+     "cap_above_nut_v19": 2.6,
+     "hole_axis_hits_v19": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v19": 6.0,
+     "cap_inside_v17_D10_vol_v17_v19": [
+      172.47,
+      172.48
+     ],
+     "added_above_nut_seat_mm3": 131.94,
+     "added_above_nut_seat_sliver_polys_ignored": 100,
+     "grid_cells_with_new_top": 2876,
+     "added_above_nut_seat_max_z": 15.0,
+     "added_above_nut_seat_min_dist_from_axis_at_z13.7": 5.0,
+     "ok": true
+    },
+    {
+     "screw_xy": [
+      -27.0,
+      66.0
+     ],
+     "boss_top_z_v17": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "boss_top_z_v19": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "v19_boss_footprint_max_top_z": 15.0,
+     "slot_roof_z_v17": 12.4,
+     "slot_floor_z_v17": 9.6,
+     "cap_above_nut_v17": 2.6,
+     "hole_axis_hits_v17": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v17": 5.9,
+     "slot_roof_z_v19": 12.4,
+     "slot_floor_z_v19": 9.3,
+     "cap_above_nut_v19": 2.6,
+     "hole_axis_hits_v19": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v19": 6.0,
+     "cap_inside_v17_D10_vol_v17_v19": [
+      172.47,
+      172.48
+     ],
+     "added_above_nut_seat_mm3": 131.94,
+     "added_above_nut_seat_sliver_polys_ignored": 97,
+     "grid_cells_with_new_top": 2879,
+     "added_above_nut_seat_max_z": 15.0,
+     "added_above_nut_seat_min_dist_from_axis_at_z13.7": 5.0,
+     "ok": true
+    },
+    {
+     "screw_xy": [
+      -59.0,
+      81.0
+     ],
+     "boss_top_z_v17": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "boss_top_z_v19": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "v19_boss_footprint_max_top_z": 15.0,
+     "slot_roof_z_v17": 12.4,
+     "slot_floor_z_v17": 9.6,
+     "cap_above_nut_v17": 2.6,
+     "hole_axis_hits_v17": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v17": 5.9,
+     "slot_roof_z_v19": 12.4,
+     "slot_floor_z_v19": 9.3,
+     "cap_above_nut_v19": 2.6,
+     "hole_axis_hits_v19": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v19": 6.0,
+     "cap_inside_v17_D10_vol_v17_v19": [
+      172.47,
+      172.48
+     ],
+     "added_above_nut_seat_mm3": 125.73,
+     "added_above_nut_seat_sliver_polys_ignored": 97,
+     "grid_cells_with_new_top": 2450,
+     "added_above_nut_seat_max_z": 15.0,
+     "added_above_nut_seat_min_dist_from_axis_at_z13.7": 5.0,
+     "ok": true
+    },
+    {
+     "screw_xy": [
+      -27.0,
+      81.0
+     ],
+     "boss_top_z_v17": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "boss_top_z_v19": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "v19_boss_footprint_max_top_z": 15.0,
+     "slot_roof_z_v17": 12.4,
+     "slot_floor_z_v17": 9.6,
+     "cap_above_nut_v17": 2.6,
+     "hole_axis_hits_v17": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v17": 5.9,
+     "slot_roof_z_v19": 12.4,
+     "slot_floor_z_v19": 9.3,
+     "cap_above_nut_v19": 2.6,
+     "hole_axis_hits_v19": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v19": 6.0,
+     "cap_inside_v17_D10_vol_v17_v19": [
+      172.47,
+      172.48
+     ],
+     "added_above_nut_seat_mm3": 156.52,
+     "added_above_nut_seat_sliver_polys_ignored": 96,
+     "grid_cells_with_new_top": 2579,
+     "added_above_nut_seat_max_z": 15.0,
+     "added_above_nut_seat_min_dist_from_axis_at_z13.7": 5.0,
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  "m14": {
+   "md5_equals_out_v19": true,
+   "max_z_v17": 50.0,
+   "max_z_v19": 50.0,
+   "added_above_z15_mm3": 0.0,
+   "added_total_mm3": 3183.6,
+   "removed_total_mm3": 56.0,
+   "bosses": [
+    {
+     "screw_xy": [
+      -59.0,
+      66.0
+     ],
+     "boss_top_z_v17": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "boss_top_z_v19": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "v19_boss_footprint_max_top_z": 15.0,
+     "slot_roof_z_v17": 12.4,
+     "slot_floor_z_v17": 9.6,
+     "cap_above_nut_v17": 2.6,
+     "hole_axis_hits_v17": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v17": 5.9,
+     "slot_roof_z_v19": 12.4,
+     "slot_floor_z_v19": 9.3,
+     "cap_above_nut_v19": 2.6,
+     "hole_axis_hits_v19": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v19": 6.0,
+     "cap_inside_v17_D10_vol_v17_v19": [
+      172.47,
+      172.48
+     ],
+     "added_above_nut_seat_mm3": 131.94,
+     "added_above_nut_seat_sliver_polys_ignored": 100,
+     "grid_cells_with_new_top": 2876,
+     "added_above_nut_seat_max_z": 15.0,
+     "added_above_nut_seat_min_dist_from_axis_at_z13.7": 5.0,
+     "ok": true
+    },
+    {
+     "screw_xy": [
+      -27.0,
+      66.0
+     ],
+     "boss_top_z_v17": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "boss_top_z_v19": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "v19_boss_footprint_max_top_z": 15.0,
+     "slot_roof_z_v17": 12.4,
+     "slot_floor_z_v17": 9.6,
+     "cap_above_nut_v17": 2.6,
+     "hole_axis_hits_v17": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v17": 5.9,
+     "slot_roof_z_v19": 12.4,
+     "slot_floor_z_v19": 9.3,
+     "cap_above_nut_v19": 2.6,
+     "hole_axis_hits_v19": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v19": 6.0,
+     "cap_inside_v17_D10_vol_v17_v19": [
+      172.47,
+      172.48
+     ],
+     "added_above_nut_seat_mm3": 131.94,
+     "added_above_nut_seat_sliver_polys_ignored": 99,
+     "grid_cells_with_new_top": 2879,
+     "added_above_nut_seat_max_z": 15.0,
+     "added_above_nut_seat_min_dist_from_axis_at_z13.7": 5.0,
+     "ok": true
+    },
+    {
+     "screw_xy": [
+      -59.0,
+      81.0
+     ],
+     "boss_top_z_v17": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "boss_top_z_v19": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "v19_boss_footprint_max_top_z": 15.0,
+     "slot_roof_z_v17": 12.4,
+     "slot_floor_z_v17": 9.6,
+     "cap_above_nut_v17": 2.6,
+     "hole_axis_hits_v17": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v17": 5.9,
+     "slot_roof_z_v19": 12.4,
+     "slot_floor_z_v19": 9.3,
+     "cap_above_nut_v19": 2.6,
+     "hole_axis_hits_v19": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v19": 6.0,
+     "cap_inside_v17_D10_vol_v17_v19": [
+      172.47,
+      172.48
+     ],
+     "added_above_nut_seat_mm3": 125.72,
+     "added_above_nut_seat_sliver_polys_ignored": 97,
+     "grid_cells_with_new_top": 2450,
+     "added_above_nut_seat_max_z": 15.0,
+     "added_above_nut_seat_min_dist_from_axis_at_z13.7": 5.0,
+     "ok": true
+    },
+    {
+     "screw_xy": [
+      -27.0,
+      81.0
+     ],
+     "boss_top_z_v17": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "boss_top_z_v19": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "v19_boss_footprint_max_top_z": 15.0,
+     "slot_roof_z_v17": 12.4,
+     "slot_floor_z_v17": 9.6,
+     "cap_above_nut_v17": 2.6,
+     "hole_axis_hits_v17": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v17": 5.9,
+     "slot_roof_z_v19": 12.4,
+     "slot_floor_z_v19": 9.3,
+     "cap_above_nut_v19": 2.6,
+     "hole_axis_hits_v19": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v19": 6.0,
+     "cap_inside_v17_D10_vol_v17_v19": [
+      172.47,
+      172.48
+     ],
+     "added_above_nut_seat_mm3": 156.52,
+     "added_above_nut_seat_sliver_polys_ignored": 97,
+     "grid_cells_with_new_top": 2579,
+     "added_above_nut_seat_max_z": 15.0,
+     "added_above_nut_seat_min_dist_from_axis_at_z13.7": 5.0,
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  "p25": {
+   "md5_equals_out_v19": true,
+   "max_z_v17": 50.0,
+   "max_z_v19": 50.0,
+   "added_above_z15_mm3": 0.0002,
+   "added_total_mm3": 3183.6,
+   "removed_total_mm3": 56.0,
+   "bosses": [
+    {
+     "screw_xy": [
+      -59.0,
+      66.0
+     ],
+     "boss_top_z_v17": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "boss_top_z_v19": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "v19_boss_footprint_max_top_z": 15.0,
+     "slot_roof_z_v17": 12.4,
+     "slot_floor_z_v17": 9.6,
+     "cap_above_nut_v17": 2.6,
+     "hole_axis_hits_v17": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v17": 5.9,
+     "slot_roof_z_v19": 12.4,
+     "slot_floor_z_v19": 9.3,
+     "cap_above_nut_v19": 2.6,
+     "hole_axis_hits_v19": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v19": 6.0,
+     "cap_inside_v17_D10_vol_v17_v19": [
+      172.47,
+      172.48
+     ],
+     "added_above_nut_seat_mm3": 131.94,
+     "added_above_nut_seat_sliver_polys_ignored": 100,
+     "grid_cells_with_new_top": 2876,
+     "added_above_nut_seat_max_z": 15.0,
+     "added_above_nut_seat_min_dist_from_axis_at_z13.7": 5.0,
+     "ok": true
+    },
+    {
+     "screw_xy": [
+      -27.0,
+      66.0
+     ],
+     "boss_top_z_v17": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "boss_top_z_v19": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "v19_boss_footprint_max_top_z": 15.0,
+     "slot_roof_z_v17": 12.4,
+     "slot_floor_z_v17": 9.6,
+     "cap_above_nut_v17": 2.6,
+     "hole_axis_hits_v17": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v17": 5.9,
+     "slot_roof_z_v19": 12.4,
+     "slot_floor_z_v19": 9.3,
+     "cap_above_nut_v19": 2.6,
+     "hole_axis_hits_v19": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v19": 6.0,
+     "cap_inside_v17_D10_vol_v17_v19": [
+      172.47,
+      172.48
+     ],
+     "added_above_nut_seat_mm3": 131.94,
+     "added_above_nut_seat_sliver_polys_ignored": 97,
+     "grid_cells_with_new_top": 2879,
+     "added_above_nut_seat_max_z": 15.0,
+     "added_above_nut_seat_min_dist_from_axis_at_z13.7": 5.0,
+     "ok": true
+    },
+    {
+     "screw_xy": [
+      -59.0,
+      81.0
+     ],
+     "boss_top_z_v17": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "boss_top_z_v19": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "v19_boss_footprint_max_top_z": 15.0,
+     "slot_roof_z_v17": 12.4,
+     "slot_floor_z_v17": 9.6,
+     "cap_above_nut_v17": 2.6,
+     "hole_axis_hits_v17": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v17": 5.9,
+     "slot_roof_z_v19": 12.4,
+     "slot_floor_z_v19": 9.3,
+     "cap_above_nut_v19": 2.6,
+     "hole_axis_hits_v19": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v19": 6.0,
+     "cap_inside_v17_D10_vol_v17_v19": [
+      172.47,
+      172.48
+     ],
+     "added_above_nut_seat_mm3": 138.77,
+     "added_above_nut_seat_sliver_polys_ignored": 97,
+     "grid_cells_with_new_top": 2450,
+     "added_above_nut_seat_max_z": 15.0,
+     "added_above_nut_seat_min_dist_from_axis_at_z13.7": 5.0,
+     "ok": true
+    },
+    {
+     "screw_xy": [
+      -27.0,
+      81.0
+     ],
+     "boss_top_z_v17": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "boss_top_z_v19": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "v19_boss_footprint_max_top_z": 15.0,
+     "slot_roof_z_v17": 12.4,
+     "slot_floor_z_v17": 9.6,
+     "cap_above_nut_v17": 2.6,
+     "hole_axis_hits_v17": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v17": 5.9,
+     "slot_roof_z_v19": 12.4,
+     "slot_floor_z_v19": 9.3,
+     "cap_above_nut_v19": 2.6,
+     "hole_axis_hits_v19": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v19": 6.0,
+     "cap_inside_v17_D10_vol_v17_v19": [
+      172.47,
+      172.48
+     ],
+     "added_above_nut_seat_mm3": 156.52,
+     "added_above_nut_seat_sliver_polys_ignored": 96,
+     "grid_cells_with_new_top": 2579,
+     "added_above_nut_seat_max_z": 15.0,
+     "added_above_nut_seat_min_dist_from_axis_at_z13.7": 5.0,
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  "m27": {
+   "md5_equals_out_v19": true,
+   "max_z_v17": 50.0,
+   "max_z_v19": 50.0,
+   "added_above_z15_mm3": 0.0002,
+   "added_total_mm3": 3183.6,
+   "removed_total_mm3": 56.0,
+   "bosses": [
+    {
+     "screw_xy": [
+      -59.0,
+      66.0
+     ],
+     "boss_top_z_v17": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "boss_top_z_v19": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "v19_boss_footprint_max_top_z": 15.0,
+     "slot_roof_z_v17": 12.4,
+     "slot_floor_z_v17": 9.6,
+     "cap_above_nut_v17": 2.6,
+     "hole_axis_hits_v17": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v17": 5.9,
+     "slot_roof_z_v19": 12.4,
+     "slot_floor_z_v19": 9.3,
+     "cap_above_nut_v19": 2.6,
+     "hole_axis_hits_v19": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v19": 6.0,
+     "cap_inside_v17_D10_vol_v17_v19": [
+      172.47,
+      172.48
+     ],
+     "added_above_nut_seat_mm3": 131.94,
+     "added_above_nut_seat_sliver_polys_ignored": 101,
+     "grid_cells_with_new_top": 2876,
+     "added_above_nut_seat_max_z": 15.0,
+     "added_above_nut_seat_min_dist_from_axis_at_z13.7": 5.0,
+     "ok": true
+    },
+    {
+     "screw_xy": [
+      -27.0,
+      66.0
+     ],
+     "boss_top_z_v17": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "boss_top_z_v19": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "v19_boss_footprint_max_top_z": 15.0,
+     "slot_roof_z_v17": 12.4,
+     "slot_floor_z_v17": 9.6,
+     "cap_above_nut_v17": 2.6,
+     "hole_axis_hits_v17": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v17": 5.9,
+     "slot_roof_z_v19": 12.4,
+     "slot_floor_z_v19": 9.3,
+     "cap_above_nut_v19": 2.6,
+     "hole_axis_hits_v19": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v19": 6.0,
+     "cap_inside_v17_D10_vol_v17_v19": [
+      172.47,
+      172.48
+     ],
+     "added_above_nut_seat_mm3": 131.94,
+     "added_above_nut_seat_sliver_polys_ignored": 99,
+     "grid_cells_with_new_top": 2879,
+     "added_above_nut_seat_max_z": 15.0,
+     "added_above_nut_seat_min_dist_from_axis_at_z13.7": 5.0,
+     "ok": true
+    },
+    {
+     "screw_xy": [
+      -59.0,
+      81.0
+     ],
+     "boss_top_z_v17": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "boss_top_z_v19": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "v19_boss_footprint_max_top_z": 15.0,
+     "slot_roof_z_v17": 12.4,
+     "slot_floor_z_v17": 9.6,
+     "cap_above_nut_v17": 2.6,
+     "hole_axis_hits_v17": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v17": 5.9,
+     "slot_roof_z_v19": 12.4,
+     "slot_floor_z_v19": 9.3,
+     "cap_above_nut_v19": 2.6,
+     "hole_axis_hits_v19": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v19": 6.0,
+     "cap_inside_v17_D10_vol_v17_v19": [
+      172.47,
+      172.48
+     ],
+     "added_above_nut_seat_mm3": 138.77,
+     "added_above_nut_seat_sliver_polys_ignored": 97,
+     "grid_cells_with_new_top": 2450,
+     "added_above_nut_seat_max_z": 15.0,
+     "added_above_nut_seat_min_dist_from_axis_at_z13.7": 5.0,
+     "ok": true
+    },
+    {
+     "screw_xy": [
+      -27.0,
+      81.0
+     ],
+     "boss_top_z_v17": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "boss_top_z_v19": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "v19_boss_footprint_max_top_z": 15.0,
+     "slot_roof_z_v17": 12.4,
+     "slot_floor_z_v17": 9.6,
+     "cap_above_nut_v17": 2.6,
+     "hole_axis_hits_v17": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v17": 5.9,
+     "slot_roof_z_v19": 12.4,
+     "slot_floor_z_v19": 9.3,
+     "cap_above_nut_v19": 2.6,
+     "hole_axis_hits_v19": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v19": 6.0,
+     "cap_inside_v17_D10_vol_v17_v19": [
+      172.47,
+      172.48
+     ],
+     "added_above_nut_seat_mm3": 156.52,
+     "added_above_nut_seat_sliver_polys_ignored": 98,
+     "grid_cells_with_new_top": 2579,
+     "added_above_nut_seat_max_z": 15.0,
+     "added_above_nut_seat_min_dist_from_axis_at_z13.7": 5.0,
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  "p38": {
+   "md5_equals_out_v19": true,
+   "max_z_v17": 50.0,
+   "max_z_v19": 50.0,
+   "added_above_z15_mm3": -0.0,
+   "added_total_mm3": 3183.6,
+   "removed_total_mm3": 56.0,
+   "bosses": [
+    {
+     "screw_xy": [
+      -59.0,
+      66.0
+     ],
+     "boss_top_z_v17": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "boss_top_z_v19": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "v19_boss_footprint_max_top_z": 15.0,
+     "slot_roof_z_v17": 12.4,
+     "slot_floor_z_v17": 9.6,
+     "cap_above_nut_v17": 2.6,
+     "hole_axis_hits_v17": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v17": 5.9,
+     "slot_roof_z_v19": 12.4,
+     "slot_floor_z_v19": 9.3,
+     "cap_above_nut_v19": 2.6,
+     "hole_axis_hits_v19": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v19": 6.0,
+     "cap_inside_v17_D10_vol_v17_v19": [
+      172.47,
+      172.48
+     ],
+     "added_above_nut_seat_mm3": 131.94,
+     "added_above_nut_seat_sliver_polys_ignored": 101,
+     "grid_cells_with_new_top": 2876,
+     "added_above_nut_seat_max_z": 15.0,
+     "added_above_nut_seat_min_dist_from_axis_at_z13.7": 5.0,
+     "ok": true
+    },
+    {
+     "screw_xy": [
+      -27.0,
+      66.0
+     ],
+     "boss_top_z_v17": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "boss_top_z_v19": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "v19_boss_footprint_max_top_z": 15.0,
+     "slot_roof_z_v17": 12.4,
+     "slot_floor_z_v17": 9.6,
+     "cap_above_nut_v17": 2.6,
+     "hole_axis_hits_v17": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v17": 5.9,
+     "slot_roof_z_v19": 12.4,
+     "slot_floor_z_v19": 9.3,
+     "cap_above_nut_v19": 2.6,
+     "hole_axis_hits_v19": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v19": 6.0,
+     "cap_inside_v17_D10_vol_v17_v19": [
+      172.47,
+      172.48
+     ],
+     "added_above_nut_seat_mm3": 131.94,
+     "added_above_nut_seat_sliver_polys_ignored": 97,
+     "grid_cells_with_new_top": 2879,
+     "added_above_nut_seat_max_z": 15.0,
+     "added_above_nut_seat_min_dist_from_axis_at_z13.7": 5.0,
+     "ok": true
+    },
+    {
+     "screw_xy": [
+      -59.0,
+      81.0
+     ],
+     "boss_top_z_v17": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "boss_top_z_v19": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "v19_boss_footprint_max_top_z": 15.0,
+     "slot_roof_z_v17": 12.4,
+     "slot_floor_z_v17": 9.6,
+     "cap_above_nut_v17": 2.6,
+     "hole_axis_hits_v17": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v17": 5.9,
+     "slot_roof_z_v19": 12.4,
+     "slot_floor_z_v19": 9.3,
+     "cap_above_nut_v19": 2.6,
+     "hole_axis_hits_v19": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v19": 6.0,
+     "cap_inside_v17_D10_vol_v17_v19": [
+      172.47,
+      172.48
+     ],
+     "added_above_nut_seat_mm3": 138.77,
+     "added_above_nut_seat_sliver_polys_ignored": 97,
+     "grid_cells_with_new_top": 2450,
+     "added_above_nut_seat_max_z": 15.0,
+     "added_above_nut_seat_min_dist_from_axis_at_z13.7": 5.0,
+     "ok": true
+    },
+    {
+     "screw_xy": [
+      -27.0,
+      81.0
+     ],
+     "boss_top_z_v17": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "boss_top_z_v19": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "v19_boss_footprint_max_top_z": 15.0,
+     "slot_roof_z_v17": 12.4,
+     "slot_floor_z_v17": 9.6,
+     "cap_above_nut_v17": 2.6,
+     "hole_axis_hits_v17": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v17": 5.9,
+     "slot_roof_z_v19": 12.4,
+     "slot_floor_z_v19": 9.3,
+     "cap_above_nut_v19": 2.6,
+     "hole_axis_hits_v19": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v19": 6.0,
+     "cap_inside_v17_D10_vol_v17_v19": [
+      172.47,
+      172.48
+     ],
+     "added_above_nut_seat_mm3": 156.52,
+     "added_above_nut_seat_sliver_polys_ignored": 96,
+     "grid_cells_with_new_top": 2579,
+     "added_above_nut_seat_max_z": 15.0,
+     "added_above_nut_seat_min_dist_from_axis_at_z13.7": 5.0,
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  "m40": {
+   "md5_equals_out_v19": true,
+   "max_z_v17": 50.0,
+   "max_z_v19": 50.0,
+   "added_above_z15_mm3": 0.0002,
+   "added_total_mm3": 3183.6,
+   "removed_total_mm3": 56.0,
+   "bosses": [
+    {
+     "screw_xy": [
+      -59.0,
+      66.0
+     ],
+     "boss_top_z_v17": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "boss_top_z_v19": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "v19_boss_footprint_max_top_z": 15.0,
+     "slot_roof_z_v17": 12.4,
+     "slot_floor_z_v17": 9.6,
+     "cap_above_nut_v17": 2.6,
+     "hole_axis_hits_v17": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v17": 5.9,
+     "slot_roof_z_v19": 12.4,
+     "slot_floor_z_v19": 9.3,
+     "cap_above_nut_v19": 2.6,
+     "hole_axis_hits_v19": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v19": 6.0,
+     "cap_inside_v17_D10_vol_v17_v19": [
+      172.47,
+      172.48
+     ],
+     "added_above_nut_seat_mm3": 131.94,
+     "added_above_nut_seat_sliver_polys_ignored": 101,
+     "grid_cells_with_new_top": 2876,
+     "added_above_nut_seat_max_z": 15.0,
+     "added_above_nut_seat_min_dist_from_axis_at_z13.7": 5.0,
+     "ok": true
+    },
+    {
+     "screw_xy": [
+      -27.0,
+      66.0
+     ],
+     "boss_top_z_v17": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "boss_top_z_v19": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "v19_boss_footprint_max_top_z": 15.0,
+     "slot_roof_z_v17": 12.4,
+     "slot_floor_z_v17": 9.6,
+     "cap_above_nut_v17": 2.6,
+     "hole_axis_hits_v17": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v17": 5.9,
+     "slot_roof_z_v19": 12.4,
+     "slot_floor_z_v19": 9.3,
+     "cap_above_nut_v19": 2.6,
+     "hole_axis_hits_v19": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v19": 6.0,
+     "cap_inside_v17_D10_vol_v17_v19": [
+      172.47,
+      172.48
+     ],
+     "added_above_nut_seat_mm3": 131.94,
+     "added_above_nut_seat_sliver_polys_ignored": 97,
+     "grid_cells_with_new_top": 2879,
+     "added_above_nut_seat_max_z": 15.0,
+     "added_above_nut_seat_min_dist_from_axis_at_z13.7": 5.0,
+     "ok": true
+    },
+    {
+     "screw_xy": [
+      -59.0,
+      81.0
+     ],
+     "boss_top_z_v17": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "boss_top_z_v19": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "v19_boss_footprint_max_top_z": 15.0,
+     "slot_roof_z_v17": 12.4,
+     "slot_floor_z_v17": 9.6,
+     "cap_above_nut_v17": 2.6,
+     "hole_axis_hits_v17": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v17": 5.9,
+     "slot_roof_z_v19": 12.4,
+     "slot_floor_z_v19": 9.3,
+     "cap_above_nut_v19": 2.6,
+     "hole_axis_hits_v19": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v19": 6.0,
+     "cap_inside_v17_D10_vol_v17_v19": [
+      172.47,
+      172.48
+     ],
+     "added_above_nut_seat_mm3": 138.77,
+     "added_above_nut_seat_sliver_polys_ignored": 97,
+     "grid_cells_with_new_top": 2450,
+     "added_above_nut_seat_max_z": 15.0,
+     "added_above_nut_seat_min_dist_from_axis_at_z13.7": 5.0,
+     "ok": true
+    },
+    {
+     "screw_xy": [
+      -27.0,
+      81.0
+     ],
+     "boss_top_z_v17": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "boss_top_z_v19": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "v19_boss_footprint_max_top_z": 15.0,
+     "slot_roof_z_v17": 12.4,
+     "slot_floor_z_v17": 9.6,
+     "cap_above_nut_v17": 2.6,
+     "hole_axis_hits_v17": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v17": 5.9,
+     "slot_roof_z_v19": 12.4,
+     "slot_floor_z_v19": 9.3,
+     "cap_above_nut_v19": 2.6,
+     "hole_axis_hits_v19": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v19": 6.0,
+     "cap_inside_v17_D10_vol_v17_v19": [
+      172.47,
+      172.48
+     ],
+     "added_above_nut_seat_mm3": 156.52,
+     "added_above_nut_seat_sliver_polys_ignored": 96,
+     "grid_cells_with_new_top": 2579,
+     "added_above_nut_seat_max_z": 15.0,
+     "added_above_nut_seat_min_dist_from_axis_at_z13.7": 5.0,
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  "p45": {
+   "md5_equals_out_v19": true,
+   "max_z_v17": 50.0,
+   "max_z_v19": 50.0,
+   "added_above_z15_mm3": -0.0,
+   "added_total_mm3": 3183.6,
+   "removed_total_mm3": 56.0,
+   "bosses": [
+    {
+     "screw_xy": [
+      -59.0,
+      66.0
+     ],
+     "boss_top_z_v17": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "boss_top_z_v19": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "v19_boss_footprint_max_top_z": 15.0,
+     "slot_roof_z_v17": 12.4,
+     "slot_floor_z_v17": 9.6,
+     "cap_above_nut_v17": 2.6,
+     "hole_axis_hits_v17": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v17": 5.9,
+     "slot_roof_z_v19": 12.4,
+     "slot_floor_z_v19": 9.3,
+     "cap_above_nut_v19": 2.6,
+     "hole_axis_hits_v19": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v19": 6.0,
+     "cap_inside_v17_D10_vol_v17_v19": [
+      172.47,
+      172.48
+     ],
+     "added_above_nut_seat_mm3": 131.94,
+     "added_above_nut_seat_sliver_polys_ignored": 102,
+     "grid_cells_with_new_top": 2876,
+     "added_above_nut_seat_max_z": 15.0,
+     "added_above_nut_seat_min_dist_from_axis_at_z13.7": 5.0,
+     "ok": true
+    },
+    {
+     "screw_xy": [
+      -27.0,
+      66.0
+     ],
+     "boss_top_z_v17": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "boss_top_z_v19": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "v19_boss_footprint_max_top_z": 15.0,
+     "slot_roof_z_v17": 12.4,
+     "slot_floor_z_v17": 9.6,
+     "cap_above_nut_v17": 2.6,
+     "hole_axis_hits_v17": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v17": 5.9,
+     "slot_roof_z_v19": 12.4,
+     "slot_floor_z_v19": 9.3,
+     "cap_above_nut_v19": 2.6,
+     "hole_axis_hits_v19": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v19": 6.0,
+     "cap_inside_v17_D10_vol_v17_v19": [
+      172.47,
+      172.48
+     ],
+     "added_above_nut_seat_mm3": 131.94,
+     "added_above_nut_seat_sliver_polys_ignored": 97,
+     "grid_cells_with_new_top": 2879,
+     "added_above_nut_seat_max_z": 15.0,
+     "added_above_nut_seat_min_dist_from_axis_at_z13.7": 5.0,
+     "ok": true
+    },
+    {
+     "screw_xy": [
+      -59.0,
+      81.0
+     ],
+     "boss_top_z_v17": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "boss_top_z_v19": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "v19_boss_footprint_max_top_z": 15.0,
+     "slot_roof_z_v17": 12.4,
+     "slot_floor_z_v17": 9.6,
+     "cap_above_nut_v17": 2.6,
+     "hole_axis_hits_v17": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v17": 5.9,
+     "slot_roof_z_v19": 12.4,
+     "slot_floor_z_v19": 9.3,
+     "cap_above_nut_v19": 2.6,
+     "hole_axis_hits_v19": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v19": 6.0,
+     "cap_inside_v17_D10_vol_v17_v19": [
+      172.47,
+      172.48
+     ],
+     "added_above_nut_seat_mm3": 138.77,
+     "added_above_nut_seat_sliver_polys_ignored": 97,
+     "grid_cells_with_new_top": 2450,
+     "added_above_nut_seat_max_z": 15.0,
+     "added_above_nut_seat_min_dist_from_axis_at_z13.7": 5.0,
+     "ok": true
+    },
+    {
+     "screw_xy": [
+      -27.0,
+      81.0
+     ],
+     "boss_top_z_v17": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "boss_top_z_v19": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "v19_boss_footprint_max_top_z": 15.0,
+     "slot_roof_z_v17": 12.4,
+     "slot_floor_z_v17": 9.6,
+     "cap_above_nut_v17": 2.6,
+     "hole_axis_hits_v17": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v17": 5.9,
+     "slot_roof_z_v19": 12.4,
+     "slot_floor_z_v19": 9.3,
+     "cap_above_nut_v19": 2.6,
+     "hole_axis_hits_v19": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v19": 6.0,
+     "cap_inside_v17_D10_vol_v17_v19": [
+      172.47,
+      172.48
+     ],
+     "added_above_nut_seat_mm3": 156.52,
+     "added_above_nut_seat_sliver_polys_ignored": 96,
+     "grid_cells_with_new_top": 2579,
+     "added_above_nut_seat_max_z": 15.0,
+     "added_above_nut_seat_min_dist_from_axis_at_z13.7": 5.0,
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  "p50": {
+   "md5_equals_out_v19": true,
+   "max_z_v17": 50.0,
+   "max_z_v19": 50.0,
+   "added_above_z15_mm3": -0.0,
+   "added_total_mm3": 3183.6,
+   "removed_total_mm3": 56.0,
+   "bosses": [
+    {
+     "screw_xy": [
+      -59.0,
+      66.0
+     ],
+     "boss_top_z_v17": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "boss_top_z_v19": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "v19_boss_footprint_max_top_z": 15.0,
+     "slot_roof_z_v17": 12.4,
+     "slot_floor_z_v17": 9.6,
+     "cap_above_nut_v17": 2.6,
+     "hole_axis_hits_v17": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v17": 5.9,
+     "slot_roof_z_v19": 12.4,
+     "slot_floor_z_v19": 9.3,
+     "cap_above_nut_v19": 2.6,
+     "hole_axis_hits_v19": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v19": 6.0,
+     "cap_inside_v17_D10_vol_v17_v19": [
+      172.47,
+      172.48
+     ],
+     "added_above_nut_seat_mm3": 131.94,
+     "added_above_nut_seat_sliver_polys_ignored": 101,
+     "grid_cells_with_new_top": 2876,
+     "added_above_nut_seat_max_z": 15.0,
+     "added_above_nut_seat_min_dist_from_axis_at_z13.7": 5.0,
+     "ok": true
+    },
+    {
+     "screw_xy": [
+      -27.0,
+      66.0
+     ],
+     "boss_top_z_v17": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "boss_top_z_v19": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "v19_boss_footprint_max_top_z": 15.0,
+     "slot_roof_z_v17": 12.4,
+     "slot_floor_z_v17": 9.6,
+     "cap_above_nut_v17": 2.6,
+     "hole_axis_hits_v17": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v17": 5.9,
+     "slot_roof_z_v19": 12.4,
+     "slot_floor_z_v19": 9.3,
+     "cap_above_nut_v19": 2.6,
+     "hole_axis_hits_v19": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v19": 6.0,
+     "cap_inside_v17_D10_vol_v17_v19": [
+      172.47,
+      172.48
+     ],
+     "added_above_nut_seat_mm3": 131.94,
+     "added_above_nut_seat_sliver_polys_ignored": 97,
+     "grid_cells_with_new_top": 2879,
+     "added_above_nut_seat_max_z": 15.0,
+     "added_above_nut_seat_min_dist_from_axis_at_z13.7": 5.0,
+     "ok": true
+    },
+    {
+     "screw_xy": [
+      -59.0,
+      81.0
+     ],
+     "boss_top_z_v17": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "boss_top_z_v19": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "v19_boss_footprint_max_top_z": 15.0,
+     "slot_roof_z_v17": 12.4,
+     "slot_floor_z_v17": 9.6,
+     "cap_above_nut_v17": 2.6,
+     "hole_axis_hits_v17": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v17": 5.9,
+     "slot_roof_z_v19": 12.4,
+     "slot_floor_z_v19": 9.3,
+     "cap_above_nut_v19": 2.6,
+     "hole_axis_hits_v19": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v19": 6.0,
+     "cap_inside_v17_D10_vol_v17_v19": [
+      172.47,
+      172.48
+     ],
+     "added_above_nut_seat_mm3": 138.77,
+     "added_above_nut_seat_sliver_polys_ignored": 97,
+     "grid_cells_with_new_top": 2450,
+     "added_above_nut_seat_max_z": 15.0,
+     "added_above_nut_seat_min_dist_from_axis_at_z13.7": 5.0,
+     "ok": true
+    },
+    {
+     "screw_xy": [
+      -27.0,
+      81.0
+     ],
+     "boss_top_z_v17": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "boss_top_z_v19": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "v19_boss_footprint_max_top_z": 15.0,
+     "slot_roof_z_v17": 12.4,
+     "slot_floor_z_v17": 9.6,
+     "cap_above_nut_v17": 2.6,
+     "hole_axis_hits_v17": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v17": 5.9,
+     "slot_roof_z_v19": 12.4,
+     "slot_floor_z_v19": 9.3,
+     "cap_above_nut_v19": 2.6,
+     "hole_axis_hits_v19": [
+      7.0,
+      0.0
+     ],
+     "slot_width_v19": 6.0,
+     "cap_inside_v17_D10_vol_v17_v19": [
+      172.47,
+      172.48
+     ],
+     "added_above_nut_seat_mm3": 156.52,
+     "added_above_nut_seat_sliver_polys_ignored": 96,
+     "grid_cells_with_new_top": 2579,
+     "added_above_nut_seat_max_z": 15.0,
+     "added_above_nut_seat_min_dist_from_axis_at_z13.7": 5.0,
+     "ok": true
+    }
+   ],
+   "ok": true
+  }
+ },
+ "strap": {
+  "strap_md5": "39a06d0aa80e4b4de8e6c943988380d9",
+  "strap_md5_v17": "39a06d0aa80e4b4de8e6c943988380d9",
+  "strap_bounds": [
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    40.0,
+    12.996,
+    10.0
+   ]
+  ],
+  "ear_probe_print_frame_z_hits": {
+   "2,3": [
+    10.0,
+    0.0
+   ],
+   "2,6.5": [],
+   "2,10": [],
+   "4,3": [
+    10.0,
+    6.699,
+    3.301,
+    0.0
+   ],
+   "4,6.5": [],
+   "4,10": [],
+   "6,3": [
+    10.0,
+    0.0
+   ],
+   "6,6.5": [],
+   "6,10": [],
+   "7,3": [
+    10.0,
+    0.0
+   ],
+   "7,6.5": [],
+   "7,10": [],
+   "33,3": [
+    10.0,
+    0.0
+   ],
+   "33,6.5": [],
+   "33,10": [],
+   "36,3": [
+    10.0,
+    6.699,
+    3.301,
+    0.0
+   ],
+   "36,6.5": [],
+   "36,10": [],
+   "38,3": [
+    10.0,
+    0.0
+   ],
+   "38,6.5": [],
+   "38,10": []
+  },
+  "ray_along_y_beside_hole_y_hits": [
+   0.0,
+   3.0
+  ],
+  "ray_along_y_through_hole_y_hits": [],
+  "ear_thickness": 3.0,
+  "snug (ear 0.5 above boss)": {
+   "head_z": 18.5,
+   "tip_z": 8.5,
+   "nut_z": [
+    10.0,
+    12.4
+   ],
+   "thread_in_nut_mm": 2.4,
+   "nut_full_threads": true,
+   "tip_past_nut_mm": 1.5,
+   "tip_above_hole_bottom_mm": 1.5
+  },
+  "fully clamped (ear on boss)": {
+   "head_z": 18.0,
+   "tip_z": 8.0,
+   "nut_z": [
+    10.0,
+    12.4
+   ],
+   "thread_in_nut_mm": 2.4,
+   "nut_full_threads": true,
+   "tip_past_nut_mm": 2.0,
+   "tip_above_hole_bottom_mm": 1.0
+  },
+  "M3x10_ok": true,
+  "zips_match_covers": true
+ },
+ "ALL_OK_geometry": true
+}

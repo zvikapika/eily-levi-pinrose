@@ -1,0 +1,4751 @@
+{
+ "motor_centre_xy": [
+  -43.0,
+  84.5
+ ],
+ "params": {
+  "material": "PETG (all parts)",
+  "CLIP_L": 25.0,
+  "CLIP_T": 2.6,
+  "CLIP_Z0": 45.0,
+  "SLOT_G": 2.3,
+  "STOP_G": 1.7,
+  "END_CUT": 1.2,
+  "TOOTH_W": 6.0,
+  "ENGAGE": 1.4,
+  "LEDGE_CHAMFER": 0.6,
+  "LEAD_DEG": 36.17,
+  "PLAY_Z": 0.2,
+  "WIN": [
+   8.0,
+   3.152
+  ],
+  "WIN_Z": [
+   45.348,
+   48.5
+  ],
+  "HOLD_Z": 48.3,
+  "TOOTH_Z": [
+   45.648,
+   48.3
+  ],
+  "PLATE_CLR": 0.1,
+  "RIB_WALL_CLR": 0.3,
+  "TYPES": {
+   "t0": 0.0,
+   "p12": 12.0,
+   "m14": -14.0,
+   "p25": 25.0,
+   "m27": -27.0,
+   "p38": 38.0,
+   "m40": -40.0,
+   "p45": 45.0,
+   "p50": 50.0
+  },
+  "COUNTS": {
+   "t0": 8,
+   "p12": 12,
+   "m14": 5,
+   "p25": 4,
+   "m27": 4,
+   "p38": 6,
+   "m40": 11,
+   "p45": 0,
+   "p50": 0
+  },
+  "RIB_RELOC_GAP": 3.0,
+  "clip_place": "v14 lock-rib piece nearest the motor centre (among the pieces that fit on the straight side), per side; tooth + window centred on it, root away from the relief"
+ },
+ "clip_numbers": {
+  "finger_mm": {
+   "length": 25.0,
+   "width_bending": 2.6,
+   "height": 5.0,
+   "tooth_centre_from_root": 22.0
+  },
+  "material": "PETG (all parts)",
+  "E_MPa": 2000.0,
+  "engagement_mm": 1.4,
+  "flat_holding_face_past_wall_mm": 0.8,
+  "release_travel_to_stop_mm": 1.7,
+  "release_travel_minus_engagement_mm": 0.3,
+  "tip_deflection_at_stop_mm": 2.05,
+  "slot_mm": 2.3,
+  "strain_at_engagement_pct": 1.13,
+  "strain_at_stop_pct": 1.37,
+  "deflection_for_1p5pct_strain_mm": 1.86,
+  "spring_rate_N_per_mm": 4.13,
+  "spring_force_at_engagement_N": 5.8,
+  "spring_force_at_stop_N": 7.0,
+  "push_on_force_per_clip_N": 6.9,
+  "push_on_force_unit_N": 13.9,
+  "release_press_per_tooth_N": 6.0,
+  "holding_face": "90 deg (no cam-out); outer 0.6 mm chamfered 45 deg for printing",
+  "hold_tooth_shear_N": 239.0,
+  "hold_lip_shear_N": 72.0,
+  "hold_lip_bending_N": 24.0,
+  "hold_per_clip_N": 24.0,
+  "v18": {
+   "engagement_mm": 1.4,
+   "v17_engagement_mm": 1.2,
+   "tip_below_outer_surface_mm": 0.2,
+   "lead_in_deg": 36.2,
+   "v17_lead_in_deg": 30.0,
+   "ledge_chamfer": 0.6,
+   "flat_ledge_over_air_mm": 0.9,
+   "CLIP_L": 25.0,
+   "SLOT_G": 2.3,
+   "STOP_G": 1.7,
+   "PLA_strain_same_pct": [
+    1.13,
+    1.37
+   ],
+   "PLA_push_on_force_per_clip_N": 12.1,
+   "PLA_release_press_per_tooth_N": 10.5,
+   "tooth_z": [
+    45.648,
+    48.3
+   ],
+   "window_z_unchanged": [
+    45.348,
+    48.5
+   ]
+  }
+ },
+ "v6_rib_bottom_z": 36.0,
+ "types": {
+  "t0": {
+   "tau": 0.0,
+   "label": "0",
+   "units": 8,
+   "d": [
+    1.0,
+    0.0
+   ],
+   "unit_centre_M": [
+    -42.573,
+    86.962
+   ],
+   "left_right_channel_line_offset_mm": 0.0,
+   "notch_shift": {
+    "left": {
+     "notch_centre_moved_from_side_middle_mm": 0.52,
+     "direction": "toward the tip",
+     "opening_s": [
+      -8.85,
+      10.34
+     ],
+     "outer_straight_s": [
+      -58.72,
+      58.72
+     ],
+     "inner_straight_s": [
+      -58.72,
+      58.6
+     ],
+     "margin_to_straight_end_outer_mm": 48.38,
+     "margin_to_straight_end_inner_mm": 48.26
+    },
+    "right": {
+     "notch_centre_moved_from_side_middle_mm": -0.52,
+     "direction": "toward the round end",
+     "opening_s": [
+      -9.88,
+      9.31
+     ],
+     "outer_straight_s": [
+      -57.58,
+      57.58
+     ],
+     "inner_straight_s": [
+      -57.65,
+      57.58
+     ],
+     "margin_to_straight_end_outer_mm": 47.7,
+     "margin_to_straight_end_inner_mm": 47.77
+    }
+   },
+   "channel_end_gap_mm": 20.0,
+   "wall_screws": {
+    "y1": 15.5,
+    "y2": 95.0,
+    "moved": false,
+    "csk_rim_to_relief_mm": [
+     57.88,
+     4.82
+    ]
+   },
+   "closure": "2 printed in-plane side clips (one per straight side) into 2 windows + 2 arc snaps (round end) into inner grooves; no screws",
+   "clips": {
+    "right": {
+     "at_piece": "tip",
+     "tooth_window_centre_s": 20.91,
+     "root_s": 42.91,
+     "free_end_s": 17.91,
+     "root_toward": "the tip",
+     "window_s": [
+      16.91,
+      24.91
+     ],
+     "clip_zone_s": [
+      16.71,
+      42.91
+     ],
+     "window_centre_y_cover": 107.1,
+     "zone_to_relief_mm": 4.72,
+     "window_to_notch_mm_along_wall": 7.6,
+     "window_to_notch_plan_mm": 7.16,
+     "zone_margin_to_inner_straight_end_mm": 14.67,
+     "window_margin_to_inner_straight_end_mm": 32.67,
+     "v20": {
+      "zone_to_reliefs": 4.722,
+      "window_to_notch": 7.161,
+      "zone_margin_straight": 14.668,
+      "zone_to_snaps": 81.285,
+      "zone_to_gate": 4.416,
+      "window_centre_y": 107.105,
+      "moved": false,
+      "moved_mm": 0.0
+     }
+    },
+    "left": {
+     "at_piece": "tip",
+     "tooth_window_centre_s": 21.94,
+     "root_s": 43.94,
+     "free_end_s": 18.94,
+     "root_toward": "the tip",
+     "window_s": [
+      17.94,
+      25.94
+     ],
+     "clip_zone_s": [
+      17.74,
+      43.94
+     ],
+     "window_centre_y_cover": 107.11,
+     "zone_to_relief_mm": 4.72,
+     "window_to_notch_mm_along_wall": 7.6,
+     "window_to_notch_plan_mm": 7.16,
+     "zone_margin_to_inner_straight_end_mm": 14.66,
+     "window_margin_to_inner_straight_end_mm": 32.66,
+     "v20": {
+      "zone_to_reliefs": 4.723,
+      "window_to_notch": 7.162,
+      "zone_margin_straight": 14.665,
+      "zone_to_snaps": 81.132,
+      "zone_to_gate": 4.724,
+      "window_centre_y": 107.105,
+      "moved": false,
+      "moved_mm": 0.0
+     }
+    }
+   },
+   "cover_label_centre": [
+    -43.0,
+    125.0,
+    8.0
+   ],
+   "bracket_label_centre": [
+    -43.0,
+    45.0,
+    6.0
+   ],
+   "bracket_islands_dropped_mm3": [],
+   "ribs_split": {
+    "right": {
+     "v6_rib_s": [
+      -27.17,
+      -7.17
+     ],
+     "relief_s": [
+      -11.04,
+      12.72
+     ],
+     "pieces": {
+      "round_end": {
+       "s": [
+        -27.17,
+        -15.17
+       ],
+       "y_cover": [
+        59.53,
+        72.35
+       ],
+       "centre_to_motor_centre_mm": 30.18,
+       "gap_to_relief_mm": 4.61,
+       "kept": true
+      },
+      "tip": {
+       "s": [
+        14.91,
+        26.91
+       ],
+       "y_cover": [
+        99.96,
+        112.79
+       ],
+       "centre_to_motor_centre_mm": 25.02,
+       "gap_to_relief_mm": 3.0,
+       "became_the_clip": true
+      }
+     },
+     "clip": {
+      "at_piece": "tip",
+      "tooth_window_centre_s": 20.91,
+      "root_s": 42.91,
+      "free_end_s": 17.91,
+      "root_toward": "the tip",
+      "window_s": [
+       16.91,
+       24.91
+      ],
+      "clip_zone_s": [
+       16.71,
+       42.91
+      ],
+      "window_centre_y_cover": 107.1,
+      "zone_to_relief_mm": 4.72,
+      "window_to_notch_mm_along_wall": 7.6,
+      "window_to_notch_plan_mm": 7.16,
+      "zone_margin_to_inner_straight_end_mm": 14.67,
+      "window_margin_to_inner_straight_end_mm": 32.67,
+      "v20": {
+       "zone_to_reliefs": 4.722,
+       "window_to_notch": 7.161,
+       "zone_margin_straight": 14.668,
+       "zone_to_snaps": 81.285,
+       "zone_to_gate": 4.416,
+       "window_centre_y": 107.105,
+       "moved": false,
+       "moved_mm": 0.0
+      }
+     }
+    },
+    "left": {
+     "v6_rib_s": [
+      -25.96,
+      -5.96
+     ],
+     "relief_s": [
+      -10.01,
+      13.67
+     ],
+     "pieces": {
+      "round_end": {
+       "s": [
+        -25.96,
+        -13.96
+       ],
+       "y_cover": [
+        59.7,
+        72.52
+       ],
+       "centre_to_motor_centre_mm": 30.48,
+       "gap_to_relief_mm": 4.44,
+       "kept": true
+      },
+      "tip": {
+       "s": [
+        15.94,
+        27.94
+       ],
+       "y_cover": [
+        99.96,
+        112.78
+       ],
+       "centre_to_motor_centre_mm": 25.3,
+       "gap_to_relief_mm": 3.0,
+       "became_the_clip": true
+      }
+     },
+     "clip": {
+      "at_piece": "tip",
+      "tooth_window_centre_s": 21.94,
+      "root_s": 43.94,
+      "free_end_s": 18.94,
+      "root_toward": "the tip",
+      "window_s": [
+       17.94,
+       25.94
+      ],
+      "clip_zone_s": [
+       17.74,
+       43.94
+      ],
+      "window_centre_y_cover": 107.11,
+      "zone_to_relief_mm": 4.72,
+      "window_to_notch_mm_along_wall": 7.6,
+      "window_to_notch_plan_mm": 7.16,
+      "zone_margin_to_inner_straight_end_mm": 14.66,
+      "window_margin_to_inner_straight_end_mm": 32.66,
+      "v20": {
+       "zone_to_reliefs": 4.723,
+       "window_to_notch": 7.162,
+       "zone_margin_straight": 14.665,
+       "zone_to_snaps": 81.132,
+       "zone_to_gate": 4.724,
+       "window_centre_y": 107.105,
+       "moved": false,
+       "moved_mm": 0.0
+      }
+     }
+    }
+   },
+   "sides": {
+    "left": {
+     "incidence_deg": 16.09,
+     "opening_along_outer_face_s": [
+      -8.85,
+      10.34
+     ],
+     "opening_width_along_wall_mm": 19.19,
+     "opening_width_square_to_channel_mm": 18.0,
+     "front_view": "left",
+     "insertion_centreline_past_inner_face_mm": 10.63,
+     "corner_insertion_past_inner_face_mm": [
+      8.18,
+      13.08
+     ],
+     "corner_insertion_past_real_inner_outline_min_mm": 8.175,
+     "corner_insertion_past_outer_face_mm": [
+      9.84,
+      14.74
+     ],
+     "lengthened_for_short_corner": false,
+     "relief_depth_past_inner_face_on_centreline_mm": 11.13
+    },
+    "right": {
+     "incidence_deg": 16.08,
+     "opening_along_outer_face_s": [
+      -9.88,
+      9.31
+     ],
+     "opening_width_along_wall_mm": 19.19,
+     "opening_width_square_to_channel_mm": 18.0,
+     "front_view": "right",
+     "insertion_centreline_past_inner_face_mm": 10.91,
+     "corner_insertion_past_inner_face_mm": [
+      8.46,
+      13.36
+     ],
+     "corner_insertion_past_real_inner_outline_min_mm": 8.459,
+     "corner_insertion_past_outer_face_mm": [
+      10.13,
+      15.03
+     ],
+     "lengthened_for_short_corner": false,
+     "relief_depth_past_inner_face_on_centreline_mm": 11.41
+    }
+   },
+   "arc_snaps": {
+    "right": {
+     "y": 19.25,
+     "status": "v6 place",
+     "moved_from_v6_place_mm": 0.0,
+     "finger_y": [
+      -0.85,
+      22.45
+     ],
+     "wall_point_at_bump_centre": [
+      -82.189,
+      19.25
+     ],
+     "zone_to_nearest_side_clip_zone_mm": 81.28,
+     "groove_to_nearest_window_mm": 81.59,
+     "zone_to_relief_mm": 53.26,
+     "zone_to_notch_mm": 54.62,
+     "zone_to_wire_gate_mm": 111.73,
+     "finger_arc_length_mm": 23.9,
+     "bump_root_side_end_from_root_mm": 18.27,
+     "strain_full_insertion_pct": 0.89,
+     "strain_slot_stop_pct": 1.31,
+     "bump_deflection_at_stop_mm": 0.855,
+     "PETG_pull_off_N": 7.9,
+     "PLA_pull_off_N": 13.8
+    },
+    "left": {
+     "y": 19.25,
+     "status": "v6 place",
+     "moved_from_v6_place_mm": 0.0,
+     "finger_y": [
+      -0.85,
+      22.45
+     ],
+     "wall_point_at_bump_centre": [
+      -3.796,
+      19.25
+     ],
+     "zone_to_nearest_side_clip_zone_mm": 81.13,
+     "groove_to_nearest_window_mm": 81.46,
+     "zone_to_relief_mm": 53.26,
+     "zone_to_notch_mm": 54.56,
+     "zone_to_wire_gate_mm": 111.73,
+     "finger_arc_length_mm": 23.9,
+     "bump_root_side_end_from_root_mm": 18.27,
+     "strain_full_insertion_pct": 0.89,
+     "strain_slot_stop_pct": 1.31,
+     "bump_deflection_at_stop_mm": 0.855,
+     "PETG_pull_off_N": 7.9,
+     "PLA_pull_off_N": 13.8
+    }
+   },
+   "arc_snaps_under_cut_removed_mm3": 0.0,
+   "bracket_islands_dropped_mm3_after_snaps": [],
+   "v17_openings": {
+    "left": {
+     "incidence_deg": 16.09,
+     "notch_opening_along_outer_surface_mm": 18.73,
+     "notch_opening_along_outer_line_s": [
+      -8.85,
+      9.88
+     ],
+     "outer_straight_s": [
+      -58.72,
+      58.72
+     ],
+     "notch_runs_past_straight_end_onto_arc_mm": 0.0,
+     "centreline_insertion_mm": 10.63,
+     "rule_5_plus_8p5tan_plus_0p5_mm": 7.95,
+     "min_corner_insertion_real_outline_mm": 8.175,
+     "max_corner_insertion_real_outline_mm": 13.078,
+     "insertion_raised_above_10": false,
+     "a_end_from_outer_line": 12.291
+    },
+    "right": {
+     "incidence_deg": 16.08,
+     "notch_opening_along_outer_surface_mm": 18.73,
+     "notch_opening_along_outer_line_s": [
+      -9.88,
+      8.85
+     ],
+     "outer_straight_s": [
+      -57.58,
+      57.58
+     ],
+     "notch_runs_past_straight_end_onto_arc_mm": 0.0,
+     "centreline_insertion_mm": 10.91,
+     "rule_5_plus_8p5tan_plus_0p5_mm": 7.95,
+     "min_corner_insertion_real_outline_mm": 8.459,
+     "max_corner_insertion_real_outline_mm": 13.361,
+     "insertion_raised_above_10": false,
+     "a_end_from_outer_line": 12.576
+    }
+   }
+  },
+  "p12": {
+   "tau": 12.0,
+   "label": "+12",
+   "units": 12,
+   "d": [
+    0.97815,
+    0.20791
+   ],
+   "unit_centre_M": [
+    -42.573,
+    86.962
+   ],
+   "left_right_channel_line_offset_mm": -0.0,
+   "notch_shift": {
+    "left": {
+     "notch_centre_moved_from_side_middle_mm": 5.16,
+     "direction": "toward the tip",
+     "opening_s": [
+      -3.86,
+      14.3
+     ],
+     "outer_straight_s": [
+      -58.72,
+      58.72
+     ],
+     "inner_straight_s": [
+      -58.72,
+      58.6
+     ],
+     "margin_to_straight_end_outer_mm": 44.42,
+     "margin_to_straight_end_inner_mm": 44.31
+    },
+    "right": {
+     "notch_centre_moved_from_side_middle_mm": -5.84,
+     "direction": "toward the round end",
+     "opening_s": [
+      -16.04,
+      5.22
+     ],
+     "outer_straight_s": [
+      -57.58,
+      57.58
+     ],
+     "inner_straight_s": [
+      -57.65,
+      57.58
+     ],
+     "margin_to_straight_end_outer_mm": 41.54,
+     "margin_to_straight_end_inner_mm": 41.61
+    }
+   },
+   "channel_end_gap_mm": 20.0,
+   "wall_screws": {
+    "y1": 15.5,
+    "y2": 95.0,
+    "moved": false,
+    "csk_rim_to_relief_mm": [
+     55.56,
+     3.87
+    ]
+   },
+   "closure": "2 printed in-plane side clips (one per straight side) into 2 windows + 2 arc snaps (round end) into inner grooves; no screws",
+   "clips": {
+    "right": {
+     "at_piece": "tip",
+     "tooth_window_centre_s": 18.41,
+     "root_s": 39.8,
+     "free_end_s": 14.8,
+     "root_toward": "the tip",
+     "window_s": [
+      14.41,
+      22.41
+     ],
+     "clip_zone_s": [
+      13.6,
+      39.8
+     ],
+     "window_centre_y_cover": 104.7,
+     "zone_to_relief_mm": 4.04,
+     "window_to_notch_mm_along_wall": 9.19,
+     "window_to_notch_plan_mm": 7.48,
+     "zone_margin_to_inner_straight_end_mm": 17.78,
+     "window_margin_to_inner_straight_end_mm": 35.17,
+     "v20": {
+      "zone_to_reliefs": 4.042,
+      "window_to_notch": 7.484,
+      "zone_margin_straight": 17.776,
+      "zone_to_snaps": 78.177,
+      "zone_to_gate": 7.46,
+      "window_centre_y": 104.119,
+      "moved": false,
+      "moved_mm": 0.0
+     }
+    },
+    "left": {
+     "at_piece": "tip",
+     "tooth_window_centre_s": 24.66,
+     "root_s": 46.66,
+     "free_end_s": 21.66,
+     "root_toward": "the tip",
+     "window_s": [
+      20.66,
+      28.66
+     ],
+     "clip_zone_s": [
+      20.46,
+      46.66
+     ],
+     "window_centre_y_cover": 109.72,
+     "zone_to_relief_mm": 4.79,
+     "window_to_notch_mm_along_wall": 6.36,
+     "window_to_notch_plan_mm": 6.31,
+     "zone_margin_to_inner_straight_end_mm": 11.94,
+     "window_margin_to_inner_straight_end_mm": 29.94,
+     "v20": {
+      "zone_to_reliefs": 4.791,
+      "window_to_notch": 6.311,
+      "zone_margin_straight": 11.943,
+      "zone_to_snaps": 83.853,
+      "zone_to_gate": 2.253,
+      "window_centre_y": 109.72,
+      "moved": false,
+      "moved_mm": 0.0
+     }
+    }
+   },
+   "cover_label_centre": [
+    -43.0,
+    111.5,
+    8.0
+   ],
+   "bracket_label_centre": [
+    -43.0,
+    39.0,
+    6.0
+   ],
+   "bracket_islands_dropped_mm3": [],
+   "ribs_split": {
+    "right": {
+     "v6_rib_s": [
+      -27.17,
+      -7.17
+     ],
+     "relief_s": [
+      -17.38,
+      10.03
+     ],
+     "pieces": {
+      "round_end": {
+       "s": [
+        -31.56,
+        -19.55
+       ],
+       "y_cover": [
+        55.32,
+        68.14
+       ],
+       "centre_to_motor_centre_mm": 33.83,
+       "gap_to_relief_mm": 3.0,
+       "kept": true
+      },
+      "tip": {
+       "s": [
+        12.41,
+        24.41
+       ],
+       "y_cover": [
+        97.56,
+        110.38
+       ],
+       "centre_to_motor_centre_mm": 23.32,
+       "gap_to_relief_mm": 3.0,
+       "became_the_clip": true
+      }
+     },
+     "clip": {
+      "at_piece": "tip",
+      "tooth_window_centre_s": 18.41,
+      "root_s": 39.8,
+      "free_end_s": 14.8,
+      "root_toward": "the tip",
+      "window_s": [
+       14.41,
+       22.41
+      ],
+      "clip_zone_s": [
+       13.6,
+       39.8
+      ],
+      "window_centre_y_cover": 104.7,
+      "zone_to_relief_mm": 4.04,
+      "window_to_notch_mm_along_wall": 9.19,
+      "window_to_notch_plan_mm": 7.48,
+      "zone_margin_to_inner_straight_end_mm": 17.78,
+      "window_margin_to_inner_straight_end_mm": 35.17,
+      "v20": {
+       "zone_to_reliefs": 4.042,
+       "window_to_notch": 7.484,
+       "zone_margin_straight": 17.776,
+       "zone_to_snaps": 78.177,
+       "zone_to_gate": 7.46,
+       "window_centre_y": 104.119,
+       "moved": false,
+       "moved_mm": 0.0
+      }
+     }
+    },
+    "left": {
+     "v6_rib_s": [
+      -25.96,
+      -5.96
+     ],
+     "relief_s": [
+      -4.89,
+      16.0
+     ],
+     "pieces": {
+      "round_end": {
+       "s": [
+        -25.96,
+        -13.96
+       ],
+       "y_cover": [
+        59.7,
+        72.52
+       ],
+       "centre_to_motor_centre_mm": 30.48,
+       "gap_to_relief_mm": 9.21,
+       "kept": true
+      },
+      "tip": {
+       "s": [
+        18.66,
+        30.66
+       ],
+       "y_cover": [
+        102.58,
+        115.4
+       ],
+       "centre_to_motor_centre_mm": 27.25,
+       "gap_to_relief_mm": 3.0,
+       "became_the_clip": true
+      }
+     },
+     "clip": {
+      "at_piece": "tip",
+      "tooth_window_centre_s": 24.66,
+      "root_s": 46.66,
+      "free_end_s": 21.66,
+      "root_toward": "the tip",
+      "window_s": [
+       20.66,
+       28.66
+      ],
+      "clip_zone_s": [
+       20.46,
+       46.66
+      ],
+      "window_centre_y_cover": 109.72,
+      "zone_to_relief_mm": 4.79,
+      "window_to_notch_mm_along_wall": 6.36,
+      "window_to_notch_plan_mm": 6.31,
+      "zone_margin_to_inner_straight_end_mm": 11.94,
+      "window_margin_to_inner_straight_end_mm": 29.94,
+      "v20": {
+       "zone_to_reliefs": 4.791,
+       "window_to_notch": 6.311,
+       "zone_margin_straight": 11.943,
+       "zone_to_snaps": 83.853,
+       "zone_to_gate": 2.253,
+       "window_centre_y": 109.72,
+       "moved": false,
+       "moved_mm": 0.0
+      }
+     }
+    }
+   },
+   "sides": {
+    "left": {
+     "incidence_deg": 4.09,
+     "opening_along_outer_face_s": [
+      -3.86,
+      14.3
+     ],
+     "opening_width_along_wall_mm": 18.16,
+     "opening_width_square_to_channel_mm": 18.0,
+     "front_view": "left",
+     "insertion_centreline_past_inner_face_mm": 10.0,
+     "corner_insertion_past_inner_face_mm": [
+      9.39,
+      10.61
+     ],
+     "corner_insertion_past_real_inner_outline_min_mm": 9.391,
+     "corner_insertion_past_outer_face_mm": [
+      10.99,
+      12.21
+     ],
+     "lengthened_for_short_corner": false,
+     "relief_depth_past_inner_face_on_centreline_mm": 10.5
+    },
+    "right": {
+     "incidence_deg": 28.08,
+     "opening_along_outer_face_s": [
+      -16.04,
+      5.22
+     ],
+     "opening_width_along_wall_mm": 21.26,
+     "opening_width_square_to_channel_mm": 18.0,
+     "front_view": "right",
+     "insertion_centreline_past_inner_face_mm": 12.65,
+     "corner_insertion_past_inner_face_mm": [
+      8.11,
+      17.18
+     ],
+     "corner_insertion_past_real_inner_outline_min_mm": 8.108,
+     "corner_insertion_past_outer_face_mm": [
+      9.92,
+      18.99
+     ],
+     "lengthened_for_short_corner": true,
+     "relief_depth_past_inner_face_on_centreline_mm": 13.15
+    }
+   },
+   "arc_snaps": {
+    "right": {
+     "y": 19.25,
+     "status": "v6 place",
+     "moved_from_v6_place_mm": 0.0,
+     "finger_y": [
+      -0.85,
+      22.45
+     ],
+     "wall_point_at_bump_centre": [
+      -82.189,
+      19.25
+     ],
+     "zone_to_nearest_side_clip_zone_mm": 78.18,
+     "groove_to_nearest_window_mm": 78.48,
+     "zone_to_relief_mm": 43.72,
+     "zone_to_notch_mm": 47.94,
+     "zone_to_wire_gate_mm": 111.73,
+     "finger_arc_length_mm": 23.9,
+     "bump_root_side_end_from_root_mm": 18.27,
+     "strain_full_insertion_pct": 0.89,
+     "strain_slot_stop_pct": 1.31,
+     "bump_deflection_at_stop_mm": 0.855,
+     "PETG_pull_off_N": 7.9,
+     "PLA_pull_off_N": 13.8
+    },
+    "left": {
+     "y": 19.25,
+     "status": "v6 place",
+     "moved_from_v6_place_mm": 0.0,
+     "finger_y": [
+      -0.85,
+      22.45
+     ],
+     "wall_point_at_bump_centre": [
+      -3.796,
+      19.25
+     ],
+     "zone_to_nearest_side_clip_zone_mm": 83.85,
+     "groove_to_nearest_window_mm": 84.18,
+     "zone_to_relief_mm": 58.86,
+     "zone_to_notch_mm": 59.86,
+     "zone_to_wire_gate_mm": 111.73,
+     "finger_arc_length_mm": 23.9,
+     "bump_root_side_end_from_root_mm": 18.27,
+     "strain_full_insertion_pct": 0.89,
+     "strain_slot_stop_pct": 1.31,
+     "bump_deflection_at_stop_mm": 0.855,
+     "PETG_pull_off_N": 7.9,
+     "PLA_pull_off_N": 13.8
+    }
+   },
+   "arc_snaps_under_cut_removed_mm3": 0.0,
+   "bracket_islands_dropped_mm3_after_snaps": [],
+   "v17_openings": {
+    "left": {
+     "incidence_deg": 4.09,
+     "notch_opening_along_outer_surface_mm": 18.05,
+     "notch_opening_along_outer_line_s": [
+      -3.86,
+      14.18
+     ],
+     "outer_straight_s": [
+      -58.72,
+      58.72
+     ],
+     "notch_runs_past_straight_end_onto_arc_mm": 0.0,
+     "centreline_insertion_mm": 10.0,
+     "rule_5_plus_8p5tan_plus_0p5_mm": 6.11,
+     "min_corner_insertion_real_outline_mm": 9.391,
+     "max_corner_insertion_real_outline_mm": 10.606,
+     "insertion_raised_above_10": false,
+     "a_end_from_outer_line": 11.602
+    },
+    "right": {
+     "incidence_deg": 28.08,
+     "notch_opening_along_outer_surface_mm": 20.4,
+     "notch_opening_along_outer_line_s": [
+      -16.04,
+      4.37
+     ],
+     "outer_straight_s": [
+      -57.58,
+      57.58
+     ],
+     "notch_runs_past_straight_end_onto_arc_mm": 0.0,
+     "centreline_insertion_mm": 12.65,
+     "rule_5_plus_8p5tan_plus_0p5_mm": 10.04,
+     "min_corner_insertion_real_outline_mm": 8.108,
+     "max_corner_insertion_real_outline_mm": 17.18,
+     "insertion_raised_above_10": true,
+     "a_end_from_outer_line": 14.459
+    }
+   }
+  },
+  "m14": {
+   "tau": -14.0,
+   "label": "-14",
+   "units": 5,
+   "d": [
+    0.9703,
+    -0.24192
+   ],
+   "unit_centre_M": [
+    -42.573,
+    86.962
+   ],
+   "left_right_channel_line_offset_mm": -0.0,
+   "notch_shift": {
+    "left": {
+     "notch_centre_moved_from_side_middle_mm": -5.72,
+     "direction": "toward the round end",
+     "opening_s": [
+      -16.12,
+      5.61
+     ],
+     "outer_straight_s": [
+      -58.72,
+      58.72
+     ],
+     "inner_straight_s": [
+      -58.72,
+      58.6
+     ],
+     "margin_to_straight_end_outer_mm": 42.6,
+     "margin_to_straight_end_inner_mm": 42.6
+    },
+    "right": {
+     "notch_centre_moved_from_side_middle_mm": 4.95,
+     "direction": "toward the tip",
+     "opening_s": [
+      -4.06,
+      14.01
+     ],
+     "outer_straight_s": [
+      -57.58,
+      57.58
+     ],
+     "inner_straight_s": [
+      -57.65,
+      57.58
+     ],
+     "margin_to_straight_end_outer_mm": 43.56,
+     "margin_to_straight_end_inner_mm": 43.56
+    }
+   },
+   "channel_end_gap_mm": 20.0,
+   "wall_screws": {
+    "y1": 15.5,
+    "y2": 95.0,
+    "moved": false,
+    "csk_rim_to_relief_mm": [
+     55.2,
+     2.9
+    ]
+   },
+   "closure": "2 printed in-plane side clips (one per straight side) into 2 windows + 2 arc snaps (round end) into inner grooves; no screws",
+   "clips": {
+    "right": {
+     "at_piece": "tip",
+     "tooth_window_centre_s": 24.2,
+     "root_s": 46.2,
+     "free_end_s": 21.2,
+     "root_toward": "the tip",
+     "window_s": [
+      20.2,
+      28.2
+     ],
+     "clip_zone_s": [
+      20.0,
+      46.2
+     ],
+     "window_centre_y_cover": 110.26,
+     "zone_to_relief_mm": 4.8,
+     "window_to_notch_mm_along_wall": 6.18,
+     "window_to_notch_plan_mm": 6.16,
+     "zone_margin_to_inner_straight_end_mm": 11.38,
+     "window_margin_to_inner_straight_end_mm": 29.38,
+     "v20": {
+      "zone_to_reliefs": 4.798,
+      "window_to_notch": 6.162,
+      "zone_margin_straight": 11.379,
+      "zone_to_snaps": 84.574,
+      "zone_to_gate": 1.349,
+      "window_centre_y": 110.265,
+      "moved": false,
+      "moved_mm": 0.0
+     }
+    },
+    "left": {
+     "at_piece": "tip",
+     "tooth_window_centre_s": 19.12,
+     "root_s": 40.34,
+     "free_end_s": 15.34,
+     "root_toward": "the tip",
+     "window_s": [
+      15.12,
+      23.12
+     ],
+     "clip_zone_s": [
+      14.14,
+      40.34
+     ],
+     "window_centre_y_cover": 104.39,
+     "zone_to_relief_mm": 3.89,
+     "window_to_notch_mm_along_wall": 9.51,
+     "window_to_notch_plan_mm": 7.52,
+     "zone_margin_to_inner_straight_end_mm": 18.27,
+     "window_margin_to_inner_straight_end_mm": 35.49,
+     "v20": {
+      "zone_to_reliefs": 3.892,
+      "window_to_notch": 7.52,
+      "zone_margin_straight": 18.269,
+      "zone_to_snaps": 77.527,
+      "zone_to_gate": 8.205,
+      "window_centre_y": 103.642,
+      "moved": false,
+      "moved_mm": 0.0
+     }
+    }
+   },
+   "cover_label_centre": [
+    -43.0,
+    117.5,
+    8.0
+   ],
+   "bracket_label_centre": [
+    -43.0,
+    39.0,
+    6.0
+   ],
+   "bracket_islands_dropped_mm3": [],
+   "ribs_split": {
+    "right": {
+     "v6_rib_s": [
+      -27.17,
+      -7.17
+     ],
+     "relief_s": [
+      -5.07,
+      15.39
+     ],
+     "pieces": {
+      "round_end": {
+       "s": [
+        -27.17,
+        -15.17
+       ],
+       "y_cover": [
+        59.53,
+        72.35
+       ],
+       "centre_to_motor_centre_mm": 30.18,
+       "gap_to_relief_mm": 10.18,
+       "kept": true
+      },
+      "tip": {
+       "s": [
+        18.2,
+        30.2
+       ],
+       "y_cover": [
+        103.12,
+        115.95
+       ],
+       "centre_to_motor_centre_mm": 27.44,
+       "gap_to_relief_mm": 3.0,
+       "became_the_clip": true
+      }
+     },
+     "clip": {
+      "at_piece": "tip",
+      "tooth_window_centre_s": 24.2,
+      "root_s": 46.2,
+      "free_end_s": 21.2,
+      "root_toward": "the tip",
+      "window_s": [
+       20.2,
+       28.2
+      ],
+      "clip_zone_s": [
+       20.0,
+       46.2
+      ],
+      "window_centre_y_cover": 110.26,
+      "zone_to_relief_mm": 4.8,
+      "window_to_notch_mm_along_wall": 6.18,
+      "window_to_notch_plan_mm": 6.16,
+      "zone_margin_to_inner_straight_end_mm": 11.38,
+      "window_margin_to_inner_straight_end_mm": 29.38,
+      "v20": {
+       "zone_to_reliefs": 4.798,
+       "window_to_notch": 6.162,
+       "zone_margin_straight": 11.379,
+       "zone_to_snaps": 84.574,
+       "zone_to_gate": 1.349,
+       "window_centre_y": 110.265,
+       "moved": false,
+       "moved_mm": 0.0
+      }
+     }
+    },
+    "left": {
+     "v6_rib_s": [
+      -25.96,
+      -5.96
+     ],
+     "relief_s": [
+      -17.51,
+      10.58
+     ],
+     "pieces": {
+      "round_end": {
+       "s": [
+        -31.64,
+        -19.63
+       ],
+       "y_cover": [
+        54.25,
+        67.07
+       ],
+       "centre_to_motor_centre_mm": 35.18,
+       "gap_to_relief_mm": 3.0,
+       "kept": true
+      },
+      "tip": {
+       "s": [
+        13.12,
+        25.12
+       ],
+       "y_cover": [
+        97.25,
+        110.07
+       ],
+       "centre_to_motor_centre_mm": 23.43,
+       "gap_to_relief_mm": 3.0,
+       "became_the_clip": true
+      }
+     },
+     "clip": {
+      "at_piece": "tip",
+      "tooth_window_centre_s": 19.12,
+      "root_s": 40.34,
+      "free_end_s": 15.34,
+      "root_toward": "the tip",
+      "window_s": [
+       15.12,
+       23.12
+      ],
+      "clip_zone_s": [
+       14.14,
+       40.34
+      ],
+      "window_centre_y_cover": 104.39,
+      "zone_to_relief_mm": 3.89,
+      "window_to_notch_mm_along_wall": 9.51,
+      "window_to_notch_plan_mm": 7.52,
+      "zone_margin_to_inner_straight_end_mm": 18.27,
+      "window_margin_to_inner_straight_end_mm": 35.49,
+      "v20": {
+       "zone_to_reliefs": 3.892,
+       "window_to_notch": 7.52,
+       "zone_margin_straight": 18.269,
+       "zone_to_snaps": 77.527,
+       "zone_to_gate": 8.205,
+       "window_centre_y": 103.642,
+       "moved": false,
+       "moved_mm": 0.0
+      }
+     }
+    }
+   },
+   "sides": {
+    "left": {
+     "incidence_deg": 30.09,
+     "opening_along_outer_face_s": [
+      -16.12,
+      5.61
+     ],
+     "opening_width_along_wall_mm": 21.73,
+     "opening_width_square_to_channel_mm": 18.0,
+     "front_view": "left",
+     "insertion_centreline_past_inner_face_mm": 12.91,
+     "corner_insertion_past_inner_face_mm": [
+      7.98,
+      17.83
+     ],
+     "corner_insertion_past_real_inner_outline_min_mm": 7.98,
+     "corner_insertion_past_outer_face_mm": [
+      9.83,
+      19.68
+     ],
+     "lengthened_for_short_corner": true,
+     "relief_depth_past_inner_face_on_centreline_mm": 13.41
+    },
+    "right": {
+     "incidence_deg": 2.08,
+     "opening_along_outer_face_s": [
+      -4.06,
+      14.01
+     ],
+     "opening_width_along_wall_mm": 18.07,
+     "opening_width_square_to_channel_mm": 18.0,
+     "front_view": "right",
+     "insertion_centreline_past_inner_face_mm": 10.11,
+     "corner_insertion_past_inner_face_mm": [
+      9.8,
+      10.42
+     ],
+     "corner_insertion_past_real_inner_outline_min_mm": 9.795,
+     "corner_insertion_past_outer_face_mm": [
+      11.4,
+      12.02
+     ],
+     "lengthened_for_short_corner": false,
+     "relief_depth_past_inner_face_on_centreline_mm": 10.61
+    }
+   },
+   "arc_snaps": {
+    "right": {
+     "y": 19.25,
+     "status": "v6 place",
+     "moved_from_v6_place_mm": 0.0,
+     "finger_y": [
+      -0.85,
+      22.45
+     ],
+     "wall_point_at_bump_centre": [
+      -82.189,
+      19.25
+     ],
+     "zone_to_nearest_side_clip_zone_mm": 84.57,
+     "groove_to_nearest_window_mm": 84.87,
+     "zone_to_relief_mm": 59.7,
+     "zone_to_notch_mm": 60.7,
+     "zone_to_wire_gate_mm": 111.73,
+     "finger_arc_length_mm": 23.9,
+     "bump_root_side_end_from_root_mm": 18.27,
+     "strain_full_insertion_pct": 0.89,
+     "strain_slot_stop_pct": 1.31,
+     "bump_deflection_at_stop_mm": 0.855,
+     "PETG_pull_off_N": 7.9,
+     "PLA_pull_off_N": 13.8
+    },
+    "left": {
+     "y": 19.25,
+     "status": "v6 place",
+     "moved_from_v6_place_mm": 0.0,
+     "finger_y": [
+      -0.85,
+      22.45
+     ],
+     "wall_point_at_bump_centre": [
+      -3.796,
+      19.25
+     ],
+     "zone_to_nearest_side_clip_zone_mm": 77.53,
+     "groove_to_nearest_window_mm": 77.86,
+     "zone_to_relief_mm": 42.09,
+     "zone_to_notch_mm": 46.7,
+     "zone_to_wire_gate_mm": 111.73,
+     "finger_arc_length_mm": 23.9,
+     "bump_root_side_end_from_root_mm": 18.27,
+     "strain_full_insertion_pct": 0.89,
+     "strain_slot_stop_pct": 1.31,
+     "bump_deflection_at_stop_mm": 0.855,
+     "PETG_pull_off_N": 7.9,
+     "PLA_pull_off_N": 13.8
+    }
+   },
+   "arc_snaps_under_cut_removed_mm3": 0.0,
+   "bracket_islands_dropped_mm3_after_snaps": [],
+   "v17_openings": {
+    "left": {
+     "incidence_deg": 30.09,
+     "notch_opening_along_outer_surface_mm": 20.8,
+     "notch_opening_along_outer_line_s": [
+      -16.12,
+      4.68
+     ],
+     "outer_straight_s": [
+      -58.72,
+      58.72
+     ],
+     "notch_runs_past_straight_end_onto_arc_mm": 0.0,
+     "centreline_insertion_mm": 12.91,
+     "rule_5_plus_8p5tan_plus_0p5_mm": 10.42,
+     "min_corner_insertion_real_outline_mm": 7.98,
+     "max_corner_insertion_real_outline_mm": 17.829,
+     "insertion_raised_above_10": true,
+     "a_end_from_outer_line": 14.753
+    },
+    "right": {
+     "incidence_deg": 2.08,
+     "notch_opening_along_outer_surface_mm": 18.01,
+     "notch_opening_along_outer_line_s": [
+      -4.06,
+      13.96
+     ],
+     "outer_straight_s": [
+      -57.58,
+      57.58
+     ],
+     "notch_runs_past_straight_end_onto_arc_mm": 0.0,
+     "centreline_insertion_mm": 10.11,
+     "rule_5_plus_8p5tan_plus_0p5_mm": 5.81,
+     "min_corner_insertion_real_outline_mm": 9.795,
+     "max_corner_insertion_real_outline_mm": 10.414,
+     "insertion_raised_above_10": false,
+     "a_end_from_outer_line": 11.707
+    }
+   }
+  },
+  "p25": {
+   "tau": 25.0,
+   "label": "+25",
+   "units": 4,
+   "d": [
+    0.90631,
+    0.42262
+   ],
+   "unit_centre_M": [
+    -42.573,
+    86.962
+   ],
+   "left_right_channel_line_offset_mm": 0.0,
+   "notch_shift": {
+    "left": {
+     "notch_centre_moved_from_side_middle_mm": 10.05,
+     "direction": "toward the tip",
+     "opening_s": [
+      0.69,
+      19.16
+     ],
+     "outer_straight_s": [
+      -58.72,
+      58.72
+     ],
+     "inner_straight_s": [
+      -58.72,
+      58.6
+     ],
+     "margin_to_straight_end_outer_mm": 39.56,
+     "margin_to_straight_end_inner_mm": 39.44
+    },
+    "right": {
+     "notch_centre_moved_from_side_middle_mm": -13.17,
+     "direction": "toward the round end",
+     "opening_s": [
+      -25.11,
+      0.16
+     ],
+     "outer_straight_s": [
+      -57.58,
+      57.58
+     ],
+     "inner_straight_s": [
+      -57.65,
+      57.58
+     ],
+     "margin_to_straight_end_outer_mm": 32.46,
+     "margin_to_straight_end_inner_mm": 32.54
+    }
+   },
+   "channel_end_gap_mm": 20.0,
+   "wall_screws": {
+    "y1": 15.5,
+    "y2": 95.0,
+    "moved": false,
+    "csk_rim_to_relief_mm": [
+     50.34,
+     2.24
+    ]
+   },
+   "closure": "2 printed in-plane side clips (one per straight side) into 2 windows + 2 arc snaps (round end) into inner grooves; no screws",
+   "clips": {
+    "right": {
+     "at_piece": "tip",
+     "tooth_window_centre_s": 15.69,
+     "root_s": 35.57,
+     "free_end_s": 10.57,
+     "root_toward": "the tip",
+     "window_s": [
+      11.69,
+      19.69
+     ],
+     "clip_zone_s": [
+      9.37,
+      35.57
+     ],
+     "window_centre_y_cover": 102.09,
+     "zone_to_relief_mm": 2.71,
+     "window_to_notch_mm_along_wall": 11.53,
+     "window_to_notch_plan_mm": 7.64,
+     "zone_margin_to_inner_straight_end_mm": 22.0,
+     "window_margin_to_inner_straight_end_mm": 37.88,
+     "v20": {
+      "zone_to_reliefs": 2.706,
+      "window_to_notch": 7.645,
+      "zone_margin_straight": 22.005,
+      "zone_to_snaps": 73.949,
+      "zone_to_gate": 11.649,
+      "window_centre_y": 100.056,
+      "moved": false,
+      "moved_mm": 0.0
+     }
+    },
+    "left": {
+     "at_piece": "round_end",
+     "tooth_window_centre_s": -19.96,
+     "root_s": -41.96,
+     "free_end_s": -16.96,
+     "root_toward": "the round end",
+     "window_s": [
+      -23.96,
+      -15.96
+     ],
+     "clip_zone_s": [
+      -41.96,
+      -15.76
+     ],
+     "window_centre_y_cover": 66.84,
+     "zone_to_relief_mm": 14.48,
+     "window_to_notch_mm_along_wall": 16.65,
+     "window_to_notch_plan_mm": 16.37,
+     "zone_margin_to_inner_straight_end_mm": 16.76,
+     "window_margin_to_inner_straight_end_mm": 34.76,
+     "v20": {
+      "zone_to_reliefs": 14.478,
+      "window_to_notch": 16.373,
+      "zone_margin_straight": 16.762,
+      "zone_to_snaps": 21.43,
+      "zone_to_gate": 64.12,
+      "window_centre_y": 66.845,
+      "moved": false,
+      "moved_mm": 0.0
+     }
+    }
+   },
+   "cover_label_centre": [
+    -43.0,
+    111.0,
+    8.0
+   ],
+   "bracket_label_centre": [
+    -43.0,
+    39.0,
+    6.0
+   ],
+   "bracket_islands_dropped_mm3": [],
+   "ribs_split": {
+    "right": {
+     "v6_rib_s": [
+      -27.17,
+      -7.17
+     ],
+     "relief_s": [
+      -26.79,
+      7.03
+     ],
+     "pieces": {
+      "round_end": {
+       "s": [
+        -40.76,
+        -28.76
+       ],
+       "y_cover": [
+        46.47,
+        59.29
+       ],
+       "centre_to_motor_centre_mm": 41.95,
+       "gap_to_relief_mm": 3.0,
+       "kept": true
+      },
+      "tip": {
+       "s": [
+        9.69,
+        21.69
+       ],
+       "y_cover": [
+        94.95,
+        107.77
+       ],
+       "centre_to_motor_centre_mm": 21.65,
+       "gap_to_relief_mm": 3.0,
+       "became_the_clip": true
+      }
+     },
+     "clip": {
+      "at_piece": "tip",
+      "tooth_window_centre_s": 15.69,
+      "root_s": 35.57,
+      "free_end_s": 10.57,
+      "root_toward": "the tip",
+      "window_s": [
+       11.69,
+       19.69
+      ],
+      "clip_zone_s": [
+       9.37,
+       35.57
+      ],
+      "window_centre_y_cover": 102.09,
+      "zone_to_relief_mm": 2.71,
+      "window_to_notch_mm_along_wall": 11.53,
+      "window_to_notch_plan_mm": 7.64,
+      "zone_margin_to_inner_straight_end_mm": 22.0,
+      "window_margin_to_inner_straight_end_mm": 37.88,
+      "v20": {
+       "zone_to_reliefs": 2.706,
+       "window_to_notch": 7.645,
+       "zone_margin_straight": 22.005,
+       "zone_to_snaps": 73.949,
+       "zone_to_gate": 11.649,
+       "window_centre_y": 100.056,
+       "moved": false,
+       "moved_mm": 0.0
+      }
+     }
+    },
+    "left": {
+     "v6_rib_s": [
+      -25.96,
+      -5.96
+     ],
+     "relief_s": [
+      -1.72,
+      20.24
+     ],
+     "pieces": {
+      "round_end": {
+       "s": [
+        -25.96,
+        -13.96
+       ],
+       "y_cover": [
+        59.7,
+        72.52
+       ],
+       "centre_to_motor_centre_mm": 30.48,
+       "gap_to_relief_mm": 12.7,
+       "became_the_clip": true
+      },
+      "tip": {
+       "s": [
+        22.91,
+        34.92
+       ],
+       "y_cover": [
+        106.66,
+        119.48
+       ],
+       "centre_to_motor_centre_mm": 30.54,
+       "gap_to_relief_mm": 3.0,
+       "kept": true
+      }
+     },
+     "clip": {
+      "at_piece": "round_end",
+      "tooth_window_centre_s": -19.96,
+      "root_s": -41.96,
+      "free_end_s": -16.96,
+      "root_toward": "the round end",
+      "window_s": [
+       -23.96,
+       -15.96
+      ],
+      "clip_zone_s": [
+       -41.96,
+       -15.76
+      ],
+      "window_centre_y_cover": 66.84,
+      "zone_to_relief_mm": 14.48,
+      "window_to_notch_mm_along_wall": 16.65,
+      "window_to_notch_plan_mm": 16.37,
+      "zone_margin_to_inner_straight_end_mm": 16.76,
+      "window_margin_to_inner_straight_end_mm": 34.76,
+      "v20": {
+       "zone_to_reliefs": 14.478,
+       "window_to_notch": 16.373,
+       "zone_margin_straight": 16.762,
+       "zone_to_snaps": 21.43,
+       "zone_to_gate": 64.12,
+       "window_centre_y": 66.845,
+       "moved": false,
+       "moved_mm": 0.0
+      }
+     }
+    }
+   },
+   "sides": {
+    "left": {
+     "incidence_deg": 8.91,
+     "opening_along_outer_face_s": [
+      0.69,
+      19.16
+     ],
+     "opening_width_along_wall_mm": 18.47,
+     "opening_width_square_to_channel_mm": 18.0,
+     "front_view": "left",
+     "insertion_centreline_past_inner_face_mm": 10.06,
+     "corner_insertion_past_inner_face_mm": [
+      8.73,
+      11.4
+     ],
+     "corner_insertion_past_real_inner_outline_min_mm": 8.727,
+     "corner_insertion_past_outer_face_mm": [
+      10.35,
+      13.01
+     ],
+     "lengthened_for_short_corner": false,
+     "relief_depth_past_inner_face_on_centreline_mm": 10.56
+    },
+    "right": {
+     "incidence_deg": 41.08,
+     "opening_along_outer_face_s": [
+      -25.11,
+      0.16
+     ],
+     "opening_width_along_wall_mm": 25.28,
+     "opening_width_square_to_channel_mm": 18.0,
+     "front_view": "right",
+     "insertion_centreline_past_inner_face_mm": 16.66,
+     "corner_insertion_past_inner_face_mm": [
+      9.25,
+      24.07
+     ],
+     "corner_insertion_past_real_inner_outline_min_mm": 9.244,
+     "corner_insertion_past_outer_face_mm": [
+      11.37,
+      26.19
+     ],
+     "lengthened_for_short_corner": true,
+     "relief_depth_past_inner_face_on_centreline_mm": 17.16
+    }
+   },
+   "arc_snaps": {
+    "right": {
+     "y": 19.25,
+     "status": "v6 place",
+     "moved_from_v6_place_mm": 0.0,
+     "finger_y": [
+      -0.85,
+      22.45
+     ],
+     "wall_point_at_bump_centre": [
+      -82.189,
+      19.25
+     ],
+     "zone_to_nearest_side_clip_zone_mm": 65.45,
+     "groove_to_nearest_window_mm": 72.87,
+     "zone_to_relief_mm": 30.74,
+     "zone_to_notch_mm": 38.43,
+     "zone_to_wire_gate_mm": 111.73,
+     "finger_arc_length_mm": 23.9,
+     "bump_root_side_end_from_root_mm": 18.27,
+     "strain_full_insertion_pct": 0.89,
+     "strain_slot_stop_pct": 1.31,
+     "bump_deflection_at_stop_mm": 0.855,
+     "PETG_pull_off_N": 7.9,
+     "PLA_pull_off_N": 13.8
+    },
+    "left": {
+     "y": 19.25,
+     "status": "v6 place",
+     "moved_from_v6_place_mm": 0.0,
+     "finger_y": [
+      -0.85,
+      22.45
+     ],
+     "wall_point_at_bump_centre": [
+      -3.796,
+      19.25
+     ],
+     "zone_to_nearest_side_clip_zone_mm": 21.43,
+     "groove_to_nearest_window_mm": 39.7,
+     "zone_to_relief_mm": 61.79,
+     "zone_to_notch_mm": 63.65,
+     "zone_to_wire_gate_mm": 111.73,
+     "finger_arc_length_mm": 23.9,
+     "bump_root_side_end_from_root_mm": 18.27,
+     "strain_full_insertion_pct": 0.89,
+     "strain_slot_stop_pct": 1.31,
+     "bump_deflection_at_stop_mm": 0.855,
+     "PETG_pull_off_N": 7.9,
+     "PLA_pull_off_N": 13.8
+    }
+   },
+   "arc_snaps_under_cut_removed_mm3": 0.0,
+   "bracket_islands_dropped_mm3_after_snaps": [],
+   "v17_openings": {
+    "left": {
+     "incidence_deg": 8.91,
+     "notch_opening_along_outer_surface_mm": 18.22,
+     "notch_opening_along_outer_line_s": [
+      0.94,
+      19.16
+     ],
+     "outer_straight_s": [
+      -58.72,
+      58.72
+     ],
+     "notch_runs_past_straight_end_onto_arc_mm": 0.0,
+     "centreline_insertion_mm": 10.06,
+     "rule_5_plus_8p5tan_plus_0p5_mm": 6.83,
+     "min_corner_insertion_real_outline_mm": 8.727,
+     "max_corner_insertion_real_outline_mm": 11.394,
+     "insertion_raised_above_10": false,
+     "a_end_from_outer_line": 11.679
+    },
+    "right": {
+     "incidence_deg": 41.08,
+     "notch_opening_along_outer_surface_mm": 23.88,
+     "notch_opening_along_outer_line_s": [
+      -25.11,
+      -1.23
+     ],
+     "outer_straight_s": [
+      -57.58,
+      57.58
+     ],
+     "notch_runs_past_straight_end_onto_arc_mm": 0.0,
+     "centreline_insertion_mm": 16.66,
+     "rule_5_plus_8p5tan_plus_0p5_mm": 12.91,
+     "min_corner_insertion_real_outline_mm": 9.244,
+     "max_corner_insertion_real_outline_mm": 24.067,
+     "insertion_raised_above_10": true,
+     "a_end_from_outer_line": 18.779
+    }
+   }
+  },
+  "m27": {
+   "tau": -27.0,
+   "label": "-27",
+   "units": 4,
+   "d": [
+    0.89101,
+    -0.45399
+   ],
+   "unit_centre_M": [
+    -42.573,
+    86.962
+   ],
+   "left_right_channel_line_offset_mm": -0.0,
+   "notch_shift": {
+    "left": {
+     "notch_centre_moved_from_side_middle_mm": -13.34,
+     "direction": "toward the round end",
+     "opening_s": [
+      -25.67,
+      0.48
+     ],
+     "outer_straight_s": [
+      -58.72,
+      58.72
+     ],
+     "inner_straight_s": [
+      -58.72,
+      58.6
+     ],
+     "margin_to_straight_end_outer_mm": 33.06,
+     "margin_to_straight_end_inner_mm": 33.06
+    },
+    "right": {
+     "notch_centre_moved_from_side_middle_mm": 9.92,
+     "direction": "toward the tip",
+     "opening_s": [
+      0.45,
+      19.09
+     ],
+     "outer_straight_s": [
+      -57.58,
+      57.58
+     ],
+     "inner_straight_s": [
+      -57.65,
+      57.58
+     ],
+     "margin_to_straight_end_outer_mm": 38.49,
+     "margin_to_straight_end_inner_mm": 38.49
+    }
+   },
+   "channel_end_gap_mm": 20.0,
+   "wall_screws": {
+    "y1": 15.5,
+    "y2": 93.25,
+    "moved": true,
+    "csk_rim_to_relief_mm": [
+     49.62,
+     2.01
+    ]
+   },
+   "closure": "2 printed in-plane side clips (one per straight side) into 2 windows + 2 arc snaps (round end) into inner grooves; no screws",
+   "clips": {
+    "right": {
+     "at_piece": "round_end",
+     "tooth_window_centre_s": -21.17,
+     "root_s": -43.17,
+     "free_end_s": -18.17,
+     "root_toward": "the round end",
+     "window_s": [
+      -25.17,
+      -17.17
+     ],
+     "clip_zone_s": [
+      -43.17,
+      -16.97
+     ],
+     "window_centre_y_cover": 66.67,
+     "zone_to_relief_mm": 15.16,
+     "window_to_notch_mm_along_wall": 17.62,
+     "window_to_notch_plan_mm": 17.23,
+     "zone_margin_to_inner_straight_end_mm": 14.48,
+     "window_margin_to_inner_straight_end_mm": 32.48,
+     "v20": {
+      "zone_to_reliefs": 15.16,
+      "window_to_notch": 17.229,
+      "zone_margin_straight": 14.476,
+      "zone_to_snaps": 21.402,
+      "zone_to_gate": 64.129,
+      "window_centre_y": 66.669,
+      "moved": false,
+      "moved_mm": 0.0
+     }
+    },
+    "left": {
+     "at_piece": "tip",
+     "tooth_window_centre_s": 16.31,
+     "root_s": 35.99,
+     "free_end_s": 10.99,
+     "root_toward": "the tip",
+     "window_s": [
+      12.31,
+      20.31
+     ],
+     "clip_zone_s": [
+      9.79,
+      35.99
+     ],
+     "window_centre_y_cover": 101.69,
+     "zone_to_relief_mm": 2.51,
+     "window_to_notch_mm_along_wall": 11.83,
+     "window_to_notch_plan_mm": 7.65,
+     "zone_margin_to_inner_straight_end_mm": 22.62,
+     "window_margin_to_inner_straight_end_mm": 38.3,
+     "v20": {
+      "zone_to_reliefs": 2.511,
+      "window_to_notch": 7.649,
+      "zone_margin_straight": 22.619,
+      "zone_to_snaps": 73.178,
+      "zone_to_gate": 12.489,
+      "window_centre_y": 99.463,
+      "moved": false,
+      "moved_mm": 0.0
+     }
+    }
+   },
+   "cover_label_centre": [
+    -43.0,
+    116.0,
+    8.0
+   ],
+   "bracket_label_centre": [
+    -43.0,
+    39.0,
+    6.0
+   ],
+   "bracket_islands_dropped_mm3": [],
+   "ribs_split": {
+    "right": {
+     "v6_rib_s": [
+      -27.17,
+      -7.17
+     ],
+     "relief_s": [
+      -2.28,
+      20.18
+     ],
+     "pieces": {
+      "round_end": {
+       "s": [
+        -27.17,
+        -15.17
+       ],
+       "y_cover": [
+        59.53,
+        72.35
+       ],
+       "centre_to_motor_centre_mm": 30.18,
+       "gap_to_relief_mm": 13.4,
+       "became_the_clip": true
+      },
+      "tip": {
+       "s": [
+        22.79,
+        34.8
+       ],
+       "y_cover": [
+        107.54,
+        120.36
+       ],
+       "centre_to_motor_centre_mm": 31.09,
+       "gap_to_relief_mm": 3.0,
+       "kept": true
+      }
+     },
+     "clip": {
+      "at_piece": "round_end",
+      "tooth_window_centre_s": -21.17,
+      "root_s": -43.17,
+      "free_end_s": -18.17,
+      "root_toward": "the round end",
+      "window_s": [
+       -25.17,
+       -17.17
+      ],
+      "clip_zone_s": [
+       -43.17,
+       -16.97
+      ],
+      "window_centre_y_cover": 66.67,
+      "zone_to_relief_mm": 15.16,
+      "window_to_notch_mm_along_wall": 17.62,
+      "window_to_notch_plan_mm": 17.23,
+      "zone_margin_to_inner_straight_end_mm": 14.48,
+      "window_margin_to_inner_straight_end_mm": 32.48,
+      "v20": {
+       "zone_to_reliefs": 15.16,
+       "window_to_notch": 17.229,
+       "zone_margin_straight": 14.476,
+       "zone_to_snaps": 21.402,
+       "zone_to_gate": 64.129,
+       "window_centre_y": 66.669,
+       "moved": false,
+       "moved_mm": 0.0
+      }
+     }
+    },
+    "left": {
+     "v6_rib_s": [
+      -25.96,
+      -5.96
+     ],
+     "relief_s": [
+      -27.41,
+      7.51
+     ],
+     "pieces": {
+      "round_end": {
+       "s": [
+        -41.36,
+        -29.35
+       ],
+       "y_cover": [
+        44.91,
+        57.73
+       ],
+       "centre_to_motor_centre_mm": 43.79,
+       "gap_to_relief_mm": 3.0,
+       "kept": true
+      },
+      "tip": {
+       "s": [
+        10.3,
+        22.31
+       ],
+       "y_cover": [
+        94.55,
+        107.37
+       ],
+       "centre_to_motor_centre_mm": 21.78,
+       "gap_to_relief_mm": 3.0,
+       "became_the_clip": true
+      }
+     },
+     "clip": {
+      "at_piece": "tip",
+      "tooth_window_centre_s": 16.31,
+      "root_s": 35.99,
+      "free_end_s": 10.99,
+      "root_toward": "the tip",
+      "window_s": [
+       12.31,
+       20.31
+      ],
+      "clip_zone_s": [
+       9.79,
+       35.99
+      ],
+      "window_centre_y_cover": 101.69,
+      "zone_to_relief_mm": 2.51,
+      "window_to_notch_mm_along_wall": 11.83,
+      "window_to_notch_plan_mm": 7.65,
+      "zone_margin_to_inner_straight_end_mm": 22.62,
+      "window_margin_to_inner_straight_end_mm": 38.3,
+      "v20": {
+       "zone_to_reliefs": 2.511,
+       "window_to_notch": 7.649,
+       "zone_margin_straight": 22.619,
+       "zone_to_snaps": 73.178,
+       "zone_to_gate": 12.489,
+       "window_centre_y": 99.463,
+       "moved": false,
+       "moved_mm": 0.0
+      }
+     }
+    }
+   },
+   "sides": {
+    "left": {
+     "incidence_deg": 43.09,
+     "opening_along_outer_face_s": [
+      -25.67,
+      0.48
+     ],
+     "opening_width_along_wall_mm": 26.14,
+     "opening_width_square_to_channel_mm": 18.0,
+     "front_view": "left",
+     "insertion_centreline_past_inner_face_mm": 17.14,
+     "corner_insertion_past_inner_face_mm": [
+      9.19,
+      25.09
+     ],
+     "corner_insertion_past_real_inner_outline_min_mm": 9.186,
+     "corner_insertion_past_outer_face_mm": [
+      11.38,
+      27.28
+     ],
+     "lengthened_for_short_corner": true,
+     "relief_depth_past_inner_face_on_centreline_mm": 17.64
+    },
+    "right": {
+     "incidence_deg": 10.92,
+     "opening_along_outer_face_s": [
+      0.45,
+      19.09
+     ],
+     "opening_width_along_wall_mm": 18.64,
+     "opening_width_square_to_channel_mm": 18.0,
+     "front_view": "right",
+     "insertion_centreline_past_inner_face_mm": 10.46,
+     "corner_insertion_past_inner_face_mm": [
+      8.82,
+      12.1
+     ],
+     "corner_insertion_past_real_inner_outline_min_mm": 8.823,
+     "corner_insertion_past_outer_face_mm": [
+      10.45,
+      13.73
+     ],
+     "lengthened_for_short_corner": false,
+     "relief_depth_past_inner_face_on_centreline_mm": 10.96
+    }
+   },
+   "arc_snaps": {
+    "right": {
+     "y": 19.25,
+     "status": "v6 place",
+     "moved_from_v6_place_mm": 0.0,
+     "finger_y": [
+      -0.85,
+      22.45
+     ],
+     "wall_point_at_bump_centre": [
+      -82.189,
+      19.25
+     ],
+     "zone_to_nearest_side_clip_zone_mm": 21.4,
+     "groove_to_nearest_window_mm": 39.61,
+     "zone_to_relief_mm": 62.44,
+     "zone_to_notch_mm": 64.48,
+     "zone_to_wire_gate_mm": 111.73,
+     "finger_arc_length_mm": 23.9,
+     "bump_root_side_end_from_root_mm": 18.27,
+     "strain_full_insertion_pct": 0.89,
+     "strain_slot_stop_pct": 1.31,
+     "bump_deflection_at_stop_mm": 0.855,
+     "PETG_pull_off_N": 7.9,
+     "PLA_pull_off_N": 13.8
+    },
+    "left": {
+     "y": 19.25,
+     "status": "v6 place",
+     "moved_from_v6_place_mm": 0.0,
+     "finger_y": [
+      -0.85,
+      22.45
+     ],
+     "wall_point_at_bump_centre": [
+      -3.796,
+      19.25
+     ],
+     "zone_to_nearest_side_clip_zone_mm": 64.91,
+     "groove_to_nearest_window_mm": 72.35,
+     "zone_to_relief_mm": 28.92,
+     "zone_to_notch_mm": 36.77,
+     "zone_to_wire_gate_mm": 111.73,
+     "finger_arc_length_mm": 23.9,
+     "bump_root_side_end_from_root_mm": 18.27,
+     "strain_full_insertion_pct": 0.89,
+     "strain_slot_stop_pct": 1.31,
+     "bump_deflection_at_stop_mm": 0.855,
+     "PETG_pull_off_N": 7.9,
+     "PLA_pull_off_N": 13.8
+    }
+   },
+   "arc_snaps_under_cut_removed_mm3": 0.0,
+   "bracket_islands_dropped_mm3_after_snaps": [],
+   "v17_openings": {
+    "left": {
+     "incidence_deg": 43.09,
+     "notch_opening_along_outer_surface_mm": 24.65,
+     "notch_opening_along_outer_line_s": [
+      -25.67,
+      -1.02
+     ],
+     "outer_straight_s": [
+      -58.72,
+      58.72
+     ],
+     "notch_runs_past_straight_end_onto_arc_mm": 0.0,
+     "centreline_insertion_mm": 17.14,
+     "rule_5_plus_8p5tan_plus_0p5_mm": 13.45,
+     "min_corner_insertion_real_outline_mm": 9.186,
+     "max_corner_insertion_real_outline_mm": 25.087,
+     "insertion_raised_above_10": true,
+     "a_end_from_outer_line": 19.327
+    },
+    "right": {
+     "incidence_deg": 10.92,
+     "notch_opening_along_outer_surface_mm": 18.33,
+     "notch_opening_along_outer_line_s": [
+      0.76,
+      19.09
+     ],
+     "outer_straight_s": [
+      -57.58,
+      57.58
+     ],
+     "notch_runs_past_straight_end_onto_arc_mm": 0.0,
+     "centreline_insertion_mm": 10.46,
+     "rule_5_plus_8p5tan_plus_0p5_mm": 7.14,
+     "min_corner_insertion_real_outline_mm": 8.823,
+     "max_corner_insertion_real_outline_mm": 12.101,
+     "insertion_raised_above_10": false,
+     "a_end_from_outer_line": 12.092
+    }
+   }
+  },
+  "p38": {
+   "tau": 38.0,
+   "label": "+38",
+   "units": 6,
+   "d": [
+    0.78801,
+    0.61566
+   ],
+   "unit_centre_M": [
+    -42.573,
+    86.962
+   ],
+   "left_right_channel_line_offset_mm": 0.0,
+   "notch_shift": {
+    "left": {
+     "notch_centre_moved_from_side_middle_mm": 15.31,
+     "direction": "toward the tip",
+     "opening_s": [
+      4.96,
+      25.01
+     ],
+     "outer_straight_s": [
+      -58.72,
+      58.72
+     ],
+     "inner_straight_s": [
+      -58.72,
+      58.6
+     ],
+     "margin_to_straight_end_outer_mm": 33.71,
+     "margin_to_straight_end_inner_mm": 33.6
+    },
+    "right": {
+     "notch_centre_moved_from_side_middle_mm": -24.21,
+     "direction": "toward the round end",
+     "opening_s": [
+      -39.55,
+      -6.66
+     ],
+     "outer_straight_s": [
+      -57.58,
+      57.58
+     ],
+     "inner_straight_s": [
+      -57.65,
+      57.58
+     ],
+     "margin_to_straight_end_outer_mm": 18.03,
+     "margin_to_straight_end_inner_mm": 18.1
+    }
+   },
+   "channel_end_gap_mm": 20.0,
+   "wall_screws": {
+    "y1": 15.5,
+    "y2": 92.75,
+    "moved": true,
+    "csk_rim_to_relief_mm": [
+     41.8,
+     2.02
+    ]
+   },
+   "closure": "2 printed in-plane side clips (one per straight side) into 2 windows + 2 arc snaps (round end) into inner grooves; no screws",
+   "clips": {
+    "right": {
+     "at_piece": "moved (v20)",
+     "tooth_window_centre_s": 9.55,
+     "root_s": 31.55,
+     "free_end_s": 6.55,
+     "root_toward": "the tip",
+     "window_s": [
+      5.55,
+      13.55
+     ],
+     "clip_zone_s": [
+      5.35,
+      31.55
+     ],
+     "window_centre_y_cover": 96.19,
+     "zone_to_relief_mm": 2.02,
+     "window_to_notch_mm_along_wall": null,
+     "window_to_notch_plan_mm": 9.86,
+     "zone_margin_to_inner_straight_end_mm": 26.03,
+     "window_margin_to_inner_straight_end_mm": null,
+     "v20_moved_mm": 2.32,
+     "v20": {
+      "zone_to_reliefs": 2.022,
+      "window_to_notch": 9.858,
+      "zone_margin_straight": 26.028,
+      "zone_to_snaps": 69.925,
+      "zone_to_gate": 15.653,
+      "window_centre_y": 96.19,
+      "moved": true,
+      "moved_mm": 2.32
+     }
+    },
+    "left": {
+     "at_piece": "round_end",
+     "tooth_window_centre_s": -19.96,
+     "root_s": -41.96,
+     "free_end_s": -16.96,
+     "root_toward": "the round end",
+     "window_s": [
+      -23.96,
+      -15.96
+     ],
+     "clip_zone_s": [
+      -41.96,
+      -15.76
+     ],
+     "window_centre_y_cover": 66.84,
+     "zone_to_relief_mm": 16.87,
+     "window_to_notch_mm_along_wall": 20.93,
+     "window_to_notch_plan_mm": 19.94,
+     "zone_margin_to_inner_straight_end_mm": 16.76,
+     "window_margin_to_inner_straight_end_mm": 34.76,
+     "v20": {
+      "zone_to_reliefs": 16.875,
+      "window_to_notch": 19.936,
+      "zone_margin_straight": 16.762,
+      "zone_to_snaps": 21.43,
+      "zone_to_gate": 64.12,
+      "window_centre_y": 66.845,
+      "moved": false,
+      "moved_mm": 0.0
+     }
+    }
+   },
+   "cover_label_centre": [
+    -43.0,
+    111.0,
+    8.0
+   ],
+   "bracket_label_centre": [
+    -43.0,
+    39.0,
+    6.0
+   ],
+   "bracket_islands_dropped_mm3": [],
+   "ribs_split": {
+    "right": {
+     "v6_rib_s": [
+      -27.17,
+      -7.17
+     ],
+     "relief_s": [
+      -41.81,
+      3.91
+     ],
+     "pieces": {
+      "round_end": {
+       "s": [
+        -55.73,
+        -43.73
+       ],
+       "y_cover": [
+        32.08,
+        44.91
+       ],
+       "centre_to_motor_centre_mm": 55.88,
+       "gap_to_relief_mm": 3.0,
+       "kept": true
+      },
+      "tip": {
+       "s": [
+        6.54,
+        18.54
+       ],
+       "y_cover": [
+        91.92,
+        104.74
+       ],
+       "centre_to_motor_centre_mm": 20.01,
+       "gap_to_relief_mm": 3.0,
+       "became_the_clip": true
+      }
+     },
+     "clip": {
+      "at_piece": "moved (v20)",
+      "tooth_window_centre_s": 9.55,
+      "root_s": 31.55,
+      "free_end_s": 6.55,
+      "root_toward": "the tip",
+      "window_s": [
+       5.55,
+       13.55
+      ],
+      "clip_zone_s": [
+       5.35,
+       31.55
+      ],
+      "window_centre_y_cover": 96.19,
+      "zone_to_relief_mm": 2.02,
+      "window_to_notch_mm_along_wall": null,
+      "window_to_notch_plan_mm": 9.86,
+      "zone_margin_to_inner_straight_end_mm": 26.03,
+      "window_margin_to_inner_straight_end_mm": null,
+      "v20_moved_mm": 2.32,
+      "v20": {
+       "zone_to_reliefs": 2.022,
+       "window_to_notch": 9.858,
+       "zone_margin_straight": 26.028,
+       "zone_to_snaps": 69.925,
+       "zone_to_gate": 15.653,
+       "window_centre_y": 96.19,
+       "moved": true,
+       "moved_mm": 2.32
+      }
+     }
+    },
+    "left": {
+     "v6_rib_s": [
+      -25.96,
+      -5.96
+     ],
+     "relief_s": [
+      0.96,
+      26.25
+     ],
+     "pieces": {
+      "round_end": {
+       "s": [
+        -25.96,
+        -13.96
+       ],
+       "y_cover": [
+        59.7,
+        72.52
+       ],
+       "centre_to_motor_centre_mm": 30.48,
+       "gap_to_relief_mm": 15.09,
+       "became_the_clip": true
+      },
+      "tip": {
+       "s": [
+        28.55,
+        40.56
+       ],
+       "y_cover": [
+        112.08,
+        124.9
+       ],
+       "centre_to_motor_centre_mm": 35.22,
+       "gap_to_relief_mm": 3.0,
+       "kept": true
+      }
+     },
+     "clip": {
+      "at_piece": "round_end",
+      "tooth_window_centre_s": -19.96,
+      "root_s": -41.96,
+      "free_end_s": -16.96,
+      "root_toward": "the round end",
+      "window_s": [
+       -23.96,
+       -15.96
+      ],
+      "clip_zone_s": [
+       -41.96,
+       -15.76
+      ],
+      "window_centre_y_cover": 66.84,
+      "zone_to_relief_mm": 16.87,
+      "window_to_notch_mm_along_wall": 20.93,
+      "window_to_notch_plan_mm": 19.94,
+      "zone_margin_to_inner_straight_end_mm": 16.76,
+      "window_margin_to_inner_straight_end_mm": 34.76,
+      "v20": {
+       "zone_to_reliefs": 16.875,
+       "window_to_notch": 19.936,
+       "zone_margin_straight": 16.762,
+       "zone_to_snaps": 21.43,
+       "zone_to_gate": 64.12,
+       "window_centre_y": 66.845,
+       "moved": false,
+       "moved_mm": 0.0
+      }
+     }
+    }
+   },
+   "sides": {
+    "left": {
+     "incidence_deg": 21.91,
+     "opening_along_outer_face_s": [
+      4.96,
+      25.01
+     ],
+     "opening_width_along_wall_mm": 20.04,
+     "opening_width_square_to_channel_mm": 18.0,
+     "front_view": "left",
+     "insertion_centreline_past_inner_face_mm": 11.36,
+     "corner_insertion_past_inner_face_mm": [
+      7.94,
+      14.78
+     ],
+     "corner_insertion_past_real_inner_outline_min_mm": 7.943,
+     "corner_insertion_past_outer_face_mm": [
+      9.67,
+      16.51
+     ],
+     "lengthened_for_short_corner": false,
+     "relief_depth_past_inner_face_on_centreline_mm": 11.86
+    },
+    "right": {
+     "incidence_deg": 54.08,
+     "opening_along_outer_face_s": [
+      -39.55,
+      -6.66
+     ],
+     "opening_width_along_wall_mm": 32.9,
+     "opening_width_square_to_channel_mm": 18.0,
+     "front_view": "right",
+     "insertion_centreline_past_inner_face_mm": 24.25,
+     "corner_insertion_past_inner_face_mm": [
+      12.52,
+      35.99
+     ],
+     "corner_insertion_past_real_inner_outline_min_mm": 12.516,
+     "corner_insertion_past_outer_face_mm": [
+      15.25,
+      38.72
+     ],
+     "lengthened_for_short_corner": true,
+     "relief_depth_past_inner_face_on_centreline_mm": 24.75
+    }
+   },
+   "arc_snaps": {
+    "right": {
+     "y": 19.25,
+     "status": "v6 place",
+     "moved_from_v6_place_mm": 0.0,
+     "finger_y": [
+      -0.85,
+      22.45
+     ],
+     "wall_point_at_bump_centre": [
+      -82.189,
+      19.25
+     ],
+     "zone_to_nearest_side_clip_zone_mm": 65.45,
+     "groove_to_nearest_window_mm": 70.24,
+     "zone_to_relief_mm": 15.68,
+     "zone_to_notch_mm": 23.9,
+     "zone_to_wire_gate_mm": 111.73,
+     "finger_arc_length_mm": 23.9,
+     "bump_root_side_end_from_root_mm": 18.27,
+     "strain_full_insertion_pct": 0.89,
+     "strain_slot_stop_pct": 1.31,
+     "bump_deflection_at_stop_mm": 0.855,
+     "PETG_pull_off_N": 7.9,
+     "PLA_pull_off_N": 13.8
+    },
+    "left": {
+     "y": 19.25,
+     "status": "v6 place",
+     "moved_from_v6_place_mm": 0.0,
+     "finger_y": [
+      -0.85,
+      22.45
+     ],
+     "wall_point_at_bump_centre": [
+      -3.796,
+      19.25
+     ],
+     "zone_to_nearest_side_clip_zone_mm": 21.43,
+     "groove_to_nearest_window_mm": 39.7,
+     "zone_to_relief_mm": 60.51,
+     "zone_to_notch_mm": 61.83,
+     "zone_to_wire_gate_mm": 111.73,
+     "finger_arc_length_mm": 23.9,
+     "bump_root_side_end_from_root_mm": 18.27,
+     "strain_full_insertion_pct": 0.89,
+     "strain_slot_stop_pct": 1.31,
+     "bump_deflection_at_stop_mm": 0.855,
+     "PETG_pull_off_N": 7.9,
+     "PLA_pull_off_N": 13.8
+    }
+   },
+   "arc_snaps_under_cut_removed_mm3": 0.0,
+   "bracket_islands_dropped_mm3_after_snaps": [],
+   "v17_openings": {
+    "left": {
+     "incidence_deg": 21.91,
+     "notch_opening_along_outer_surface_mm": 19.4,
+     "notch_opening_along_outer_line_s": [
+      5.61,
+      25.01
+     ],
+     "outer_straight_s": [
+      -58.72,
+      58.72
+     ],
+     "notch_runs_past_straight_end_onto_arc_mm": 0.0,
+     "centreline_insertion_mm": 11.36,
+     "rule_5_plus_8p5tan_plus_0p5_mm": 8.92,
+     "min_corner_insertion_real_outline_mm": 7.943,
+     "max_corner_insertion_real_outline_mm": 14.782,
+     "insertion_raised_above_10": false,
+     "a_end_from_outer_line": 13.086
+    },
+    "right": {
+     "incidence_deg": 54.08,
+     "notch_opening_along_outer_surface_mm": 30.69,
+     "notch_opening_along_outer_line_s": [
+      -39.55,
+      -8.87
+     ],
+     "outer_straight_s": [
+      -57.58,
+      57.58
+     ],
+     "notch_runs_past_straight_end_onto_arc_mm": 0.0,
+     "centreline_insertion_mm": 24.25,
+     "rule_5_plus_8p5tan_plus_0p5_mm": 17.24,
+     "min_corner_insertion_real_outline_mm": 12.516,
+     "max_corner_insertion_real_outline_mm": 35.989,
+     "insertion_raised_above_10": true,
+     "a_end_from_outer_line": 26.981
+    }
+   }
+  },
+  "m40": {
+   "tau": -40.0,
+   "label": "-40",
+   "units": 11,
+   "d": [
+    0.76604,
+    -0.64279
+   ],
+   "unit_centre_M": [
+    -42.573,
+    86.962
+   ],
+   "left_right_channel_line_offset_mm": -0.0,
+   "notch_shift": {
+    "left": {
+     "notch_centre_moved_from_side_middle_mm": -25.17,
+     "direction": "toward the round end",
+     "opening_s": [
+      -41.3,
+      -6.66
+     ],
+     "outer_straight_s": [
+      -58.72,
+      58.72
+     ],
+     "inner_straight_s": [
+      -58.72,
+      58.6
+     ],
+     "margin_to_straight_end_outer_mm": 17.43,
+     "margin_to_straight_end_inner_mm": 17.43
+    },
+    "right": {
+     "notch_centre_moved_from_side_middle_mm": 15.36,
+     "direction": "toward the tip",
+     "opening_s": [
+      4.8,
+      25.2
+     ],
+     "outer_straight_s": [
+      -57.58,
+      57.58
+     ],
+     "inner_straight_s": [
+      -57.65,
+      57.58
+     ],
+     "margin_to_straight_end_outer_mm": 32.37,
+     "margin_to_straight_end_inner_mm": 32.37
+    }
+   },
+   "channel_end_gap_mm": 20.0,
+   "wall_screws": {
+    "y1": 15.5,
+    "y2": 91.5,
+    "moved": true,
+    "csk_rim_to_relief_mm": [
+     40.77,
+     2.01
+    ]
+   },
+   "closure": "2 printed in-plane side clips (one per straight side) into 2 windows + 2 arc snaps (round end) into inner grooves; no screws",
+   "clips": {
+    "right": {
+     "at_piece": "round_end",
+     "tooth_window_centre_s": -21.17,
+     "root_s": -43.17,
+     "free_end_s": -18.17,
+     "root_toward": "the round end",
+     "window_s": [
+      -25.17,
+      -17.17
+     ],
+     "clip_zone_s": [
+      -43.17,
+      -16.97
+     ],
+     "window_centre_y_cover": 66.67,
+     "zone_to_relief_mm": 17.58,
+     "window_to_notch_mm_along_wall": 21.98,
+     "window_to_notch_plan_mm": 20.88,
+     "zone_margin_to_inner_straight_end_mm": 14.48,
+     "window_margin_to_inner_straight_end_mm": 32.48,
+     "v20": {
+      "zone_to_reliefs": 17.581,
+      "window_to_notch": 20.882,
+      "zone_margin_straight": 14.476,
+      "zone_to_snaps": 21.402,
+      "zone_to_gate": 64.129,
+      "window_centre_y": 66.669,
+      "moved": false,
+      "moved_mm": 0.0
+     }
+    },
+    "left": {
+     "at_piece": "moved (v20)",
+     "tooth_window_centre_s": 10.18,
+     "root_s": 32.18,
+     "free_end_s": 7.18,
+     "root_toward": "the tip",
+     "window_s": [
+      6.18,
+      14.18
+     ],
+     "clip_zone_s": [
+      5.98,
+      32.18
+     ],
+     "window_centre_y_cover": 95.802,
+     "zone_to_relief_mm": 2.0,
+     "window_to_notch_mm_along_wall": null,
+     "window_to_notch_plan_mm": 10.41,
+     "zone_margin_to_inner_straight_end_mm": 26.43,
+     "window_margin_to_inner_straight_end_mm": null,
+     "v20_moved_mm": 2.91,
+     "v20": {
+      "zone_to_reliefs": 2.004,
+      "window_to_notch": 10.409,
+      "zone_margin_straight": 26.429,
+      "zone_to_snaps": 69.368,
+      "zone_to_gate": 16.267,
+      "window_centre_y": 95.802,
+      "moved": true,
+      "moved_mm": 2.91
+     }
+    }
+   },
+   "cover_label_centre": [
+    -43.0,
+    117.5,
+    8.0
+   ],
+   "bracket_label_centre": [
+    -43.0,
+    39.0,
+    6.0
+   ],
+   "bracket_islands_dropped_mm3": [],
+   "ribs_split": {
+    "right": {
+     "v6_rib_s": [
+      -27.17,
+      -7.17
+     ],
+     "relief_s": [
+      0.45,
+      26.48
+     ],
+     "pieces": {
+      "round_end": {
+       "s": [
+        -27.17,
+        -15.17
+       ],
+       "y_cover": [
+        59.53,
+        72.35
+       ],
+       "centre_to_motor_centre_mm": 30.18,
+       "gap_to_relief_mm": 15.8,
+       "became_the_clip": true
+      },
+      "tip": {
+       "s": [
+        28.74,
+        40.74
+       ],
+       "y_cover": [
+        113.25,
+        126.07
+       ],
+       "centre_to_motor_centre_mm": 36.13,
+       "gap_to_relief_mm": 3.0,
+       "kept": true
+      }
+     },
+     "clip": {
+      "at_piece": "round_end",
+      "tooth_window_centre_s": -21.17,
+      "root_s": -43.17,
+      "free_end_s": -18.17,
+      "root_toward": "the round end",
+      "window_s": [
+       -25.17,
+       -17.17
+      ],
+      "clip_zone_s": [
+       -43.17,
+       -16.97
+      ],
+      "window_centre_y_cover": 66.67,
+      "zone_to_relief_mm": 17.58,
+      "window_to_notch_mm_along_wall": 21.98,
+      "window_to_notch_plan_mm": 20.88,
+      "zone_margin_to_inner_straight_end_mm": 14.48,
+      "window_margin_to_inner_straight_end_mm": 32.48,
+      "v20": {
+       "zone_to_reliefs": 17.581,
+       "window_to_notch": 20.882,
+       "zone_margin_straight": 14.476,
+       "zone_to_snaps": 21.402,
+       "zone_to_gate": 64.129,
+       "window_centre_y": 66.669,
+       "moved": false,
+       "moved_mm": 0.0
+      }
+     }
+    },
+    "left": {
+     "v6_rib_s": [
+      -25.96,
+      -5.96
+     ],
+     "relief_s": [
+      -43.69,
+      4.39
+     ],
+     "pieces": {
+      "round_end": {
+       "s": [
+        -57.6,
+        -45.59
+       ],
+       "y_cover": [
+        29.3,
+        42.12
+       ],
+       "centre_to_motor_centre_mm": 58.94,
+       "gap_to_relief_mm": 3.0,
+       "kept": true
+      },
+      "tip": {
+       "s": [
+        7.11,
+        19.12
+       ],
+       "y_cover": [
+        91.49,
+        104.31
+       ],
+       "centre_to_motor_centre_mm": 20.22,
+       "gap_to_relief_mm": 3.0,
+       "became_the_clip": true
+      }
+     },
+     "clip": {
+      "at_piece": "moved (v20)",
+      "tooth_window_centre_s": 10.18,
+      "root_s": 32.18,
+      "free_end_s": 7.18,
+      "root_toward": "the tip",
+      "window_s": [
+       6.18,
+       14.18
+      ],
+      "clip_zone_s": [
+       5.98,
+       32.18
+      ],
+      "window_centre_y_cover": 95.802,
+      "zone_to_relief_mm": 2.0,
+      "window_to_notch_mm_along_wall": null,
+      "window_to_notch_plan_mm": 10.41,
+      "zone_margin_to_inner_straight_end_mm": 26.43,
+      "window_margin_to_inner_straight_end_mm": null,
+      "v20_moved_mm": 2.91,
+      "v20": {
+       "zone_to_reliefs": 2.004,
+       "window_to_notch": 10.409,
+       "zone_margin_straight": 26.429,
+       "zone_to_snaps": 69.368,
+       "zone_to_gate": 16.267,
+       "window_centre_y": 95.802,
+       "moved": true,
+       "moved_mm": 2.91
+      }
+     }
+    }
+   },
+   "sides": {
+    "left": {
+     "incidence_deg": 56.09,
+     "opening_along_outer_face_s": [
+      -41.3,
+      -6.66
+     ],
+     "opening_width_along_wall_mm": 34.64,
+     "opening_width_square_to_channel_mm": 18.0,
+     "front_view": "left",
+     "insertion_centreline_past_inner_face_mm": 25.52,
+     "corner_insertion_past_inner_face_mm": [
+      12.88,
+      38.17
+     ],
+     "corner_insertion_past_real_inner_outline_min_mm": 12.878,
+     "corner_insertion_past_outer_face_mm": [
+      15.74,
+      41.03
+     ],
+     "lengthened_for_short_corner": true,
+     "relief_depth_past_inner_face_on_centreline_mm": 26.02
+    },
+    "right": {
+     "incidence_deg": 23.92,
+     "opening_along_outer_face_s": [
+      4.8,
+      25.2
+     ],
+     "opening_width_along_wall_mm": 20.4,
+     "opening_width_square_to_channel_mm": 18.0,
+     "front_view": "right",
+     "insertion_centreline_past_inner_face_mm": 11.98,
+     "corner_insertion_past_inner_face_mm": [
+      8.21,
+      15.75
+     ],
+     "corner_insertion_past_real_inner_outline_min_mm": 8.208,
+     "corner_insertion_past_outer_face_mm": [
+      9.96,
+      17.5
+     ],
+     "lengthened_for_short_corner": false,
+     "relief_depth_past_inner_face_on_centreline_mm": 12.48
+    }
+   },
+   "arc_snaps": {
+    "right": {
+     "y": 19.25,
+     "status": "v6 place",
+     "moved_from_v6_place_mm": 0.0,
+     "finger_y": [
+      -0.85,
+      22.45
+     ],
+     "wall_point_at_bump_centre": [
+      -82.189,
+      19.25
+     ],
+     "zone_to_nearest_side_clip_zone_mm": 21.4,
+     "groove_to_nearest_window_mm": 39.61,
+     "zone_to_relief_mm": 60.57,
+     "zone_to_notch_mm": 61.76,
+     "zone_to_wire_gate_mm": 111.73,
+     "finger_arc_length_mm": 23.9,
+     "bump_root_side_end_from_root_mm": 18.27,
+     "strain_full_insertion_pct": 0.89,
+     "strain_slot_stop_pct": 1.31,
+     "bump_deflection_at_stop_mm": 0.855,
+     "PETG_pull_off_N": 7.9,
+     "PLA_pull_off_N": 13.8
+    },
+    "left": {
+     "y": 19.25,
+     "status": "v6 place",
+     "moved_from_v6_place_mm": 0.0,
+     "finger_y": [
+      -0.85,
+      22.45
+     ],
+     "wall_point_at_bump_centre": [
+      -3.796,
+      19.25
+     ],
+     "zone_to_nearest_side_clip_zone_mm": 64.91,
+     "groove_to_nearest_window_mm": 69.72,
+     "zone_to_relief_mm": 13.76,
+     "zone_to_notch_mm": 21.16,
+     "zone_to_wire_gate_mm": 111.73,
+     "finger_arc_length_mm": 23.9,
+     "bump_root_side_end_from_root_mm": 18.27,
+     "strain_full_insertion_pct": 0.89,
+     "strain_slot_stop_pct": 1.31,
+     "bump_deflection_at_stop_mm": 0.855,
+     "PETG_pull_off_N": 7.9,
+     "PLA_pull_off_N": 13.8
+    }
+   },
+   "arc_snaps_under_cut_removed_mm3": 0.0,
+   "bracket_islands_dropped_mm3_after_snaps": [],
+   "v17_openings": {
+    "left": {
+     "incidence_deg": 56.09,
+     "notch_opening_along_outer_surface_mm": 32.26,
+     "notch_opening_along_outer_line_s": [
+      -41.3,
+      -9.04
+     ],
+     "outer_straight_s": [
+      -58.72,
+      58.72
+     ],
+     "notch_runs_past_straight_end_onto_arc_mm": 0.0,
+     "centreline_insertion_mm": 25.52,
+     "rule_5_plus_8p5tan_plus_0p5_mm": 18.14,
+     "min_corner_insertion_real_outline_mm": 12.878,
+     "max_corner_insertion_real_outline_mm": 38.164,
+     "insertion_raised_above_10": true,
+     "a_end_from_outer_line": 28.388
+    },
+    "right": {
+     "incidence_deg": 23.92,
+     "notch_opening_along_outer_surface_mm": 19.69,
+     "notch_opening_along_outer_line_s": [
+      5.51,
+      25.2
+     ],
+     "outer_straight_s": [
+      -57.58,
+      57.58
+     ],
+     "notch_runs_past_straight_end_onto_arc_mm": 0.0,
+     "centreline_insertion_mm": 11.98,
+     "rule_5_plus_8p5tan_plus_0p5_mm": 9.27,
+     "min_corner_insertion_real_outline_mm": 8.208,
+     "max_corner_insertion_real_outline_mm": 15.747,
+     "insertion_raised_above_10": false,
+     "a_end_from_outer_line": 13.729
+    }
+   }
+  },
+  "p45": {
+   "tau": 45.0,
+   "label": "+45",
+   "units": 0,
+   "d": [
+    0.70711,
+    0.70711
+   ],
+   "unit_centre_M": [
+    -42.573,
+    86.962
+   ],
+   "left_right_channel_line_offset_mm": 0.0,
+   "notch_shift": {
+    "left": {
+     "notch_centre_moved_from_side_middle_mm": 18.52,
+     "direction": "toward the tip",
+     "opening_s": [
+      7.36,
+      28.8
+     ],
+     "outer_straight_s": [
+      -58.72,
+      58.72
+     ],
+     "inner_straight_s": [
+      -58.72,
+      58.6
+     ],
+     "margin_to_straight_end_outer_mm": 29.92,
+     "margin_to_straight_end_inner_mm": 29.8
+    },
+    "right": {
+     "notch_centre_moved_from_side_middle_mm": -33.53,
+     "direction": "toward the round end",
+     "opening_s": [
+      -52.15,
+      -12.02
+     ],
+     "outer_straight_s": [
+      -57.58,
+      57.58
+     ],
+     "inner_straight_s": [
+      -57.65,
+      57.58
+     ],
+     "margin_to_straight_end_outer_mm": 5.43,
+     "margin_to_straight_end_inner_mm": 5.5
+    }
+   },
+   "channel_end_gap_mm": 20.0,
+   "wall_screws": {
+    "y1": 15.5,
+    "y2": 91.75,
+    "moved": true,
+    "csk_rim_to_relief_mm": [
+     35.98,
+     2.17
+    ]
+   },
+   "closure": "2 printed in-plane side clips (one per straight side) into 2 windows + 2 arc snaps (round end) into inner grooves; no screws",
+   "clips": {
+    "right": {
+     "at_piece": "moved (v20)",
+     "tooth_window_centre_s": 7.45,
+     "root_s": 29.45,
+     "free_end_s": 4.45,
+     "root_toward": "the tip",
+     "window_s": [
+      3.45,
+      11.45
+     ],
+     "clip_zone_s": [
+      3.25,
+      29.45
+     ],
+     "window_centre_y_cover": 94.172,
+     "zone_to_relief_mm": 2.01,
+     "window_to_notch_mm_along_wall": null,
+     "window_to_notch_plan_mm": 12.88,
+     "zone_margin_to_inner_straight_end_mm": 28.13,
+     "window_margin_to_inner_straight_end_mm": null,
+     "v20_moved_mm": 5.53,
+     "v20": {
+      "zone_to_reliefs": 2.007,
+      "window_to_notch": 12.879,
+      "zone_margin_straight": 28.128,
+      "zone_to_snaps": 67.825,
+      "zone_to_gate": 17.746,
+      "window_centre_y": 94.172,
+      "moved": true,
+      "moved_mm": 5.53
+     }
+    },
+    "left": {
+     "at_piece": "round_end",
+     "tooth_window_centre_s": -19.96,
+     "root_s": -41.96,
+     "free_end_s": -16.96,
+     "root_toward": "the round end",
+     "window_s": [
+      -23.96,
+      -15.96
+     ],
+     "clip_zone_s": [
+      -41.96,
+      -15.76
+     ],
+     "window_centre_y_cover": 66.84,
+     "zone_to_relief_mm": 18.37,
+     "window_to_notch_mm_along_wall": 23.32,
+     "window_to_notch_plan_mm": 21.97,
+     "zone_margin_to_inner_straight_end_mm": 16.76,
+     "window_margin_to_inner_straight_end_mm": 34.76,
+     "v20": {
+      "zone_to_reliefs": 18.369,
+      "window_to_notch": 21.971,
+      "zone_margin_straight": 16.762,
+      "zone_to_snaps": 21.43,
+      "zone_to_gate": 64.12,
+      "window_centre_y": 66.845,
+      "moved": false,
+      "moved_mm": 0.0
+     }
+    }
+   },
+   "cover_label_centre": [
+    -43.0,
+    111.0,
+    8.0
+   ],
+   "bracket_label_centre": [
+    -43.0,
+    39.0,
+    6.0
+   ],
+   "bracket_islands_dropped_mm3": [],
+   "ribs_split": {
+    "right": {
+     "v6_rib_s": [
+      -27.17,
+      -7.17
+     ],
+     "relief_s": [
+      -54.94,
+      2.26
+     ],
+     "pieces": {
+      "round_end": {
+       "s": [
+        32.45,
+        44.45
+       ],
+       "y_cover": [
+        116.82,
+        129.64
+       ],
+       "centre_to_motor_centre_mm": 68.45,
+       "gap_to_relief_mm": 30.24,
+       "pushed_off_the_straight_side_to_s": [
+        -68.86,
+        -56.86
+       ],
+       "inner_straight_s": [
+        -57.65,
+        57.58
+       ],
+       "relocated_beyond_the_clip": true,
+       "gap_to_clip_zone_mm": 3.0,
+       "kept": true
+      },
+      "tip": {
+       "s": [
+        4.68,
+        16.68
+       ],
+       "y_cover": [
+        90.13,
+        102.95
+       ],
+       "centre_to_motor_centre_mm": 19.22,
+       "gap_to_relief_mm": 3.0,
+       "became_the_clip": true
+      }
+     },
+     "clip": {
+      "at_piece": "moved (v20)",
+      "tooth_window_centre_s": 7.45,
+      "root_s": 29.45,
+      "free_end_s": 4.45,
+      "root_toward": "the tip",
+      "window_s": [
+       3.45,
+       11.45
+      ],
+      "clip_zone_s": [
+       3.25,
+       29.45
+      ],
+      "window_centre_y_cover": 94.172,
+      "zone_to_relief_mm": 2.01,
+      "window_to_notch_mm_along_wall": null,
+      "window_to_notch_plan_mm": 12.88,
+      "zone_margin_to_inner_straight_end_mm": 28.13,
+      "window_margin_to_inner_straight_end_mm": null,
+      "v20_moved_mm": 5.53,
+      "v20": {
+       "zone_to_reliefs": 2.007,
+       "window_to_notch": 12.879,
+       "zone_margin_straight": 28.128,
+       "zone_to_snaps": 67.825,
+       "zone_to_gate": 17.746,
+       "window_centre_y": 94.172,
+       "moved": true,
+       "moved_mm": 5.53
+      }
+     }
+    },
+    "left": {
+     "v6_rib_s": [
+      -25.96,
+      -5.96
+     ],
+     "relief_s": [
+      2.53,
+      30.17
+     ],
+     "pieces": {
+      "round_end": {
+       "s": [
+        -25.96,
+        -13.96
+       ],
+       "y_cover": [
+        59.7,
+        72.52
+       ],
+       "centre_to_motor_centre_mm": 30.48,
+       "gap_to_relief_mm": 16.58,
+       "became_the_clip": true
+      },
+      "tip": {
+       "s": [
+        32.31,
+        44.32
+       ],
+       "y_cover": [
+        115.7,
+        128.52
+       ],
+       "centre_to_motor_centre_mm": 38.49,
+       "gap_to_relief_mm": 3.0,
+       "kept": true
+      }
+     },
+     "clip": {
+      "at_piece": "round_end",
+      "tooth_window_centre_s": -19.96,
+      "root_s": -41.96,
+      "free_end_s": -16.96,
+      "root_toward": "the round end",
+      "window_s": [
+       -23.96,
+       -15.96
+      ],
+      "clip_zone_s": [
+       -41.96,
+       -15.76
+      ],
+      "window_centre_y_cover": 66.84,
+      "zone_to_relief_mm": 18.37,
+      "window_to_notch_mm_along_wall": 23.32,
+      "window_to_notch_plan_mm": 21.97,
+      "zone_margin_to_inner_straight_end_mm": 16.76,
+      "window_margin_to_inner_straight_end_mm": 34.76,
+      "v20": {
+       "zone_to_reliefs": 18.369,
+       "window_to_notch": 21.971,
+       "zone_margin_straight": 16.762,
+       "zone_to_snaps": 21.43,
+       "zone_to_gate": 64.12,
+       "window_centre_y": 66.845,
+       "moved": false,
+       "moved_mm": 0.0
+      }
+     }
+    }
+   },
+   "sides": {
+    "left": {
+     "incidence_deg": 28.91,
+     "opening_along_outer_face_s": [
+      7.36,
+      28.8
+     ],
+     "opening_width_along_wall_mm": 21.45,
+     "opening_width_square_to_channel_mm": 18.0,
+     "front_view": "left",
+     "insertion_centreline_past_inner_face_mm": 12.64,
+     "corner_insertion_past_inner_face_mm": [
+      7.95,
+      17.34
+     ],
+     "corner_insertion_past_real_inner_outline_min_mm": 7.946,
+     "corner_insertion_past_outer_face_mm": [
+      9.77,
+      19.16
+     ],
+     "lengthened_for_short_corner": true,
+     "relief_depth_past_inner_face_on_centreline_mm": 13.14
+    },
+    "right": {
+     "incidence_deg": 61.08,
+     "opening_along_outer_face_s": [
+      -52.15,
+      -12.02
+     ],
+     "opening_width_along_wall_mm": 40.12,
+     "opening_width_square_to_channel_mm": 18.0,
+     "front_view": "right",
+     "insertion_centreline_past_inner_face_mm": 31.55,
+     "corner_insertion_past_inner_face_mm": [
+      16.17,
+      46.94
+     ],
+     "corner_insertion_past_real_inner_outline_min_mm": 16.165,
+     "corner_insertion_past_outer_face_mm": [
+      19.48,
+      50.25
+     ],
+     "lengthened_for_short_corner": true,
+     "relief_depth_past_inner_face_on_centreline_mm": 32.05
+    }
+   },
+   "arc_snaps": {
+    "right": {
+     "y": 19.25,
+     "status": "v6 place",
+     "moved_from_v6_place_mm": 0.0,
+     "finger_y": [
+      -0.85,
+      22.45
+     ],
+     "wall_point_at_bump_centre": [
+      -82.189,
+      19.25
+     ],
+     "zone_to_nearest_side_clip_zone_mm": 65.45,
+     "groove_to_nearest_window_mm": 68.15,
+     "zone_to_relief_mm": 6.97,
+     "zone_to_notch_mm": 11.53,
+     "zone_to_wire_gate_mm": 111.73,
+     "finger_arc_length_mm": 23.9,
+     "bump_root_side_end_from_root_mm": 18.27,
+     "strain_full_insertion_pct": 0.89,
+     "strain_slot_stop_pct": 1.31,
+     "bump_deflection_at_stop_mm": 0.855,
+     "PETG_pull_off_N": 7.9,
+     "PLA_pull_off_N": 13.8
+    },
+    "left": {
+     "y": 19.25,
+     "status": "v6 place",
+     "moved_from_v6_place_mm": 0.0,
+     "finger_y": [
+      -0.85,
+      22.45
+     ],
+     "wall_point_at_bump_centre": [
+      -3.796,
+      19.25
+     ],
+     "zone_to_nearest_side_clip_zone_mm": 21.43,
+     "groove_to_nearest_window_mm": 39.7,
+     "zone_to_relief_mm": 58.46,
+     "zone_to_notch_mm": 59.47,
+     "zone_to_wire_gate_mm": 111.73,
+     "finger_arc_length_mm": 23.9,
+     "bump_root_side_end_from_root_mm": 18.27,
+     "strain_full_insertion_pct": 0.89,
+     "strain_slot_stop_pct": 1.31,
+     "bump_deflection_at_stop_mm": 0.855,
+     "PETG_pull_off_N": 7.9,
+     "PLA_pull_off_N": 13.8
+    }
+   },
+   "arc_snaps_under_cut_removed_mm3": 0.0,
+   "bracket_islands_dropped_mm3_after_snaps": [],
+   "v17_openings": {
+    "left": {
+     "incidence_deg": 28.91,
+     "notch_opening_along_outer_surface_mm": 20.56,
+     "notch_opening_along_outer_line_s": [
+      8.24,
+      28.8
+     ],
+     "outer_straight_s": [
+      -58.72,
+      58.72
+     ],
+     "notch_runs_past_straight_end_onto_arc_mm": 0.0,
+     "centreline_insertion_mm": 12.64,
+     "rule_5_plus_8p5tan_plus_0p5_mm": 10.19,
+     "min_corner_insertion_real_outline_mm": 7.946,
+     "max_corner_insertion_real_outline_mm": 17.336,
+     "insertion_raised_above_10": true,
+     "a_end_from_outer_line": 14.468
+    },
+    "right": {
+     "incidence_deg": 61.08,
+     "notch_opening_along_outer_surface_mm": 37.23,
+     "notch_opening_along_outer_line_s": [
+      -52.14,
+      -14.92
+     ],
+     "outer_straight_s": [
+      -57.58,
+      57.58
+     ],
+     "notch_runs_past_straight_end_onto_arc_mm": 0.0,
+     "centreline_insertion_mm": 31.55,
+     "rule_5_plus_8p5tan_plus_0p5_mm": 20.89,
+     "min_corner_insertion_real_outline_mm": 16.165,
+     "max_corner_insertion_real_outline_mm": 46.943,
+     "insertion_raised_above_10": true,
+     "a_end_from_outer_line": 34.864
+    }
+   }
+  },
+  "p50": {
+   "tau": 50.0,
+   "label": "+50",
+   "units": 0,
+   "d": [
+    0.64279,
+    0.76604
+   ],
+   "unit_centre_M": [
+    -42.573,
+    86.962
+   ],
+   "left_right_channel_line_offset_mm": -0.0,
+   "notch_shift": {
+    "left": {
+     "notch_centre_moved_from_side_middle_mm": 21.09,
+     "direction": "toward the tip",
+     "opening_s": [
+      9.17,
+      31.94
+     ],
+     "outer_straight_s": [
+      -58.72,
+      58.72
+     ],
+     "inner_straight_s": [
+      -58.72,
+      58.6
+     ],
+     "margin_to_straight_end_outer_mm": 26.79,
+     "margin_to_straight_end_inner_mm": 26.67
+    },
+    "right": {
+     "notch_centre_moved_from_side_middle_mm": -43.18,
+     "direction": "toward the round end",
+     "opening_s": [
+      -65.38,
+      -17.37
+     ],
+     "outer_straight_s": [
+      -57.58,
+      57.58
+     ],
+     "inner_straight_s": [
+      -57.65,
+      57.58
+     ],
+     "margin_to_straight_end_outer_mm": -7.8,
+     "margin_to_straight_end_inner_mm": -7.73
+    }
+   },
+   "channel_end_gap_mm": 20.0,
+   "wall_screws": {
+    "y1": 15.5,
+    "y2": 91.5,
+    "moved": true,
+    "csk_rim_to_relief_mm": [
+     31.36,
+     2.05
+    ]
+   },
+   "closure": "2 printed in-plane side clips (one per straight side) into 2 windows + 2 arc snaps (round end) into inner grooves; no screws",
+   "clips": {
+    "right": {
+     "at_piece": "moved (v20)",
+     "tooth_window_centre_s": 5.55,
+     "root_s": 27.55,
+     "free_end_s": 2.55,
+     "root_toward": "the tip",
+     "window_s": [
+      1.55,
+      9.55
+     ],
+     "clip_zone_s": [
+      1.35,
+      27.55
+     ],
+     "window_centre_y_cover": 92.346,
+     "zone_to_relief_mm": 2.02,
+     "window_to_notch_mm_along_wall": null,
+     "window_to_notch_plan_mm": 16.19,
+     "zone_margin_to_inner_straight_end_mm": 30.03,
+     "window_margin_to_inner_straight_end_mm": null,
+     "v20_moved_mm": 9.06,
+     "v20": {
+      "zone_to_reliefs": 2.017,
+      "window_to_notch": 16.19,
+      "zone_margin_straight": 30.028,
+      "zone_to_snaps": 70.132,
+      "zone_to_gate": 19.641,
+      "window_centre_y": 92.346,
+      "moved": true,
+      "moved_mm": 9.06
+     }
+    },
+    "left": {
+     "at_piece": "round_end",
+     "tooth_window_centre_s": -19.96,
+     "root_s": -41.96,
+     "free_end_s": -16.96,
+     "root_toward": "the round end",
+     "window_s": [
+      -23.96,
+      -15.96
+     ],
+     "clip_zone_s": [
+      -41.96,
+      -15.76
+     ],
+     "window_centre_y_cover": 66.84,
+     "zone_to_relief_mm": 19.28,
+     "window_to_notch_mm_along_wall": 25.13,
+     "window_to_notch_plan_mm": 23.54,
+     "zone_margin_to_inner_straight_end_mm": 16.76,
+     "window_margin_to_inner_straight_end_mm": 34.76,
+     "v20": {
+      "zone_to_reliefs": 19.278,
+      "window_to_notch": 23.543,
+      "zone_margin_straight": 16.762,
+      "zone_to_snaps": 21.43,
+      "zone_to_gate": 64.12,
+      "window_centre_y": 66.845,
+      "moved": false,
+      "moved_mm": 0.0
+     }
+    }
+   },
+   "cover_label_centre": [
+    -43.0,
+    110.5,
+    8.0
+   ],
+   "bracket_label_centre": [
+    -43.0,
+    39.0,
+    6.0
+   ],
+   "bracket_islands_dropped_mm3": [],
+   "ribs_split": {
+    "right": {
+     "v6_rib_s": [
+      -27.17,
+      -7.17
+     ],
+     "relief_s": [
+      -68.75,
+      1.11
+     ],
+     "pieces": {
+      "round_end": {
+       "s": [
+        30.55,
+        42.55
+       ],
+       "y_cover": [
+        114.99,
+        127.81
+       ],
+       "centre_to_motor_centre_mm": 81.87,
+       "gap_to_relief_mm": 29.52,
+       "pushed_off_the_straight_side_to_s": [
+        -82.67,
+        -70.67
+       ],
+       "inner_straight_s": [
+        -57.65,
+        57.58
+       ],
+       "relocated_beyond_the_clip": true,
+       "gap_to_clip_zone_mm": 3.0,
+       "kept": true
+      },
+      "tip": {
+       "s": [
+        3.22,
+        15.22
+       ],
+       "y_cover": [
+        88.73,
+        101.56
+       ],
+       "centre_to_motor_centre_mm": 18.7,
+       "gap_to_relief_mm": 3.0,
+       "became_the_clip": true
+      }
+     },
+     "clip": {
+      "at_piece": "moved (v20)",
+      "tooth_window_centre_s": 5.55,
+      "root_s": 27.55,
+      "free_end_s": 2.55,
+      "root_toward": "the tip",
+      "window_s": [
+       1.55,
+       9.55
+      ],
+      "clip_zone_s": [
+       1.35,
+       27.55
+      ],
+      "window_centre_y_cover": 92.346,
+      "zone_to_relief_mm": 2.02,
+      "window_to_notch_mm_along_wall": null,
+      "window_to_notch_plan_mm": 16.19,
+      "zone_margin_to_inner_straight_end_mm": 30.03,
+      "window_margin_to_inner_straight_end_mm": null,
+      "v20_moved_mm": 9.06,
+      "v20": {
+       "zone_to_reliefs": 2.017,
+       "window_to_notch": 16.19,
+       "zone_margin_straight": 30.028,
+       "zone_to_snaps": 70.132,
+       "zone_to_gate": 19.641,
+       "window_centre_y": 92.346,
+       "moved": true,
+       "moved_mm": 9.06
+      }
+     }
+    },
+    "left": {
+     "v6_rib_s": [
+      -25.96,
+      -5.96
+     ],
+     "relief_s": [
+      3.69,
+      33.41
+     ],
+     "pieces": {
+      "round_end": {
+       "s": [
+        -25.96,
+        -13.96
+       ],
+       "y_cover": [
+        59.7,
+        72.52
+       ],
+       "centre_to_motor_centre_mm": 30.48,
+       "gap_to_relief_mm": 17.7,
+       "became_the_clip": true
+      },
+      "tip": {
+       "s": [
+        35.47,
+        47.47
+       ],
+       "y_cover": [
+        118.73,
+        131.55
+       ],
+       "centre_to_motor_centre_mm": 41.29,
+       "gap_to_relief_mm": 3.0,
+       "kept": true
+      }
+     },
+     "clip": {
+      "at_piece": "round_end",
+      "tooth_window_centre_s": -19.96,
+      "root_s": -41.96,
+      "free_end_s": -16.96,
+      "root_toward": "the round end",
+      "window_s": [
+       -23.96,
+       -15.96
+      ],
+      "clip_zone_s": [
+       -41.96,
+       -15.76
+      ],
+      "window_centre_y_cover": 66.84,
+      "zone_to_relief_mm": 19.28,
+      "window_to_notch_mm_along_wall": 25.13,
+      "window_to_notch_plan_mm": 23.54,
+      "zone_margin_to_inner_straight_end_mm": 16.76,
+      "window_margin_to_inner_straight_end_mm": 34.76,
+      "v20": {
+       "zone_to_reliefs": 19.278,
+       "window_to_notch": 23.543,
+       "zone_margin_straight": 16.762,
+       "zone_to_snaps": 21.43,
+       "zone_to_gate": 64.12,
+       "window_centre_y": 66.845,
+       "moved": false,
+       "moved_mm": 0.0
+      }
+     }
+    }
+   },
+   "sides": {
+    "left": {
+     "incidence_deg": 33.91,
+     "opening_along_outer_face_s": [
+      9.17,
+      31.94
+     ],
+     "opening_width_along_wall_mm": 22.76,
+     "opening_width_square_to_channel_mm": 18.0,
+     "front_view": "left",
+     "insertion_centreline_past_inner_face_mm": 13.88,
+     "corner_insertion_past_inner_face_mm": [
+      8.17,
+      19.6
+     ],
+     "corner_insertion_past_real_inner_outline_min_mm": 8.167,
+     "corner_insertion_past_outer_face_mm": [
+      10.09,
+      21.52
+     ],
+     "lengthened_for_short_corner": true,
+     "relief_depth_past_inner_face_on_centreline_mm": 14.38
+    },
+    "right": {
+     "incidence_deg": 66.08,
+     "opening_along_outer_face_s": [
+      -65.38,
+      -17.37
+     ],
+     "opening_width_along_wall_mm": 48.01,
+     "opening_width_square_to_channel_mm": 18.0,
+     "front_view": "right",
+     "insertion_centreline_past_inner_face_mm": 39.56,
+     "corner_insertion_past_inner_face_mm": [
+      20.4,
+      58.73
+     ],
+     "corner_insertion_past_real_inner_outline_min_mm": 20.394,
+     "corner_insertion_past_outer_face_mm": [
+      24.34,
+      62.68
+     ],
+     "lengthened_for_short_corner": true,
+     "relief_depth_past_inner_face_on_centreline_mm": 40.06
+    }
+   },
+   "arc_snaps": {
+    "right": {
+     "y": 15.0,
+     "status": "moved toward the round end",
+     "moved_from_v6_place_mm": 4.25,
+     "finger_y": [
+      -5.1,
+      18.2
+     ],
+     "wall_point_at_bump_centre": [
+      -81.881,
+      15.0
+     ],
+     "zone_to_nearest_side_clip_zone_mm": 67.32,
+     "groove_to_nearest_window_mm": 70.5,
+     "zone_to_relief_mm": 3.06,
+     "zone_to_notch_mm": 4.06,
+     "zone_to_wire_gate_mm": 115.93,
+     "finger_arc_length_mm": 25.33,
+     "bump_root_side_end_from_root_mm": 19.57,
+     "strain_full_insertion_pct": 0.77,
+     "strain_slot_stop_pct": 1.15,
+     "bump_deflection_at_stop_mm": 0.867,
+     "PETG_pull_off_N": 6.4,
+     "PLA_pull_off_N": 11.3
+    },
+    "left": {
+     "y": 19.25,
+     "status": "v6 place",
+     "moved_from_v6_place_mm": 0.0,
+     "finger_y": [
+      -0.85,
+      22.45
+     ],
+     "wall_point_at_bump_centre": [
+      -3.796,
+      19.25
+     ],
+     "zone_to_nearest_side_clip_zone_mm": 21.43,
+     "groove_to_nearest_window_mm": 39.7,
+     "zone_to_relief_mm": 56.37,
+     "zone_to_notch_mm": 57.37,
+     "zone_to_wire_gate_mm": 111.73,
+     "finger_arc_length_mm": 23.9,
+     "bump_root_side_end_from_root_mm": 18.27,
+     "strain_full_insertion_pct": 0.89,
+     "strain_slot_stop_pct": 1.31,
+     "bump_deflection_at_stop_mm": 0.855,
+     "PETG_pull_off_N": 7.9,
+     "PLA_pull_off_N": 13.8
+    }
+   },
+   "arc_snaps_under_cut_removed_mm3": 0.0,
+   "bracket_islands_dropped_mm3_after_snaps": [],
+   "v17_openings": {
+    "left": {
+     "incidence_deg": 33.91,
+     "notch_opening_along_outer_surface_mm": 21.69,
+     "notch_opening_along_outer_line_s": [
+      10.25,
+      31.94
+     ],
+     "outer_straight_s": [
+      -58.72,
+      58.72
+     ],
+     "notch_runs_past_straight_end_onto_arc_mm": 0.0,
+     "centreline_insertion_mm": 13.88,
+     "rule_5_plus_8p5tan_plus_0p5_mm": 11.21,
+     "min_corner_insertion_real_outline_mm": 8.167,
+     "max_corner_insertion_real_outline_mm": 19.596,
+     "insertion_raised_above_10": true,
+     "a_end_from_outer_line": 15.809
+    },
+    "right": {
+     "incidence_deg": 66.08,
+     "notch_opening_along_outer_surface_mm": 44.71,
+     "notch_opening_along_outer_line_s": [
+      -65.67,
+      -20.97
+     ],
+     "outer_straight_s": [
+      -57.58,
+      57.58
+     ],
+     "notch_runs_past_straight_end_onto_arc_mm": 8.09,
+     "centreline_insertion_mm": 39.56,
+     "rule_5_plus_8p5tan_plus_0p5_mm": 24.67,
+     "min_corner_insertion_real_outline_mm": 20.394,
+     "max_corner_insertion_real_outline_mm": 59.556,
+     "insertion_raised_above_10": true,
+     "a_end_from_outer_line": 43.511
+    }
+   }
+  }
+ },
+ "arc_snaps": {
+  "y": 19.25,
+  "place": "v6 snap place: widest point of the arc, both sides (moved toward the round end only where a type's notch/relief needs it, logged per type)",
+  "params": {
+   "FINGER_L_y": 23.3,
+   "FINGER_T": 3.4,
+   "FINGER_GAP": 1.25,
+   "BUMP_W": 5.8,
+   "ENG": 0.58,
+   "END_EXTRA": 0.3,
+   "PRELOAD_Z": 0.08,
+   "RAMP": 1.6,
+   "FLANK_DEG": 40.6,
+   "PLATE_CLR": 0.1,
+   "BUMP_PROFILE_u_z": [
+    [
+     -0.4,
+     46.49
+    ],
+    [
+     -0.1,
+     46.49
+    ],
+    [
+     0.58,
+     47.578
+    ],
+    [
+     0.58,
+     48.403
+    ],
+    [
+     -0.1,
+     49.197
+    ],
+    [
+     -0.4,
+     49.197
+    ]
+   ]
+  },
+  "numbers": {
+   "finger_mm": {
+    "arc_length": 23.9,
+    "y_extent": 23.3,
+    "width_bending": 3.4,
+    "height": 3.0,
+    "bump_root_side_end_from_root": 18.27
+   },
+   "engagement_past_inner_wall_mm": 0.58,
+   "v17_engagement_mm": 0.5,
+   "bump_protrusion_from_finger_edge_mm": 0.68,
+   "bump_length_mm": 5.8,
+   "holding_flank_deg_to_pull": 40.6,
+   "lead_in_deg_to_push": 32.0,
+   "radial_play_mm": 0.0,
+   "z_play_mm": 0.0,
+   "preload_into_groove_top_z_mm": 0.08,
+   "preload_normal_mm": 0.052,
+   "seated_finger_preload_deflection_mm": 0.069,
+   "slot_hard_stop_mm": 1.25,
+   "bump_deflection_at_slot_stop_mm": 0.855,
+   "stop_margin_past_engagement_mm": 0.275,
+   "strain_at_full_insertion_pct": 0.89,
+   "strain_at_slot_stop_pct": 1.31,
+   "strain_seated_preload_pct": 0.105,
+   "limits_pct": {
+    "PETG": 1.5,
+    "PLA": 2.0
+   },
+   "PETG": {
+    "E_MPa": 2000.0,
+    "spring_rate_N_per_mm": 9.67,
+    "spring_force_at_engagement_N": 5.6,
+    "push_on_force_per_snap_N": 5.8,
+    "pull_off_force_per_snap_N": 7.9,
+    "seated_pull_of_cover_onto_wall_per_snap_N": 0.57,
+    "ok": true
+   },
+   "PLA": {
+    "E_MPa": 3500.0,
+    "spring_rate_N_per_mm": 16.93,
+    "spring_force_at_engagement_N": 9.8,
+    "push_on_force_per_snap_N": 10.2,
+    "pull_off_force_per_snap_N": 13.8,
+    "seated_pull_of_cover_onto_wall_per_snap_N": 1.0,
+    "ok": true
+   },
+   "v17_PETG_pull_off_per_snap_N": 4.7,
+   "note": "strain is geometric (the same for PLA and PETG); PLA is ~1.75x stiffer, so it clicks / pulls off harder. Seated, each bump presses on the groove's chamfered top (preload), pulling the cover rim onto the wall: no play.",
+   "at": "t0 right"
+  },
+  "numbers_v6_place": {
+   "finger_mm": {
+    "arc_length": 23.9,
+    "y_extent": 23.3,
+    "width_bending": 3.4,
+    "height": 3.0,
+    "bump_root_side_end_from_root": 18.27
+   },
+   "engagement_past_inner_wall_mm": 0.58,
+   "v17_engagement_mm": 0.5,
+   "bump_protrusion_from_finger_edge_mm": 0.68,
+   "bump_length_mm": 5.8,
+   "holding_flank_deg_to_pull": 40.6,
+   "lead_in_deg_to_push": 32.0,
+   "radial_play_mm": 0.0,
+   "z_play_mm": 0.0,
+   "preload_into_groove_top_z_mm": 0.08,
+   "preload_normal_mm": 0.052,
+   "seated_finger_preload_deflection_mm": 0.069,
+   "slot_hard_stop_mm": 1.25,
+   "bump_deflection_at_slot_stop_mm": 0.855,
+   "stop_margin_past_engagement_mm": 0.275,
+   "strain_at_full_insertion_pct": 0.89,
+   "strain_at_slot_stop_pct": 1.31,
+   "strain_seated_preload_pct": 0.105,
+   "limits_pct": {
+    "PETG": 1.5,
+    "PLA": 2.0
+   },
+   "PETG": {
+    "E_MPa": 2000.0,
+    "spring_rate_N_per_mm": 9.67,
+    "spring_force_at_engagement_N": 5.6,
+    "push_on_force_per_snap_N": 5.8,
+    "pull_off_force_per_snap_N": 7.9,
+    "seated_pull_of_cover_onto_wall_per_snap_N": 0.57,
+    "ok": true
+   },
+   "PLA": {
+    "E_MPa": 3500.0,
+    "spring_rate_N_per_mm": 16.93,
+    "spring_force_at_engagement_N": 9.8,
+    "push_on_force_per_snap_N": 10.2,
+    "pull_off_force_per_snap_N": 13.8,
+    "seated_pull_of_cover_onto_wall_per_snap_N": 1.0,
+    "ok": true
+   },
+   "v17_PETG_pull_off_per_snap_N": 4.7,
+   "note": "strain is geometric (the same for PLA and PETG); PLA is ~1.75x stiffer, so it clicks / pulls off harder. Seated, each bump presses on the groove's chamfered top (preload), pulling the cover rim onto the wall: no play."
+  }
+ },
+ "v17": {
+  "in1_matches_outlines_symdiff_mm2": 0.0,
+  "params": {
+   "INS_MIN": 5.0,
+   "INS_CLR": 0.5,
+   "CH_IN": 10.0,
+   "N_OFF": 35,
+   "TYPES": {
+    "t0": 0.0,
+    "p12": 12.0,
+    "m14": -14.0,
+    "p25": 25.0,
+    "m27": -27.0,
+    "p38": 38.0,
+    "m40": -40.0,
+    "p45": 45.0,
+    "p50": 50.0
+   },
+   "LABEL": {
+    "t0": "0",
+    "p12": "+12",
+    "m14": "-14",
+    "p25": "+25",
+    "m27": "-27",
+    "p38": "+38",
+    "m40": "-40",
+    "p45": "+45",
+    "p50": "+50"
+   },
+   "COUNTS": {
+    "t0": 8,
+    "p12": 12,
+    "m14": 5,
+    "p25": 4,
+    "m27": 4,
+    "p38": 6,
+    "m40": 11,
+    "p45": 0,
+    "p50": 0
+   },
+   "rule": "a_end = max(centre entry + 10, deepest real corner entry + 5.0 + 0.5)"
+  }
+ },
+ "v20_stage_v17_cover_symdiff_vs_v17_mm3": {
+  "t0": 0.0,
+  "p12": 0.0,
+  "m14": 0.0,
+  "p25": 0.0,
+  "m27": 0.0,
+  "p38": 23.3996,
+  "m40": 29.3596,
+  "p45": 55.738,
+  "p50": 80.6849
+ },
+ "v20": {
+  "G": 20.0,
+  "scenario": "B",
+  "study": "strict_v17",
+  "rule": "v17: centreline >= 10 and whole end face >= 5.5 inside the real inner outline",
+  "CLIP_REL_MIN": 2.0,
+  "CLIP_STRAIGHT_MIN": 3.0,
+  "CLIP_SNAP_MIN": 3.0,
+  "WIN_NOTCH_MIN": 3.0,
+  "types": {
+   "t0": {
+    "label": "0",
+    "cover": "v19 file, byte-identical copy",
+    "cover_md5": "207ce98ba10896eceec1974f5b2357dd",
+    "cover_v19_md5": "207ce98ba10896eceec1974f5b2357dd",
+    "cover_identical_to_v19": true,
+    "wall_screw2_y": 95.0,
+    "wall_screw2_y_card": 95.0,
+    "M_offset_study": 0.0,
+    "gap": {
+     "sides": {
+      "left": {
+       "a_end": 12.291,
+       "deeper_than_v19_mm": 0.628,
+       "centreline_insertion_mm": 10.628,
+       "min_corner_insertion_mm": 8.175,
+       "whole_end_face_5mm_inside": true,
+       "end_face_t_along_d": 10.0
+      },
+      "right": {
+       "a_end": 12.576,
+       "deeper_than_v19_mm": 0.911,
+       "centreline_insertion_mm": 10.911,
+       "min_corner_insertion_mm": 8.459,
+       "whole_end_face_5mm_inside": true,
+       "end_face_t_along_d": -10.0
+      }
+     },
+     "gap_between_end_faces_mm": 20.0,
+     "gap_plan_distance_mm": 20.0,
+     "gap_middle_t_from_M_mm": -0.0,
+     "M_offset_from_gap_middle_mm": 0.0
+    },
+    "clips": {
+     "left": {
+      "moved": false,
+      "s_c_v17": 21.940379742945602,
+      "sgn_v17": -1,
+      "s_c": 21.940379742945602,
+      "sgn": -1,
+      "moved_mm": 0.0,
+      "report": {
+       "zone_to_reliefs": 4.723,
+       "window_to_notch": 7.162,
+       "zone_margin_straight": 14.665,
+       "zone_to_snaps": 81.132,
+       "zone_to_gate": 4.724,
+       "window_centre_y": 107.105
+      }
+     },
+     "right": {
+      "moved": false,
+      "s_c_v17": 20.90989078575285,
+      "sgn_v17": -1,
+      "s_c": 20.90989078575285,
+      "sgn": -1,
+      "moved_mm": 0.0,
+      "report": {
+       "zone_to_reliefs": 4.722,
+       "window_to_notch": 7.161,
+       "zone_margin_straight": 14.668,
+       "zone_to_snaps": 81.285,
+       "zone_to_gate": 4.416,
+       "window_centre_y": 107.105
+      }
+     }
+    }
+   },
+   "p12": {
+    "label": "+12",
+    "cover": "v19 file, byte-identical copy",
+    "cover_md5": "be7df0d8ce231c96807373ad13305c69",
+    "cover_v19_md5": "be7df0d8ce231c96807373ad13305c69",
+    "cover_identical_to_v19": true,
+    "wall_screw2_y": 95.0,
+    "wall_screw2_y_card": 95.0,
+    "M_offset_study": -0.129,
+    "gap": {
+     "sides": {
+      "left": {
+       "a_end": 11.602,
+       "deeper_than_v19_mm": 0.0,
+       "centreline_insertion_mm": 10.0,
+       "min_corner_insertion_mm": 9.391,
+       "whole_end_face_5mm_inside": true,
+       "end_face_t_along_d": 9.871
+      },
+      "right": {
+       "a_end": 14.459,
+       "deeper_than_v19_mm": 2.608,
+       "centreline_insertion_mm": 12.645,
+       "min_corner_insertion_mm": 8.108,
+       "whole_end_face_5mm_inside": true,
+       "end_face_t_along_d": -10.129
+      }
+     },
+     "gap_between_end_faces_mm": 20.0,
+     "gap_plan_distance_mm": 20.0,
+     "gap_middle_t_from_M_mm": -0.129,
+     "M_offset_from_gap_middle_mm": 0.129
+    },
+    "clips": {
+     "left": {
+      "moved": false,
+      "s_c_v17": 24.661524221826006,
+      "sgn_v17": -1,
+      "s_c": 24.661524221826006,
+      "sgn": -1,
+      "moved_mm": 0.0,
+      "report": {
+       "zone_to_reliefs": 4.791,
+       "window_to_notch": 6.311,
+       "zone_margin_straight": 11.943,
+       "zone_to_snaps": 83.853,
+       "zone_to_gate": 2.253,
+       "window_centre_y": 109.72
+      }
+     },
+     "right": {
+      "moved": false,
+      "s_c_v17": 17.802155314983228,
+      "sgn_v17": -1,
+      "s_c": 17.802155314983228,
+      "sgn": -1,
+      "moved_mm": 0.0,
+      "report": {
+       "zone_to_reliefs": 4.042,
+       "window_to_notch": 7.484,
+       "zone_margin_straight": 17.776,
+       "zone_to_snaps": 78.177,
+       "zone_to_gate": 7.46,
+       "window_centre_y": 104.119
+      }
+     }
+    }
+   },
+   "m14": {
+    "label": "-14",
+    "cover": "v19 file, byte-identical copy",
+    "cover_md5": "d57a7990b64676d48bd3e3d24515174e",
+    "cover_v19_md5": "d57a7990b64676d48bd3e3d24515174e",
+    "cover_identical_to_v19": true,
+    "wall_screw2_y": 95.0,
+    "wall_screw2_y_card": 95.0,
+    "M_offset_study": 0.0,
+    "gap": {
+     "sides": {
+      "left": {
+       "a_end": 14.753,
+       "deeper_than_v19_mm": 2.48,
+       "centreline_insertion_mm": 12.906,
+       "min_corner_insertion_mm": 7.98,
+       "whole_end_face_5mm_inside": true,
+       "end_face_t_along_d": 10.0
+      },
+      "right": {
+       "a_end": 11.707,
+       "deeper_than_v19_mm": 0.106,
+       "centreline_insertion_mm": 10.106,
+       "min_corner_insertion_mm": 9.795,
+       "whole_end_face_5mm_inside": true,
+       "end_face_t_along_d": -10.0
+      }
+     },
+     "gap_between_end_faces_mm": 20.0,
+     "gap_plan_distance_mm": 20.0,
+     "gap_middle_t_from_M_mm": 0.0,
+     "M_offset_from_gap_middle_mm": 0.0
+    },
+    "clips": {
+     "left": {
+      "moved": false,
+      "s_c_v17": 18.335967383659565,
+      "sgn_v17": -1,
+      "s_c": 18.335967383659565,
+      "sgn": -1,
+      "moved_mm": 0.0,
+      "report": {
+       "zone_to_reliefs": 3.892,
+       "window_to_notch": 7.52,
+       "zone_margin_straight": 18.269,
+       "zone_to_snaps": 77.527,
+       "zone_to_gate": 8.205,
+       "window_centre_y": 103.642
+      }
+     },
+     "right": {
+      "moved": false,
+      "s_c_v17": 24.198735722576608,
+      "sgn_v17": -1,
+      "s_c": 24.198735722576608,
+      "sgn": -1,
+      "moved_mm": 0.0,
+      "report": {
+       "zone_to_reliefs": 4.798,
+       "window_to_notch": 6.162,
+       "zone_margin_straight": 11.379,
+       "zone_to_snaps": 84.574,
+       "zone_to_gate": 1.349,
+       "window_centre_y": 110.265
+      }
+     }
+    }
+   },
+   "p25": {
+    "label": "+25",
+    "cover": "v19 file, byte-identical copy",
+    "cover_md5": "ca6477e631601a902517bbb78e2e743a",
+    "cover_v19_md5": "ca6477e631601a902517bbb78e2e743a",
+    "cover_identical_to_v19": true,
+    "wall_screw2_y": 95.0,
+    "wall_screw2_y_card": 95.0,
+    "M_offset_study": 0.0,
+    "gap": {
+     "sides": {
+      "left": {
+       "a_end": 11.679,
+       "deeper_than_v19_mm": 0.062,
+       "centreline_insertion_mm": 10.062,
+       "min_corner_insertion_mm": 8.727,
+       "whole_end_face_5mm_inside": true,
+       "end_face_t_along_d": 10.0
+      },
+      "right": {
+       "a_end": 18.779,
+       "deeper_than_v19_mm": 3.744,
+       "centreline_insertion_mm": 16.657,
+       "min_corner_insertion_mm": 9.244,
+       "whole_end_face_5mm_inside": true,
+       "end_face_t_along_d": -10.0
+      }
+     },
+     "gap_between_end_faces_mm": 20.001,
+     "gap_plan_distance_mm": 20.001,
+     "gap_middle_t_from_M_mm": -0.0,
+     "M_offset_from_gap_middle_mm": 0.0
+    },
+    "clips": {
+     "left": {
+      "moved": false,
+      "s_c_v17": -19.961368826960687,
+      "sgn_v17": 1,
+      "s_c": -19.961368826960687,
+      "sgn": 1,
+      "moved_mm": 0.0,
+      "report": {
+       "zone_to_reliefs": 14.478,
+       "window_to_notch": 16.373,
+       "zone_margin_straight": 16.762,
+       "zone_to_snaps": 21.43,
+       "zone_to_gate": 64.12,
+       "window_centre_y": 66.845
+      }
+     },
+     "right": {
+      "moved": false,
+      "s_c_v17": 13.573673843262457,
+      "sgn_v17": -1,
+      "s_c": 13.573673843262457,
+      "sgn": -1,
+      "moved_mm": 0.0,
+      "report": {
+       "zone_to_reliefs": 2.706,
+       "window_to_notch": 7.645,
+       "zone_margin_straight": 22.005,
+       "zone_to_snaps": 73.949,
+       "zone_to_gate": 11.649,
+       "window_centre_y": 100.056
+      }
+     }
+    }
+   },
+   "m27": {
+    "label": "-27",
+    "cover": "v19 file, byte-identical copy",
+    "cover_md5": "90faad1f5717d606ce9db17d405ce904",
+    "cover_v19_md5": "90faad1f5717d606ce9db17d405ce904",
+    "cover_identical_to_v19": true,
+    "wall_screw2_y": 93.25,
+    "wall_screw2_y_card": 93.25,
+    "M_offset_study": 0.0,
+    "gap": {
+     "sides": {
+      "left": {
+       "a_end": 19.327,
+       "deeper_than_v19_mm": 3.686,
+       "centreline_insertion_mm": 17.139,
+       "min_corner_insertion_mm": 9.186,
+       "whole_end_face_5mm_inside": true,
+       "end_face_t_along_d": 10.0
+      },
+      "right": {
+       "a_end": 12.092,
+       "deeper_than_v19_mm": 0.463,
+       "centreline_insertion_mm": 10.463,
+       "min_corner_insertion_mm": 8.823,
+       "whole_end_face_5mm_inside": true,
+       "end_face_t_along_d": -10.0
+      }
+     },
+     "gap_between_end_faces_mm": 20.0,
+     "gap_plan_distance_mm": 20.0,
+     "gap_middle_t_from_M_mm": 0.0,
+     "M_offset_from_gap_middle_mm": 0.0
+    },
+    "clips": {
+     "left": {
+      "moved": false,
+      "s_c_v17": 13.98610067694086,
+      "sgn_v17": -1,
+      "s_c": 13.98610067694086,
+      "sgn": -1,
+      "moved_mm": 0.0,
+      "report": {
+       "zone_to_reliefs": 2.511,
+       "window_to_notch": 7.649,
+       "zone_margin_straight": 22.619,
+       "zone_to_snaps": 73.178,
+       "zone_to_gate": 12.489,
+       "window_centre_y": 99.463
+      }
+     },
+     "right": {
+      "moved": false,
+      "s_c_v17": -21.173367536115798,
+      "sgn_v17": 1,
+      "s_c": -21.173367536115798,
+      "sgn": 1,
+      "moved_mm": 0.0,
+      "report": {
+       "zone_to_reliefs": 15.16,
+       "window_to_notch": 17.229,
+       "zone_margin_straight": 14.476,
+       "zone_to_snaps": 21.402,
+       "zone_to_gate": 64.129,
+       "window_centre_y": 66.669
+      }
+     }
+    }
+   },
+   "p38": {
+    "label": "+38",
+    "cover": "v19 cover with the steep-side clip window moved (rebuilt: v17 stage + v19 bosses)",
+    "cover_md5": "ae3ee73ff7be7b8fdbcffbe1a77204d2",
+    "cover_v19_md5": "7abec8618da54ef32b37e30f6a487dc6",
+    "cover_identical_to_v19": false,
+    "wall_screw2_y": 92.75,
+    "wall_screw2_y_card": 92.75,
+    "M_offset_study": 0.0,
+    "gap": {
+     "sides": {
+      "left": {
+       "a_end": 13.086,
+       "deeper_than_v19_mm": 1.364,
+       "centreline_insertion_mm": 11.364,
+       "min_corner_insertion_mm": 7.943,
+       "whole_end_face_5mm_inside": true,
+       "end_face_t_along_d": 10.0
+      },
+      "right": {
+       "a_end": 26.981,
+       "deeper_than_v19_mm": 7.016,
+       "centreline_insertion_mm": 24.254,
+       "min_corner_insertion_mm": 12.516,
+       "whole_end_face_5mm_inside": true,
+       "end_face_t_along_d": -10.0
+      }
+     },
+     "gap_between_end_faces_mm": 19.999,
+     "gap_plan_distance_mm": 19.999,
+     "gap_middle_t_from_M_mm": -0.0,
+     "M_offset_from_gap_middle_mm": 0.0
+    },
+    "clips": {
+     "left": {
+      "moved": false,
+      "s_c_v17": -19.961368826960687,
+      "sgn_v17": 1,
+      "s_c": -19.961368826960687,
+      "sgn": 1,
+      "moved_mm": 0.0,
+      "report": {
+       "zone_to_reliefs": 16.875,
+       "window_to_notch": 19.936,
+       "zone_margin_straight": 16.762,
+       "zone_to_snaps": 21.43,
+       "zone_to_gate": 64.12,
+       "window_centre_y": 66.845
+      }
+     },
+     "right": {
+      "moved": true,
+      "s_c_v17": 7.229992479631421,
+      "sgn_v17": -1,
+      "s_c": 9.55,
+      "sgn": -1,
+      "moved_mm": 2.32,
+      "study": {
+       "s_c": 9.6,
+       "moved_mm": 2.37
+      },
+      "report": {
+       "zone_to_reliefs": 2.022,
+       "window_to_notch": 9.858,
+       "zone_margin_straight": 26.028,
+       "zone_to_snaps": 69.925,
+       "zone_to_gate": 15.653,
+       "window_centre_y": 96.19
+      }
+     }
+    }
+   },
+   "m40": {
+    "label": "-40",
+    "cover": "v19 cover with the steep-side clip window moved (rebuilt: v17 stage + v19 bosses)",
+    "cover_md5": "4bba9c3e70b392fd8880baed1df57957",
+    "cover_v19_md5": "339b5d36a664b9c9c6481308e10f48c0",
+    "cover_identical_to_v19": false,
+    "wall_screw2_y": 91.5,
+    "wall_screw2_y_card": 91.5,
+    "M_offset_study": 0.0,
+    "gap": {
+     "sides": {
+      "left": {
+       "a_end": 28.388,
+       "deeper_than_v19_mm": 7.378,
+       "centreline_insertion_mm": 25.524,
+       "min_corner_insertion_mm": 12.878,
+       "whole_end_face_5mm_inside": true,
+       "end_face_t_along_d": 10.0
+      },
+      "right": {
+       "a_end": 13.729,
+       "deeper_than_v19_mm": 1.979,
+       "centreline_insertion_mm": 11.979,
+       "min_corner_insertion_mm": 8.208,
+       "whole_end_face_5mm_inside": true,
+       "end_face_t_along_d": -10.0
+      }
+     },
+     "gap_between_end_faces_mm": 20.001,
+     "gap_plan_distance_mm": 20.001,
+     "gap_middle_t_from_M_mm": -0.0,
+     "M_offset_from_gap_middle_mm": 0.0
+    },
+    "clips": {
+     "left": {
+      "moved": true,
+      "s_c_v17": 7.264935443094197,
+      "sgn_v17": -1,
+      "s_c": 10.176,
+      "sgn": -1,
+      "moved_mm": 2.91,
+      "study": {
+       "s_c": 10.28,
+       "moved_mm": 3.01
+      },
+      "report": {
+       "zone_to_reliefs": 2.004,
+       "window_to_notch": 10.409,
+       "zone_margin_straight": 26.429,
+       "zone_to_snaps": 69.368,
+       "zone_to_gate": 16.267,
+       "window_centre_y": 95.802
+      }
+     },
+     "right": {
+      "moved": false,
+      "s_c_v17": -21.173367536115798,
+      "sgn_v17": 1,
+      "s_c": -21.173367536115798,
+      "sgn": 1,
+      "moved_mm": 0.0,
+      "report": {
+       "zone_to_reliefs": 17.581,
+       "window_to_notch": 20.882,
+       "zone_margin_straight": 14.476,
+       "zone_to_snaps": 21.402,
+       "zone_to_gate": 64.129,
+       "window_centre_y": 66.669
+      }
+     }
+    }
+   },
+   "p45": {
+    "label": "+45",
+    "cover": "v19 cover with the steep-side clip window moved (rebuilt: v17 stage + v19 bosses)",
+    "cover_md5": "434263d6b84e065da8b290556613d58d",
+    "cover_v19_md5": "5ab7d28b005f63792e896883431da4f0",
+    "cover_identical_to_v19": false,
+    "wall_screw2_y": 91.75,
+    "wall_screw2_y_card": 91.75,
+    "M_offset_study": 0.0,
+    "gap": {
+     "sides": {
+      "left": {
+       "a_end": 14.468,
+       "deeper_than_v19_mm": 2.446,
+       "centreline_insertion_mm": 12.642,
+       "min_corner_insertion_mm": 7.946,
+       "whole_end_face_5mm_inside": true,
+       "end_face_t_along_d": 10.0
+      },
+      "right": {
+       "a_end": 34.864,
+       "deeper_than_v19_mm": 10.665,
+       "centreline_insertion_mm": 31.555,
+       "min_corner_insertion_mm": 16.165,
+       "whole_end_face_5mm_inside": true,
+       "end_face_t_along_d": -10.0
+      }
+     },
+     "gap_between_end_faces_mm": 20.0,
+     "gap_plan_distance_mm": 20.0,
+     "gap_middle_t_from_M_mm": -0.0,
+     "M_offset_from_gap_middle_mm": 0.0
+    },
+    "clips": {
+     "left": {
+      "moved": false,
+      "s_c_v17": -19.961368826960687,
+      "sgn_v17": 1,
+      "s_c": -19.961368826960687,
+      "sgn": 1,
+      "moved_mm": 0.0,
+      "report": {
+       "zone_to_reliefs": 18.369,
+       "window_to_notch": 21.971,
+       "zone_margin_straight": 16.762,
+       "zone_to_snaps": 21.43,
+       "zone_to_gate": 64.12,
+       "window_centre_y": 66.845
+      }
+     },
+     "right": {
+      "moved": true,
+      "s_c_v17": 1.9236712943865308,
+      "sgn_v17": -1,
+      "s_c": 7.45,
+      "sgn": -1,
+      "moved_mm": 5.53,
+      "study": {
+       "s_c": 7.35,
+       "moved_mm": 5.43
+      },
+      "report": {
+       "zone_to_reliefs": 2.007,
+       "window_to_notch": 12.879,
+       "zone_margin_straight": 28.128,
+       "zone_to_snaps": 67.825,
+       "zone_to_gate": 17.746,
+       "window_centre_y": 94.172
+      }
+     }
+    }
+   },
+   "p50": {
+    "label": "+50",
+    "cover": "v19 cover with the steep-side clip window moved (rebuilt: v17 stage + v19 bosses)",
+    "cover_md5": "d44903ae1c68306fdd6ded8201d62108",
+    "cover_v19_md5": "bc5154f255e816a1264b51228de6fdf1",
+    "cover_identical_to_v19": false,
+    "wall_screw2_y": 91.5,
+    "wall_screw2_y_card": 91.5,
+    "M_offset_study": 0.0,
+    "gap": {
+     "sides": {
+      "left": {
+       "a_end": 15.809,
+       "deeper_than_v19_mm": 2.667,
+       "centreline_insertion_mm": 13.883,
+       "min_corner_insertion_mm": 8.167,
+       "whole_end_face_5mm_inside": true,
+       "end_face_t_along_d": 10.0
+      },
+      "right": {
+       "a_end": 43.511,
+       "deeper_than_v19_mm": 14.894,
+       "centreline_insertion_mm": 39.564,
+       "min_corner_insertion_mm": 20.394,
+       "whole_end_face_5mm_inside": true,
+       "end_face_t_along_d": -10.0
+      }
+     },
+     "gap_between_end_faces_mm": 20.0,
+     "gap_plan_distance_mm": 20.0,
+     "gap_middle_t_from_M_mm": -0.0,
+     "M_offset_from_gap_middle_mm": 0.0
+    },
+    "clips": {
+     "left": {
+      "moved": false,
+      "s_c_v17": -19.961368826960687,
+      "sgn_v17": 1,
+      "s_c": -19.961368826960687,
+      "sgn": 1,
+      "moved_mm": 0.0,
+      "report": {
+       "zone_to_reliefs": 19.278,
+       "window_to_notch": 23.543,
+       "zone_margin_straight": 16.762,
+       "zone_to_snaps": 21.43,
+       "zone_to_gate": 64.12,
+       "window_centre_y": 66.845
+      }
+     },
+     "right": {
+      "moved": true,
+      "s_c_v17": -3.506651654546821,
+      "sgn_v17": -1,
+      "s_c": 5.55,
+      "sgn": -1,
+      "moved_mm": 9.06,
+      "study": {
+       "s_c": 5.6,
+       "moved_mm": 9.11
+      },
+      "report": {
+       "zone_to_reliefs": 2.017,
+       "window_to_notch": 16.19,
+       "zone_margin_straight": 30.028,
+       "zone_to_snaps": 70.132,
+       "zone_to_gate": 19.641,
+       "window_centre_y": 92.346
+      }
+     }
+    }
+   }
+  }
+ },
+ "common": {
+  "motor_strap": "39a06d0aa80e4b4de8e6c943988380d9",
+  "motor_strap_v19": "39a06d0aa80e4b4de8e6c943988380d9",
+  "pinruso": "f066e6b7047f98675c81535d5a723e41",
+  "pinruso_v19": "f066e6b7047f98675c81535d5a723e41"
+ }
+}

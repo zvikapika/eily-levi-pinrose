@@ -1,0 +1,834 @@
+{
+ "covers": {
+  "t0": {
+   "stl": {
+    "watertight": true,
+    "bodies": 1,
+    "non_manifold_edges": 0,
+    "binary": true,
+    "volume": 62540.6,
+    "MB": 0.7
+   },
+   "byte_identical_to_v19": true
+  },
+  "p12": {
+   "stl": {
+    "watertight": true,
+    "bodies": 1,
+    "non_manifold_edges": 0,
+    "binary": true,
+    "volume": 62531.8,
+    "MB": 0.71
+   },
+   "byte_identical_to_v19": true
+  },
+  "m14": {
+   "stl": {
+    "watertight": true,
+    "bodies": 1,
+    "non_manifold_edges": 0,
+    "binary": true,
+    "volume": 62516.5,
+    "MB": 0.7
+   },
+   "byte_identical_to_v19": true
+  },
+  "p25": {
+   "stl": {
+    "watertight": true,
+    "bodies": 1,
+    "non_manifold_edges": 0,
+    "binary": true,
+    "volume": 62433.0,
+    "MB": 0.71
+   },
+   "byte_identical_to_v19": true
+  },
+  "m27": {
+   "stl": {
+    "watertight": true,
+    "bodies": 1,
+    "non_manifold_edges": 0,
+    "binary": true,
+    "volume": 62398.4,
+    "MB": 0.71
+   },
+   "byte_identical_to_v19": true
+  },
+  "p38": {
+   "stl": {
+    "watertight": true,
+    "bodies": 1,
+    "non_manifold_edges": 0,
+    "binary": true,
+    "volume": 62212.7,
+    "MB": 0.73
+   },
+   "byte_identical_to_v19": false,
+   "change_vs_v19": {
+    "side": "right",
+    "window_moved_mm": 2.32,
+    "window_centre_y": [
+     93.96,
+     96.19
+    ],
+    "added_mm3": 11.7,
+    "removed_mm3": 11.699,
+    "added_outside_window_zones_mm3": 0.0007,
+    "removed_outside_window_zones_mm3": 0.0002,
+    "window_volume_mm3": 78.161,
+    "max_surface_deviation_outside_window_zones_mm": 0.0,
+    "bounds_equal_v19": true,
+    "ray_hits_new_window_centre": [],
+    "ray_hits_old_window_far_edge": [
+     2.999,
+     4.599
+    ],
+    "overhang_new_window_v20": [
+     12.8,
+     [
+      48.5
+     ]
+    ],
+    "overhang_old_window_v19": [
+     12.8,
+     [
+      48.5
+     ]
+    ]
+   }
+  },
+  "m40": {
+   "stl": {
+    "watertight": true,
+    "bodies": 1,
+    "non_manifold_edges": 0,
+    "binary": true,
+    "volume": 62154.2,
+    "MB": 0.71
+   },
+   "byte_identical_to_v19": false,
+   "change_vs_v19": {
+    "side": "left",
+    "window_moved_mm": 2.91,
+    "window_centre_y": [
+     93.0,
+     95.8
+    ],
+    "added_mm3": 14.68,
+    "removed_mm3": 14.68,
+    "added_outside_window_zones_mm3": 0.0001,
+    "removed_outside_window_zones_mm3": 0.0002,
+    "window_volume_mm3": 78.161,
+    "max_surface_deviation_outside_window_zones_mm": 0.0,
+    "bounds_equal_v19": true,
+    "ray_hits_new_window_centre": [],
+    "ray_hits_old_window_far_edge": [
+     2.998,
+     4.598
+    ],
+    "overhang_new_window_v20": [
+     12.8,
+     [
+      48.5
+     ]
+    ],
+    "overhang_old_window_v19": [
+     12.8,
+     [
+      48.5
+     ]
+    ]
+   }
+  },
+  "p45": {
+   "stl": {
+    "watertight": true,
+    "bodies": 1,
+    "non_manifold_edges": 0,
+    "binary": true,
+    "volume": 61994.6,
+    "MB": 0.7
+   },
+   "byte_identical_to_v19": false,
+   "change_vs_v19": {
+    "side": "right",
+    "window_moved_mm": 5.53,
+    "window_centre_y": [
+     88.86,
+     94.17
+    ],
+    "added_mm3": 27.869,
+    "removed_mm3": 27.869,
+    "added_outside_window_zones_mm3": 0.0001,
+    "removed_outside_window_zones_mm3": 0.0654,
+    "window_volume_mm3": 78.161,
+    "max_surface_deviation_outside_window_zones_mm": 1e-05,
+    "bounds_equal_v19": true,
+    "ray_hits_new_window_centre": [],
+    "ray_hits_old_window_far_edge": [
+     2.999,
+     4.599
+    ],
+    "overhang_new_window_v20": [
+     12.8,
+     [
+      48.5
+     ]
+    ],
+    "overhang_old_window_v19": [
+     12.8,
+     [
+      48.5
+     ]
+    ]
+   }
+  },
+  "p50": {
+   "stl": {
+    "watertight": true,
+    "bodies": 1,
+    "non_manifold_edges": 0,
+    "binary": true,
+    "volume": 61750.1,
+    "MB": 0.72
+   },
+   "byte_identical_to_v19": false,
+   "change_vs_v19": {
+    "side": "right",
+    "window_moved_mm": 9.06,
+    "window_centre_y": [
+     83.64,
+     92.35
+    ],
+    "added_mm3": 40.342,
+    "removed_mm3": 40.343,
+    "added_outside_window_zones_mm3": 0.0003,
+    "removed_outside_window_zones_mm3": 0.0439,
+    "window_volume_mm3": 78.161,
+    "max_surface_deviation_outside_window_zones_mm": 1e-05,
+    "bounds_equal_v19": true,
+    "ray_hits_new_window_centre": [],
+    "ray_hits_old_window_far_edge": [
+     2.999,
+     4.599
+    ],
+    "overhang_new_window_v20": [
+     12.8,
+     [
+      48.5
+     ]
+    ],
+    "overhang_old_window_v19": [
+     12.8,
+     [
+      48.5
+     ]
+    ]
+   }
+  }
+ },
+ "gap": {
+  "t0": {
+   "sides": {
+    "left": {
+     "a_end": 12.291,
+     "deeper_than_v19_mm": 0.628,
+     "centreline_insertion_mm": 10.628,
+     "min_corner_insertion_mm": 8.175,
+     "whole_end_face_5mm_inside": true,
+     "end_face_t_along_d": 10.0
+    },
+    "right": {
+     "a_end": 12.576,
+     "deeper_than_v19_mm": 0.911,
+     "centreline_insertion_mm": 10.911,
+     "min_corner_insertion_mm": 8.459,
+     "whole_end_face_5mm_inside": true,
+     "end_face_t_along_d": -10.0
+    }
+   },
+   "gap_between_end_faces_mm": 20.0,
+   "gap_plan_distance_mm": 20.0,
+   "gap_middle_t_from_M_mm": -0.0,
+   "M_offset_from_gap_middle_mm": 0.0,
+   "stubs": {
+    "left": {
+     "x_cover_mm3": 0.0,
+     "gap_to_cover_mm": 0.5,
+     "x_bracket_mm3": 0.0,
+     "gap3d": {
+      "motor": 9.815,
+      "strap": 10.53,
+      "strap2": 7.326,
+      "ring": 53.118,
+      "coupler_sweep": 30.302,
+      "crank_sweep": 38.196
+     },
+     "relief_to_side_clip_zones": 4.723,
+     "relief_to_arc_snap_zones": 53.262,
+     "relief_to_wire_gate": 34.67,
+     "relief_to_wall_screw1_csk": 58.011,
+     "relief_to_wall_screw2_csk": 5.677,
+     "min_3d_gap_to_internals": 7.326
+    },
+    "right": {
+     "x_cover_mm3": 0.0,
+     "gap_to_cover_mm": 0.5,
+     "x_bracket_mm3": 0.0,
+     "gap3d": {
+      "motor": 9.401,
+      "strap": 10.207,
+      "strap2": 6.938,
+      "ring": 52.894,
+      "coupler_sweep": 30.051,
+      "crank_sweep": 37.951
+     },
+     "relief_to_side_clip_zones": 4.722,
+     "relief_to_arc_snap_zones": 53.262,
+     "relief_to_wire_gate": 34.463,
+     "relief_to_wall_screw1_csk": 57.883,
+     "relief_to_wall_screw2_csk": 4.823,
+     "min_3d_gap_to_internals": 6.938
+    }
+   },
+   "wall_screw2_y": 95.0
+  },
+  "p12": {
+   "sides": {
+    "left": {
+     "a_end": 11.602,
+     "deeper_than_v19_mm": 0.0,
+     "centreline_insertion_mm": 10.0,
+     "min_corner_insertion_mm": 9.391,
+     "whole_end_face_5mm_inside": true,
+     "end_face_t_along_d": 9.871
+    },
+    "right": {
+     "a_end": 14.459,
+     "deeper_than_v19_mm": 2.608,
+     "centreline_insertion_mm": 12.645,
+     "min_corner_insertion_mm": 8.108,
+     "whole_end_face_5mm_inside": true,
+     "end_face_t_along_d": -10.129
+    }
+   },
+   "gap_between_end_faces_mm": 20.0,
+   "gap_plan_distance_mm": 20.0,
+   "gap_middle_t_from_M_mm": -0.129,
+   "M_offset_from_gap_middle_mm": 0.129,
+   "stubs": {
+    "left": {
+     "x_cover_mm3": 0.0,
+     "gap_to_cover_mm": 0.5,
+     "x_bracket_mm3": 0.0,
+     "gap3d": {
+      "motor": 8.901,
+      "strap": 12.698,
+      "strap2": 7.459,
+      "ring": 55.182,
+      "coupler_sweep": 32.605,
+      "crank_sweep": 40.507
+     },
+     "relief_to_side_clip_zones": 4.791,
+     "relief_to_arc_snap_zones": 58.856,
+     "relief_to_wire_gate": 32.437,
+     "relief_to_wall_screw1_csk": 60.441,
+     "relief_to_wall_screw2_csk": 3.868,
+     "min_3d_gap_to_internals": 7.459
+    },
+    "right": {
+     "x_cover_mm3": 0.0,
+     "gap_to_cover_mm": 0.5,
+     "x_bracket_mm3": 0.0,
+     "gap3d": {
+      "motor": 8.658,
+      "strap": 8.279,
+      "strap2": 6.158,
+      "ring": 50.949,
+      "coupler_sweep": 27.991,
+      "crank_sweep": 35.886
+     },
+     "relief_to_side_clip_zones": 4.042,
+     "relief_to_arc_snap_zones": 43.715,
+     "relief_to_wire_gate": 37.112,
+     "relief_to_wall_screw1_csk": 55.562,
+     "relief_to_wall_screw2_csk": 6.633,
+     "min_3d_gap_to_internals": 6.158
+    }
+   },
+   "wall_screw2_y": 95.0
+  },
+  "m14": {
+   "sides": {
+    "left": {
+     "a_end": 14.753,
+     "deeper_than_v19_mm": 2.48,
+     "centreline_insertion_mm": 12.906,
+     "min_corner_insertion_mm": 7.98,
+     "whole_end_face_5mm_inside": true,
+     "end_face_t_along_d": 10.0
+    },
+    "right": {
+     "a_end": 11.707,
+     "deeper_than_v19_mm": 0.106,
+     "centreline_insertion_mm": 10.106,
+     "min_corner_insertion_mm": 9.795,
+     "whole_end_face_5mm_inside": true,
+     "end_face_t_along_d": -10.0
+    }
+   },
+   "gap_between_end_faces_mm": 20.0,
+   "gap_plan_distance_mm": 20.0,
+   "gap_middle_t_from_M_mm": 0.0,
+   "M_offset_from_gap_middle_mm": 0.0,
+   "stubs": {
+    "left": {
+     "x_cover_mm3": 0.0,
+     "gap_to_cover_mm": 0.5,
+     "x_bracket_mm3": 0.0,
+     "gap3d": {
+      "motor": 8.854,
+      "strap": 8.261,
+      "strap2": 6.355,
+      "ring": 50.724,
+      "coupler_sweep": 27.886,
+      "crank_sweep": 35.77
+     },
+     "relief_to_side_clip_zones": 3.892,
+     "relief_to_arc_snap_zones": 42.086,
+     "relief_to_wire_gate": 37.748,
+     "relief_to_wall_screw1_csk": 55.197,
+     "relief_to_wall_screw2_csk": 7.614,
+     "min_3d_gap_to_internals": 6.355
+    },
+    "right": {
+     "x_cover_mm3": 0.0,
+     "gap_to_cover_mm": 0.5,
+     "x_bracket_mm3": 0.0,
+     "gap3d": {
+      "motor": 8.519,
+      "strap": 12.822,
+      "strap2": 7.171,
+      "ring": 55.338,
+      "coupler_sweep": 32.798,
+      "crank_sweep": 40.707
+     },
+     "relief_to_side_clip_zones": 4.798,
+     "relief_to_arc_snap_zones": 59.704,
+     "relief_to_wire_gate": 31.866,
+     "relief_to_wall_screw1_csk": 60.782,
+     "relief_to_wall_screw2_csk": 2.895,
+     "min_3d_gap_to_internals": 7.171
+    }
+   },
+   "wall_screw2_y": 95.0
+  },
+  "p25": {
+   "sides": {
+    "left": {
+     "a_end": 11.679,
+     "deeper_than_v19_mm": 0.062,
+     "centreline_insertion_mm": 10.062,
+     "min_corner_insertion_mm": 8.727,
+     "whole_end_face_5mm_inside": true,
+     "end_face_t_along_d": 10.0
+    },
+    "right": {
+     "a_end": 18.779,
+     "deeper_than_v19_mm": 3.744,
+     "centreline_insertion_mm": 16.657,
+     "min_corner_insertion_mm": 9.244,
+     "whole_end_face_5mm_inside": true,
+     "end_face_t_along_d": -10.0
+    }
+   },
+   "gap_between_end_faces_mm": 20.001,
+   "gap_plan_distance_mm": 20.001,
+   "gap_middle_t_from_M_mm": -0.0,
+   "M_offset_from_gap_middle_mm": 0.0,
+   "stubs": {
+    "left": {
+     "x_cover_mm3": 0.0,
+     "gap_to_cover_mm": 0.5,
+     "x_bracket_mm3": 0.0,
+     "gap3d": {
+      "motor": 8.012,
+      "strap": 15.342,
+      "strap2": 7.919,
+      "ring": 57.707,
+      "coupler_sweep": 35.363,
+      "crank_sweep": 43.275
+     },
+     "relief_to_side_clip_zones": 14.478,
+     "relief_to_arc_snap_zones": 61.791,
+     "relief_to_wire_gate": 29.132,
+     "relief_to_wall_screw1_csk": 63.475,
+     "relief_to_wall_screw2_csk": 2.245,
+     "min_3d_gap_to_internals": 7.919
+    },
+    "right": {
+     "x_cover_mm3": 0.0,
+     "gap_to_cover_mm": 0.5,
+     "x_bracket_mm3": 0.0,
+     "gap3d": {
+      "motor": 7.763,
+      "strap": 6.58,
+      "strap2": 5.341,
+      "ring": 46.8,
+      "coupler_sweep": 25.466,
+      "crank_sweep": 33.157
+     },
+     "relief_to_side_clip_zones": 2.706,
+     "relief_to_arc_snap_zones": 30.739,
+     "relief_to_wire_gate": 40.105,
+     "relief_to_wall_screw1_csk": 50.34,
+     "relief_to_wall_screw2_csk": 8.264,
+     "min_3d_gap_to_internals": 5.341
+    }
+   },
+   "wall_screw2_y": 95.0
+  },
+  "m27": {
+   "sides": {
+    "left": {
+     "a_end": 19.327,
+     "deeper_than_v19_mm": 3.686,
+     "centreline_insertion_mm": 17.139,
+     "min_corner_insertion_mm": 9.186,
+     "whole_end_face_5mm_inside": true,
+     "end_face_t_along_d": 10.0
+    },
+    "right": {
+     "a_end": 12.092,
+     "deeper_than_v19_mm": 0.463,
+     "centreline_insertion_mm": 10.463,
+     "min_corner_insertion_mm": 8.823,
+     "whole_end_face_5mm_inside": true,
+     "end_face_t_along_d": -10.0
+    }
+   },
+   "gap_between_end_faces_mm": 20.0,
+   "gap_plan_distance_mm": 20.0,
+   "gap_middle_t_from_M_mm": 0.0,
+   "M_offset_from_gap_middle_mm": 0.0,
+   "stubs": {
+    "left": {
+     "x_cover_mm3": 0.0,
+     "gap_to_cover_mm": 0.5,
+     "x_bracket_mm3": 0.0,
+     "gap3d": {
+      "motor": 7.942,
+      "strap": 6.611,
+      "strap2": 5.565,
+      "ring": 46.391,
+      "coupler_sweep": 25.256,
+      "crank_sweep": 32.96
+     },
+     "relief_to_side_clip_zones": 2.511,
+     "relief_to_arc_snap_zones": 28.92,
+     "relief_to_wire_gate": 40.833,
+     "relief_to_wall_screw1_csk": 49.618,
+     "relief_to_wall_screw2_csk": 8.487,
+     "min_3d_gap_to_internals": 5.565
+    },
+    "right": {
+     "x_cover_mm3": 0.0,
+     "gap_to_cover_mm": 0.5,
+     "x_bracket_mm3": 0.0,
+     "gap3d": {
+      "motor": 7.707,
+      "strap": 15.432,
+      "strap2": 7.62,
+      "ring": 57.83,
+      "coupler_sweep": 35.501,
+      "crank_sweep": 43.416
+     },
+     "relief_to_side_clip_zones": 14.927,
+     "relief_to_arc_snap_zones": 62.443,
+     "relief_to_wire_gate": 28.045,
+     "relief_to_wall_screw1_csk": 63.787,
+     "relief_to_wall_screw2_csk": 2.015,
+     "min_3d_gap_to_internals": 7.62
+    }
+   },
+   "wall_screw2_y": 93.25
+  },
+  "p38": {
+   "sides": {
+    "left": {
+     "a_end": 13.086,
+     "deeper_than_v19_mm": 1.364,
+     "centreline_insertion_mm": 11.364,
+     "min_corner_insertion_mm": 7.943,
+     "whole_end_face_5mm_inside": true,
+     "end_face_t_along_d": 10.0
+    },
+    "right": {
+     "a_end": 26.981,
+     "deeper_than_v19_mm": 7.016,
+     "centreline_insertion_mm": 24.254,
+     "min_corner_insertion_mm": 12.516,
+     "whole_end_face_5mm_inside": true,
+     "end_face_t_along_d": -10.0
+    }
+   },
+   "gap_between_end_faces_mm": 19.999,
+   "gap_plan_distance_mm": 19.999,
+   "gap_middle_t_from_M_mm": -0.0,
+   "M_offset_from_gap_middle_mm": 0.0,
+   "stubs": {
+    "left": {
+     "x_cover_mm3": 0.0,
+     "gap_to_cover_mm": 0.5,
+     "x_bracket_mm3": 0.0,
+     "gap3d": {
+      "motor": 7.326,
+      "strap": 17.965,
+      "strap2": 8.463,
+      "ring": 60.27,
+      "coupler_sweep": 38.065,
+      "crank_sweep": 45.982
+     },
+     "relief_to_side_clip_zones": 12.566,
+     "relief_to_arc_snap_zones": 64.387,
+     "relief_to_wire_gate": 23.742,
+     "relief_to_wall_screw1_csk": 66.591,
+     "relief_to_wall_screw2_csk": 2.024,
+     "min_3d_gap_to_internals": 7.326
+    },
+    "right": {
+     "x_cover_mm3": 0.0,
+     "gap_to_cover_mm": 0.5,
+     "x_bracket_mm3": 0.0,
+     "gap3d": {
+      "motor": 7.202,
+      "strap": 5.238,
+      "strap2": 4.881,
+      "ring": 40.589,
+      "coupler_sweep": 21.786,
+      "crank_sweep": 29.144
+     },
+     "relief_to_side_clip_zones": 2.022,
+     "relief_to_arc_snap_zones": 15.675,
+     "relief_to_wire_gate": 43.227,
+     "relief_to_wall_screw1_csk": 41.801,
+     "relief_to_wall_screw2_csk": 8.478,
+     "min_3d_gap_to_internals": 4.881
+    }
+   },
+   "wall_screw2_y": 92.75
+  },
+  "m40": {
+   "sides": {
+    "left": {
+     "a_end": 28.388,
+     "deeper_than_v19_mm": 7.378,
+     "centreline_insertion_mm": 25.524,
+     "min_corner_insertion_mm": 12.878,
+     "whole_end_face_5mm_inside": true,
+     "end_face_t_along_d": 10.0
+    },
+    "right": {
+     "a_end": 13.729,
+     "deeper_than_v19_mm": 1.979,
+     "centreline_insertion_mm": 11.979,
+     "min_corner_insertion_mm": 8.208,
+     "whole_end_face_5mm_inside": true,
+     "end_face_t_along_d": -10.0
+    }
+   },
+   "gap_between_end_faces_mm": 20.001,
+   "gap_plan_distance_mm": 20.001,
+   "gap_middle_t_from_M_mm": -0.0,
+   "M_offset_from_gap_middle_mm": 0.0,
+   "stubs": {
+    "left": {
+     "x_cover_mm3": 0.0,
+     "gap_to_cover_mm": 0.5,
+     "x_bracket_mm3": 0.0,
+     "gap3d": {
+      "motor": 7.289,
+      "strap": 5.303,
+      "strap2": 5.064,
+      "ring": 40.099,
+      "coupler_sweep": 21.685,
+      "crank_sweep": 28.773
+     },
+     "relief_to_side_clip_zones": 2.004,
+     "relief_to_arc_snap_zones": 13.76,
+     "relief_to_wire_gate": 43.947,
+     "relief_to_wall_screw1_csk": 40.768,
+     "relief_to_wall_screw2_csk": 8.495,
+     "min_3d_gap_to_internals": 5.064
+    },
+    "right": {
+     "x_cover_mm3": 0.0,
+     "gap_to_cover_mm": 0.5,
+     "x_bracket_mm3": 0.0,
+     "gap3d": {
+      "motor": 7.147,
+      "strap": 18.08,
+      "strap2": 8.177,
+      "ring": 60.389,
+      "coupler_sweep": 38.2,
+      "crank_sweep": 46.117
+     },
+     "relief_to_side_clip_zones": 11.822,
+     "relief_to_arc_snap_zones": 65.084,
+     "relief_to_wire_gate": 22.195,
+     "relief_to_wall_screw1_csk": 66.908,
+     "relief_to_wall_screw2_csk": 2.006,
+     "min_3d_gap_to_internals": 7.147
+    }
+   },
+   "wall_screw2_y": 91.5
+  },
+  "p45": {
+   "sides": {
+    "left": {
+     "a_end": 14.468,
+     "deeper_than_v19_mm": 2.446,
+     "centreline_insertion_mm": 12.642,
+     "min_corner_insertion_mm": 7.946,
+     "whole_end_face_5mm_inside": true,
+     "end_face_t_along_d": 10.0
+    },
+    "right": {
+     "a_end": 34.864,
+     "deeper_than_v19_mm": 10.665,
+     "centreline_insertion_mm": 31.555,
+     "min_corner_insertion_mm": 16.165,
+     "whole_end_face_5mm_inside": true,
+     "end_face_t_along_d": -10.0
+    }
+   },
+   "gap_between_end_faces_mm": 20.0,
+   "gap_plan_distance_mm": 20.0,
+   "gap_middle_t_from_M_mm": -0.0,
+   "M_offset_from_gap_middle_mm": 0.0,
+   "stubs": {
+    "left": {
+     "x_cover_mm3": 0.0,
+     "gap_to_cover_mm": 0.5,
+     "x_bracket_mm3": 0.0,
+     "gap3d": {
+      "motor": 7.102,
+      "strap": 19.358,
+      "strap2": 8.908,
+      "ring": 61.636,
+      "coupler_sweep": 39.477,
+      "crank_sweep": 47.394
+     },
+     "relief_to_side_clip_zones": 10.932,
+     "relief_to_arc_snap_zones": 65.941,
+     "relief_to_wire_gate": 20.069,
+     "relief_to_wall_screw1_csk": 68.265,
+     "relief_to_wall_screw2_csk": 2.166,
+     "min_3d_gap_to_internals": 7.102
+    },
+    "right": {
+     "x_cover_mm3": 0.0,
+     "gap_to_cover_mm": 0.5,
+     "x_bracket_mm3": 0.0,
+     "gap3d": {
+      "motor": 7.026,
+      "strap": 4.785,
+      "strap2": 4.697,
+      "ring": 36.876,
+      "coupler_sweep": 19.662,
+      "crank_sweep": 26.485
+     },
+     "relief_to_side_clip_zones": 2.007,
+     "relief_to_arc_snap_zones": 6.967,
+     "relief_to_wire_gate": 44.881,
+     "relief_to_wall_screw1_csk": 35.979,
+     "relief_to_wall_screw2_csk": 8.334,
+     "min_3d_gap_to_internals": 4.697
+    }
+   },
+   "wall_screw2_y": 91.75
+  },
+  "p50": {
+   "sides": {
+    "left": {
+     "a_end": 15.809,
+     "deeper_than_v19_mm": 2.667,
+     "centreline_insertion_mm": 13.883,
+     "min_corner_insertion_mm": 8.167,
+     "whole_end_face_5mm_inside": true,
+     "end_face_t_along_d": 10.0
+    },
+    "right": {
+     "a_end": 43.511,
+     "deeper_than_v19_mm": 14.894,
+     "centreline_insertion_mm": 39.564,
+     "min_corner_insertion_mm": 20.394,
+     "whole_end_face_5mm_inside": true,
+     "end_face_t_along_d": -10.0
+    }
+   },
+   "gap_between_end_faces_mm": 20.0,
+   "gap_plan_distance_mm": 20.0,
+   "gap_middle_t_from_M_mm": -0.0,
+   "M_offset_from_gap_middle_mm": 0.0,
+   "stubs": {
+    "left": {
+     "x_cover_mm3": 0.0,
+     "gap_to_cover_mm": 0.5,
+     "x_bracket_mm3": 0.0,
+     "gap3d": {
+      "motor": 7.018,
+      "strap": 20.333,
+      "strap2": 9.266,
+      "ring": 62.591,
+      "coupler_sweep": 40.456,
+      "crank_sweep": 48.371
+     },
+     "relief_to_side_clip_zones": 9.802,
+     "relief_to_arc_snap_zones": 67.096,
+     "relief_to_wire_gate": 17.153,
+     "relief_to_wall_screw1_csk": 69.441,
+     "relief_to_wall_screw2_csk": 2.048,
+     "min_3d_gap_to_internals": 7.018
+    },
+    "right": {
+     "x_cover_mm3": 0.0,
+     "gap_to_cover_mm": 0.5,
+     "x_bracket_mm3": 0.0,
+     "gap3d": {
+      "motor": 7.003,
+      "strap": 4.59,
+      "strap2": 4.624,
+      "ring": 34.448,
+      "coupler_sweep": 18.13,
+      "crank_sweep": 24.396
+     },
+     "relief_to_side_clip_zones": 2.017,
+     "relief_to_arc_snap_zones": 3.059,
+     "relief_to_wire_gate": 46.034,
+     "relief_to_wall_screw1_csk": 31.358,
+     "relief_to_wall_screw2_csk": 8.452,
+     "min_3d_gap_to_internals": 4.59
+    }
+   },
+   "wall_screw2_y": 91.5
+  }
+ },
+ "common": {
+  "motor_strap": "39a06d0aa80e4b4de8e6c943988380d9",
+  "motor_strap_v19": "39a06d0aa80e4b4de8e6c943988380d9",
+  "pinruso": "f066e6b7047f98675c81535d5a723e41",
+  "pinruso_v19": "f066e6b7047f98675c81535d5a723e41",
+  "strap_same_as_v19": true,
+  "ring_same_as_v19": true
+ },
+ "boss_numbers_same_as_v19": true,
+ "v18_suite_on_v20": {
+  "ALL_OK": true,
+  "fails": [],
+  "file": "out_v20/checks_suite.json"
+ },
+ "fails": [],
+ "ALL_OK": true
+}

@@ -1,0 +1,19 @@
+t0 A g 0.0 {'left': (10.628, 8.175, 4.736, True), 'right': (10.911, 8.458, 4.736, True)} moved {}
+t0 B g 0.0 {'left': (10.628, 8.175, 4.736, True), 'right': (10.911, 8.458, 4.736, True)} moved {}
+p12 A g -0.129 {'left': (10.0, 9.391, 4.795, True), 'right': (12.645, 8.108, 4.065, True)} moved {}
+p12 B g -0.129 {'left': (10.0, 9.391, 4.795, True), 'right': (12.645, 8.108, 4.065, True)} moved {}
+m14 A g 0.0 {'left': (12.906, 7.98, 3.913, True), 'right': (10.106, 9.795, 4.8, True)} moved {}
+m14 B g 0.0 {'left': (12.906, 7.98, 3.913, True), 'right': (10.106, 9.795, 4.8, True)} moved {}
+p25 A g 0.0 {'left': (10.062, 8.727, 7.919, True), 'right': (16.656, 9.244, 2.732, True)} moved {}
+p25 B g 0.0 {'left': (10.062, 8.727, 7.919, True), 'right': (16.656, 9.244, 2.732, True)} moved {}
+m27 A g 0.0 {'left': (17.139, 9.186, 2.533, True), 'right': (10.463, 8.822, 7.62, True)} moved {}
+m27 B g 0.0 {'left': (17.139, 9.186, 2.533, True), 'right': (10.463, 8.822, 7.62, True)} moved {}
+p38 A g -3.576 {'left': (14.94, 11.519, 6.49, True), 'right': (20.677, 8.94, 2.014, True)} moved {}
+p38 B g 0.0 {'left': (11.364, 7.943, 7.326, True), 'right': (24.253, 12.516, 2.093, True)} moved {'right': np.float64(2.37)}
+m40 A g 4.018 {'left': (21.506, 8.86, 2.012, True), 'right': (15.997, 12.226, 6.064, True)} moved {}
+m40 B g 0.0 {'left': (25.524, 12.878, 2.114, True), 'right': (11.979, 8.208, 7.147, True)} moved {'left': np.float64(3.01)}
+p45 A g -7.485 {'left': (20.128, 15.431, 5.071, True), 'right': (24.07, 8.68, 2.016, True)} moved {}
+p45 B g 0.0 {'left': (12.643, 7.946, 7.102, True), 'right': (31.555, 16.165, 2.003, True)} moved {'right': np.float64(5.43)}
+p50 A g -11.834 {'left': (25.718, 20.001, 4.504, True), 'right': (27.73, 8.56, 2.002, True)} moved {}
+p50 B g 0.0 {'left': (13.884, 8.167, 7.018, True), 'right': (39.564, 20.394, 2.083, True)} moved {'right': np.float64(9.11)}
+ALL_OK_A True ALL_OK_B True

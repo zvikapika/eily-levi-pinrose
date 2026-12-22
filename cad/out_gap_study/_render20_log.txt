@@ -1,0 +1,19 @@
+wall prep
+front A t0
+front A p12
+front A m14
+front A p25
+front A m27
+front A p38
+front A m40
+front A p45
+front A p50
+front B t0
+front B p12
+front B m14
+front B p25
+front B m27
+front B p38
+front B m40
+front B p45
+front B p50

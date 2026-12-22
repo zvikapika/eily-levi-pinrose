@@ -1,0 +1,983 @@
+{
+ "t0": {
+  "tau": 0.0,
+  "M": [
+   -42.572649238747374,
+   86.96175119732035
+  ],
+  "d": [
+   1.0,
+   0.0
+  ],
+  "sides": {
+   "left": {
+    "key": "xpos",
+    "incidence_deg": 16.09,
+    "din_dot_d": -1,
+    "t_v17": 10.628,
+    "t_relaxed": 12.675,
+    "t_deepest_clear": -17.952,
+    "R_v17": 10.628,
+    "R_relaxed": 12.675,
+    "a_in_centre": 1.663,
+    "a_v17": 11.663,
+    "a_relaxed": 9.616,
+    "a_deepest_clear": 40.243,
+    "centreline_insertion_v17": 10.0,
+    "centreline_insertion_relaxed": 7.953,
+    "max_centreline_insertion": 38.58,
+    "limited_by": [
+     "inside_inner_outline"
+    ],
+    "clearances_at_v17_end": {
+     "motor": 10.129,
+     "coupler_sweep": 1000000000.0,
+     "crank_sweep": 52.182,
+     "straps": 7.628,
+     "ring": 1000000000.0,
+     "cover_inside_features": 41.588,
+     "side_clip_zones": 4.736,
+     "arc_snap_zones": 53.212,
+     "wire_gate": 34.835,
+     "wall_screw1_csk": 58.113,
+     "info_wall_screw2_csk_y95": 6.305,
+     "inside_inner_outline": 7.252
+    },
+    "clearances_at_deepest": {
+     "motor": 7.25,
+     "coupler_sweep": 1000000000.0,
+     "crank_sweep": 51.422,
+     "straps": 4.75,
+     "ring": 1000000000.0,
+     "cover_inside_features": 40.69,
+     "side_clip_zones": 4.736,
+     "arc_snap_zones": 53.212,
+     "wire_gate": 33.488,
+     "wall_screw1_csk": 57.212,
+     "info_wall_screw2_csk_y95": 0.0,
+     "inside_inner_outline": 0.487
+    }
+   },
+   "right": {
+    "key": "xneg",
+    "incidence_deg": 16.08,
+    "din_dot_d": 1,
+    "t_v17": -10.911,
+    "t_relaxed": -12.959,
+    "t_deepest_clear": 17.669,
+    "R_v17": 10.911,
+    "R_relaxed": 12.959,
+    "a_in_centre": 1.665,
+    "a_v17": 11.665,
+    "a_relaxed": 9.618,
+    "a_deepest_clear": 40.245,
+    "centreline_insertion_v17": 10.0,
+    "centreline_insertion_relaxed": 7.952,
+    "max_centreline_insertion": 38.58,
+    "limited_by": [
+     "inside_inner_outline"
+    ],
+    "clearances_at_v17_end": {
+     "motor": 9.832,
+     "coupler_sweep": 1000000000.0,
+     "crank_sweep": 52.104,
+     "straps": 7.335,
+     "ring": 1000000000.0,
+     "cover_inside_features": 41.48,
+     "side_clip_zones": 4.736,
+     "arc_snap_zones": 53.212,
+     "wire_gate": 34.685,
+     "wall_screw1_csk": 58.02,
+     "info_wall_screw2_csk_y95": 5.734,
+     "inside_inner_outline": 7.252
+    },
+    "clearances_at_deepest": {
+     "motor": 7.25,
+     "coupler_sweep": 1000000000.0,
+     "crank_sweep": 51.422,
+     "straps": 4.75,
+     "ring": 1000000000.0,
+     "cover_inside_features": 40.69,
+     "side_clip_zones": 4.736,
+     "arc_snap_zones": 53.212,
+     "wire_gate": 33.488,
+     "wall_screw1_csk": 57.212,
+     "info_wall_screw2_csk_y95": 0.0,
+     "inside_inner_outline": 0.486
+    }
+   }
+  }
+ },
+ "p12": {
+  "tau": 12.0,
+  "M": [
+   -42.572649238747374,
+   86.96175119732035
+  ],
+  "d": [
+   0.9781476007338057,
+   0.20791169081775934
+  ],
+  "sides": {
+   "left": {
+    "key": "xpos",
+    "incidence_deg": 4.09,
+    "din_dot_d": -1,
+    "t_v17": 9.871,
+    "t_relaxed": 13.762,
+    "t_deepest_clear": -17.689,
+    "R_v17": 9.871,
+    "R_relaxed": 13.762,
+    "a_in_centre": 1.602,
+    "a_v17": 11.602,
+    "a_relaxed": 7.711,
+    "a_deepest_clear": 39.162,
+    "centreline_insertion_v17": 10.0,
+    "centreline_insertion_relaxed": 6.109,
+    "max_centreline_insertion": 37.56,
+    "limited_by": [
+     "inside_inner_outline"
+    ],
+    "clearances_at_v17_end": {
+     "motor": 8.829,
+     "coupler_sweep": 1000000000.0,
+     "crank_sweep": 54.452,
+     "straps": 7.414,
+     "ring": 1000000000.0,
+     "cover_inside_features": 43.931,
+     "side_clip_zones": 4.795,
+     "arc_snap_zones": 58.912,
+     "wire_gate": 32.437,
+     "wall_screw1_csk": 60.441,
+     "info_wall_screw2_csk_y95": 3.868,
+     "inside_inner_outline": 9.367
+    },
+    "clearances_at_deepest": {
+     "motor": 7.25,
+     "coupler_sweep": 1000000000.0,
+     "crank_sweep": 49.575,
+     "straps": 4.75,
+     "ring": 1000000000.0,
+     "cover_inside_features": 38.983,
+     "side_clip_zones": 4.065,
+     "arc_snap_zones": 53.226,
+     "wire_gate": 32.437,
+     "wall_screw1_csk": 55.562,
+     "info_wall_screw2_csk_y95": 0.0,
+     "inside_inner_outline": 0.483
+    }
+   },
+   "right": {
+    "key": "xneg",
+    "incidence_deg": 28.08,
+    "din_dot_d": 1,
+    "t_v17": -12.737,
+    "t_relaxed": -12.737,
+    "t_deepest_clear": 18.763,
+    "R_v17": 12.737,
+    "R_relaxed": 12.737,
+    "a_in_centre": 1.814,
+    "a_v17": 11.851,
+    "a_relaxed": 11.851,
+    "a_deepest_clear": 43.351,
+    "centreline_insertion_v17": 10.037,
+    "centreline_insertion_relaxed": 10.037,
+    "max_centreline_insertion": 41.537,
+    "limited_by": [
+     "inside_inner_outline"
+    ],
+    "clearances_at_v17_end": {
+     "motor": 9.723,
+     "coupler_sweep": 1000000000.0,
+     "crank_sweep": 49.575,
+     "straps": 7.222,
+     "ring": 1000000000.0,
+     "cover_inside_features": 38.983,
+     "side_clip_zones": 4.801,
+     "arc_snap_zones": 43.669,
+     "wire_gate": 38.382,
+     "wall_screw1_csk": 55.562,
+     "info_wall_screw2_csk_y95": 9.241,
+     "inside_inner_outline": 4.852
+    },
+    "clearances_at_deepest": {
+     "motor": 7.25,
+     "coupler_sweep": 1000000000.0,
+     "crank_sweep": 49.575,
+     "straps": 4.75,
+     "ring": 1000000000.0,
+     "cover_inside_features": 38.983,
+     "side_clip_zones": 4.065,
+     "arc_snap_zones": 43.669,
+     "wire_gate": 32.437,
+     "wall_screw1_csk": 55.562,
+     "info_wall_screw2_csk_y95": 0.0,
+     "inside_inner_outline": 0.498
+    }
+   }
+  }
+ },
+ "m14": {
+  "tau": -14.0,
+  "M": [
+   -42.572649238747374,
+   86.96175119732035
+  ],
+  "d": [
+   0.9702957262759965,
+   -0.24192189559966773
+  ],
+  "sides": {
+   "left": {
+    "key": "xpos",
+    "incidence_deg": 30.09,
+    "din_dot_d": -1,
+    "t_v17": 12.48,
+    "t_relaxed": 12.48,
+    "t_deepest_clear": -19.3,
+    "R_v17": 12.48,
+    "R_relaxed": 12.48,
+    "a_in_centre": 1.847,
+    "a_v17": 12.273,
+    "a_relaxed": 12.273,
+    "a_deepest_clear": 44.053,
+    "centreline_insertion_v17": 10.426,
+    "centreline_insertion_relaxed": 10.426,
+    "max_centreline_insertion": 42.206,
+    "limited_by": [
+     "inside_inner_outline"
+    ],
+    "clearances_at_v17_end": {
+     "motor": 9.83,
+     "coupler_sweep": 1000000000.0,
+     "crank_sweep": 49.173,
+     "straps": 7.339,
+     "ring": 1000000000.0,
+     "cover_inside_features": 38.59,
+     "side_clip_zones": 4.797,
+     "arc_snap_zones": 42.04,
+     "wire_gate": 39.071,
+     "wall_screw1_csk": 55.197,
+     "info_wall_screw2_csk_y95": 10.094,
+     "inside_inner_outline": 4.759
+    },
+    "clearances_at_deepest": {
+     "motor": 7.25,
+     "coupler_sweep": 1000000000.0,
+     "crank_sweep": 49.173,
+     "straps": 4.75,
+     "ring": 1000000000.0,
+     "cover_inside_features": 38.59,
+     "side_clip_zones": 3.896,
+     "arc_snap_zones": 42.04,
+     "wire_gate": 31.866,
+     "wall_screw1_csk": 55.197,
+     "info_wall_screw2_csk_y95": 0.0,
+     "inside_inner_outline": 0.494
+    }
+   },
+   "right": {
+    "key": "xneg",
+    "incidence_deg": 2.08,
+    "din_dot_d": 1,
+    "t_v17": -10.106,
+    "t_relaxed": -14.295,
+    "t_deepest_clear": 17.414,
+    "R_v17": 10.106,
+    "R_relaxed": 14.295,
+    "a_in_centre": 1.601,
+    "a_v17": 11.601,
+    "a_relaxed": 7.412,
+    "a_deepest_clear": 39.121,
+    "centreline_insertion_v17": 10.0,
+    "centreline_insertion_relaxed": 5.811,
+    "max_centreline_insertion": 37.52,
+    "limited_by": [
+     "inside_inner_outline"
+    ],
+    "clearances_at_v17_end": {
+     "motor": 8.436,
+     "coupler_sweep": 1000000000.0,
+     "crank_sweep": 54.833,
+     "straps": 7.152,
+     "ring": 1000000000.0,
+     "cover_inside_features": 44.3,
+     "side_clip_zones": 4.8,
+     "arc_snap_zones": 59.777,
+     "wire_gate": 31.866,
+     "wall_screw1_csk": 60.824,
+     "info_wall_screw2_csk_y95": 3.001,
+     "inside_inner_outline": 9.683
+    },
+    "clearances_at_deepest": {
+     "motor": 7.25,
+     "coupler_sweep": 1000000000.0,
+     "crank_sweep": 49.177,
+     "straps": 4.75,
+     "ring": 1000000000.0,
+     "cover_inside_features": 38.59,
+     "side_clip_zones": 3.896,
+     "arc_snap_zones": 52.752,
+     "wire_gate": 31.866,
+     "wall_screw1_csk": 55.197,
+     "info_wall_screw2_csk_y95": 0.0,
+     "inside_inner_outline": 0.489
+    }
+   }
+  }
+ },
+ "p25": {
+  "tau": 25.0,
+  "M": [
+   -42.572649238747374,
+   86.96175119732035
+  ],
+  "d": [
+   0.9063077870366499,
+   0.42261826174069944
+  ],
+  "sides": {
+   "left": {
+    "key": "xpos",
+    "incidence_deg": 8.91,
+    "din_dot_d": -1,
+    "t_v17": 10.062,
+    "t_relaxed": 13.228,
+    "t_deepest_clear": -18.598,
+    "R_v17": 10.062,
+    "R_relaxed": 13.228,
+    "a_in_centre": 1.617,
+    "a_v17": 11.617,
+    "a_relaxed": 8.452,
+    "a_deepest_clear": 40.277,
+    "centreline_insertion_v17": 10.0,
+    "centreline_insertion_relaxed": 6.835,
+    "max_centreline_insertion": 38.66,
+    "limited_by": [
+     "inside_inner_outline"
+    ],
+    "clearances_at_v17_end": {
+     "motor": 7.967,
+     "coupler_sweep": 1000000000.0,
+     "crank_sweep": 57.356,
+     "straps": 7.88,
+     "ring": 1000000000.0,
+     "cover_inside_features": 46.932,
+     "side_clip_zones": 14.486,
+     "arc_snap_zones": 61.92,
+     "wire_gate": 29.132,
+     "wall_screw1_csk": 63.512,
+     "info_wall_screw2_csk_y95": 2.307,
+     "inside_inner_outline": 8.561
+    },
+    "clearances_at_deepest": {
+     "motor": 7.25,
+     "coupler_sweep": 1000000000.0,
+     "crank_sweep": 45.751,
+     "straps": 4.75,
+     "ring": 1000000000.0,
+     "cover_inside_features": 35.033,
+     "side_clip_zones": 2.69,
+     "arc_snap_zones": 50.981,
+     "wire_gate": 29.132,
+     "wall_screw1_csk": 51.534,
+     "info_wall_screw2_csk_y95": 0.0,
+     "inside_inner_outline": 0.488
+    }
+   },
+   "right": {
+    "key": "xneg",
+    "incidence_deg": 41.08,
+    "din_dot_d": 1,
+    "t_v17": -13.744,
+    "t_relaxed": -13.744,
+    "t_deepest_clear": 18.236,
+    "R_v17": 13.744,
+    "R_relaxed": 13.744,
+    "a_in_centre": 2.123,
+    "a_v17": 15.035,
+    "a_relaxed": 15.035,
+    "a_deepest_clear": 47.015,
+    "centreline_insertion_v17": 12.913,
+    "centreline_insertion_relaxed": 12.913,
+    "max_centreline_insertion": 44.893,
+    "limited_by": [
+     "inside_inner_outline"
+    ],
+    "clearances_at_v17_end": {
+     "motor": 8.882,
+     "coupler_sweep": 1000000000.0,
+     "crank_sweep": 44.494,
+     "straps": 6.764,
+     "ring": 1000000000.0,
+     "cover_inside_features": 34.89,
+     "side_clip_zones": 4.8,
+     "arc_snap_zones": 30.699,
+     "wire_gate": 42.664,
+     "wall_screw1_csk": 50.34,
+     "info_wall_screw2_csk_y95": 12.008,
+     "inside_inner_outline": 4.145
+    },
+    "clearances_at_deepest": {
+     "motor": 7.25,
+     "coupler_sweep": 1000000000.0,
+     "crank_sweep": 44.494,
+     "straps": 4.75,
+     "ring": 1000000000.0,
+     "cover_inside_features": 34.89,
+     "side_clip_zones": 2.69,
+     "arc_snap_zones": 30.699,
+     "wire_gate": 29.138,
+     "wall_screw1_csk": 50.34,
+     "info_wall_screw2_csk_y95": 0.0,
+     "inside_inner_outline": 0.486
+    }
+   }
+  }
+ },
+ "m27": {
+  "tau": -27.0,
+  "M": [
+   -42.572649238747374,
+   86.96175119732035
+  ],
+  "d": [
+   0.8910065241883679,
+   -0.4539904997395468
+  ],
+  "sides": {
+   "left": {
+    "key": "xpos",
+    "incidence_deg": 43.09,
+    "din_dot_d": -1,
+    "t_v17": 13.686,
+    "t_relaxed": 13.686,
+    "t_deepest_clear": -18.334,
+    "R_v17": 13.686,
+    "R_relaxed": 13.686,
+    "a_in_centre": 2.188,
+    "a_v17": 15.641,
+    "a_relaxed": 15.641,
+    "a_deepest_clear": 47.661,
+    "centreline_insertion_v17": 13.453,
+    "centreline_insertion_relaxed": 13.453,
+    "max_centreline_insertion": 45.473,
+    "limited_by": [
+     "inside_inner_outline"
+    ],
+    "clearances_at_v17_end": {
+     "motor": 9.028,
+     "coupler_sweep": 1000000000.0,
+     "crank_sweep": 43.856,
+     "straps": 6.884,
+     "ring": 1000000000.0,
+     "cover_inside_features": 34.511,
+     "side_clip_zones": 4.799,
+     "arc_snap_zones": 28.881,
+     "wire_gate": 43.49,
+     "wall_screw1_csk": 49.618,
+     "info_wall_screw2_csk_y95": 12.967,
+     "inside_inner_outline": 4.017
+    },
+    "clearances_at_deepest": {
+     "motor": 7.25,
+     "coupler_sweep": 1000000000.0,
+     "crank_sweep": 43.856,
+     "straps": 4.75,
+     "ring": 1000000000.0,
+     "cover_inside_features": 34.511,
+     "side_clip_zones": 2.418,
+     "arc_snap_zones": 28.881,
+     "wire_gate": 28.164,
+     "wall_screw1_csk": 49.618,
+     "info_wall_screw2_csk_y95": 0.0,
+     "inside_inner_outline": 0.48
+    }
+   },
+   "right": {
+    "key": "xneg",
+    "incidence_deg": 10.92,
+    "din_dot_d": 1,
+    "t_v17": -10.463,
+    "t_relaxed": -13.322,
+    "t_deepest_clear": 18.517,
+    "R_v17": 10.463,
+    "R_relaxed": 13.322,
+    "a_in_centre": 1.629,
+    "a_v17": 11.629,
+    "a_relaxed": 8.77,
+    "a_deepest_clear": 40.609,
+    "centreline_insertion_v17": 10.0,
+    "centreline_insertion_relaxed": 7.14,
+    "max_centreline_insertion": 38.98,
+    "limited_by": [
+     "inside_inner_outline"
+    ],
+    "clearances_at_v17_end": {
+     "motor": 7.706,
+     "coupler_sweep": 1000000000.0,
+     "crank_sweep": 57.901,
+     "straps": 7.752,
+     "ring": 1000000000.0,
+     "cover_inside_features": 47.471,
+     "side_clip_zones": 15.17,
+     "arc_snap_zones": 62.624,
+     "wire_gate": 28.045,
+     "wall_screw1_csk": 64.071,
+     "info_wall_screw2_csk_y95": 1.683,
+     "inside_inner_outline": 8.208
+    },
+    "clearances_at_deepest": {
+     "motor": 7.25,
+     "coupler_sweep": 1000000000.0,
+     "crank_sweep": 45.404,
+     "straps": 4.75,
+     "ring": 1000000000.0,
+     "cover_inside_features": 34.675,
+     "side_clip_zones": 2.418,
+     "arc_snap_zones": 50.542,
+     "wire_gate": 28.045,
+     "wall_screw1_csk": 51.177,
+     "info_wall_screw2_csk_y95": 0.0,
+     "inside_inner_outline": 0.489
+    }
+   }
+  }
+ },
+ "p38": {
+  "tau": 38.0,
+  "M": [
+   -42.572649238747374,
+   86.96175119732035
+  ],
+  "d": [
+   0.7880107536067219,
+   0.6156614753256583
+  ],
+  "sides": {
+   "left": {
+    "key": "xpos",
+    "incidence_deg": 21.91,
+    "din_dot_d": -1,
+    "t_v17": 11.364,
+    "t_relaxed": 12.443,
+    "t_deepest_clear": -21.696,
+    "R_v17": 11.364,
+    "R_relaxed": 12.443,
+    "a_in_centre": 1.722,
+    "a_v17": 11.722,
+    "a_relaxed": 10.643,
+    "a_deepest_clear": 44.782,
+    "centreline_insertion_v17": 10.0,
+    "centreline_insertion_relaxed": 8.921,
+    "max_centreline_insertion": 43.06,
+    "limited_by": [
+     "inside_inner_outline"
+    ],
+    "clearances_at_v17_end": {
+     "motor": 7.477,
+     "coupler_sweep": 1000000000.0,
+     "crank_sweep": 61.209,
+     "straps": 9.302,
+     "ring": 1000000000.0,
+     "cover_inside_features": 50.888,
+     "side_clip_zones": 13.416,
+     "arc_snap_zones": 64.966,
+     "wire_gate": 23.742,
+     "wall_screw1_csk": 67.634,
+     "info_wall_screw2_csk_y95": 2.003,
+     "inside_inner_outline": 6.104
+    },
+    "clearances_at_deepest": {
+     "motor": 7.25,
+     "coupler_sweep": 1000000000.0,
+     "crank_sweep": 41.263,
+     "straps": 4.75,
+     "ring": 1000000000.0,
+     "cover_inside_features": 30.376,
+     "side_clip_zones": 0.674,
+     "arc_snap_zones": 47.867,
+     "wire_gate": 23.742,
+     "wall_screw1_csk": 46.845,
+     "info_wall_screw2_csk_y95": 0.0,
+     "inside_inner_outline": 0.481
+    }
+   },
+   "right": {
+    "key": "xneg",
+    "incidence_deg": 54.08,
+    "din_dot_d": 1,
+    "t_v17": -17.016,
+    "t_relaxed": -17.016,
+    "t_deepest_clear": 17.424,
+    "R_v17": 17.016,
+    "R_relaxed": 17.016,
+    "a_in_centre": 2.728,
+    "a_v17": 19.965,
+    "a_relaxed": 19.965,
+    "a_deepest_clear": 54.405,
+    "centreline_insertion_v17": 17.238,
+    "centreline_insertion_relaxed": 17.238,
+    "max_centreline_insertion": 51.678,
+    "limited_by": [
+     "inside_inner_outline"
+    ],
+    "clearances_at_v17_end": {
+     "motor": 8.605,
+     "coupler_sweep": 1000000000.0,
+     "crank_sweep": 36.998,
+     "straps": 6.109,
+     "ring": 1000000000.0,
+     "cover_inside_features": 30.014,
+     "side_clip_zones": 4.8,
+     "arc_snap_zones": 15.643,
+     "wire_gate": 49.082,
+     "wall_screw1_csk": 41.801,
+     "info_wall_screw2_csk_y95": 16.879,
+     "inside_inner_outline": 3.226
+    },
+    "clearances_at_deepest": {
+     "motor": 7.25,
+     "coupler_sweep": 1000000000.0,
+     "crank_sweep": 36.998,
+     "straps": 4.75,
+     "ring": 1000000000.0,
+     "cover_inside_features": 30.014,
+     "side_clip_zones": 0.674,
+     "arc_snap_zones": 15.643,
+     "wire_gate": 25.669,
+     "wall_screw1_csk": 41.801,
+     "info_wall_screw2_csk_y95": 0.0,
+     "inside_inner_outline": 0.481
+    }
+   }
+  }
+ },
+ "m40": {
+  "tau": -40.0,
+  "M": [
+   -42.572649238747374,
+   86.96175119732035
+  ],
+  "d": [
+   0.766044443118978,
+   -0.6427876096865393
+  ],
+  "sides": {
+   "left": {
+    "key": "xpos",
+    "incidence_deg": 56.09,
+    "din_dot_d": -1,
+    "t_v17": 17.378,
+    "t_relaxed": 17.378,
+    "t_deepest_clear": -17.682,
+    "R_v17": 17.378,
+    "R_relaxed": 17.378,
+    "a_in_centre": 2.864,
+    "a_v17": 21.01,
+    "a_relaxed": 21.01,
+    "a_deepest_clear": 56.07,
+    "centreline_insertion_v17": 18.146,
+    "centreline_insertion_relaxed": 18.146,
+    "max_centreline_insertion": 53.206,
+    "limited_by": [
+     "inside_inner_outline"
+    ],
+    "clearances_at_v17_end": {
+     "motor": 8.813,
+     "coupler_sweep": 1000000000.0,
+     "crank_sweep": 36.18,
+     "straps": 6.315,
+     "ring": 1000000000.0,
+     "cover_inside_features": 29.466,
+     "side_clip_zones": 4.801,
+     "arc_snap_zones": 13.729,
+     "wire_gate": 50.298,
+     "wall_screw1_csk": 40.768,
+     "info_wall_screw2_csk_y95": 18.123,
+     "inside_inner_outline": 3.069
+    },
+    "clearances_at_deepest": {
+     "motor": 7.25,
+     "coupler_sweep": 1000000000.0,
+     "crank_sweep": 36.18,
+     "straps": 4.75,
+     "ring": 1000000000.0,
+     "cover_inside_features": 29.466,
+     "side_clip_zones": 0.317,
+     "arc_snap_zones": 13.729,
+     "wire_gate": 24.907,
+     "wall_screw1_csk": 40.768,
+     "info_wall_screw2_csk_y95": 0.0,
+     "inside_inner_outline": 0.482
+    }
+   },
+   "right": {
+    "key": "xneg",
+    "incidence_deg": 23.92,
+    "din_dot_d": 1,
+    "t_v17": -11.979,
+    "t_relaxed": -12.709,
+    "t_deepest_clear": 22.001,
+    "R_v17": 11.979,
+    "R_relaxed": 12.709,
+    "a_in_centre": 1.75,
+    "a_v17": 11.75,
+    "a_relaxed": 11.021,
+    "a_deepest_clear": 45.73,
+    "centreline_insertion_v17": 10.0,
+    "centreline_insertion_relaxed": 9.271,
+    "max_centreline_insertion": 43.98,
+    "limited_by": [
+     "inside_inner_outline"
+    ],
+    "clearances_at_v17_end": {
+     "motor": 7.314,
+     "coupler_sweep": 1000000000.0,
+     "crank_sweep": 62.003,
+     "straps": 9.401,
+     "ring": 1000000000.0,
+     "cover_inside_features": 51.682,
+     "side_clip_zones": 12.976,
+     "arc_snap_zones": 65.934,
+     "wire_gate": 22.195,
+     "wall_screw1_csk": 68.451,
+     "info_wall_screw2_csk_y95": 1.735,
+     "inside_inner_outline": 5.694
+    },
+    "clearances_at_deepest": {
+     "motor": 7.25,
+     "coupler_sweep": 1000000000.0,
+     "crank_sweep": 40.779,
+     "straps": 4.75,
+     "ring": 1000000000.0,
+     "cover_inside_features": 29.869,
+     "side_clip_zones": 0.317,
+     "arc_snap_zones": 47.21,
+     "wire_gate": 22.195,
+     "wall_screw1_csk": 46.353,
+     "info_wall_screw2_csk_y95": 0.0,
+     "inside_inner_outline": 0.49
+    }
+   }
+  }
+ },
+ "p45": {
+  "tau": 45.0,
+  "M": [
+   -42.572649238747374,
+   86.96175119732035
+  ],
+  "d": [
+   0.7071067811865476,
+   0.7071067811865475
+  ],
+  "sides": {
+   "left": {
+    "key": "xpos",
+    "incidence_deg": 28.91,
+    "din_dot_d": -1,
+    "t_v17": 12.446,
+    "t_relaxed": 12.446,
+    "t_deepest_clear": -25.154,
+    "R_v17": 12.446,
+    "R_relaxed": 12.446,
+    "a_in_centre": 1.825,
+    "a_v17": 12.022,
+    "a_relaxed": 12.022,
+    "a_deepest_clear": 49.622,
+    "centreline_insertion_v17": 10.196,
+    "centreline_insertion_relaxed": 10.196,
+    "max_centreline_insertion": 47.796,
+    "limited_by": [
+     "inside_inner_outline"
+    ],
+    "clearances_at_v17_end": {
+     "motor": 7.305,
+     "coupler_sweep": 1000000000.0,
+     "crank_sweep": 63.718,
+     "straps": 10.546,
+     "ring": 1000000000.0,
+     "cover_inside_features": 53.449,
+     "side_clip_zones": 12.165,
+     "arc_snap_zones": 67.196,
+     "wire_gate": 20.069,
+     "wall_screw1_csk": 70.314,
+     "info_wall_screw2_csk_y95": 2.314,
+     "inside_inner_outline": 4.814
+    },
+    "clearances_at_deepest": {
+     "motor": 7.25,
+     "coupler_sweep": 1000000000.0,
+     "crank_sweep": 37.766,
+     "straps": 4.75,
+     "ring": 1000000000.0,
+     "cover_inside_features": 26.717,
+     "side_clip_zones": 0.0,
+     "arc_snap_zones": 44.853,
+     "wire_gate": 20.069,
+     "wall_screw1_csk": 43.211,
+     "info_wall_screw2_csk_y95": 0.0,
+     "inside_inner_outline": 0.489
+    }
+   },
+   "right": {
+    "key": "xneg",
+    "incidence_deg": 61.08,
+    "din_dot_d": 1,
+    "t_v17": -20.665,
+    "t_relaxed": -20.665,
+    "t_deepest_clear": 17.395,
+    "R_v17": 20.665,
+    "R_relaxed": 20.665,
+    "a_in_centre": 3.309,
+    "a_v17": 24.199,
+    "a_relaxed": 24.199,
+    "a_deepest_clear": 62.259,
+    "centreline_insertion_v17": 20.89,
+    "centreline_insertion_relaxed": 20.89,
+    "max_centreline_insertion": 58.95,
+    "limited_by": [
+     "inside_inner_outline"
+    ],
+    "clearances_at_v17_end": {
+     "motor": 8.771,
+     "coupler_sweep": 1000000000.0,
+     "crank_sweep": 32.175,
+     "straps": 6.274,
+     "ring": 1000000000.0,
+     "cover_inside_features": 26.187,
+     "side_clip_zones": 4.8,
+     "arc_snap_zones": 6.939,
+     "wire_gate": 54.43,
+     "wall_screw1_csk": 35.979,
+     "info_wall_screw2_csk_y95": 21.297,
+     "inside_inner_outline": 2.659
+    },
+    "clearances_at_deepest": {
+     "motor": 7.25,
+     "coupler_sweep": 1000000000.0,
+     "crank_sweep": 32.175,
+     "straps": 4.75,
+     "ring": 1000000000.0,
+     "cover_inside_features": 26.187,
+     "side_clip_zones": 0.0,
+     "arc_snap_zones": 6.939,
+     "wire_gate": 24.304,
+     "wall_screw1_csk": 35.979,
+     "info_wall_screw2_csk_y95": 0.0,
+     "inside_inner_outline": 0.482
+    }
+   }
+  }
+ },
+ "p50": {
+  "tau": 50.0,
+  "M": [
+   -42.572649238747374,
+   86.96175119732035
+  ],
+  "d": [
+   0.6427876096865394,
+   0.766044443118978
+  ],
+  "sides": {
+   "left": {
+    "key": "xpos",
+    "incidence_deg": 33.91,
+    "din_dot_d": -1,
+    "t_v17": 12.667,
+    "t_relaxed": 12.667,
+    "t_deepest_clear": -29.193,
+    "R_v17": 12.667,
+    "R_relaxed": 12.667,
+    "a_in_centre": 1.925,
+    "a_v17": 13.142,
+    "a_relaxed": 13.142,
+    "a_deepest_clear": 55.002,
+    "centreline_insertion_v17": 11.216,
+    "centreline_insertion_relaxed": 11.216,
+    "max_centreline_insertion": 53.076,
+    "limited_by": [
+     "inside_inner_outline"
+    ],
+    "clearances_at_v17_end": {
+     "motor": 7.25,
+     "coupler_sweep": 1000000000.0,
+     "crank_sweep": 65.091,
+     "straps": 11.121,
+     "ring": 1000000000.0,
+     "cover_inside_features": 54.837,
+     "side_clip_zones": 11.456,
+     "arc_snap_zones": 68.665,
+     "wire_gate": 17.153,
+     "wall_screw1_csk": 71.787,
+     "info_wall_screw2_csk_y95": 2.034,
+     "inside_inner_outline": 4.564
+    },
+    "clearances_at_deepest": {
+     "motor": 7.25,
+     "coupler_sweep": 1000000000.0,
+     "crank_sweep": 34.19,
+     "straps": 4.75,
+     "ring": 1000000000.0,
+     "cover_inside_features": 22.949,
+     "side_clip_zones": 0.0,
+     "arc_snap_zones": 45.14,
+     "wire_gate": 17.153,
+     "wall_screw1_csk": 39.448,
+     "info_wall_screw2_csk_y95": 0.0,
+     "inside_inner_outline": 0.487
+    }
+   },
+   "right": {
+    "key": "xneg",
+    "incidence_deg": 66.08,
+    "din_dot_d": 1,
+    "t_v17": -24.894,
+    "t_relaxed": -24.894,
+    "t_deepest_clear": 17.586,
+    "R_v17": 24.894,
+    "R_relaxed": 24.894,
+    "a_in_centre": 3.947,
+    "a_v17": 28.617,
+    "a_relaxed": 28.617,
+    "a_deepest_clear": 71.097,
+    "centreline_insertion_v17": 24.67,
+    "centreline_insertion_relaxed": 24.67,
+    "max_centreline_insertion": 67.15,
+    "limited_by": [
+     "inside_inner_outline"
+    ],
+    "clearances_at_v17_end": {
+     "motor": 9.157,
+     "coupler_sweep": 1000000000.0,
+     "crank_sweep": 28.499,
+     "straps": 6.657,
+     "ring": 1000000000.0,
+     "cover_inside_features": 22.298,
+     "side_clip_zones": 4.8,
+     "arc_snap_zones": 3.03,
+     "wire_gate": 59.885,
+     "wall_screw1_csk": 31.358,
+     "info_wall_screw2_csk_y95": 26.028,
+     "inside_inner_outline": 2.23
+    },
+    "clearances_at_deepest": {
+     "motor": 7.25,
+     "coupler_sweep": 1000000000.0,
+     "crank_sweep": 28.499,
+     "straps": 4.75,
+     "ring": 1000000000.0,
+     "cover_inside_features": 22.298,
+     "side_clip_zones": 0.0,
+     "arc_snap_zones": 3.03,
+     "wire_gate": 23.473,
+     "wall_screw1_csk": 31.358,
+     "info_wall_screw2_csk_y95": 0.0,
+     "inside_inner_outline": 0.482
+    }
+   }
+  }
+ }
+}

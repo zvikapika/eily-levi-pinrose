@@ -1,0 +1,23 @@
+/Users/zvika/eily-levi-pinrose/cad/gap_study.py:55: DeprecationWarning: DEPRECATED: replace `path.to_planar`->`path.to_2D), removal 1/1/2026
+  pl2, _ = s.to_planar(to_2D=T, check=False)
+3D sections {'motor': 24, 'coupler_sweep': 0, 'crank_sweep': 8, 'straps': 34, 'ring': 0}
+cover inside features in the band {'t0': 40, 'p12': 40, 'm14': 40, 'p25': 40, 'm27': 40, 'p38': 40, 'm40': 40, 'p45': 40, 'p50': 40}
+t0 left {'incidence_deg': 16.09, 'din_dot_d': -1, 't_v17': 10.628, 't_relaxed': 12.675, 't_deepest_clear': -17.952, 'limited_by': ['inside_inner_outline']}
+t0 right {'incidence_deg': 16.08, 'din_dot_d': 1, 't_v17': -10.911, 't_relaxed': -12.959, 't_deepest_clear': 17.669, 'limited_by': ['inside_inner_outline']}
+p12 left {'incidence_deg': 4.09, 'din_dot_d': -1, 't_v17': 9.871, 't_relaxed': 13.762, 't_deepest_clear': -17.689, 'limited_by': ['inside_inner_outline']}
+p12 right {'incidence_deg': 28.08, 'din_dot_d': 1, 't_v17': -12.737, 't_relaxed': -12.737, 't_deepest_clear': 18.763, 'limited_by': ['inside_inner_outline']}
+m14 left {'incidence_deg': 30.09, 'din_dot_d': -1, 't_v17': 12.48, 't_relaxed': 12.48, 't_deepest_clear': -19.3, 'limited_by': ['inside_inner_outline']}
+m14 right {'incidence_deg': 2.08, 'din_dot_d': 1, 't_v17': -10.106, 't_relaxed': -14.295, 't_deepest_clear': 17.414, 'limited_by': ['inside_inner_outline']}
+p25 left {'incidence_deg': 8.91, 'din_dot_d': -1, 't_v17': 10.062, 't_relaxed': 13.228, 't_deepest_clear': -18.598, 'limited_by': ['inside_inner_outline']}
+p25 right {'incidence_deg': 41.08, 'din_dot_d': 1, 't_v17': -13.744, 't_relaxed': -13.744, 't_deepest_clear': 18.236, 'limited_by': ['inside_inner_outline']}
+m27 left {'incidence_deg': 43.09, 'din_dot_d': -1, 't_v17': 13.686, 't_relaxed': 13.686, 't_deepest_clear': -18.334, 'limited_by': ['inside_inner_outline']}
+m27 right {'incidence_deg': 10.92, 'din_dot_d': 1, 't_v17': -10.463, 't_relaxed': -13.322, 't_deepest_clear': 18.517, 'limited_by': ['inside_inner_outline']}
+p38 left {'incidence_deg': 21.91, 'din_dot_d': -1, 't_v17': 11.364, 't_relaxed': 12.443, 't_deepest_clear': -21.696, 'limited_by': ['inside_inner_outline']}
+p38 right {'incidence_deg': 54.08, 'din_dot_d': 1, 't_v17': -17.016, 't_relaxed': -17.016, 't_deepest_clear': 17.424, 'limited_by': ['inside_inner_outline']}
+m40 left {'incidence_deg': 56.09, 'din_dot_d': -1, 't_v17': 17.378, 't_relaxed': 17.378, 't_deepest_clear': -17.682, 'limited_by': ['inside_inner_outline']}
+m40 right {'incidence_deg': 23.92, 'din_dot_d': 1, 't_v17': -11.979, 't_relaxed': -12.709, 't_deepest_clear': 22.001, 'limited_by': ['inside_inner_outline']}
+p45 left {'incidence_deg': 28.91, 'din_dot_d': -1, 't_v17': 12.446, 't_relaxed': 12.446, 't_deepest_clear': -25.154, 'limited_by': ['inside_inner_outline']}
+p45 right {'incidence_deg': 61.08, 'din_dot_d': 1, 't_v17': -20.665, 't_relaxed': -20.665, 't_deepest_clear': 17.395, 'limited_by': ['inside_inner_outline']}
+p50 left {'incidence_deg': 33.91, 'din_dot_d': -1, 't_v17': 12.667, 't_relaxed': 12.667, 't_deepest_clear': -29.193, 'limited_by': ['inside_inner_outline']}
+p50 right {'incidence_deg': 66.08, 'din_dot_d': 1, 't_v17': -24.894, 't_relaxed': -24.894, 't_deepest_clear': 17.586, 'limited_by': ['inside_inner_outline']}
+done

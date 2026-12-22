@@ -1,0 +1,1680 @@
+{
+ "numbers": {
+  "screw": "M3 x 10 (unchanged)",
+  "ear_top_z": 18.5,
+  "screw_tip_z": 8.5,
+  "nut_seated_z": [
+   10.0,
+   12.4
+  ],
+  "tip_past_nut_mm": 1.5,
+  "tip_above_hole_bottom_mm": 1.5,
+  "stack_ear_gap_cap_nut_mm": 8.5,
+  "tip_past_nut_ear_clamped_mm": 2.0,
+  "above_nut_mm": 2.6,
+  "slot": {
+   "width": 6.0,
+   "height": 3.1,
+   "z": [
+    9.3,
+    12.4
+   ],
+   "back_behind_axis": 3.375,
+   "entry_chamfer": 0.5,
+   "v17": {
+    "width": 5.9,
+    "height": 2.8,
+    "z": [
+     9.6,
+     12.4
+    ]
+   }
+  },
+  "nut_max_turn_deg": 10.9,
+  "nut_corner_to_corner": 6.351,
+  "boss": {
+   "square": 12.0,
+   "root_flare": 2.0,
+   "motor_clearance": 0.3,
+   "top_z": 15.0,
+   "v17": "round D10"
+  },
+  "roof": "flat bridge 6.0 mm (nut bearing face); entry chamfers 45 deg"
+ },
+ "covers": {
+  "t0": {
+   "stl": {
+    "watertight": true,
+    "bodies": 1,
+    "non_manifold_edges": 0,
+    "binary": true,
+    "volume": 62540.6,
+    "size": [
+     81.6,
+     166.03,
+     50.0
+    ],
+    "MB": 0.7
+   },
+   "change": {
+    "added_mm3": 3183.55,
+    "removed_mm3": 56.03,
+    "added_outside_boss_zones_mm3": 0.0007,
+    "removed_outside_boss_zones_mm3": 0.0,
+    "added_beyond_inner_wall_plus_0p55_mm3": 0.0,
+    "bounds_equal_v17": true
+   },
+   "clash": {
+    "motor": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "strap": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "strap2": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "ring": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "coupler_sweep": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "crank_sweep": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "gap_new_boss_to_motor_mm": 0.3,
+    "note_motor": "the v17 round bosses (kept inside the new squares) touch the motor tangentially at axis height, as printed before",
+    "gap_new_boss_to_straps_mm": 0.5,
+    "channel_left_mm3": 0.0,
+    "channel_right_mm3": 0.0,
+    "bracket_v18_x_cover_v19_mm3": 0.5438,
+    "bracket_v18_x_cover_v17_mm3": 0.5438,
+    "bracket_x_new_material_mm3": 0.0,
+    "gap_new_boss_to_bracket_mm": 21.0
+   },
+   "bosses": {
+    "boss-1@66": {
+     "slot_width": 6.0,
+     "slot_height": 3.1,
+     "slot_z": [
+      9.3,
+      12.4
+     ],
+     "material_above_nut": 2.6,
+     "slot_back_behind_axis": 3.375,
+     "mouth_free_ray_mm": 32.822,
+     "hole_bottom_z": 7.0,
+     "slot_wall_toward_motor_min_mm": 2.02,
+     "slot_wall_outer_min_mm": 3.0,
+     "material_holding_the_top_at_z12p3_mm2": {
+      "v17": 32.5,
+      "v19": 76.8,
+      "note": "boss section just under the slot roof, inside the 12x12 square (what the part above the nut hangs on)"
+     },
+     "boss_plan_at_z14_bounds": [
+      -65.0,
+      60.0,
+      -53.95,
+      72.0
+     ],
+     "boss_plan_at_z14_area_mm2": 121.4
+    },
+    "boss+1@66": {
+     "slot_width": 6.0,
+     "slot_height": 3.1,
+     "slot_z": [
+      9.3,
+      12.4
+     ],
+     "material_above_nut": 2.6,
+     "slot_back_behind_axis": 3.375,
+     "mouth_free_ray_mm": 37.525,
+     "hole_bottom_z": 7.0,
+     "slot_wall_toward_motor_min_mm": 2.02,
+     "slot_wall_outer_min_mm": 3.0,
+     "material_holding_the_top_at_z12p3_mm2": {
+      "v17": 32.5,
+      "v19": 76.8,
+      "note": "boss section just under the slot roof, inside the 12x12 square (what the part above the nut hangs on)"
+     },
+     "boss_plan_at_z14_bounds": [
+      -32.05,
+      60.0,
+      -21.0,
+      72.0
+     ],
+     "boss_plan_at_z14_area_mm2": 121.4
+    },
+    "boss-1@81": {
+     "slot_width": 6.0,
+     "slot_height": 3.1,
+     "slot_z": [
+      9.3,
+      12.4
+     ],
+     "material_above_nut": 2.6,
+     "slot_back_behind_axis": 3.375,
+     "mouth_free_ray_mm": 17.5,
+     "hole_bottom_z": 7.0,
+     "slot_wall_toward_motor_min_mm": 2.02,
+     "slot_wall_outer_min_mm": 4.0,
+     "material_holding_the_top_at_z12p3_mm2": {
+      "v17": 36.3,
+      "v19": 76.9,
+      "note": "boss section just under the slot roof, inside the 12x12 square (what the part above the nut hangs on)"
+     },
+     "boss_plan_at_z14_bounds": [
+      -83.79,
+      -16.52,
+      -2.19,
+      149.52
+     ],
+     "boss_plan_at_z14_area_mm2": 881.1
+    },
+    "boss+1@81": {
+     "slot_width": 6.0,
+     "slot_height": 3.1,
+     "slot_z": [
+      9.3,
+      12.4
+     ],
+     "material_above_nut": 2.6,
+     "slot_back_behind_axis": 3.375,
+     "mouth_free_ray_mm": 15.857,
+     "hole_bottom_z": 7.0,
+     "slot_wall_toward_motor_min_mm": 2.02,
+     "slot_wall_outer_min_mm": 4.57,
+     "material_holding_the_top_at_z12p3_mm2": {
+      "v17": 33.8,
+      "v19": 76.9,
+      "note": "boss section just under the slot roof, inside the 12x12 square (what the part above the nut hangs on)"
+     },
+     "boss_plan_at_z14_bounds": [
+      -83.79,
+      -16.52,
+      -2.19,
+      149.52
+     ],
+     "boss_plan_at_z14_area_mm2": 881.1
+    }
+   },
+   "print": {
+    "overhang_faces_beyond_45deg": 400,
+    "of_which_slot_roof_bridges": 400,
+    "bridge_span_mm": 6.0,
+    "others": 0
+   }
+  },
+  "p12": {
+   "stl": {
+    "watertight": true,
+    "bodies": 1,
+    "non_manifold_edges": 0,
+    "binary": true,
+    "volume": 62531.8,
+    "size": [
+     81.6,
+     166.03,
+     50.0
+    ],
+    "MB": 0.71
+   },
+   "change": {
+    "added_mm3": 3183.55,
+    "removed_mm3": 56.03,
+    "added_outside_boss_zones_mm3": 0.0001,
+    "removed_outside_boss_zones_mm3": 0.0,
+    "added_beyond_inner_wall_plus_0p55_mm3": 0.0,
+    "bounds_equal_v17": true
+   },
+   "clash": {
+    "motor": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "strap": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "strap2": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "ring": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "coupler_sweep": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "crank_sweep": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "gap_new_boss_to_motor_mm": 0.3,
+    "note_motor": "the v17 round bosses (kept inside the new squares) touch the motor tangentially at axis height, as printed before",
+    "gap_new_boss_to_straps_mm": 0.5,
+    "channel_left_mm3": 0.0,
+    "channel_right_mm3": 0.0,
+    "bracket_v18_x_cover_v19_mm3": 0.5438,
+    "bracket_v18_x_cover_v17_mm3": 0.5438,
+    "bracket_x_new_material_mm3": 0.0,
+    "gap_new_boss_to_bracket_mm": 21.0
+   },
+   "bosses": {
+    "boss-1@66": {
+     "slot_width": 6.0,
+     "slot_height": 3.1,
+     "slot_z": [
+      9.3,
+      12.4
+     ],
+     "material_above_nut": 2.6,
+     "slot_back_behind_axis": 3.375,
+     "mouth_free_ray_mm": 32.822,
+     "hole_bottom_z": 7.0,
+     "slot_wall_toward_motor_min_mm": 2.02,
+     "slot_wall_outer_min_mm": 3.0,
+     "material_holding_the_top_at_z12p3_mm2": {
+      "v17": 32.5,
+      "v19": 76.8,
+      "note": "boss section just under the slot roof, inside the 12x12 square (what the part above the nut hangs on)"
+     },
+     "boss_plan_at_z14_bounds": [
+      -65.0,
+      60.0,
+      -53.95,
+      72.0
+     ],
+     "boss_plan_at_z14_area_mm2": 121.4
+    },
+    "boss+1@66": {
+     "slot_width": 6.0,
+     "slot_height": 3.1,
+     "slot_z": [
+      9.3,
+      12.4
+     ],
+     "material_above_nut": 2.6,
+     "slot_back_behind_axis": 3.375,
+     "mouth_free_ray_mm": 37.525,
+     "hole_bottom_z": 7.0,
+     "slot_wall_toward_motor_min_mm": 2.02,
+     "slot_wall_outer_min_mm": 3.0,
+     "material_holding_the_top_at_z12p3_mm2": {
+      "v17": 32.5,
+      "v19": 76.8,
+      "note": "boss section just under the slot roof, inside the 12x12 square (what the part above the nut hangs on)"
+     },
+     "boss_plan_at_z14_bounds": [
+      -32.05,
+      60.0,
+      -21.0,
+      72.0
+     ],
+     "boss_plan_at_z14_area_mm2": 121.4
+    },
+    "boss-1@81": {
+     "slot_width": 6.0,
+     "slot_height": 3.1,
+     "slot_z": [
+      9.3,
+      12.4
+     ],
+     "material_above_nut": 2.6,
+     "slot_back_behind_axis": 3.375,
+     "mouth_free_ray_mm": 17.5,
+     "hole_bottom_z": 7.0,
+     "slot_wall_toward_motor_min_mm": 2.02,
+     "slot_wall_outer_min_mm": 4.0,
+     "material_holding_the_top_at_z12p3_mm2": {
+      "v17": 36.3,
+      "v19": 76.9,
+      "note": "boss section just under the slot roof, inside the 12x12 square (what the part above the nut hangs on)"
+     },
+     "boss_plan_at_z14_bounds": [
+      -83.79,
+      -16.52,
+      -2.19,
+      149.52
+     ],
+     "boss_plan_at_z14_area_mm2": 881.1
+    },
+    "boss+1@81": {
+     "slot_width": 6.0,
+     "slot_height": 3.1,
+     "slot_z": [
+      9.3,
+      12.4
+     ],
+     "material_above_nut": 2.6,
+     "slot_back_behind_axis": 3.375,
+     "mouth_free_ray_mm": 15.857,
+     "hole_bottom_z": 7.0,
+     "slot_wall_toward_motor_min_mm": 2.02,
+     "slot_wall_outer_min_mm": 4.57,
+     "material_holding_the_top_at_z12p3_mm2": {
+      "v17": 33.8,
+      "v19": 76.9,
+      "note": "boss section just under the slot roof, inside the 12x12 square (what the part above the nut hangs on)"
+     },
+     "boss_plan_at_z14_bounds": [
+      -83.79,
+      -16.52,
+      -2.19,
+      149.52
+     ],
+     "boss_plan_at_z14_area_mm2": 881.1
+    }
+   },
+   "print": {
+    "overhang_faces_beyond_45deg": 400,
+    "of_which_slot_roof_bridges": 400,
+    "bridge_span_mm": 6.0,
+    "others": 0
+   }
+  },
+  "m14": {
+   "stl": {
+    "watertight": true,
+    "bodies": 1,
+    "non_manifold_edges": 0,
+    "binary": true,
+    "volume": 62516.5,
+    "size": [
+     81.6,
+     166.03,
+     50.0
+    ],
+    "MB": 0.7
+   },
+   "change": {
+    "added_mm3": 3183.55,
+    "removed_mm3": 56.03,
+    "added_outside_boss_zones_mm3": 0.0001,
+    "removed_outside_boss_zones_mm3": 0.0,
+    "added_beyond_inner_wall_plus_0p55_mm3": 0.0,
+    "bounds_equal_v17": true
+   },
+   "clash": {
+    "motor": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "strap": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "strap2": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "ring": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "coupler_sweep": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "crank_sweep": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "gap_new_boss_to_motor_mm": 0.3,
+    "note_motor": "the v17 round bosses (kept inside the new squares) touch the motor tangentially at axis height, as printed before",
+    "gap_new_boss_to_straps_mm": 0.5,
+    "channel_left_mm3": 0.0,
+    "channel_right_mm3": 0.0,
+    "bracket_v18_x_cover_v19_mm3": 0.5438,
+    "bracket_v18_x_cover_v17_mm3": 0.5438,
+    "bracket_x_new_material_mm3": 0.0,
+    "gap_new_boss_to_bracket_mm": 21.0
+   },
+   "bosses": {
+    "boss-1@66": {
+     "slot_width": 6.0,
+     "slot_height": 3.1,
+     "slot_z": [
+      9.3,
+      12.4
+     ],
+     "material_above_nut": 2.6,
+     "slot_back_behind_axis": 3.375,
+     "mouth_free_ray_mm": 32.822,
+     "hole_bottom_z": 7.0,
+     "slot_wall_toward_motor_min_mm": 2.02,
+     "slot_wall_outer_min_mm": 3.0,
+     "material_holding_the_top_at_z12p3_mm2": {
+      "v17": 32.5,
+      "v19": 76.8,
+      "note": "boss section just under the slot roof, inside the 12x12 square (what the part above the nut hangs on)"
+     },
+     "boss_plan_at_z14_bounds": [
+      -65.0,
+      60.0,
+      -53.95,
+      72.0
+     ],
+     "boss_plan_at_z14_area_mm2": 121.4
+    },
+    "boss+1@66": {
+     "slot_width": 6.0,
+     "slot_height": 3.1,
+     "slot_z": [
+      9.3,
+      12.4
+     ],
+     "material_above_nut": 2.6,
+     "slot_back_behind_axis": 3.375,
+     "mouth_free_ray_mm": 37.525,
+     "hole_bottom_z": 7.0,
+     "slot_wall_toward_motor_min_mm": 2.02,
+     "slot_wall_outer_min_mm": 3.0,
+     "material_holding_the_top_at_z12p3_mm2": {
+      "v17": 32.5,
+      "v19": 76.8,
+      "note": "boss section just under the slot roof, inside the 12x12 square (what the part above the nut hangs on)"
+     },
+     "boss_plan_at_z14_bounds": [
+      -32.05,
+      60.0,
+      -21.0,
+      72.0
+     ],
+     "boss_plan_at_z14_area_mm2": 121.4
+    },
+    "boss-1@81": {
+     "slot_width": 6.0,
+     "slot_height": 3.1,
+     "slot_z": [
+      9.3,
+      12.4
+     ],
+     "material_above_nut": 2.6,
+     "slot_back_behind_axis": 3.375,
+     "mouth_free_ray_mm": 17.5,
+     "hole_bottom_z": 7.0,
+     "slot_wall_toward_motor_min_mm": 2.02,
+     "slot_wall_outer_min_mm": 4.0,
+     "material_holding_the_top_at_z12p3_mm2": {
+      "v17": 36.3,
+      "v19": 76.9,
+      "note": "boss section just under the slot roof, inside the 12x12 square (what the part above the nut hangs on)"
+     },
+     "boss_plan_at_z14_bounds": [
+      -83.79,
+      -16.52,
+      -2.19,
+      149.52
+     ],
+     "boss_plan_at_z14_area_mm2": 881.1
+    },
+    "boss+1@81": {
+     "slot_width": 6.0,
+     "slot_height": 3.1,
+     "slot_z": [
+      9.3,
+      12.4
+     ],
+     "material_above_nut": 2.6,
+     "slot_back_behind_axis": 3.375,
+     "mouth_free_ray_mm": 15.857,
+     "hole_bottom_z": 7.0,
+     "slot_wall_toward_motor_min_mm": 2.02,
+     "slot_wall_outer_min_mm": 4.57,
+     "material_holding_the_top_at_z12p3_mm2": {
+      "v17": 33.8,
+      "v19": 76.9,
+      "note": "boss section just under the slot roof, inside the 12x12 square (what the part above the nut hangs on)"
+     },
+     "boss_plan_at_z14_bounds": [
+      -83.79,
+      -16.52,
+      -2.19,
+      149.52
+     ],
+     "boss_plan_at_z14_area_mm2": 881.1
+    }
+   },
+   "print": {
+    "overhang_faces_beyond_45deg": 400,
+    "of_which_slot_roof_bridges": 400,
+    "bridge_span_mm": 6.0,
+    "others": 0
+   }
+  },
+  "p25": {
+   "stl": {
+    "watertight": true,
+    "bodies": 1,
+    "non_manifold_edges": 0,
+    "binary": true,
+    "volume": 62433.0,
+    "size": [
+     81.6,
+     166.03,
+     50.0
+    ],
+    "MB": 0.71
+   },
+   "change": {
+    "added_mm3": 3183.55,
+    "removed_mm3": 56.03,
+    "added_outside_boss_zones_mm3": 0.0004,
+    "removed_outside_boss_zones_mm3": 0.0,
+    "added_beyond_inner_wall_plus_0p55_mm3": 0.0,
+    "bounds_equal_v17": true
+   },
+   "clash": {
+    "motor": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "strap": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "strap2": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "ring": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "coupler_sweep": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "crank_sweep": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "gap_new_boss_to_motor_mm": 0.3,
+    "note_motor": "the v17 round bosses (kept inside the new squares) touch the motor tangentially at axis height, as printed before",
+    "gap_new_boss_to_straps_mm": 0.5,
+    "channel_left_mm3": 0.0,
+    "channel_right_mm3": 0.0,
+    "bracket_v18_x_cover_v19_mm3": 0.5438,
+    "bracket_v18_x_cover_v17_mm3": 0.5438,
+    "bracket_x_new_material_mm3": 0.0,
+    "gap_new_boss_to_bracket_mm": 21.228
+   },
+   "bosses": {
+    "boss-1@66": {
+     "slot_width": 6.0,
+     "slot_height": 3.1,
+     "slot_z": [
+      9.3,
+      12.4
+     ],
+     "material_above_nut": 2.6,
+     "slot_back_behind_axis": 3.375,
+     "mouth_free_ray_mm": 32.822,
+     "hole_bottom_z": 7.0,
+     "slot_wall_toward_motor_min_mm": 2.02,
+     "slot_wall_outer_min_mm": 3.0,
+     "material_holding_the_top_at_z12p3_mm2": {
+      "v17": 32.5,
+      "v19": 76.8,
+      "note": "boss section just under the slot roof, inside the 12x12 square (what the part above the nut hangs on)"
+     },
+     "boss_plan_at_z14_bounds": [
+      -65.0,
+      60.0,
+      -53.95,
+      72.0
+     ],
+     "boss_plan_at_z14_area_mm2": 121.4
+    },
+    "boss+1@66": {
+     "slot_width": 6.0,
+     "slot_height": 3.1,
+     "slot_z": [
+      9.3,
+      12.4
+     ],
+     "material_above_nut": 2.6,
+     "slot_back_behind_axis": 3.375,
+     "mouth_free_ray_mm": 37.525,
+     "hole_bottom_z": 7.0,
+     "slot_wall_toward_motor_min_mm": 2.02,
+     "slot_wall_outer_min_mm": 3.0,
+     "material_holding_the_top_at_z12p3_mm2": {
+      "v17": 32.5,
+      "v19": 76.8,
+      "note": "boss section just under the slot roof, inside the 12x12 square (what the part above the nut hangs on)"
+     },
+     "boss_plan_at_z14_bounds": [
+      -32.05,
+      60.0,
+      -21.0,
+      72.0
+     ],
+     "boss_plan_at_z14_area_mm2": 121.4
+    },
+    "boss-1@81": {
+     "slot_width": 6.0,
+     "slot_height": 3.1,
+     "slot_z": [
+      9.3,
+      12.4
+     ],
+     "material_above_nut": 2.6,
+     "slot_back_behind_axis": 3.375,
+     "mouth_free_ray_mm": 17.5,
+     "hole_bottom_z": 7.0,
+     "slot_wall_toward_motor_min_mm": 2.02,
+     "slot_wall_outer_min_mm": 4.0,
+     "material_holding_the_top_at_z12p3_mm2": {
+      "v17": 36.3,
+      "v19": 76.9,
+      "note": "boss section just under the slot roof, inside the 12x12 square (what the part above the nut hangs on)"
+     },
+     "boss_plan_at_z14_bounds": [
+      -83.79,
+      -16.52,
+      -2.19,
+      149.52
+     ],
+     "boss_plan_at_z14_area_mm2": 881.1
+    },
+    "boss+1@81": {
+     "slot_width": 6.0,
+     "slot_height": 3.1,
+     "slot_z": [
+      9.3,
+      12.4
+     ],
+     "material_above_nut": 2.6,
+     "slot_back_behind_axis": 3.375,
+     "mouth_free_ray_mm": 15.857,
+     "hole_bottom_z": 7.0,
+     "slot_wall_toward_motor_min_mm": 2.02,
+     "slot_wall_outer_min_mm": 4.57,
+     "material_holding_the_top_at_z12p3_mm2": {
+      "v17": 33.8,
+      "v19": 76.9,
+      "note": "boss section just under the slot roof, inside the 12x12 square (what the part above the nut hangs on)"
+     },
+     "boss_plan_at_z14_bounds": [
+      -83.79,
+      -16.52,
+      -2.19,
+      149.52
+     ],
+     "boss_plan_at_z14_area_mm2": 881.1
+    }
+   },
+   "print": {
+    "overhang_faces_beyond_45deg": 400,
+    "of_which_slot_roof_bridges": 400,
+    "bridge_span_mm": 6.0,
+    "others": 0
+   }
+  },
+  "m27": {
+   "stl": {
+    "watertight": true,
+    "bodies": 1,
+    "non_manifold_edges": 0,
+    "binary": true,
+    "volume": 62398.4,
+    "size": [
+     81.6,
+     166.03,
+     50.0
+    ],
+    "MB": 0.71
+   },
+   "change": {
+    "added_mm3": 3183.55,
+    "removed_mm3": 56.03,
+    "added_outside_boss_zones_mm3": 0.0002,
+    "removed_outside_boss_zones_mm3": 0.0,
+    "added_beyond_inner_wall_plus_0p55_mm3": 0.0,
+    "bounds_equal_v17": true
+   },
+   "clash": {
+    "motor": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "strap": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "strap2": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "ring": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "coupler_sweep": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "crank_sweep": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "gap_new_boss_to_motor_mm": 0.3,
+    "note_motor": "the v17 round bosses (kept inside the new squares) touch the motor tangentially at axis height, as printed before",
+    "gap_new_boss_to_straps_mm": 0.5,
+    "channel_left_mm3": 0.0,
+    "channel_right_mm3": 0.0,
+    "bracket_v18_x_cover_v19_mm3": 0.5438,
+    "bracket_v18_x_cover_v17_mm3": 0.5438,
+    "bracket_x_new_material_mm3": 0.0,
+    "gap_new_boss_to_bracket_mm": 21.619
+   },
+   "bosses": {
+    "boss-1@66": {
+     "slot_width": 6.0,
+     "slot_height": 3.1,
+     "slot_z": [
+      9.3,
+      12.4
+     ],
+     "material_above_nut": 2.6,
+     "slot_back_behind_axis": 3.375,
+     "mouth_free_ray_mm": 32.822,
+     "hole_bottom_z": 7.0,
+     "slot_wall_toward_motor_min_mm": 2.02,
+     "slot_wall_outer_min_mm": 3.0,
+     "material_holding_the_top_at_z12p3_mm2": {
+      "v17": 32.5,
+      "v19": 76.8,
+      "note": "boss section just under the slot roof, inside the 12x12 square (what the part above the nut hangs on)"
+     },
+     "boss_plan_at_z14_bounds": [
+      -65.0,
+      60.0,
+      -53.95,
+      72.0
+     ],
+     "boss_plan_at_z14_area_mm2": 121.4
+    },
+    "boss+1@66": {
+     "slot_width": 6.0,
+     "slot_height": 3.1,
+     "slot_z": [
+      9.3,
+      12.4
+     ],
+     "material_above_nut": 2.6,
+     "slot_back_behind_axis": 3.375,
+     "mouth_free_ray_mm": 37.525,
+     "hole_bottom_z": 7.0,
+     "slot_wall_toward_motor_min_mm": 2.02,
+     "slot_wall_outer_min_mm": 3.0,
+     "material_holding_the_top_at_z12p3_mm2": {
+      "v17": 32.5,
+      "v19": 76.8,
+      "note": "boss section just under the slot roof, inside the 12x12 square (what the part above the nut hangs on)"
+     },
+     "boss_plan_at_z14_bounds": [
+      -32.05,
+      60.0,
+      -21.0,
+      72.0
+     ],
+     "boss_plan_at_z14_area_mm2": 121.4
+    },
+    "boss-1@81": {
+     "slot_width": 6.0,
+     "slot_height": 3.1,
+     "slot_z": [
+      9.3,
+      12.4
+     ],
+     "material_above_nut": 2.6,
+     "slot_back_behind_axis": 3.375,
+     "mouth_free_ray_mm": 17.5,
+     "hole_bottom_z": 7.0,
+     "slot_wall_toward_motor_min_mm": 2.02,
+     "slot_wall_outer_min_mm": 4.0,
+     "material_holding_the_top_at_z12p3_mm2": {
+      "v17": 36.3,
+      "v19": 76.9,
+      "note": "boss section just under the slot roof, inside the 12x12 square (what the part above the nut hangs on)"
+     },
+     "boss_plan_at_z14_bounds": [
+      -83.79,
+      -16.52,
+      -2.19,
+      149.52
+     ],
+     "boss_plan_at_z14_area_mm2": 881.1
+    },
+    "boss+1@81": {
+     "slot_width": 6.0,
+     "slot_height": 3.1,
+     "slot_z": [
+      9.3,
+      12.4
+     ],
+     "material_above_nut": 2.6,
+     "slot_back_behind_axis": 3.375,
+     "mouth_free_ray_mm": 15.857,
+     "hole_bottom_z": 7.0,
+     "slot_wall_toward_motor_min_mm": 2.02,
+     "slot_wall_outer_min_mm": 4.57,
+     "material_holding_the_top_at_z12p3_mm2": {
+      "v17": 33.8,
+      "v19": 76.9,
+      "note": "boss section just under the slot roof, inside the 12x12 square (what the part above the nut hangs on)"
+     },
+     "boss_plan_at_z14_bounds": [
+      -83.79,
+      -16.52,
+      -2.19,
+      149.52
+     ],
+     "boss_plan_at_z14_area_mm2": 881.1
+    }
+   },
+   "print": {
+    "overhang_faces_beyond_45deg": 400,
+    "of_which_slot_roof_bridges": 400,
+    "bridge_span_mm": 6.0,
+    "others": 0
+   }
+  },
+  "p38": {
+   "stl": {
+    "watertight": true,
+    "bodies": 1,
+    "non_manifold_edges": 0,
+    "binary": true,
+    "volume": 62212.7,
+    "size": [
+     81.6,
+     166.03,
+     50.0
+    ],
+    "MB": 0.74
+   },
+   "change": {
+    "added_mm3": 3183.55,
+    "removed_mm3": 56.03,
+    "added_outside_boss_zones_mm3": 0.0,
+    "removed_outside_boss_zones_mm3": 0.0,
+    "added_beyond_inner_wall_plus_0p55_mm3": 0.0,
+    "bounds_equal_v17": true
+   },
+   "clash": {
+    "motor": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "strap": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "strap2": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "ring": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "coupler_sweep": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "crank_sweep": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "gap_new_boss_to_motor_mm": 0.3,
+    "note_motor": "the v17 round bosses (kept inside the new squares) touch the motor tangentially at axis height, as printed before",
+    "gap_new_boss_to_straps_mm": 0.5,
+    "channel_left_mm3": 0.0,
+    "channel_right_mm3": 0.0,
+    "bracket_v18_x_cover_v19_mm3": 0.5438,
+    "bracket_v18_x_cover_v17_mm3": 0.5438,
+    "bracket_x_new_material_mm3": 0.0,
+    "gap_new_boss_to_bracket_mm": 27.357
+   },
+   "bosses": {
+    "boss-1@66": {
+     "slot_width": 6.0,
+     "slot_height": 3.1,
+     "slot_z": [
+      9.3,
+      12.4
+     ],
+     "material_above_nut": 2.6,
+     "slot_back_behind_axis": 3.375,
+     "mouth_free_ray_mm": 32.822,
+     "hole_bottom_z": 7.0,
+     "slot_wall_toward_motor_min_mm": 2.02,
+     "slot_wall_outer_min_mm": 3.0,
+     "material_holding_the_top_at_z12p3_mm2": {
+      "v17": 32.5,
+      "v19": 76.8,
+      "note": "boss section just under the slot roof, inside the 12x12 square (what the part above the nut hangs on)"
+     },
+     "boss_plan_at_z14_bounds": [
+      -65.0,
+      60.0,
+      -53.95,
+      72.0
+     ],
+     "boss_plan_at_z14_area_mm2": 121.4
+    },
+    "boss+1@66": {
+     "slot_width": 6.0,
+     "slot_height": 3.1,
+     "slot_z": [
+      9.3,
+      12.4
+     ],
+     "material_above_nut": 2.6,
+     "slot_back_behind_axis": 3.375,
+     "mouth_free_ray_mm": 37.525,
+     "hole_bottom_z": 7.0,
+     "slot_wall_toward_motor_min_mm": 2.02,
+     "slot_wall_outer_min_mm": 3.0,
+     "material_holding_the_top_at_z12p3_mm2": {
+      "v17": 32.5,
+      "v19": 76.8,
+      "note": "boss section just under the slot roof, inside the 12x12 square (what the part above the nut hangs on)"
+     },
+     "boss_plan_at_z14_bounds": [
+      -32.05,
+      60.0,
+      -21.0,
+      72.0
+     ],
+     "boss_plan_at_z14_area_mm2": 121.4
+    },
+    "boss-1@81": {
+     "slot_width": 6.0,
+     "slot_height": 3.1,
+     "slot_z": [
+      9.3,
+      12.4
+     ],
+     "material_above_nut": 2.6,
+     "slot_back_behind_axis": 3.375,
+     "mouth_free_ray_mm": 17.5,
+     "hole_bottom_z": 7.0,
+     "slot_wall_toward_motor_min_mm": 2.02,
+     "slot_wall_outer_min_mm": 4.0,
+     "material_holding_the_top_at_z12p3_mm2": {
+      "v17": 36.3,
+      "v19": 76.9,
+      "note": "boss section just under the slot roof, inside the 12x12 square (what the part above the nut hangs on)"
+     },
+     "boss_plan_at_z14_bounds": [
+      -83.79,
+      -16.52,
+      -2.19,
+      149.52
+     ],
+     "boss_plan_at_z14_area_mm2": 881.1
+    },
+    "boss+1@81": {
+     "slot_width": 6.0,
+     "slot_height": 3.1,
+     "slot_z": [
+      9.3,
+      12.4
+     ],
+     "material_above_nut": 2.6,
+     "slot_back_behind_axis": 3.375,
+     "mouth_free_ray_mm": 15.857,
+     "hole_bottom_z": 7.0,
+     "slot_wall_toward_motor_min_mm": 2.02,
+     "slot_wall_outer_min_mm": 4.57,
+     "material_holding_the_top_at_z12p3_mm2": {
+      "v17": 33.8,
+      "v19": 76.9,
+      "note": "boss section just under the slot roof, inside the 12x12 square (what the part above the nut hangs on)"
+     },
+     "boss_plan_at_z14_bounds": [
+      -83.79,
+      -16.52,
+      -2.19,
+      149.52
+     ],
+     "boss_plan_at_z14_area_mm2": 881.1
+    }
+   },
+   "print": {
+    "overhang_faces_beyond_45deg": 400,
+    "of_which_slot_roof_bridges": 400,
+    "bridge_span_mm": 6.0,
+    "others": 0
+   }
+  },
+  "m40": {
+   "stl": {
+    "watertight": true,
+    "bodies": 1,
+    "non_manifold_edges": 0,
+    "binary": true,
+    "volume": 62154.2,
+    "size": [
+     81.6,
+     166.03,
+     50.0
+    ],
+    "MB": 0.71
+   },
+   "change": {
+    "added_mm3": 3183.55,
+    "removed_mm3": 56.03,
+    "added_outside_boss_zones_mm3": 0.0002,
+    "removed_outside_boss_zones_mm3": 0.0,
+    "added_beyond_inner_wall_plus_0p55_mm3": 0.0,
+    "bounds_equal_v17": true
+   },
+   "clash": {
+    "motor": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "strap": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "strap2": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "ring": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "coupler_sweep": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "crank_sweep": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "gap_new_boss_to_motor_mm": 0.3,
+    "note_motor": "the v17 round bosses (kept inside the new squares) touch the motor tangentially at axis height, as printed before",
+    "gap_new_boss_to_straps_mm": 0.5,
+    "channel_left_mm3": 0.0,
+    "channel_right_mm3": 0.0,
+    "bracket_v18_x_cover_v19_mm3": 0.5438,
+    "bracket_v18_x_cover_v17_mm3": 0.5438,
+    "bracket_x_new_material_mm3": 0.0,
+    "gap_new_boss_to_bracket_mm": 27.896
+   },
+   "bosses": {
+    "boss-1@66": {
+     "slot_width": 6.0,
+     "slot_height": 3.1,
+     "slot_z": [
+      9.3,
+      12.4
+     ],
+     "material_above_nut": 2.6,
+     "slot_back_behind_axis": 3.375,
+     "mouth_free_ray_mm": 32.822,
+     "hole_bottom_z": 7.0,
+     "slot_wall_toward_motor_min_mm": 2.02,
+     "slot_wall_outer_min_mm": 3.0,
+     "material_holding_the_top_at_z12p3_mm2": {
+      "v17": 32.5,
+      "v19": 76.8,
+      "note": "boss section just under the slot roof, inside the 12x12 square (what the part above the nut hangs on)"
+     },
+     "boss_plan_at_z14_bounds": [
+      -65.0,
+      60.0,
+      -53.95,
+      72.0
+     ],
+     "boss_plan_at_z14_area_mm2": 121.4
+    },
+    "boss+1@66": {
+     "slot_width": 6.0,
+     "slot_height": 3.1,
+     "slot_z": [
+      9.3,
+      12.4
+     ],
+     "material_above_nut": 2.6,
+     "slot_back_behind_axis": 3.375,
+     "mouth_free_ray_mm": 37.525,
+     "hole_bottom_z": 7.0,
+     "slot_wall_toward_motor_min_mm": 2.02,
+     "slot_wall_outer_min_mm": 3.0,
+     "material_holding_the_top_at_z12p3_mm2": {
+      "v17": 32.5,
+      "v19": 76.8,
+      "note": "boss section just under the slot roof, inside the 12x12 square (what the part above the nut hangs on)"
+     },
+     "boss_plan_at_z14_bounds": [
+      -32.05,
+      60.0,
+      -21.0,
+      72.0
+     ],
+     "boss_plan_at_z14_area_mm2": 121.4
+    },
+    "boss-1@81": {
+     "slot_width": 6.0,
+     "slot_height": 3.1,
+     "slot_z": [
+      9.3,
+      12.4
+     ],
+     "material_above_nut": 2.6,
+     "slot_back_behind_axis": 3.375,
+     "mouth_free_ray_mm": 17.5,
+     "hole_bottom_z": 7.0,
+     "slot_wall_toward_motor_min_mm": 2.02,
+     "slot_wall_outer_min_mm": 4.0,
+     "material_holding_the_top_at_z12p3_mm2": {
+      "v17": 36.3,
+      "v19": 76.9,
+      "note": "boss section just under the slot roof, inside the 12x12 square (what the part above the nut hangs on)"
+     },
+     "boss_plan_at_z14_bounds": [
+      -83.79,
+      -16.52,
+      -2.19,
+      149.52
+     ],
+     "boss_plan_at_z14_area_mm2": 881.1
+    },
+    "boss+1@81": {
+     "slot_width": 6.0,
+     "slot_height": 3.1,
+     "slot_z": [
+      9.3,
+      12.4
+     ],
+     "material_above_nut": 2.6,
+     "slot_back_behind_axis": 3.375,
+     "mouth_free_ray_mm": 15.857,
+     "hole_bottom_z": 7.0,
+     "slot_wall_toward_motor_min_mm": 2.02,
+     "slot_wall_outer_min_mm": 4.57,
+     "material_holding_the_top_at_z12p3_mm2": {
+      "v17": 33.8,
+      "v19": 76.9,
+      "note": "boss section just under the slot roof, inside the 12x12 square (what the part above the nut hangs on)"
+     },
+     "boss_plan_at_z14_bounds": [
+      -83.79,
+      -16.52,
+      -2.19,
+      149.52
+     ],
+     "boss_plan_at_z14_area_mm2": 881.1
+    }
+   },
+   "print": {
+    "overhang_faces_beyond_45deg": 400,
+    "of_which_slot_roof_bridges": 400,
+    "bridge_span_mm": 6.0,
+    "others": 0
+   }
+  },
+  "p45": {
+   "stl": {
+    "watertight": true,
+    "bodies": 1,
+    "non_manifold_edges": 0,
+    "binary": true,
+    "volume": 61994.6,
+    "size": [
+     81.6,
+     166.03,
+     50.0
+    ],
+    "MB": 0.7
+   },
+   "change": {
+    "added_mm3": 3183.55,
+    "removed_mm3": 56.03,
+    "added_outside_boss_zones_mm3": 0.0,
+    "removed_outside_boss_zones_mm3": 0.0,
+    "added_beyond_inner_wall_plus_0p55_mm3": 0.0,
+    "bounds_equal_v17": true
+   },
+   "clash": {
+    "motor": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "strap": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "strap2": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "ring": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "coupler_sweep": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "crank_sweep": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "gap_new_boss_to_motor_mm": 0.3,
+    "note_motor": "the v17 round bosses (kept inside the new squares) touch the motor tangentially at axis height, as printed before",
+    "gap_new_boss_to_straps_mm": 0.5,
+    "channel_left_mm3": 0.0,
+    "channel_right_mm3": 0.0,
+    "bracket_v18_x_cover_v19_mm3": 0.5438,
+    "bracket_v18_x_cover_v17_mm3": 0.5438,
+    "bracket_x_new_material_mm3": 0.0,
+    "gap_new_boss_to_bracket_mm": 27.838
+   },
+   "bosses": {
+    "boss-1@66": {
+     "slot_width": 6.0,
+     "slot_height": 3.1,
+     "slot_z": [
+      9.3,
+      12.4
+     ],
+     "material_above_nut": 2.6,
+     "slot_back_behind_axis": 3.375,
+     "mouth_free_ray_mm": 32.822,
+     "hole_bottom_z": 7.0,
+     "slot_wall_toward_motor_min_mm": 2.02,
+     "slot_wall_outer_min_mm": 3.0,
+     "material_holding_the_top_at_z12p3_mm2": {
+      "v17": 32.5,
+      "v19": 76.8,
+      "note": "boss section just under the slot roof, inside the 12x12 square (what the part above the nut hangs on)"
+     },
+     "boss_plan_at_z14_bounds": [
+      -65.0,
+      60.0,
+      -53.95,
+      72.0
+     ],
+     "boss_plan_at_z14_area_mm2": 121.4
+    },
+    "boss+1@66": {
+     "slot_width": 6.0,
+     "slot_height": 3.1,
+     "slot_z": [
+      9.3,
+      12.4
+     ],
+     "material_above_nut": 2.6,
+     "slot_back_behind_axis": 3.375,
+     "mouth_free_ray_mm": 37.525,
+     "hole_bottom_z": 7.0,
+     "slot_wall_toward_motor_min_mm": 2.02,
+     "slot_wall_outer_min_mm": 3.0,
+     "material_holding_the_top_at_z12p3_mm2": {
+      "v17": 32.5,
+      "v19": 76.8,
+      "note": "boss section just under the slot roof, inside the 12x12 square (what the part above the nut hangs on)"
+     },
+     "boss_plan_at_z14_bounds": [
+      -32.05,
+      60.0,
+      -21.0,
+      72.0
+     ],
+     "boss_plan_at_z14_area_mm2": 121.4
+    },
+    "boss-1@81": {
+     "slot_width": 6.0,
+     "slot_height": 3.1,
+     "slot_z": [
+      9.3,
+      12.4
+     ],
+     "material_above_nut": 2.6,
+     "slot_back_behind_axis": 3.375,
+     "mouth_free_ray_mm": 17.5,
+     "hole_bottom_z": 7.0,
+     "slot_wall_toward_motor_min_mm": 2.02,
+     "slot_wall_outer_min_mm": 4.0,
+     "material_holding_the_top_at_z12p3_mm2": {
+      "v17": 36.3,
+      "v19": 76.9,
+      "note": "boss section just under the slot roof, inside the 12x12 square (what the part above the nut hangs on)"
+     },
+     "boss_plan_at_z14_bounds": [
+      -83.79,
+      -16.52,
+      -2.19,
+      149.52
+     ],
+     "boss_plan_at_z14_area_mm2": 881.1
+    },
+    "boss+1@81": {
+     "slot_width": 6.0,
+     "slot_height": 3.1,
+     "slot_z": [
+      9.3,
+      12.4
+     ],
+     "material_above_nut": 2.6,
+     "slot_back_behind_axis": 3.375,
+     "mouth_free_ray_mm": 15.857,
+     "hole_bottom_z": 7.0,
+     "slot_wall_toward_motor_min_mm": 2.02,
+     "slot_wall_outer_min_mm": 4.57,
+     "material_holding_the_top_at_z12p3_mm2": {
+      "v17": 33.8,
+      "v19": 76.9,
+      "note": "boss section just under the slot roof, inside the 12x12 square (what the part above the nut hangs on)"
+     },
+     "boss_plan_at_z14_bounds": [
+      -83.79,
+      -16.52,
+      -2.19,
+      149.52
+     ],
+     "boss_plan_at_z14_area_mm2": 881.1
+    }
+   },
+   "print": {
+    "overhang_faces_beyond_45deg": 400,
+    "of_which_slot_roof_bridges": 400,
+    "bridge_span_mm": 6.0,
+    "others": 0
+   }
+  },
+  "p50": {
+   "stl": {
+    "watertight": true,
+    "bodies": 1,
+    "non_manifold_edges": 0,
+    "binary": true,
+    "volume": 61750.1,
+    "size": [
+     81.6,
+     166.03,
+     50.0
+    ],
+    "MB": 0.71
+   },
+   "change": {
+    "added_mm3": 3183.55,
+    "removed_mm3": 56.03,
+    "added_outside_boss_zones_mm3": 0.0001,
+    "removed_outside_boss_zones_mm3": 0.0,
+    "added_beyond_inner_wall_plus_0p55_mm3": 0.0,
+    "bounds_equal_v17": true
+   },
+   "clash": {
+    "motor": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "strap": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "strap2": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "ring": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "coupler_sweep": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "crank_sweep": {
+     "v19_mm3": 0.0,
+     "v17_mm3": 0.0,
+     "new_material_mm3": 0.0
+    },
+    "gap_new_boss_to_motor_mm": 0.3,
+    "note_motor": "the v17 round bosses (kept inside the new squares) touch the motor tangentially at axis height, as printed before",
+    "gap_new_boss_to_straps_mm": 0.5,
+    "channel_left_mm3": 0.0,
+    "channel_right_mm3": 0.0,
+    "bracket_v18_x_cover_v19_mm3": 0.5466,
+    "bracket_v18_x_cover_v17_mm3": 0.5466,
+    "bracket_x_new_material_mm3": 0.0,
+    "gap_new_boss_to_bracket_mm": 27.862
+   },
+   "bosses": {
+    "boss-1@66": {
+     "slot_width": 6.0,
+     "slot_height": 3.1,
+     "slot_z": [
+      9.3,
+      12.4
+     ],
+     "material_above_nut": 2.6,
+     "slot_back_behind_axis": 3.375,
+     "mouth_free_ray_mm": 32.822,
+     "hole_bottom_z": 7.0,
+     "slot_wall_toward_motor_min_mm": 2.02,
+     "slot_wall_outer_min_mm": 3.0,
+     "material_holding_the_top_at_z12p3_mm2": {
+      "v17": 32.5,
+      "v19": 76.8,
+      "note": "boss section just under the slot roof, inside the 12x12 square (what the part above the nut hangs on)"
+     },
+     "boss_plan_at_z14_bounds": [
+      -65.0,
+      60.0,
+      -53.95,
+      72.0
+     ],
+     "boss_plan_at_z14_area_mm2": 121.4
+    },
+    "boss+1@66": {
+     "slot_width": 6.0,
+     "slot_height": 3.1,
+     "slot_z": [
+      9.3,
+      12.4
+     ],
+     "material_above_nut": 2.6,
+     "slot_back_behind_axis": 3.375,
+     "mouth_free_ray_mm": 37.525,
+     "hole_bottom_z": 7.0,
+     "slot_wall_toward_motor_min_mm": 2.02,
+     "slot_wall_outer_min_mm": 3.0,
+     "material_holding_the_top_at_z12p3_mm2": {
+      "v17": 32.5,
+      "v19": 76.8,
+      "note": "boss section just under the slot roof, inside the 12x12 square (what the part above the nut hangs on)"
+     },
+     "boss_plan_at_z14_bounds": [
+      -32.05,
+      60.0,
+      -21.0,
+      72.0
+     ],
+     "boss_plan_at_z14_area_mm2": 121.4
+    },
+    "boss-1@81": {
+     "slot_width": 6.0,
+     "slot_height": 3.1,
+     "slot_z": [
+      9.3,
+      12.4
+     ],
+     "material_above_nut": 2.6,
+     "slot_back_behind_axis": 3.375,
+     "mouth_free_ray_mm": 17.5,
+     "hole_bottom_z": 7.0,
+     "slot_wall_toward_motor_min_mm": 2.02,
+     "slot_wall_outer_min_mm": 4.0,
+     "material_holding_the_top_at_z12p3_mm2": {
+      "v17": 36.3,
+      "v19": 76.9,
+      "note": "boss section just under the slot roof, inside the 12x12 square (what the part above the nut hangs on)"
+     },
+     "boss_plan_at_z14_bounds": [
+      -83.79,
+      -16.52,
+      -2.19,
+      149.52
+     ],
+     "boss_plan_at_z14_area_mm2": 881.1
+    },
+    "boss+1@81": {
+     "slot_width": 6.0,
+     "slot_height": 3.1,
+     "slot_z": [
+      9.3,
+      12.4
+     ],
+     "material_above_nut": 2.6,
+     "slot_back_behind_axis": 3.375,
+     "mouth_free_ray_mm": 15.857,
+     "hole_bottom_z": 7.0,
+     "slot_wall_toward_motor_min_mm": 2.02,
+     "slot_wall_outer_min_mm": 4.57,
+     "material_holding_the_top_at_z12p3_mm2": {
+      "v17": 33.8,
+      "v19": 76.9,
+      "note": "boss section just under the slot roof, inside the 12x12 square (what the part above the nut hangs on)"
+     },
+     "boss_plan_at_z14_bounds": [
+      -83.79,
+      -16.52,
+      -2.19,
+      149.52
+     ],
+     "boss_plan_at_z14_area_mm2": 881.1
+    }
+   },
+   "print": {
+    "overhang_faces_beyond_45deg": 400,
+    "of_which_slot_roof_bridges": 400,
+    "bridge_span_mm": 6.0,
+    "others": 0
+   }
+  }
+ },
+ "common": {
+  "motor_strap": "39a06d0aa80e4b4de8e6c943988380d9",
+  "motor_strap_v17": "39a06d0aa80e4b4de8e6c943988380d9",
+  "motor_strap_v18_flat": "39a06d0aa80e4b4de8e6c943988380d9",
+  "pinruso": "f066e6b7047f98675c81535d5a723e41",
+  "pinruso_3d": "f066e6b7047f98675c81535d5a723e41",
+  "strap_same_as_v17_and_v18": true,
+  "ring_same_as_3d_original": true,
+  "strap_holes_on_the_screw_axes": {
+   "boss-1@66": true,
+   "boss+1@66": true,
+   "boss-1@81": true,
+   "boss+1@81": true
+  }
+ },
+ "brackets": {
+  "t0": {
+   "same_as_v18": true
+  },
+  "p12": {
+   "same_as_v18": true
+  },
+  "m14": {
+   "same_as_v18": true
+  },
+  "p25": {
+   "same_as_v18": true
+  },
+  "m27": {
+   "same_as_v18": true
+  },
+  "p38": {
+   "same_as_v18": true
+  },
+  "m40": {
+   "same_as_v18": true
+  },
+  "p45": {
+   "same_as_v18": true
+  },
+  "p50": {
+   "same_as_v18": true
+  }
+ },
+ "v18_suite_on_v19_covers": {
+  "ALL_OK": true,
+  "file": "out_v19/v18_bracket_recheck/checks.json"
+ },
+ "fails": [],
+ "ALL_OK": true
+}

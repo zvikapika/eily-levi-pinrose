@@ -24,3 +24,8 @@ out_v18/asm/
 out_v18/_*
 out_v18_m40_for_v16_cover/asm/
 out_v18_m40_for_v16_cover/_*
+out_v19/*.step
+out_v19/asm/
+out_v19/_*
+out_v19/v18_bracket_recheck/
+out_v19/v18_bracket_recheck_covers/

@@ -1,0 +1,233 @@
+{
+ "numbers": {
+  "screw": "M3 x 10 (unchanged)",
+  "ear_top_z": 18.5,
+  "screw_tip_z": 8.5,
+  "nut_seated_z": [
+   10.0,
+   12.4
+  ],
+  "tip_past_nut_mm": 1.5,
+  "tip_above_hole_bottom_mm": 1.5,
+  "stack_ear_gap_cap_nut_mm": 8.5,
+  "tip_past_nut_ear_clamped_mm": 2.0,
+  "above_nut_mm": 2.6,
+  "slot": {
+   "width": 6.0,
+   "height": 3.1,
+   "z": [
+    9.3,
+    12.4
+   ],
+   "back_behind_axis": 3.375,
+   "entry_chamfer": 0.5,
+   "v17": {
+    "width": 5.9,
+    "height": 2.8,
+    "z": [
+     9.6,
+     12.4
+    ]
+   }
+  },
+  "nut_max_turn_deg": 10.9,
+  "nut_corner_to_corner": 6.351,
+  "boss": {
+   "square": 12.0,
+   "root_flare": 2.0,
+   "motor_clearance": 0.3,
+   "top_z": 15.0,
+   "v17": "round D10"
+  },
+  "roof": "flat bridge 6.0 mm (nut bearing face); entry chamfers 45 deg"
+ },
+ "bosses": [
+  {
+   "name": "boss-1@66",
+   "screw_xy": [
+    -59.0,
+    66.0
+   ],
+   "slot_opens": "-y (toward the cup)"
+  },
+  {
+   "name": "boss+1@66",
+   "screw_xy": [
+    -27.0,
+    66.0
+   ],
+   "slot_opens": "-y (toward the cup)"
+  },
+  {
+   "name": "boss-1@81",
+   "screw_xy": [
+    -59.0,
+    81.0
+   ],
+   "slot_opens": "+y (toward the tip)"
+  },
+  {
+   "name": "boss+1@81",
+   "screw_xy": [
+    -27.0,
+    81.0
+   ],
+   "slot_opens": "+y (toward the tip)"
+  }
+ ],
+ "types": {
+  "t0": {
+   "label": "0",
+   "watertight": true,
+   "bodies": 1,
+   "volume_v17": 59413.1,
+   "volume_v19": 62540.6,
+   "added_mm3": 3183.6,
+   "removed_mm3": 56.0,
+   "boss_fused_to_wall": {
+    "boss-1@66": false,
+    "boss+1@66": false,
+    "boss-1@81": true,
+    "boss+1@81": true
+   }
+  },
+  "p12": {
+   "label": "+12",
+   "watertight": true,
+   "bodies": 1,
+   "volume_v17": 59404.3,
+   "volume_v19": 62531.8,
+   "added_mm3": 3183.6,
+   "removed_mm3": 56.0,
+   "boss_fused_to_wall": {
+    "boss-1@66": false,
+    "boss+1@66": false,
+    "boss-1@81": true,
+    "boss+1@81": true
+   }
+  },
+  "m14": {
+   "label": "-14",
+   "watertight": true,
+   "bodies": 1,
+   "volume_v17": 59389.0,
+   "volume_v19": 62516.5,
+   "added_mm3": 3183.6,
+   "removed_mm3": 56.0,
+   "boss_fused_to_wall": {
+    "boss-1@66": false,
+    "boss+1@66": false,
+    "boss-1@81": true,
+    "boss+1@81": true
+   }
+  },
+  "p25": {
+   "label": "+25",
+   "watertight": true,
+   "bodies": 1,
+   "volume_v17": 59305.5,
+   "volume_v19": 62433.0,
+   "added_mm3": 3183.6,
+   "removed_mm3": 56.0,
+   "boss_fused_to_wall": {
+    "boss-1@66": false,
+    "boss+1@66": false,
+    "boss-1@81": true,
+    "boss+1@81": true
+   }
+  },
+  "m27": {
+   "label": "-27",
+   "watertight": true,
+   "bodies": 1,
+   "volume_v17": 59270.8,
+   "volume_v19": 62398.4,
+   "added_mm3": 3183.6,
+   "removed_mm3": 56.0,
+   "boss_fused_to_wall": {
+    "boss-1@66": false,
+    "boss+1@66": false,
+    "boss-1@81": true,
+    "boss+1@81": true
+   }
+  },
+  "p38": {
+   "label": "+38",
+   "watertight": true,
+   "bodies": 1,
+   "volume_v17": 59085.2,
+   "volume_v19": 62212.7,
+   "added_mm3": 3183.6,
+   "removed_mm3": 56.0,
+   "boss_fused_to_wall": {
+    "boss-1@66": false,
+    "boss+1@66": false,
+    "boss-1@81": true,
+    "boss+1@81": true
+   }
+  },
+  "m40": {
+   "label": "-40",
+   "watertight": true,
+   "bodies": 1,
+   "volume_v17": 59026.7,
+   "volume_v19": 62154.2,
+   "added_mm3": 3183.6,
+   "removed_mm3": 56.0,
+   "boss_fused_to_wall": {
+    "boss-1@66": false,
+    "boss+1@66": false,
+    "boss-1@81": true,
+    "boss+1@81": true
+   }
+  },
+  "p45": {
+   "label": "+45",
+   "watertight": true,
+   "bodies": 1,
+   "volume_v17": 58867.0,
+   "volume_v19": 61994.6,
+   "added_mm3": 3183.6,
+   "removed_mm3": 56.0,
+   "boss_fused_to_wall": {
+    "boss-1@66": false,
+    "boss+1@66": false,
+    "boss-1@81": true,
+    "boss+1@81": true
+   }
+  },
+  "p50": {
+   "label": "+50",
+   "watertight": true,
+   "bodies": 1,
+   "volume_v17": 58622.6,
+   "volume_v19": 61750.1,
+   "added_mm3": 3183.6,
+   "removed_mm3": 56.0,
+   "boss_fused_to_wall": {
+    "boss-1@66": false,
+    "boss+1@66": false,
+    "boss-1@81": true,
+    "boss+1@81": true
+   }
+  }
+ },
+ "common": {
+  "motor_strap": "39a06d0aa80e4b4de8e6c943988380d9",
+  "motor_strap_v17": "39a06d0aa80e4b4de8e6c943988380d9",
+  "motor_strap_v18_flat": "39a06d0aa80e4b4de8e6c943988380d9",
+  "pinruso": "f066e6b7047f98675c81535d5a723e41",
+  "pinruso_3d": "f066e6b7047f98675c81535d5a723e41"
+ },
+ "brackets": {
+  "t0": "ea68660e69703ed46ec16edbcab50daf",
+  "p12": "a51829272a28d76987ab1724aabe0f49",
+  "m14": "e0be68279d85b97b247dc9c949ae59e7",
+  "p25": "5278eb68cc3817d2b7ee8917f142c169",
+  "m27": "fdffdc9569e8ecce8f6c15e60e72b0cc",
+  "p38": "8fc01dd9f0dd2144808a04a9dc7c8dda",
+  "m40": "28c3e882ba7497d539fb2e3a00ff0a8b",
+  "p45": "f6b85602784b2b7ef3c2ad50943b8fb6",
+  "p50": "dd7f5829d96f72ef7cb96a06289bc4bc"
+ }
+}

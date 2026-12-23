@@ -245,7 +245,7 @@ export function buildUI(app) {
     const snapChk = h('input', { type: 'checkbox', onchange: (e) => { S.state.snap = e.target.checked; } });
     const step = h('select', { onchange: () => { S.state.step = +step.value; } }, ...[1, 5, 10].map((v) => h('option', { value: v }, `${v} cm`)));
     const angChk = h('input', { type: 'checkbox', onchange: (e) => { S.state.angleSnap = e.target.checked; } });
-    const axisBtns = ['x', 'y', 'z'].map((a) => h('button', { class: 'axis', title: `lock the ${a === 'z' ? 'height' : a} axis (key ${a.toUpperCase()})`, onclick: () => { app.spaceAxis = app.spaceAxis === a ? null : a; ui.refreshSpace(); } }, a.toUpperCase()));
+    const axisBtns = ['x', 'y', 'z'].map((a) => h('button', { class: 'axis ax-' + a, title: `lock the ${a === 'z' ? 'height' : a} axis (key ${a.toUpperCase()})`, onclick: () => { app.spaceAxis = app.spaceAxis === a ? null : a; ui.refreshSpace(); } }, a.toUpperCase()));
     const planeBtn = h('button', { title: 'V: draw in the level plane (through the last node) or the upright plane facing you', onclick: () => { app.spacePlane = app.spacePlane === 'v' ? 'h' : 'v'; ui.refreshSpace(); } });
     const surfBtn = h('button', { title: 'S: the next node goes onto the wall / floor / ceiling under the cursor', onclick: () => { app.spaceSurf = !app.spaceSurf; ui.refreshSpace(); } });
     const rel = [num(0), num(0), num(0)], abs = [num(0), num(0), num(0)], pol = [num(100), num(0), num(0)];
@@ -257,6 +257,7 @@ export function buildUI(app) {
     const status = h('div', { class: 'help' });
     const selBox = h('div', { class: 'props' });
     const nodeIn = [num(0), num(0), num(0)];
+    const offIn = [num(0), num(60), num(0)], mirC = h('input', { type: 'number', class: 'num', placeholder: 'middle', style: 'width:80px' });
     ui.refreshSpace = () => {
       const t = app.spaceTool, L = S.lengths();
       drawBtn.textContent = t === 'draw' ? '■ Stop drawing (Esc)' : '+ Add 3D channel';
@@ -287,11 +288,16 @@ export function buildUI(app) {
           h('button', { onclick: () => app.spaceEdit('kind') }, p.kind === 'thick' ? '→ thin' : '→ thick'),
           h('button', { title: 'turn the profile about its own axis (which face looks where)', onclick: () => app.spaceEdit('roll', 45) }, '⟳ Profile 45°')),
           h('div', { class: 'btns' },
-            h('button', { title: 'copy the whole connected structure, 60 cm further down the plan (y)', onclick: () => app.spaceEdit('duplicate', { off: [0, 60, 0] }) }, '⧉ Copy structure (+60 y)'),
-            h('button', { title: 'copy the whole connected structure, 60 cm to the left (x)', onclick: () => app.spaceEdit('duplicate', { off: [-60, 0, 0] }) }, '⧉ Copy (−60 x)'),
-            h('button', { title: 'mirrored copy, left <-> right (about its own middle)', onclick: () => app.spaceEdit('mirror', { axis: 'x' }) }, '⇋ Mirror x'),
-            h('button', { title: 'mirrored copy, top <-> bottom of the plan (about its own middle)', onclick: () => app.spaceEdit('mirror', { axis: 'y' }) }, '⇵ Mirror y'),
-            h('button', { onclick: () => app.spaceEdit('deletePath', 'structure') }, '✕ Delete structure')));
+            h('button', { title: 'copy the whole connected structure by the Δ below', onclick: () => app.spaceEdit('duplicate', { off: offIn.map((i) => +i.value) }) }, '⧉ Copy structure by Δ'),
+            h('button', { title: 'mirrored copy, left <-> right (about its own middle, or the x typed below)', onclick: () => app.spaceEdit('mirror', { axis: 'x', c: mirC.value === '' ? NaN : +mirC.value }) }, '⇋ Mirror x'),
+            h('button', { title: 'mirrored copy, top <-> bottom of the plan (about its own middle, or the y typed below)', onclick: () => app.spaceEdit('mirror', { axis: 'y', c: mirC.value === '' ? NaN : +mirC.value }) }, '⇵ Mirror y'),
+            h('button', { onclick: () => app.spaceEdit('deletePath', 'structure') }, '✕ Delete structure')),
+          h('label', { class: 'row' }, h('span', { class: 'lbl', title: 'cm: x right, y down on the plan, z up' }, 'Δx Δy Δz'), ...offIn),
+          h('div', { class: 'btns' },
+            h('button', { title: 'move the selection (node / segment / channel) by Δ', onclick: () => app.spaceEdit('move', { off: offIn.map((i) => +i.value) }) }, '✥ Move by Δ'),
+            h('button', { title: 'move the whole connected structure by Δ', onclick: () => app.spaceEdit('move', { off: offIn.map((i) => +i.value), scope: 'structure' }) }, '✥ Move structure by Δ')),
+          h('label', { class: 'row' }, h('span', { class: 'lbl', title: 'mirror plane: x (for Mirror x) or y (for Mirror y) in cm; empty = the middle of the structure' }, 'Mirror about (cm)'), mirC),
+          h('div', { class: 'help' }, 'Drag the selected channel to move it (X / Y / Z lock, V plane); Shift-drag moves the whole structure.'));
       }
       const su = [...app.units.selected].map((i) => app.units.units[i]).filter((u) => u?.wall === 'AIR');
       if (su.length) selBox.append(h('div', { class: 'sub' }, `${su.length === 1 ? `Pinrose ${su[0].id} on ${su[0].on3d.path} · type ${su[0].tilt}° · turned ${su[0].on3d.face ?? 0}° about the channel` : `${su.length} Pinroses on 3D channels`}`),

@@ -43,7 +43,13 @@ export class Space {
     this.cursor.visible = false; this.cursor.renderOrder = 10;
     this.axisLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(1, 0, 0)]), new THREE.LineBasicMaterial({ color: 0xff3b3b, depthTest: false }));
     this.axisLine.visible = false; this.axisLine.renderOrder = 9;
-    this.group.add(this.preview, this.cursor, this.axisLine);
+    // axis gizmo at the active node: red = x, green = y (plan), blue = z (up), 40 cm each way; the locked one bright, the others faint
+    this.gizmo = new THREE.Group(); this.gizmo.visible = false; this.gizmo.renderOrder = 9;
+    this.gizmoArms = [[0, 0, Math.PI / 2, 0xff3b3b], [Math.PI / 2, 0, 0, 0x2fb04f], [0, 0, 0, 0x2f80ed]].map(([rx, ry, rz, c]) => {
+      const l = new THREE.Mesh(new THREE.CylinderGeometry(0.005, 0.005, 0.8, 8), new THREE.MeshBasicMaterial({ color: c, depthTest: false, transparent: true, opacity: 0.8 }));
+      l.rotation.set(rx, ry, rz); l.renderOrder = 9; this.gizmo.add(l); return l;
+    });
+    this.group.add(this.preview, this.cursor, this.axisLine, this.gizmo);
     this.showNodes = false;
     this.build();
   }
@@ -122,7 +128,13 @@ export class Space {
     else { this.segMatrix({ kind, roll }, a, b, this.preview.matrix); this.preview.visible = true; }
     if (b) { toW(b, this.cursor.position); this.cursor.visible = true; } else this.cursor.visible = false;
   }
+  setGizmo(at, axis = null) {
+    if (!at) { this.gizmo.visible = false; return; }
+    toW(at, this.gizmo.position); this.gizmo.visible = true;
+    this.gizmoArms.forEach((l, i) => { l.material.opacity = !axis ? 0.8 : ['x', 'y', 'z'][i] === axis ? 1 : 0.2; });
+  }
   setAxis(from, axis) {
+    this.setGizmo(from, axis);
     if (!from || !axis) { this.axisLine.visible = false; return; }
     const d = axis === 'x' ? [1, 0, 0] : axis === 'y' ? [0, 1, 0] : [0, 0, 1];
     const a = from.map((v, k) => v - d[k] * 2000), b = from.map((v, k) => v + d[k] * 2000);
@@ -222,15 +234,26 @@ export class Space {
     this.build();
     return out;
   }
+  // move paths (or one segment = its 2 nodes) by off [dx, dy, dz] cm; heights stay >= 0
+  translate(ids, off, seg = null) {
+    const mv = (n) => n.map((v, k) => r1(k === 2 ? Math.max(0, v + off[k]) : v + off[k]));
+    for (const id of ids) {
+      const p = this.path(id); if (!p) continue;
+      if (seg !== null && ids.length === 1) { p.nodes[seg] = mv(p.nodes[seg]); p.nodes[seg + 1] = mv(p.nodes[seg + 1]); }
+      else p.nodes = p.nodes.map(mv);
+    }
+    this.build();
+  }
   // mirror paths in a vertical plane: axis 'x' = across x = c (left <-> right), 'y' = across y = c; c = their middle
+  // ('z' = upside down about height c)
   mirror(ids, axis = 'x', copy = true, c = null) {
     const ps = ids.map((id) => this.path(id)).filter(Boolean); if (!ps.length) return [];
-    const k = axis === 'x' ? 0 : 1;
+    const k = axis === 'x' ? 0 : axis === 'y' ? 1 : 2;
     const vals = ps.flatMap((p) => p.nodes.map((n) => n[k]));
     const cc = c ?? (Math.min(...vals) + Math.max(...vals)) / 2;
     const out = [];
     for (const p of ps) {
-      const nodes = p.nodes.map((n) => { const m = [...n]; m[k] = r1(2 * cc - n[k]); return m; });
+      const nodes = p.nodes.map((n) => { const m = [...n]; m[k] = r1(2 * cc - n[k]); if (k === 2) m[2] = Math.max(0, m[2]); return m; });
       if (copy) { const q = { ...deep(p), id: this.newId(), nodes }; this.paths.push(q); out.push(q); }
       else { p.nodes = nodes; out.push(p); }
     }

@@ -979,6 +979,7 @@ function exportSTL() {
     let p = o; while (p) { if (!p.visible) return; p = p.parent; }
     if (o === units.ledHalo || o === units.ledCore || o === units.dots || o === units.halos || o === units.markers) return;
     if (o.parent?.name === 'planOverlay' || o.name === 'ground') return;
+    if (o === space.preview || o === space.cursor || o === space.nodes || o.parent === space.gizmo) return; // 3D-tool helpers
     if (o.isInstancedMesh) { for (let i = 0; i < o.count; i++) if (!units.units[i]?.hidden) add(o, i); }
     else add(o);
   });
@@ -1045,9 +1046,10 @@ addEventListener('keydown', (e) => {
   }
   keys[e.code] = true;
   // Version 7 3D channels: axis lock / plane / surface / finish (while drawing or with a 3D node selected)
-  if ((app.spaceTool === 'draw' || space.selected?.node !== undefined) && !(e.ctrlKey || e.metaKey || e.altKey)) {
+  if ((app.spaceTool === 'draw' || space.selected) && !(e.ctrlKey || e.metaKey || e.altKey)) {
     const ax = { KeyX: 'x', KeyY: 'y', KeyZ: 'z' }[e.code];
-    if (ax) { app.spaceAxis = app.spaceAxis === ax ? null : ax; space.setAxis(spaceLast() ?? (space.selected && space.path(space.selected.path)?.nodes[space.selected.node]), app.spaceAxis); ui.refreshSpace?.(); return; }
+    const selAt = () => { const S = space.selected, p = S && space.path(S.path); if (!p) return null; return S.node !== undefined ? p.nodes[S.node] : p.nodes[S.seg ?? 0]; };
+    if (ax) { app.spaceAxis = app.spaceAxis === ax ? null : ax; space.setAxis(spaceLast() ?? selAt(), app.spaceAxis); ui.refreshSpace?.(); return; }
     if (e.code === 'KeyV') { app.spacePlane = app.spacePlane === 'v' ? 'h' : 'v'; ui.refreshSpace?.(); return; }
   }
   if (app.spaceTool === 'draw' && !(e.ctrlKey || e.metaKey)) {
@@ -1184,6 +1186,15 @@ addEventListener('pointerdown', (e) => {
   if (space.showNodes && space.paths.length) {
     const sp = space.pick(activeCam(), canvas.getBoundingClientRect(), e.clientX, e.clientY, 10, true);
     if (sp && sp.node !== undefined) { orbit.enabled = false; down = { x: e.clientX, y: e.clientY, unit: -1, moved: false, spaceNode: { path: sp.path, node: sp.node, from: [...space.path(sp.path).nodes[sp.node]] } }; return; }
+    // the selected 3D channel itself (segment or whole channel): drag = move it (Shift = the whole connected structure)
+    const S0 = space.selected;
+    if (sp && S0 && S0.node === undefined && sp.path === S0.path && (S0.seg === undefined || S0.seg === sp.seg || e.shiftKey)) {
+      const p = space.path(sp.path), a = p.nodes[sp.seg], b = p.nodes[sp.seg + 1];
+      const ids = e.shiftKey ? space.structureOf(sp.path) : [sp.path];
+      orbit.enabled = false;
+      down = { x: e.clientX, y: e.clientY, unit: -1, moved: false, spaceMove: { ids, seg: e.shiftKey || S0.seg === undefined ? null : S0.seg, grab: a.map((v, k) => v + (b[k] - v) * sp.t), orig: Object.fromEntries(ids.map((id) => [id, space.path(id).nodes.map((n) => [...n])])) } };
+      return;
+    }
   }
   const i = pick(e.clientX, e.clientY);
   down = { x: e.clientX, y: e.clientY, unit: i, moved: false, add: e.shiftKey || e.ctrlKey || e.metaKey, alt: e.altKey };
@@ -1229,6 +1240,11 @@ addEventListener('pointermove', (e) => {
     if (down.moved) spaceDragNode(down.spaceNode, e.clientX, e.clientY);
     return;
   }
+  if (down.spaceMove) {
+    if (!down.moved && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 4) { down.moved = true; v4.pushUndo(); }
+    if (down.moved) spaceDragMove(down.spaceMove, e.clientX, e.clientY);
+    return;
+  }
   const dx = e.clientX - down.x, dy = e.clientY - down.y;
   if (!down.moved && Math.hypot(dx, dy) > 4) {
     down.moved = true;
@@ -1258,6 +1274,14 @@ addEventListener('pointerup', (e) => {
   if (d.v4) { if (!d.moved) v4Click(e); return; }
   if (d.space) { if (!d.moved) spaceClick(e); return; }
   if (d.spaceNode) { space.setAxis(null); if (!d.moved) { space.selected = { path: d.spaceNode.path, node: d.spaceNode.node }; space.build(); } else autosave(); ui.refreshSpace?.(); ui.refreshV4?.(); return; }
+  if (d.spaceMove) {
+    space.setAxis(null);
+    if (d.moved) { autosave(); ui.refreshSpace?.(); ui.refreshV4?.(); return; }
+    // a plain click on the selected channel: select the clicked segment
+    const sp = spacePickAt(e.clientX, e.clientY);
+    if (sp) { space.selected = sp.node !== undefined ? { path: sp.path, node: sp.node } : { path: sp.path, seg: sp.seg }; space.build(); ui.refreshSpace?.(); }
+    return;
+  }
   if (d.box && d.moved) {
     boxEl.style.display = 'none';
     const r = canvas.getBoundingClientRect();
@@ -1493,7 +1517,7 @@ function spacePushNode(n) {
   v4.pushUndo();
   if (!app.spaceCur) app.spaceCur = space.addPath([last, n]).id;
   else { space.path(app.spaceCur).nodes.push(n.map((v) => Math.round(v * 10) / 10)); space.build(); }
-  space.setPreview(n, null);
+  space.setPreview(n, null); space.setGizmo(n, app.spaceAxis);
   autosave(); ui.refreshV4?.(); ui.refreshSpace?.();
   return true;
 }
@@ -1517,7 +1541,7 @@ function spaceClick(e) {
     const p = s?.p ?? spaceSurfacePoint(x, y);
     if (!p) return toast('Start on a channel node / end, or on a wall / the floor / the ceiling', true);
     app.spaceStart = p; app.spaceCur = null;
-    space.setPreview(p, null); ui.refreshSpace?.();
+    space.setPreview(p, null); space.setGizmo(p, app.spaceAxis); ui.refreshSpace?.();
     return toast(`Start at x ${p[0]} y ${p[1]} h ${p[2]} cm${s ? ' (on a channel ' + (s.tag === 'node' ? 'node of a 3D channel' : 'node') + ')' : ''} · move + click to add nodes · X / Y / Z lock an axis · V upright plane · S end on a surface · Enter / Esc finish`);
   }
   const n = app.spaceNext ?? spaceCandidate(x, y);
@@ -1588,10 +1612,22 @@ function spaceEdit(op, arg) {
     if (S.seg === undefined) return toast('Select a segment (not a node) to split it', true);
     space.splitSeg(S.path, S.seg); spaceFixUnits('split', S.path, S.seg);
   } else if (op === 'duplicate') { const c = space.duplicate(arg?.whole === false ? [S.path] : struct, arg?.off ?? [0, 60, 0]); space.selected = { path: c[0].id }; }
-  else if (op === 'mirror') { const c = space.mirror(arg?.whole === false ? [S.path] : struct, arg?.axis ?? 'x', arg?.copy ?? true); if (c[0]) space.selected = { path: c[0].id }; }
+  else if (op === 'mirror') { const c = space.mirror(arg?.whole === false ? [S.path] : struct, arg?.axis ?? 'x', arg?.copy ?? true, Number.isFinite(arg?.c) ? arg.c : null); if (c[0]) space.selected = { path: c[0].id }; }
   else if (op === 'kind') { const p = space.path(S.path); p.kind = p.kind === 'thick' ? 'thin' : 'thick'; space.build(); spaceFixUnits('none', S.path, 0); }
   else if (op === 'roll') { const p = space.path(S.path); p.roll = (((p.roll ?? 0) + (arg ?? 45)) % 360 + 360) % 360; space.build(); spaceFixUnits('none', S.path, 0); }
   else if (op === 'moveNode') { space.moveNode(S.path, S.node, arg); spaceFixUnits('none', S.path, 0); }
+  else if (op === 'move') {
+    // typed move by [dx, dy, dz] cm: scope 'structure' = the whole connected structure, else the selection (node / segment / channel)
+    const off = [...(arg?.off ?? [0, 0, 0])], scope = arg?.scope ?? 'selection';
+    // never below the floor: the lowest moved node stops at 0 (the shape is kept)
+    const p0 = space.path(S.path), movedNodes = scope === 'structure' ? struct.flatMap((id) => space.path(id).nodes) : S.node !== undefined ? [p0.nodes[S.node]] : S.seg !== undefined ? [p0.nodes[S.seg], p0.nodes[S.seg + 1]] : p0.nodes;
+    const minZ = Math.min(...movedNodes.map((n) => n[2])); if (minZ + off[2] < 0) off[2] = -minZ;
+    if (scope === 'structure') space.translate(struct, off);
+    else if (S.node !== undefined) { const p = space.path(S.path); space.moveNode(S.path, S.node, p.nodes[S.node].map((v, k) => k === 2 ? Math.max(0, v + off[k]) : v + off[k])); }
+    else if (S.seg !== undefined) space.translate([S.path], off, S.seg);
+    else space.translate([S.path], off);
+    for (const id of scope === 'structure' ? struct : [S.path]) spaceFixUnits('none', id, 0);
+  }
   space.setShowNodes(true);
   units.refresh(); ui.refreshSelection(); ui.refreshV4?.(); ui.refreshSpace?.(); autosave();
 }
@@ -1621,6 +1657,24 @@ function spaceDragNode(d, x, y) {
   p.nodes[d.node] = n; space.build();
   space.setAxis(from, app.spaceAxis);
   for (const u of units.units) if (u.on3d?.path === d.path) space.poseUnit(u);
+  units.refresh(); ui.refreshSpace?.();
+}
+// drag the selected segment / channel / structure (Shift): the grab point follows the cursor (X / Y / Z lock, level or
+// upright plane), snapped to the grid step; the moved nodes keep their shape
+function spaceDragMove(d, x, y) {
+  ray.setFromCamera(toNDC(x, y), activeCam());
+  const sv = space.state.angleSnap; space.state.angleSnap = false;
+  const g2 = space.nextNode(d.grab, ray.ray, app.spaceAxis, app.mode === 'plan' ? 'h' : app.spacePlane, activeCam().getWorldDirection(new THREE.Vector3()));
+  space.state.angleSnap = sv;
+  if (!g2) return;
+  const off = g2.map((v, k) => space.q(v - d.grab[k]));
+  // never below the floor
+  const minZ = Math.min(...d.ids.flatMap((id) => (d.seg !== null ? [d.orig[id][d.seg], d.orig[id][d.seg + 1]] : d.orig[id]).map((n) => n[2])));
+  if (minZ + off[2] < 0) off[2] = -minZ;
+  for (const id of d.ids) { const p = space.path(id); if (p) p.nodes = d.orig[id].map((n) => [...n]); }
+  space.translate(d.ids, off, d.seg);
+  space.setAxis(d.grab.map((v, k) => v + off[k]), app.spaceAxis);
+  for (const u of units.units) if (u.on3d && d.ids.includes(u.on3d.path)) space.poseUnit(u);
   units.refresh(); ui.refreshSpace?.();
 }
 // a Pinrose on a 3D channel follows the cursor along the channels; off them it goes onto the wall / floor under it

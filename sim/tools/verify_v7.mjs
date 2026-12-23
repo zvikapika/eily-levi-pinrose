@@ -1,8 +1,9 @@
 // Headless check of Version 7 = the MEASURED space (media/measured/space_measured_2026-12.jpg): room_v7.json walls / heights,
 // the real ceiling grid (2 fields, 2.8 cm, at 273), the 11 sockets + the 0.10 pier zone, the V5-principle grid on it (thick runs 40 / 246, thick
 // verticals = the real ceiling-grid lines continued onto the walls), 60 Pinroses on the 9 v17 types (none on a socket),
-// channels in free 3D space (draw with axis lock / typed nodes / drop to floor, edit: move / split / delete / copy / mirror /
-// undo, Pinroses on them, metres "in the space", saved + export / import), the "Version 7 + 3D demo" version, and the older
+// channels in free 3D space (draw with axis lock / gizmo / typed nodes / drop to floor, edit: move a node / segment /
+// channel / whole structure by drag or typed Δ, split / delete / copy by Δ / mirror about a typed plane / undo, Pinroses on
+// them, metres "in the space", saved + export / import), the "Version 7 + 3D demo" version, and the older
 // versions still on the old room. + screenshots in docs/v7.
 // `npm run dev` first (port 5178), then: node tools/verify_v7.mjs [outDir]
 import { chromium } from 'playwright-core';
@@ -163,6 +164,60 @@ const ed = await E((id) => {
   return r;
 }, pid);
 ok('split a segment (+1 node), copy the structure (+60 y), mirror it (y), thick <-> thin, profile turned 45°, delete a middle segment (path splits in 2)', ed.split === 6 && ed.dup === 1 && ed.dupOff === 60 && ed.mir === 2 && Math.abs(ed.mirSum - ed.cy) < 0.2 && ed.kind === 'thin' && ed.roll === 45 && ed.delSeg === 1, JSON.stringify(ed));
+// move: a test structure (an L standing in the room), click its segment, drag it with the X lock (real mouse); Shift-drag = whole structure
+const mvId = await E(() => { const s = __sim, p = s.space.addPath([[1500, 600, 200], [1500, 600, 0]], 'thick'); s.space.addPath([[1500, 600, 200], [1400, 600, 200]], 'thin'); s.app.autosave(); return p.id; });
+await E(() => __look([13.6, 2.4, 9.6], [15.0, 1.0, 6.0]));
+await page.waitForTimeout(300);
+const segMid = await E((id) => { const p = __sim.space.path(id); return __scr(__sim.toW([1500, 600, 100])); }, mvId);
+await page.mouse.click(segMid[0], segMid[1]);
+const selSeg = await E(() => __sim.space.selected);
+await page.keyboard.press('KeyX');
+const gz = await E(() => ({ vis: __sim.space.gizmo.visible, ax: __sim.app.spaceAxis }));
+const tgtX = await E(() => __scr(__sim.toW([1440, 600, 100])));
+await page.mouse.move(segMid[0], segMid[1]); await page.mouse.down();
+for (let k = 1; k <= 10; k++) await page.mouse.move(segMid[0] + (tgtX[0] - segMid[0]) * k / 10, segMid[1] + (tgtX[1] - segMid[1]) * k / 10);
+await page.mouse.up();
+await page.keyboard.press('KeyX');
+const mv1 = await E((id) => __sim.space.path(id).nodes, mvId);
+ok('click a 3D segment selects it; X shows the axis gizmo; drag it with the X lock: both its nodes move only in x (5 cm steps)', selSeg?.path === mvId && selSeg.seg === 0 && gz.vis && gz.ax === 'x' && mv1[0][0] === mv1[1][0] && mv1[0][0] < 1500 && mv1[0][0] % 5 === 0 && mv1[0][1] === 600 && mv1[0][2] === 200 && mv1[1][2] === 0, JSON.stringify(mv1));
+await page.keyboard.press('Control+KeyZ');
+const mvU = await E((id) => __sim.space.path(id).nodes, mvId);
+ok('Ctrl+Z puts the segment back', JSON.stringify(mvU) === '[[1500,600,200],[1500,600,0]]', JSON.stringify(mvU));
+// Shift-drag with the Z lock: the whole structure (both channels) goes up
+await E((id) => { __sim.space.selected = { path: id, seg: 0 }; __sim.space.setShowNodes(true); }, mvId);
+await page.keyboard.press('KeyZ');
+const tgtZ = await E(() => __scr(__sim.toW([1500, 600, 140])));
+await page.keyboard.down('Shift');
+await page.mouse.move(segMid[0], segMid[1]); await page.mouse.down();
+for (let k = 1; k <= 10; k++) await page.mouse.move(segMid[0] + (tgtZ[0] - segMid[0]) * k / 10, segMid[1] + (tgtZ[1] - segMid[1]) * k / 10);
+await page.mouse.up();
+await page.keyboard.up('Shift');
+await page.keyboard.press('KeyZ');
+const mv2 = await E((id) => { const S = __sim.space, ids = S.structureOf(id); return ids.map((i) => S.path(i).nodes); }, mvId);
+const dz = mv2[0][0][2] - 200;
+await E((id) => { __sim.space.selected = { path: id }; __sim.space.setShowNodes(true); __sim.space.setGizmo(__sim.space.path(id).nodes[0], null); document.querySelectorAll('details.sec').forEach((d) => { d.open = /3D channels/.test(d.querySelector('summary').textContent); }); [...document.querySelectorAll('details.sec')].find((d) => /3D channels/.test(d.querySelector('summary').textContent))?.scrollIntoView(); }, mvId);
+await shot('11-3d-move-structure-panel.png');
+await E(() => { __sim.space.setGizmo(null); document.querySelectorAll('details.sec').forEach((d) => { d.open = true; }); });
+ok('Shift-drag with the Z lock moves the whole connected structure up (both channels, same Δz)', mv2.length === 2 && dz > 0 && mv2.every((ns) => ns.every((n) => n[0] <= 1500 && n[1] === 600)) && mv2[0][1][2] === dz && mv2[1][1][2] === 200 + dz, JSON.stringify(mv2));
+// typed: move the structure by Δ, copy it by Δ, mirror about a typed plane
+const ty = await E((id) => {
+  const s = __sim, S = s.space, r = {};
+  const ids0 = S.structureOf(id), n0 = S.paths.length, before = new Set(S.paths.map((p) => p.id));
+  S.selected = { path: id }; s.app.spaceEdit('move', { off: [0, 0, -1000], scope: 'structure' });
+  r.floor = Math.min(...S.structureOf(id).flatMap((i) => S.path(i).nodes.map((n) => n[2])));
+  S.selected = { path: id }; s.app.spaceEdit('move', { off: [10, -20, 0], scope: 'structure' });
+  r.moved = S.path(id).nodes[0];
+  S.selected = { path: id }; s.app.spaceEdit('duplicate', { off: [-200, 0, 30] });
+  r.copies = S.paths.length - n0; r.copy0 = S.path(S.selected.path).nodes[0];
+  S.selected = { path: id }; s.app.spaceEdit('mirror', { axis: 'x', c: 1600 });
+  r.mir0 = S.path(S.selected.path).nodes[0];
+  r.total = S.paths.length - n0;
+  // clean up: remove everything this test made
+  for (const p of [...S.paths]) if (!before.has(p.id) || ids0.includes(p.id)) S.deletePath(p.id);
+  s.app.autosave();
+  return r;
+}, mvId);
+ok('typed: move structure by Δ (can\'t go below the floor), copy structure by a typed Δ (2 channels), mirror about a typed plane x = 1600', ty.floor === 0 && ty.moved[0] === ty.copy0[0] + 200 && ty.moved[1] === 580 && ty.copies === 2 && ty.copy0[2] === ty.moved[2] + 30 && ty.mir0[0] === 3200 - ty.moved[0] && ty.total === 4, JSON.stringify(ty));
 
 // ---------------------------------------------------------------- 6. a Pinrose on a 3D channel
 await E(() => __sim.app.setSpaceTool('unit'));

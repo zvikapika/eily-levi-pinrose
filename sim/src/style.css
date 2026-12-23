@@ -60,3 +60,7 @@ button.mini { padding: 0 5px; margin-left: 6px; font-size: 10px; line-height: 16
 /* Version 7: 3D channel axis lock buttons */
 button.axis { min-width: 30px; font-weight: 600; }
 button.axis.on { background: var(--acc); color: #1b1b1b; border-color: var(--acc); }
+/* the same colours as the axis gizmo in the scene: x red, y green, z blue */
+button.axis.ax-x { border-bottom: 3px solid #ff3b3b; }
+button.axis.ax-y { border-bottom: 3px solid #2fb04f; }
+button.axis.ax-z { border-bottom: 3px solid #2f80ed; }

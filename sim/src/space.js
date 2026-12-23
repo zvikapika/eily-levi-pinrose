@@ -372,18 +372,20 @@ function distToSeg(n, a, b) {
 
 // the demo structure at the right corner (NE: the right wall near the top wall): three thick channels continue the real
 // ceiling-grid lines that reach the right wall (y = 101.4 / 301.0 / 518.5), leave the wall at the 246 run, stand in the
-// space, and collapse to the floor; thin bars tie them across (a grid standing up in the room)
-export function demoPaths(room) {
+// space, and collapse to the floor; thin bars tie them across (a grid standing up in the room). `rows` = the Version 7
+// wall rows [bottom run, thin, thin, top run] (cm); default = grid_v7_measured.json (48.5 / 114.33 / 180.17 / 246)
+export function demoPaths(room, rows = [48.5, 114.33, 180.17, 246]) {
   const E = room.wall('E'); const x0 = (E?.points?.[0]?.[0] ?? 1840.4) - 0.9;
   const ys = [101.4, 301.0, 518.5];
+  const [rB, r1_, r2_, rT] = rows.map(r1);
   const out = [];
   ys.forEach((y, i) => {
     const xo = 1690 - i * 40, xf = xo - 150 - i * 30;
-    out.push({ kind: 'thick', roll: 0, nodes: [[x0, y, 246], [xo, y, 246], [xo, y, 108.7], [xf, y, 0], [xf - 120, y, 0]] });
+    out.push({ kind: 'thick', roll: 0, nodes: [[x0, y, rT], [xo, y, rT], [xo, y, r1_], [xf, y, 0], [xf - 120, y, 0]] });
   });
-  // thin cross bars between the standing posts (at 246, 177.3, 108.7 - the wall rows)
-  for (const z of [246, 177.3, 108.7]) out.push({ kind: 'thin', roll: 0, nodes: ys.map((y, i) => [1690 - i * 40, y, z]) });
-  // a thin diagonal brace from the top of the first post down to the right wall's 40 run
-  out.push({ kind: 'thin', roll: 0, nodes: [[1690, 101.4, 246], [x0, 200, 40]] });
+  // thin cross bars between the standing posts (at the wall rows: top run and the two thin rows)
+  for (const z of [rT, r2_, r1_]) out.push({ kind: 'thin', roll: 0, nodes: ys.map((y, i) => [1690 - i * 40, y, z]) });
+  // a thin diagonal brace from the top of the first post down to the right wall's bottom run (above the sockets)
+  out.push({ kind: 'thin', roll: 0, nodes: [[1690, 101.4, rT], [x0, 200, rB]] });
   return out;
 }

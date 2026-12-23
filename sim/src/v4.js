@@ -218,7 +218,7 @@ export class V4Grid {
     if (!Array.isArray(d?.lines) || !Array.isArray(d?.units)) throw new Error('not a Version 4 grid file (needs "lines" and "units")');
     const isV6 = d.version >= 6 || d.units.some((j) => j.tau !== undefined && j.line);
     this.state.ver = ver ?? (d.version === 7 ? 7 : isV6 ? 6 : d.version === 5 ? 5 : d.version === 4 ? 4 : this.state.ver ?? 4);
-    // Version 7: its own rows (40 / 246 thick, the thin rows between, floor / ceiling spill rows)
+    // Version 7: its own rows (bottom run 48.5 above the sockets / top run 246, the thin rows between, floor / ceiling spill rows)
     this.state.rows = d.rows ?? null;
     const lines = d.lines.map((l, i) => {
       if (!this.room.wall(l.wall)) throw new Error(`line ${i + 1}: unknown wall "${l.wall}"`);

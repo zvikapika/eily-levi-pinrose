@@ -3,9 +3,9 @@
 Room: closed plan polygon from the written numbers (closure reported), heights H 286 / grid 273 (foyer 234 / 224).
 Ceiling grid: the two real fields (cell sizes in blue, profile 2.8 cm, 1 m from the walls), real cell lines.
 Wall grid (V5 principle, artist answers 23.12): thick verticals = every real ceiling-grid line continued onto the wall it
-reaches; thick runs 40 cm above the floor and 40 cm below the ceiling (40 / 246); thin = 3x3 of each cell (3 rows between
+reaches; thick runs 2 cm above the socket plates (48.5) and 40 cm below the ceiling (246); thin = 3x3 of each cell (3 rows between
 the runs, each bay between thick verticals in 3); floor / ceiling spill as V5; thick ceiling links from the field to the wall.
-Sockets: 13 plates (22 x 17 cm, bottom 28 cm above the floor), gaps read as edge-to-edge from the corner, in the order written.
+Sockets: 11 plates (22 x 17 cm, bottom 28 cm above the floor), gaps read as edge-to-edge from the corner, in the order written.
 Units: the 60 Version 6 Pinroses (9 v17 types) re-mapped proportionally into the matching new cells, their channel point
 put onto the nearest grid line of their own direction, crowding resolved, then nudged <= 10 cm along their line off sockets.
 """
@@ -154,10 +154,15 @@ for k in V: V[k].sort(key=lambda x: x[0])
 rep('thick verticals (ceiling-grid lines continued onto the walls): ' + ', '.join(f"{k} {len(V.get(k, []))}" for k in ORDER))
 
 # ------------------------------------------------------------------ the wall grid (V5 principle)
-HB, HT = 40.0, H - 40.0
+# artist (23.12, 2nd answer): "raise the bottom channel slightly ABOVE the sockets - I use some of them and an electrical
+# outlet will go into the channels". Socket plates 28..45 cm; the thick run is 3.0 cm wide on the wall, so its centre goes
+# at 45 + 2 (clearance) + 1.5 = 48.5 -> its lower edge 47.0 = 2 cm above the plate tops, on every wall. Top run stays 40
+# below the ceiling.
+SOCK_TOP, CLEAR, THICK_W = 28.0 + 17.0, 2.0, 3.0
+HB, HT = SOCK_TOP + CLEAR + THICK_W / 2, H - 40.0
 NH = 3; HM = (HT - HB) / NH
 ROWS = [HB + HM * i for i in range(NH + 1)]
-rep(f"rows: thick {HB:.0f} / {HT:.0f} (40 from floor and ceiling), thin {ROWS[1]:.2f} / {ROWS[2]:.2f} (module {HM:.2f} cm)")
+rep(f"rows: thick {HB:.1f} (lower edge {HB - THICK_W/2:.1f} = {CLEAR:.0f} cm above the socket tops at {SOCK_TOP:.0f}) / {HT:.0f} (40 below the ceiling), thin {ROWS[1]:.2f} / {ROWS[2]:.2f} (module {HM:.2f} cm)")
 TARGET = HM
 
 def frame(wid, s, d=0.0):
@@ -275,6 +280,22 @@ for g in bl[:-1]:
 rep(f"{len(SOCK)} socket plates (top 4, right 3, left 2, bottom-left 2)")
 SH = SB + SHG / 2
 sockets = [dict(id=f"S{i+1:02d}", type='socket', wall=w, s=r1(s), h=SH, w=SW, hgt=SHG, builtin=True) for i, (w, s) in enumerate(SOCK)]
+
+# no channel over a socket plate: a vertical (thick v / thin s) that would cross a plate starts at the bottom run instead of
+# the floor (the outlet feeds into the run above it); its floor-spill link at that foot goes too
+cut = []
+for l in lines:
+    if l['surf'] != 'wall' or l['kind'] not in ('v', 's') or abs(l['a']['s'] - l['b']['s']) > 1e-6: continue
+    half = (3.0 if l['kind'] == 'v' else 1.7) / 2
+    for sk in [k for k in sockets if k['wall'] == l['wall']]:
+        if abs(l['a']['s'] - sk['s']) < SW / 2 + half and min(l['a']['h'], l['b']['h']) < SB + SHG:
+            lo = 'a' if l['a']['h'] < l['b']['h'] else 'b'
+            l[lo]['h'] = r2(HB); cut.append((l['id'], l['kind'], l['wall'], sk['id'], l['a']['s'])); break
+drop = {(w, round(s, 2)) for _, _, w, _, s in cut}
+before = len(lines)
+lines = [l for l in lines if not (l['surf'] == 'floor' and l['kind'] == 'f' and abs(l['a']['s'] - l['b']['s']) < 1e-6 and l['a']['d'] == 0 and (l['wall'], round(l['a']['s'], 2)) in drop)]
+for i, l in enumerate(lines): l['id'] = f"L{i+1:03d}"
+rep(f"verticals over a socket start at the bottom run ({HB:.1f}) instead of the floor: {len(cut)} - " + ', '.join(f"{k} {w} s {s:.1f} ({sid})" for _, k, w, sid, s in cut) + f"; floor links dropped with them: {before - len(lines)}")
 
 # ------------------------------------------------------------------ units: Version 6 -> Version 7
 old_room = json.load(open(f"{SIM}/room.json"))
@@ -421,7 +442,7 @@ for u in units:
     out_units.append(j)
 grid = dict(
     _doc=["Version 7 - measured space (media/measured/space_measured_2026-12.jpg) - made by sim/tools/grid_ref/grid_v7.py; room = sim/room_v7.json.",
-          f"Wall grid (V5 principle): thick v = every real ceiling-grid line continued onto the wall it reaches (+ thick cv ceiling link from the field to the wall, along the real line); thick h runs at {HB:.0f} and {HT:.0f} cm (40 from the floor and the ceiling); thin s/t = 3x3 of each cell; f floor spill, c ceiling spill.",
+          f"Wall grid (V5 principle): thick v = every real ceiling-grid line continued onto the wall it reaches (+ thick cv ceiling link from the field to the wall, along the real line); thick h runs at {HB:.1f} (lower edge 2 cm above the socket plates) and {HT:.0f} cm (40 below the ceiling); verticals over a socket start at the bottom run; thin s/t = 3x3 of each cell; f floor spill, c ceiling spill.",
           "Coords as Version 6: wall s,h; floor / ceiling s,d (d = cm out from that wall). Units as Version 6 (channel point, line, tau, tip_toward)."],
     version=7, room='v7', types=[0, 12, -14, 25, -27, 38, -40, 45, 50],
     rows=dict(wall=ROWS, floor=[0, d1, d2], ceiling=[0, c1]),

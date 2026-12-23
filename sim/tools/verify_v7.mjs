@@ -44,7 +44,7 @@ const st = await E(() => {
 });
 ok(`opens by default on "${V7}" (room v7, ceiling 286)`, st.ver === V7 && st.room === 'v7' && st.H === 286 && st.v7, JSON.stringify({ ver: st.ver, room: st.room, H: st.H }));
 ok('Versions 1-6, Version 7 and "Version 7 + 3D demo" all in the list', ['Version 1 (Eily, 28.11)', 'Version 2 (Eily, 2.12)', 'Version 3 sponge grid', 'Version 4 square grid', V6, V7, V7D].every((n) => st.vers.includes(n)), st.vers.length + ' versions');
-ok('283 channels (= grid_v7_measured.json) and EXACTLY 60 Pinroses (54 on walls, 6 on the floor)', st.lines === 283 && DATA.lines.length === 283 && st.n === 60 && st.wall === 54 && st.floor === 6, `${st.lines} / ${st.n} (${st.wall} + ${st.floor})`);
+ok(DATA.lines.length + ' channels (= grid_v7_measured.json) and EXACTLY 60 Pinroses (54 on walls, 6 on the floor)', st.lines === DATA.lines.length && DATA.lines.length === 278 && st.n === 60 && st.wall === 54 && st.floor === 6, `${st.lines} / ${st.n} (${st.wall} + ${st.floor})`);
 ok('all 9 v17 types used (0 +12 -14 +25 -27 +38 -40 +45 +50), v17 covers', Object.keys(st.types).length === 9 && Object.values(st.types).every((c) => c > 0) && st.set.startsWith('v17'), JSON.stringify(st.types));
 const W = st.walls;
 ok('walls = the drawing: 3.665 / 5.976 / 9.879 / 8.35 / 6.364 / left 5.717 (window piece incl.)', Math.abs(W['W-chamfer'] - 366.5) < 0.2 && Math.abs(W['N-west'] - 597.6) < 0.2 && Math.abs(W['N-east'] - 987.9) < 0.2 && Math.abs(W.E - 835) < 0.2 && Math.abs(W['S-west'] - 636.4) < 0.2 && Math.abs(W['W-south'] + W['W-window'] + W['W-north'] - 571.7) < 0.3, JSON.stringify(W));
@@ -84,15 +84,20 @@ const gr = await E(() => {
   const G = R.data.ceilingGrid.zones, X = [...G.inner.xs, ...G.outer.xs], Y = [...G.inner.ys, ...G.outer.ys];
   const vs = V.lines.filter((l) => l.surf === 'wall' && l.kind === 'v').map((l) => { const p = R.pointAt(R.wall(l.wall), l.a.s); return Math.min(...X.map((x) => Math.abs(p.x - x)), ...Y.map((y) => Math.abs(p.y - y))); });
   const thick = V.lines.filter((l) => V.isThick(l)).map((l) => l.kind);
-  return { hs, ts, vs: vs.length, vErr: Math.max(...vs), thickKinds: [...new Set(thick)].sort(), cv: V.lines.filter((l) => l.kind === 'cv').length };
+  const vert = V.lines.filter((l) => l.surf === 'wall' && (l.kind === 'v' || l.kind === 's'));
+  const bottomRun = V.lines.filter((l) => l.surf === 'wall' && l.kind === 'h' && l.a.h === 48.5);
+  return { hs, ts, vs: vs.length, vErr: Math.max(...vs), thickKinds: [...new Set(thick)].sort(), cv: V.lines.filter((l) => l.kind === 'cv').length,
+    cut: vert.filter((l) => Math.min(l.a.h, l.b.h) === 48.5).length, floorV: vert.filter((l) => Math.min(l.a.h, l.b.h) === 0).length,
+    walls: new Set(V.lines.filter((l) => l.surf === 'wall').map((l) => l.wall)).size, hWalls: new Set(bottomRun.map((l) => l.wall)).size };
 });
-ok('thick runs 40 cm from the floor and 40 cm from the ceiling (40 / 246), 2 thin rows between, equal (108.67 / 177.33)', JSON.stringify(gr.hs) === '[40,246]' && JSON.stringify(gr.ts) === '[108.67,177.33]', JSON.stringify(gr));
+ok('bottom thick run just above the sockets (centre 48.5, lower edge 47.0 = 2 cm above the plate tops at 45) on every wall, top run 40 below the ceiling (246); 2 thin rows between, equal (114.33 / 180.17)', JSON.stringify(gr.hs) === '[48.5,246]' && JSON.stringify(gr.ts) === '[114.33,180.17]' && gr.hWalls === gr.walls && 48.5 - 1.5 - 45 === 2, JSON.stringify(gr));
+ok('verticals that would cross a socket start at the bottom run (7: thick on N-east / E / W-north, thin on N-east / E / W-south); the rest reach the floor', gr.cut === 7 && gr.floorV > 40, `${gr.cut} cut, ${gr.floorV} to the floor`);
 ok('19 thick verticals, each the continuation of a REAL ceiling-grid line (<= 0.1 cm) + 19 thick ceiling links', gr.vs === 19 && gr.vErr <= 0.1 && gr.cv === 19 && JSON.stringify(gr.thickKinds) === '["cv","h","v"]', `max off ${gr.vErr.toFixed(3)} cm`);
 
 // ---------------------------------------------------------------- 4. sockets vs Pinroses / channels, free check
 const so = await E(() => { const s = __sim; return { rep: s.app.socketReport(), free: s.v4.checkFree(), panel: document.body.innerText.includes('Sockets 11 plates'), space: document.body.innerText.includes('in the space (3D): thin') }; });
 ok('no Pinrose on a socket (all nudged off by the generator, <= 10 cm)', so.rep.units.length === 0, JSON.stringify(so.rep.units));
-ok('channels over a socket are listed (the 40 cm run crosses every plate on the top wall: 28..45 cm)', so.rep.channels.length === 18 && so.panel, so.rep.channels.map((c) => c.line + '/' + c.socket).join(' '));
+ok('NO channel over a socket plate (0 crossings: the bottom run is above them, verticals there start at the run)', so.rep.channels.length === 0 && so.panel, so.rep.channels.map((c) => c.line + '/' + c.socket).join(' '));
 ok('every Pinrose at one of the 36 (type x direction) states', so.free.n === 60 && so.free.bad.length === 0 && so.free.maxErrDeg <= 0.01);
 ok('metres panel has the "in the space" line', so.space);
 
@@ -258,13 +263,13 @@ const ex = await E(() => {
   s.app.v4Import(txt);
   return { version: d.version, room: d.room, lines: s.v4.lines.length, paths: s.space.paths.length, n: s.units.units.length, air: s.units.units.filter((x) => x.wall === 'AIR').length, chk: s.space.checkUnits(s.units.units).bad };
 });
-ok('export / import (version 7 file): channels, 3D channels and the Pinroses on them come back', ex.version === 7 && ex.room === 'v7' && ex.lines === 283 && ex.paths === kept.paths && ex.n === 60 && ex.air === 1 && ex.chk.length === 0, JSON.stringify(ex));
+ok('export / import (version 7 file): channels, 3D channels and the Pinroses on them come back', ex.version === 7 && ex.room === 'v7' && ex.lines === DATA.lines.length && ex.paths === kept.paths && ex.n === 60 && ex.air === 1 && ex.chk.length === 0, JSON.stringify(ex));
 
 // ---------------------------------------------------------------- 8. the demo version
 await E(() => __sim.openVersion7Demo(false));
 await page.waitForTimeout(500);
-const dm = await E(() => { const s = __sim; return { ver: s.app.versionName, paths: s.space.paths.length, kinds: s.space.paths.map((p) => p.kind), n: s.units.units.length, air: s.units.units.filter((u) => u.wall === 'AIR').length, floor: s.units.units.filter((u) => u.wall === 'FLOOR').length, chk: s.space.checkUnits(s.units.units), len: s.space.lengths(), z: s.space.paths.filter((p) => p.kind === 'thick').map((p) => [p.nodes[0][2], p.nodes.at(-1)[2], p.nodes[0][0]]) }; });
-ok('"Version 7 + 3D demo": channels leave the right wall at the 246 run, stand, and collapse to the floor', dm.ver === V7D && dm.paths === 7 && dm.z.length === 3 && dm.z.every(([a, b, x]) => a === 246 && b === 0 && x > 1838), JSON.stringify(dm.z));
+const dm = await E(() => { const s = __sim; return { thinZ: s.space.paths.filter((p) => p.kind === 'thin').map((p) => p.nodes.at(-1)[2]), ver: s.app.versionName, paths: s.space.paths.length, kinds: s.space.paths.map((p) => p.kind), n: s.units.units.length, air: s.units.units.filter((u) => u.wall === 'AIR').length, floor: s.units.units.filter((u) => u.wall === 'FLOOR').length, chk: s.space.checkUnits(s.units.units), len: s.space.lengths(), z: s.space.paths.filter((p) => p.kind === 'thick').map((p) => [p.nodes[0][2], p.nodes.at(-1)[2], p.nodes[0][0]]) }; });
+ok('"Version 7 + 3D demo": channels leave the right wall at the 246 run, stand, and collapse to the floor; thin bars at the wall rows (246 / 180.2 / 114.3), the brace lands on the bottom run 48.5 (above the sockets)', dm.ver === V7D && JSON.stringify(dm.thinZ) === '[246,180.2,114.3,48.5]' && dm.paths === 7 && dm.z.length === 3 && dm.z.every(([a, b, x]) => a === 246 && b === 0 && x > 1838), JSON.stringify(dm.z));
 ok('demo: still exactly 60 Pinroses (3 of them on the 3D channels, 6 on the floor), all on their channel', dm.n === 60 && dm.air === 3 && dm.floor === 6 && dm.chk.bad.length === 0, `thin ${dm.len.thin.toFixed(2)} m, thick ${dm.len.thick.toFixed(2)} m`);
 await E(() => __look([11.6, 2.3, 7.4], [16.9, 1.0, 2.4]));
 await shot('08-3d-demo-right-corner.png');
@@ -279,7 +284,13 @@ await shot('10-panel-version7.png');
 const v6 = await E((n) => { const s = __sim; s.openVersion(n, JSON.parse(localStorage.getItem('pinrose.versions'))[n].json); return { room: s.room.id, H: s.room.wallHeight, lines: s.v4.lines.length, n: s.units.units.length, paths: s.space.paths.length, NE: s.room.wall('N-east').length }; }, V6);
 ok('Version 6 still opens on the old room (350, 587 lines, no 3D channels)', v6.room === 'v1' && v6.H === 350 && v6.lines === 587 && v6.n === 60 && v6.paths === 0 && v6.NE === 994, JSON.stringify(v6));
 const back = await E(() => { __sim.openVersion7(false); const s = __sim; return { room: s.room.id, H: s.room.wallHeight, lines: s.v4.lines.length, ver: s.app.versionName }; });
-ok('and back to Version 7 (measured room)', back.room === 'v7' && back.H === 286 && back.lines === 283 && back.ver === V7, JSON.stringify(back));
+ok('and back to Version 7 (measured room)', back.room === 'v7' && back.H === 286 && back.lines === DATA.lines.length && back.ver === V7, JSON.stringify(back));
+
+// ---------------------------------------------------------------- 10. a Version 7 saved by the earlier build (bottom run 40) is kept as "(old ...)"
+await E((n) => { const o = JSON.parse(localStorage.getItem('pinrose.versions')); const L = JSON.parse(o[n].json); L.v4.rows.wall[0] = 40; o[n].json = JSON.stringify(L); localStorage.setItem('pinrose.versions', JSON.stringify(o)); }, V7);
+await page.reload(); await boot();
+const mig = await E(() => ({ names: Object.keys(JSON.parse(localStorage.getItem('pinrose.versions'))), ver: __sim.app.versionName, rB: __sim.v4.state.rows?.wall?.[0] }));
+ok('an old saved Version 7 (bottom run 40) is kept as "Version 7 … (old: bottom run 40)" and Version 7 opens fresh on the new grid', mig.names.includes(`${V7} (old: bottom run 40)`) && mig.names.includes(V7) && mig.ver === V7 && mig.rB === 48.5, JSON.stringify(mig));
 
 ok('no page errors', logs.length === 0, logs.slice(0, 5).join(' | '));
 console.log(fails ? `${fails} FAILED` : 'ALL PASS');

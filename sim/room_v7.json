@@ -744,7 +744,7 @@
   "  left field top-left chamfer (cell diagonal) is 109 / 98 cm from the 3.665 wall (drawn 1 m); top row taken 1.956 (1.390 would leave 1.52 m at the bottom)",
   "  right field bottom-left chamfer (cell diagonal) is 188 / 132 cm from the 3.655 wall (drawn 1 m; the 3.655 angle from the numbers is flatter than drawn)",
   "thick verticals (ceiling-grid lines continued onto the walls): W-chamfer 2, N-west 3, N-east 4, E 4, S-west 3, W-south 2, W-north 1",
-  "rows: thick 40 / 246 (40 from floor and ceiling), thin 108.67 / 177.33 (module 68.67 cm)",
+  "rows: thick 48.5 (lower edge 47.0 = 2 cm above the socket tops at 45) / 246 (40 below the ceiling), thin 114.33 / 180.17 (module 65.83 cm)",
   "lines 283: {'v': 19, 's': 36, 'h': 14, 't': 14, 'f': 116, 'c': 65, 'cv': 19}",
   "sockets top: 0.05 + 4.17 + 1.30 + 0.10 (pier) + 1.17 + 6.63 + 1.63 + 4 x 0.22 = 15.930 m vs wall 15.855 m (+7.5 cm)",
   "  the 6 gaps scaled by 0.99498 (each 0.50 % shorter): 0.050, 4.149, 1.293, 1.164, 6.597, 1.622",
@@ -753,12 +753,13 @@
   "sockets left (from the top corner): gaps [0.28, 3.44, 1.56] + 2 x 0.22 = 5.720 m vs wall 5.717 m (+0.3 cm)",
   "sockets bottom-left (from the left corner): gaps [0.43, 4.66, 0.84] + 2 x 0.22 = 6.370 m vs wall 6.364 m (+0.6 cm)",
   "11 socket plates (top 4, right 3, left 2, bottom-left 2)",
+  "verticals over a socket start at the bottom run (48.5) instead of the floor: 7 - v N-east s 138.1 (S03), s N-east s 823.6 (S04), v E s 101.4 (S05), s E s 373.5 (S06), s E s 663.8 (S07), s W-south s 170.1 (S09), v W-north s 92.2 (S08); floor links dropped with them: 5",
   "thick verticals old -> new count per wall: W-chamfer 2->2, N-west 3->3, N-east 4->4, E 4->4, S-west 3->3, W-south 2->2, W-north 1->1",
   "units 60 (wall 54, floor 6); types {-40: 7, -27: 7, -14: 8, 0: 6, 12: 6, 25: 5, 38: 7, 45: 7, 50: 7}",
-  "proportional position -> onto its line + spacing: median 22.9 cm, max 48.0 cm",
+  "proportional position -> onto its line + spacing: median 21.9 cm, max 96.7 cm",
   "nudged off sockets: []",
   "still on a socket after a 10 cm nudge: []",
   "overlapping units: []",
-  "channels over a socket: 18 - L035(h) S01, L035(h) S02, L068(v) S03, L081(s) S04, L083(h) S03, L083(h) S04, L139(v) S05, L146(s) S06, L149(s) S07, L151(h) S05, L151(h) S06, L151(h) S07, L204(h) S10, L204(h) S11, L247(s) S09, L249(h) S09, L271(v) S08, L273(h) S08"
+  "channels over a socket: 0 - "
  ]
 }

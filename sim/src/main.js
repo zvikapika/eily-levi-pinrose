@@ -291,7 +291,7 @@ function openVersion7Demo(fresh = false) {
   if (!fresh && o[V7_DEMO_NAME]) return openVersion(V7_DEMO_NAME, o[V7_DEMO_NAME].json);
   openGridVersion(7, true, true);
   space.fromJSON({ paths: [] });
-  for (const p of demoPaths(room)) space.addPath(p.nodes, p.kind, p.roll);
+  for (const p of demoPaths(room, V7_DATA.rows?.wall)) space.addPath(p.nodes, p.kind, p.roll);
   // three Pinroses from the right wall go onto the structure (the count stays 60)
   const ids = ['P01', 'P02', 'P03'];
   const movers = units.units.filter((u) => u.wall === 'E' && !u.hidden).slice(-3);
@@ -1809,6 +1809,18 @@ function tick(now) {
       added = true;
     }
     if (added) { localStorage.setItem(KEY, JSON.stringify(o)); ui.renderVersions?.(); }
+    // Version 7 saved before the bottom run moved above the sockets (rows differ from the grid file): kept under an
+    // "(old ...)" name so her edits are not lost, and Version 7 / the demo open fresh on the new grid
+    {
+      const o2 = JSON.parse(localStorage.getItem(KEY) || '{}'); let moved = false;
+      for (const n of [V7_NAME, V7_DEMO_NAME]) {
+        if (!o2[n]) continue;
+        let rB = null; try { rB = JSON.parse(o2[n].json)?.v4?.rows?.wall?.[0] ?? null; } catch { rB = null; }
+        if (rB === V7_DATA.rows.wall[0]) continue;
+        o2[`${n} (old: bottom run ${rB ?? '?'})`] = o2[n]; delete o2[n]; moved = true;
+      }
+      if (moved) { localStorage.setItem(KEY, JSON.stringify(o2)); ui.renderVersions?.(); }
+    }
     // Version 3 (sponge grid) stays in the list: seated fresh from Version 2 the first time
     if (!o['Version 3 sponge grid']) seatWalls(true);
     // open on Version 6 (inner squares, 60 Pinroses on the 9 v17 types; her own if she already edited it, else fresh

@@ -1,0 +1,40 @@
+Installed 5 packages in 75ms
+
+=== pinrose_V7.dae  (4.00 MB)
+PASS unit = 1 metre, up axis Z_UP  1.0 Z_UP
+PASS categories = the sim export (names + object counts)  {"Walls": 8, "Walls_excluded": 5, "Glass_vitrine": 2, "Glass_doors": 1, "Skirting": 13, "Window": 1, "Pier": 1, "Sockets": 11, "Floor": 1, "CeilingGrid": 19, "Partitions": 6, "Channel_thick_17x30": 52, "Channel_thin_17x17": 226, "Pinrose_-14": 8, "Pinrose_-27": 7, "Pinrose_-40": 7, "Pinrose_+12": 6, "Pinrose_+25": 5, "Pinrose_+38": 7, "Pinrose_+45": 7, "Pinrose_+50": 7, "Pinrose_0": 6}
+PASS 60 Pinroses, by type = the layout  {"Pinrose_-14": 8, "Pinrose_-27": 7, "Pinrose_-40": 7, "Pinrose_+12": 6, "Pinrose_+25": 5, "Pinrose_+38": 7, "Pinrose_+45": 7, "Pinrose_+50": 7, "Pinrose_0": 6}
+PASS 278 wall / floor / ceiling channels (52 thick 17x30 + 226 thin 17x17)  52 + 226
+PASS 0 3D-space channel structures  0
+PASS 11 sockets, 19 ceiling-grid bars, pier, window
+PASS each Pinrose type is ONE shared definition (library_nodes / instance_node = SketchUp component)  9 definitions: ['def_v17_m14', 'def_v17_m27', 'def_v17_m40', 'def_v17_p12', 'def_v17_p25', 'def_v17_p38', 'def_v17_p45', 'def_v17_p50', 'def_v17_t0']
+PASS every transform is rigid (no scale): sizes in SketchUp = the file
+     whole model bbox: x -0.250..18.654  y -11.004..0.250  z -0.015..2.875 m  (18.904 x 11.254 x 2.889)
+PASS floor bbox = the measured floor: 18.404 x 10.799 m at z 0  18.4040 x 10.7990 m
+PASS not mirrored: the chamfer wall sits in the north-west corner (SketchUp +y = plan north)  centre x 1.18 y -1.23
+PASS walls 0 .. 2.86 m high (Z up)  0.0000 .. 2.8600
+PASS every channel cross-section is 17 x 17 or 17 x 30 mm  [(np.float32(17.0), np.float32(17.0)), (np.float32(17.0), np.float32(30.0))]
+PASS 55 one-piece vertical wall channels: length = run + joint overlap (max error 0.0010 mm)  e.g. L001: 2.8894 m in the file = 2.8894 m in the layout
+PASS file size < 30 MB  1219599 triangles after instancing expanded
+PASS pinrose_V7.glb: same size as the DAE (glTF Y up, metres)  18.904 x 11.254 x 2.889 m, 646 mesh nodes
+
+=== pinrose_V7_3Ddemo.dae  (4.03 MB)
+PASS unit = 1 metre, up axis Z_UP  1.0 Z_UP
+PASS categories = the sim export (names + object counts)  {"Walls": 8, "Walls_excluded": 5, "Glass_vitrine": 2, "Glass_doors": 1, "Skirting": 13, "Window": 1, "Pier": 1, "Sockets": 11, "Floor": 1, "CeilingGrid": 19, "Partitions": 6, "Channel_thick_17x30": 52, "Channel_thin_17x17": 226, "Channel_3D": 7, "Pinrose_-14": 7, "Pinrose_-27": 8, "Pinrose_-40": 7, "Pinrose_+12": 6, "Pinrose_+25": 6, "Pinrose_+38": 6, "Pinrose_+45": 8, "Pinrose_+50": 6, "Pinrose_0": 6}
+PASS 60 Pinroses, by type = the layout  {"Pinrose_-14": 7, "Pinrose_-27": 8, "Pinrose_-40": 7, "Pinrose_+12": 6, "Pinrose_+25": 6, "Pinrose_+38": 6, "Pinrose_+45": 8, "Pinrose_+50": 6, "Pinrose_0": 6}
+PASS 278 wall / floor / ceiling channels (52 thick 17x30 + 226 thin 17x17)  52 + 226
+PASS 7 3D-space channel structures  7
+PASS 11 sockets, 19 ceiling-grid bars, pier, window
+PASS each Pinrose type is ONE shared definition (library_nodes / instance_node = SketchUp component)  9 definitions: ['def_v17_m14', 'def_v17_m27', 'def_v17_m40', 'def_v17_p12', 'def_v17_p25', 'def_v17_p38', 'def_v17_p45', 'def_v17_p50', 'def_v17_t0']
+PASS every transform is rigid (no scale): sizes in SketchUp = the file
+     whole model bbox: x -0.250..18.654  y -11.004..0.250  z -0.016..2.875 m  (18.904 x 11.254 x 2.891)
+PASS floor bbox = the measured floor: 18.404 x 10.799 m at z 0  18.4040 x 10.7990 m
+PASS not mirrored: the chamfer wall sits in the north-west corner (SketchUp +y = plan north)  centre x 1.18 y -1.23
+PASS walls 0 .. 2.86 m high (Z up)  0.0000 .. 2.8600
+PASS every channel cross-section is 17 x 17 or 17 x 30 mm  [(np.float32(17.0), np.float32(17.0)), (np.float32(17.0), np.float32(30.0))]
+PASS 55 one-piece vertical wall channels: length = run + joint overlap (max error 0.0010 mm)  e.g. L001: 2.8894 m in the file = 2.8894 m in the layout
+PASS 19 3D-space segments: length = node-to-node + joint overlap (max error 0.0010 mm)  e.g. P01 seg 4: nodes 1.2000 m apart -> box 1.2300 m
+PASS file size < 30 MB  1219813 triangles after instancing expanded
+PASS pinrose_V7_3Ddemo.glb: same size as the DAE (glTF Y up, metres)  18.904 x 11.254 x 2.891 m, 665 mesh nodes
+
+ALL PASS

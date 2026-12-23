@@ -1,0 +1,53 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>DAE re-import preview</title>
+<style>html,body{margin:0;background:#2b2d31;overflow:hidden;font:14px system-ui;color:#eee}#t{position:fixed;left:12px;top:10px;background:#0009;padding:6px 10px;border-radius:6px;white-space:pre}</style></head>
+<body><div id="t"></div>
+<script type="module">
+// dev-only page for tools/preview_export.mjs: re-imports a .dae with three's ColladaLoader and renders it
+import * as THREE from 'three';
+import { ColladaLoader } from 'three/addons/loaders/ColladaLoader.js';
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(innerWidth, innerHeight); renderer.setPixelRatio(1);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.append(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x2b2d31);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x444444, 2.2));
+const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(-6, 14, 9); scene.add(sun);
+const cam = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.01, 200);
+let model = null, info = '', firstPin = null, corner = null;
+const draw = () => renderer.render(scene, cam);
+window.loadDae = async (url) => {
+  if (model) scene.remove(model);
+  const c = await new ColladaLoader().loadAsync(url);
+  model = c.scene; scene.add(model); model.updateMatrixWorld(true);
+  const cats = {}; let pinroses = 0, meshes = 0;
+  for (const n of model.children) { cats[n.name] = n.children.length; if (n.name.startsWith('Pinrose_')) pinroses += n.children.length; }
+  model.traverse((o) => { if (o.isMesh) { meshes++; o.material = [].concat(o.material).map((m) => { m.side = THREE.DoubleSide; return m; }); if (o.material.length === 1) o.material = o.material[0]; } });
+  const bb = (name) => new THREE.Box3().setFromObject(model.children.find((n) => n.name === name));
+  const fb = bb('Floor'), wb = bb('Walls');
+  const pinGroup = model.children.find((n) => n.name.startsWith('Pinrose_'));
+  firstPin = pinGroup.children[0];
+  corner = model.children.find((n) => n.name === 'Channel_3D') ?? null;
+  info = `${url.split('/').pop()}  (re-imported with three.js ColladaLoader)\n${Object.keys(cats).length} groups, ${meshes} meshes, ${pinroses} Pinroses\nfloor ${(fb.max.x - fb.min.x).toFixed(3)} x ${(fb.max.z - fb.min.z).toFixed(3)} m, walls ${(wb.max.y - wb.min.y).toFixed(3)} m high`;
+  return { cats, pinroses, meshes, floor: [fb.max.x - fb.min.x, fb.max.z - fb.min.z], wallH: wb.max.y - wb.min.y, unit: c.kinematics ? 'k' : 'ok' };
+};
+window.view = (v) => {
+  const bb = new THREE.Box3().setFromObject(model.children.find((n) => n.name === 'Floor'));
+  const ctr = bb.getCenter(new THREE.Vector3());
+  let label = '';
+  if (v === 'overview') { cam.position.set(ctr.x - 4, 17, ctr.z + 15); cam.lookAt(ctr.x, 0, ctr.z); label = 'overview'; }
+  else if (v === 'corner') {
+    const tgt = corner ? new THREE.Box3().setFromObject(corner).getCenter(new THREE.Vector3()) : new THREE.Vector3(bb.max.x - 1.5, 1.4, bb.min.z + 1.5);
+    cam.position.set(tgt.x - 4.5, 1.7, tgt.z + 4.5); cam.lookAt(tgt.x, 1.3, tgt.z); label = corner ? 'the 3D-space channels (Channel_3D)' : 'right corner';
+  } else {
+    const p = new THREE.Vector3(); firstPin.getWorldPosition(p);
+    const n = new THREE.Vector3(0, 0, 1).transformDirection(firstPin.matrixWorld);
+    cam.position.copy(p).addScaledVector(n, 0.75).add(new THREE.Vector3(0.15, 0.1, 0)); cam.lookAt(p); label = firstPin.name;
+  }
+  document.getElementById('t').textContent = info + '\nview: ' + label;
+  draw();
+};
+</script>
+</body>
+</html>

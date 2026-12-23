@@ -9,6 +9,7 @@ import { Lighting } from './lights.js';
 import { Grid } from './grid.js';
 import { Partitions } from './partitions.js';
 import { STLExporter } from 'three/addons/exporters/STLExporter.js';
+import { buildExportModel, modelStats, modelToDAE, modelToGLB, modelToSTL } from './export3d.js';
 import { generateLayout, layoutToJSON, parseLayout, mulberry32 } from './layout.js';
 import V1_LAYOUT from '../layouts/eily_version_1_2026-11-28.json';
 import START_LAYOUT from '../layouts/eily_version_2_2026-12-02.json'; // Eily's latest arrangement: the sim opens with it (and it is listed under Versions)
@@ -147,7 +148,7 @@ const app = {
   floorTool: null, floorKind: 'thin', floorStart: null, setOldLinesVisible, setFloorTool, seatWalls, seatFloor, deleteSelectedUnits, cycleTilt, flipTip, saveVersion, mode: 'overview', labelsOn: true, cutaway: true, unitDots: true,
   draw: { on: false, kind: 'line', start: null, curve: null, step: 5, snapUnits: true }, setDraw, deleteSelectedLine, onLinesChanged: null,
   exportCurve, exportJunctions,
-  setAllMotors, editProfiles, exportSTL,
+  setAllMotors, editProfiles, exportSTL, export3D, export3DModel,
   setUnitDots(v) { app.unitDots = v; units.dots.visible = v && app.mode === 'overview'; },
   setMode, select, editSelected, viewWall, wallList, currentWall: null, setUnits, loadLayout, autosave, toast,
   setCeiling(v) { ceilingUser = v; applyCeiling(); },
@@ -960,6 +961,22 @@ function exportJunctions() {
   const j = grid.junctions();
   saveBlob('pinrose-junctions.json', JSON.stringify({ format: 'pinrose-junctions', version: 1, profileMm: (grid.pcfg.sizeCm ?? 1.7) * 10, junctions: j }, null, 1), 'application/json');
   toast(`${j.length} junction(s) exported`);
+}
+// "Export 3D for SketchUp": the current space as COLLADA (.dae, SketchUp), GLB or STL - grouped by category, real
+// scale (src/export3d.js). opts: {ceiling, lights, printed}
+function export3DModel(opts = {}) {
+  return buildExportModel({ scene, room, units, grid, v4, space, sponge, partitions, lighting, versionName: app.versionName }, opts);
+}
+async function export3D(fmt = 'dae', opts = {}) {
+  const model = export3DModel(opts);
+  const st = modelStats(model);
+  const slug = (app.versionName || 'space').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 40);
+  const name = `pinrose_${slug}_${new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-')}`;
+  if (fmt === 'dae') saveBlob(`${name}.dae`, modelToDAE(model), 'model/vnd.collada+xml');
+  else if (fmt === 'glb') saveBlob(`${name}.glb`, await modelToGLB(model), 'model/gltf-binary');
+  else saveBlob(`${name}.stl`, modelToSTL(model), 'model/stl');
+  toast(`Exported ${fmt.toUpperCase()}: ${st.objects} objects in ${model.cats.length} groups`);
+  return st;
 }
 function exportSTL() {
   // static snapshot of the whole scene (metres -> mm), for SketchUp (STL import needs a SketchUp subscription)
@@ -1845,7 +1862,7 @@ function tick(now) {
 })();
 
 // test / console hooks
-window.__sim = { get ui() { return ui; }, segment, app, sponge, v4, space, setRoomGeometry, openVersion7, openVersion7Demo, spaceClick, spaceMove, spacePickAt, toW, fromW, v4Hit, v5Hit, v5Nudge, v4Click, v4PickLine, openVersion4, openVersion5, openVersion6, openVersion, seatWalls, seatFloor, setFloorTool, floorClick, grid, partitions, elev, elevCtl, viewWall, surfaceHit, snapUV, THREE, scene, persp, ortho, orbit, walk, units, room, lighting, setMode, select, mulberry32, renderer,
+window.__sim = { get ui() { return ui; }, export3D, export3DModel, exportLib: { modelToDAE, modelToGLB, modelToSTL, modelStats }, segment, app, sponge, v4, space, setRoomGeometry, openVersion7, openVersion7Demo, spaceClick, spaceMove, spacePickAt, toW, fromW, v4Hit, v5Hit, v5Nudge, v4Click, v4PickLine, openVersion4, openVersion5, openVersion6, openVersion, seatWalls, seatFloor, setFloorTool, floorClick, grid, partitions, elev, elevCtl, viewWall, surfaceHit, snapUV, THREE, scene, persp, ortho, orbit, walk, units, room, lighting, setMode, select, mulberry32, renderer,
   // benchmark helper: n synchronous animate+render passes, returns ms per frame (includes GPU via readPixels sync)
   bench(n = 60) {
     const gl = renderer.getContext(), px = new Uint8Array(4);

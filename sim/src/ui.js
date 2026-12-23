@@ -878,9 +878,31 @@ export function buildUI(app) {
         h('button', { onclick: () => download(`pinrose-layout-${stamp()}.json`, layoutToJSON(app)) }, 'Download JSON'),
         h('button', { onclick: () => file.click() }, 'Upload JSON'), file,
         h('button', { onclick: () => download(`pinrose-install-${stamp()}.csv`, layoutToCSV(room, units.units), 'text/csv') }, 'Export CSV'),
-        h('button', { onclick: () => app.exportSTL(), title: 'Static 3D snapshot of the whole space (mm). SketchUp for Web imports STL only with a subscription.' }, 'Export 3D (STL)'),
+        h('button', { onclick: () => app.export3D('stl'), title: 'Static 3D snapshot of the whole space (mm, Z up). SketchUp for Web imports STL only with a subscription - use the SketchUp (.dae) export below.' }, 'Export 3D (STL)'),
       ),
       h('div', { class: 'help' }, 'CSV: distance along wall is from the first point of the wall in room.json; height = funnel centre above floor; orientation = roll of the teardrop tip from vertical, counter-clockwise positive, facing the wall.'),
+    );
+    panel.append(s.el);
+  }
+
+  // ---- Export 3D for SketchUp: the current space (what is on screen) as COLLADA / GLB / STL
+  {
+    const s = section('Export 3D for SketchUp', false);
+    const ceil = h('input', { type: 'checkbox' }), lights = h('input', { type: 'checkbox' }), printed = h('input', { type: 'checkbox', checked: true });
+    const opts = () => ({ ceiling: ceil.checked, lights: lights.checked, printed: printed.checked });
+    const go = async (fmt) => { try { await app.export3D(fmt, opts()); } catch (err) { console.error(err); app.toast('Export failed: ' + err.message, true); } };
+    s.body.append(
+      h('div', { class: 'btns' },
+        h('button', { class: 'hi', onclick: () => go('dae'), title: 'COLLADA .dae - SketchUp: File > Import > COLLADA (*.dae). Works in SketchUp Pro, Make and the free web version.' }, '⬇ Export 3D for SketchUp (.dae)'),
+      ),
+      h('div', { class: 'btns' },
+        h('button', { onclick: () => go('glb'), title: 'glTF binary (metres): Blender, web viewers, SketchUp with a glTF extension' }, 'GLB'),
+        h('button', { onclick: () => go('stl'), title: 'One mesh, millimetres, Z up (no groups)' }, 'STL'),
+      ),
+      h('label', { class: 'row' }, ceil, ' Ceiling planes'),
+      h('label', { class: 'row' }, lights, ' Spot-light fixtures'),
+      h('label', { class: 'row' }, printed, ' Pinroses as the printed cover of their type'),
+      h('div', { class: 'help' }, 'Exports what you see now (your edited version): walls with the window opening, floor, the real ceiling grid, every channel as a real 17x17 / 17x30 mm box, sockets, the pier, partitions and every Pinrose with its type and rotation. Real size in metres, Z up. In SketchUp every category is its own group (Walls, CeilingGrid, Channel_thick_17x30, Channel_thin_17x17, Channel_3D, Pinrose_+12 ...) with its own material, and each Pinrose type is one component - use Tags to hide / show them.'),
     );
     panel.append(s.el);
   }

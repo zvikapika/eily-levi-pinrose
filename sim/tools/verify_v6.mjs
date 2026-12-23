@@ -27,7 +27,8 @@ let fails = 0;
 const ok = (name, cond, extra = '') => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (extra ? '  ' + extra : '')); };
 const E = (f, a) => page.evaluate(f, a);
 const URL0 = process.env.SIM_URL || 'http://127.0.0.1:5178/';
-const boot = async () => { await page.waitForFunction(() => document.body.classList.contains('ready'), null, { timeout: 30000 }); await page.waitForTimeout(900); };
+// the sim opens on Version 7 since Dec 23: every boot here opens Version 6 (her saved one, else fresh) before the checks
+const boot = async () => { await page.waitForFunction(() => document.body.classList.contains('ready'), null, { timeout: 40000 }); await page.evaluate(() => __sim.openVersion6(false)); await page.waitForTimeout(900); };
 await page.goto(URL0);
 await boot();
 // fresh start: drop any saved Version 6 so the grid file is what opens
@@ -53,7 +54,7 @@ const st = await E(() => {
     vers: Object.keys(JSON.parse(localStorage.getItem('pinrose.versions') || '{}')), stubs: V.stubs.count, v15On: s.units.v15On, set: s.units.coverSet,
     counts: Object.fromEntries(Object.entries(s.units.v15).map(([k, m]) => [k, m.count])), title: document.querySelector('details.sec summary')?.textContent };
 });
-ok(`opens by default on "${V6}"`, st.ver === V6 && st.v6 && st.free && st.on, JSON.stringify({ ver: st.ver }));
+ok(`opens on "${V6}" (the default is Version 7 since Dec 23)`, st.ver === V6 && st.v6 && st.free && st.on, JSON.stringify({ ver: st.ver }));
 ok('sponge grid + older drawn lines hidden (one version drawn)', st.sponge === false && st.old === false);
 ok('Versions 1-6 all in the list', ['Version 1 (Eily, 28.11)', 'Version 2 (Eily, 2.12)', 'Version 3 sponge grid', 'Version 4 square grid', V5, V6].every((n) => st.vers.includes(n)), st.vers.join(' | '));
 ok('587 lines (all 227 V4 lines + 360 inner-square lines) and 60 Pinroses (54 wall, 6 floor)', st.lines === 587 && st.units === 60 && DATA.lines.length === 587, `${st.lines} lines, ${st.units} units`);

@@ -71,6 +71,7 @@ export class Grid {
   // ceiling grid of one zone: polygon (rectangle cut by half-planes) + its x and y grid lines (plan cm)
   zoneGrid(id) {
     const g = this.cfg.zones?.[id];
+    if (g?.poly && g.xs) return { poly: g.poly.map((p) => [...p]), xs: [...g.xs], ys: [...g.ys] }; // Version 7: the real measured cell lines
     if (!g || g.x0 === undefined) return null;
     let poly = [[g.x0, g.y0], [g.x1, g.y0], [g.x1, g.y1], [g.x0, g.y1]];
     for (const [A, B, C] of g.keep ?? []) poly = clipHalf(poly, A, B, C);
@@ -92,9 +93,17 @@ export class Grid {
     return segs;
   }
 
+  // the room geometry changed (Version 7 <-> the older versions): re-read the config and rebuild
+  reset() {
+    this.cfg = this.room.data.ceilingGrid ?? { zones: {} };
+    this.pcfg = this.room.data.wallProfiles ?? { sizeCm: 1.7, topRunBelowCeilingCm: 50 };
+    this.ceilMat.color.set(this.cfg.colour ?? 0x3a3a3c);
+    this.build();
+  }
+
   build() {
     for (const c of [...this.group.children]) { this.group.remove(c); c.geometry?.dispose(); }
-    const H = this.room.wallHeight;
+    const H = this.cfg.heightCm ?? this.room.wallHeight; // Version 7: the real grid hangs at H-GRID 273 (ceiling 286)
     const t = (this.cfg.profileCm ?? 4) * CM;
     this.ceil = new THREE.Group();
     for (const { s: [a, b] } of this.ceilingSegments()) {

@@ -49,7 +49,8 @@ export function buildUI(app) {
     const bar = h('div', { class: 'seg' },
       ...['overview', 'walk', 'plan', 'wall'].map((m) => (btns[m] = h('button', { onclick: () => app.setMode(m), title: `key ${['overview', 'walk', 'plan', 'wall'].indexOf(m) + 1}` }, { overview: 'All (overview)', walk: 'Walk', plan: 'Plan', wall: 'One wall' }[m]))));
     const wallPick = h('select', { onchange: () => app.viewWall(wallPick.value) });
-    for (const id of app.wallList()) { const w = room.wall(id); wallPick.append(h('option', { value: id }, `${id} — ${w.label} (${Math.round(w.length)} cm)`)); }
+    ui.refreshWallPick = () => { wallPick.innerHTML = ''; for (const id of app.wallList()) { const w = room.wall(id); wallPick.append(h('option', { value: id }, `${id} — ${w.label} (${Math.round(w.length)} cm)`)); } if (app.currentWall) wallPick.value = app.currentWall; };
+    ui.refreshWallPick();
     const wallRow = h('div', { class: 'row' },
       h('button', { onclick: () => { const L = app.wallList(); app.viewWall(L[(L.indexOf(app.currentWall ?? L[0]) - 1 + L.length) % L.length]); }, title: 'previous wall ( [ )' }, '◀'),
       wallPick,
@@ -104,7 +105,11 @@ export function buildUI(app) {
       try { app.v4Import(await f.text()); } catch (err) { app.toast('Import failed: ' + err.message, true); }
       file.value = '';
     } });
-    const open6Btn = h('button', { class: 'hi', onclick: () => app.openVersion6(false) }, 'Open Version 6 (inner squares)');
+    const open7Btn = h('button', { class: 'hi', onclick: () => app.openVersion7(false) }, 'Open Version 7 (measured space)');
+    const open7dBtn = h('button', { onclick: () => app.openVersion7Demo(false) }, 'Open "Version 7 + 3D demo"');
+    const open6Btn = h('button', { onclick: () => app.openVersion6(false) }, 'Open Version 6 (inner squares)');
+    // Version 7: the decisions the grid was made with + what lies on a socket
+    const v7Box = h('div', { class: 'info readout' });
     const openBtn = h('button', { onclick: () => app.openVersion5(false) }, 'Open Version 5 (v15 units)');
     const open4Btn = h('button', { onclick: () => app.openVersion4(false) }, 'Open Version 4');
     // Version 6: draw each Pinrose with its printed v17 cover (notches for the channel) instead of the uncut shell
@@ -124,15 +129,17 @@ export function buildUI(app) {
     const sgn = (t) => (t > 0 ? '+' : t < 0 ? '−' : '') + Math.abs(t) + '°';
     ui.refreshV4 = () => {
       const on = !!V.state.on, v5 = V.v5, v6 = V.v6, nT = V.nTypes;
-      title.textContent = !on ? 'Version 4 / 5 / 6 — square grid (channels + Pinroses)' : v6 ? 'Version 6 — inner squares (60 Pinroses, 9 angles)' : v5 ? 'Version 5 — v15 units (7 angles) + thick ceiling-grid lines' : 'Version 4 — square grid (channels + Pinroses)';
+      title.textContent = !on ? 'Version 4–7 — square grid (channels + Pinroses)' : V.v7 ? 'Version 7 — measured space (real ceiling grid + sockets)' : v6 ? 'Version 6 — inner squares (60 Pinroses, 9 angles)' : v5 ? 'Version 5 — v15 units (7 angles) + thick ceiling-grid lines' : 'Version 4 — square grid (channels + Pinroses)';
       show.checked = on; hint.checked = !!V.state.hint; surf.value = app.v4Surf;
-      open6Btn.style.display = on && v6 ? 'none' : '';
+      open7Btn.style.display = on && V.v7 && app.versionName !== 'Version 7 + 3D demo' ? 'none' : '';
+      open7dBtn.style.display = on && app.versionName === 'Version 7 + 3D demo' ? 'none' : '';
+      open6Btn.style.display = on && v6 && !V.v7 ? 'none' : '';
       openBtn.style.display = on && v5 && !v6 ? 'none' : '';
       open4Btn.style.display = on && !v5 ? 'none' : '';
       thickBox.style.display = v5 ? '' : 'none';
       printedBox.style.display = v6 ? '' : 'none'; printedChk.checked = !!V.state.printed;
       thickChk.checked = !!V.state.thick; thickRange.value = thickNum.value = Math.round((V.state.thickW ?? 3) * 10);
-      keepHelp.textContent = `Every change is kept in this browser under "${V.verName}" (Versions below). Versions 1–6 open from the list; only one version is drawn at a time.`;
+      keepHelp.textContent = `Every change is kept in this browser under "${V.verName}" (Versions below). Versions 1–7 open from the list; only one version is drawn at a time.`;
       chanBtn.textContent = app.v4Tool === 'channel' ? '■ Stop adding channels (Esc)' : '+ Add channel';
       unitBtn.textContent = app.v4Tool === 'unit' ? '■ Stop adding Pinroses (Esc)' : '+ Add Pinrose';
       const R = V.readout();
@@ -145,10 +152,32 @@ export function buildUI(app) {
           return `</table><table class="rt v5m"><tr><th>size</th><th>m</th><th>2 m lengths (+10%)</th></tr>` +
             `<tr><td>thin 17×17</td><td>${f2(R.thin)}</td><td>${R.thinBars}</td></tr>` +
             `<tr><td>thick ${tw}×${td} (${R.nThick} lines)</td><td>${f2(R.thick)}</td><td>${R.thickBars}</td></tr>` +
-            `<tr class="tot"><td>Total</td><td>${f2(R.thin + R.thick)}</td><td>${R.totalBars}</td></tr></table>` +
+            (() => {
+              // Version 7: the channels in free space, on their own line
+              const S = app.space?.lengths?.() ?? { thin: 0, thick: 0, n: 0 };
+              if (!V.v7 && !S.n) return `<tr class="tot"><td>Total</td><td>${f2(R.thin + R.thick)}</td><td>${R.totalBars}</td></tr></table>`;
+              const bars = (x) => Math.ceil((x * 1.1) / 2 - 1e-9);
+              const tThin = R.thin + S.thin, tThick = R.thick + S.thick;
+              return `<tr><td>in the space (3D): thin</td><td>${f2(S.thin)}</td><td>${bars(S.thin)}</td></tr>` +
+                `<tr><td>in the space (3D): thick</td><td>${f2(S.thick)}</td><td>${bars(S.thick)}</td></tr>` +
+                `<tr class="tot"><td>Total thin / thick</td><td>${f2(tThin)} / ${f2(tThick)}</td><td>${bars(tThin)} / ${bars(tThick)}</td></tr>` +
+                `<tr class="tot"><td>Total</td><td>${f2(tThin + tThick)}</td><td>${bars(tThin) + bars(tThick)}</td></tr></table>`;
+            })() +
             `<span class="dim">thin m: ${kinds(R.byKind.thin)}<br>thick m: ${kinds(R.byKind.thick) || '—'}</span><br>`;
         })() : `<tr><td>+10% waste, 2 m lengths</td><td>${Math.ceil((R.total * 1.1) / 2)}</td></tr></table>`) +
         `<span class="dim">${R.n} channel pieces · ${v5 && V.state.thick ? 'dark ceiling-grid lines thick, the rest 17×17 mm white PVC' : 'all 17×17 mm white PVC'}</span>`;
+      if (V.v7) {
+        let rep = null; try { rep = app.socketReport(); } catch { rep = null; }
+        const air = app.units.units.filter((u) => u.wall === 'AIR' && !u.hidden).length, fl = app.units.units.filter((u) => u.wall === 'FLOOR' && !u.hidden).length;
+        const g = app.room.data;
+        v7Box.style.display = '';
+        v7Box.innerHTML = `<b>Measured space</b> (drawing Dec 2026): ceiling ${g.wallHeightCm} cm, ceiling grid at ${g.ceilingGrid?.heightCm} cm (profile 2.8 cm, 2 fields 1 m from the walls), entrance ${g.zones?.find((z) => z.ceilingCm)?.ceilingCm ?? '—'} cm (excluded).<br>` +
+          `<b>Pinroses:</b> ${app.units.units.filter((u) => !u.hidden).length} (on walls ${app.units.units.filter((u) => !u.hidden && u.wall !== 'FLOOR' && u.wall !== 'CEIL' && u.wall !== 'AIR').length}, floor ${fl}, in the space ${air})<br>` +
+          `<b>Decisions</b> (change them if you want): thick runs 40 cm from the floor and 40 cm from the ceiling (40 / ${g.wallHeightCm - 40}); 3 thin rows between them, equal; thick verticals = every real ceiling-grid line continued onto the wall it reaches (+ the thick link on the ceiling from the grid to the wall); thin = each cell in 3×3; floor / ceiling spill as Version 5; entrance excluded; socket gaps read edge to edge from the corner.<br>` +
+          (rep ? `<b>Sockets</b> ${rep.sockets} plates (22×17 cm, bottom 28 cm): ` +
+            (rep.units.length ? `<span class="warn">${rep.units.length} Pinrose(s) on a socket: ${rep.units.map((x) => `${x.id} (${x.socket})`).join(', ')}</span>` : 'no Pinrose on a socket') +
+            ` · channels over a socket: ${rep.channels.length ? rep.channels.map((x) => `${x.line} ${x.kind}${x.thick ? ' thick' : ''} (${x.socket})`).join(', ') : 'none'}` : '');
+      } else v7Box.style.display = 'none';
       const T = V.typeCounts(app.units.units);
       let off = [];
       try { if (on && app.units.geos) off = V.free ? V.checkFree().bad : V.check().bad; } catch { off = []; }
@@ -178,7 +207,8 @@ export function buildUI(app) {
           h('button', { onclick: () => app.v4Flip() }, '⇅ Flip (F)'), h('button', { onclick: () => app.v4RemoveUnits() }, '✕ Remove Pinrose')));
     };
     s.body.append(
-      h('div', { class: 'btns' }, open6Btn, openBtn, open4Btn),
+      h('div', { class: 'btns' }, open7Btn, open7dBtn, open6Btn, openBtn, open4Btn),
+      v7Box,
       h('label', { class: 'row chk' }, show, ' Show the channels'),
       h('label', { class: 'row chk', title: 'all channels are the same 17x17 white PVC; this only shows which lines continue the ceiling grid (darker) and which are the thin squares' }, hint, ' Colour hint: ceiling-grid lines darker'),
       thickBox,
@@ -200,6 +230,82 @@ export function buildUI(app) {
       keepHelp,
     );
     ui.refreshV4();
+    panel.append(s.el);
+  }
+
+  // ---------------------------------------------------------------- Version 7: channels in free 3D space
+  {
+    const S = app.space;
+    const s = section('3D channels in the space (Version 7)', true);
+    const num = (v, w = 64) => h('input', { type: 'number', class: 'num', value: v, step: 1, style: `width:${w}px` });
+    const drawBtn = h('button', { class: 'hi', onclick: () => app.setSpaceTool(app.spaceTool === 'draw' ? null : 'draw') });
+    const unitBtn = h('button', { onclick: () => app.setSpaceTool(app.spaceTool === 'unit' ? null : 'unit') });
+    const kind = h('select', { onchange: () => { S.state.kind = kind.value; app.autosave(); } }, h('option', { value: 'thick' }, 'thick 30×17'), h('option', { value: 'thin' }, 'thin 17×17'));
+    const roll = h('select', { onchange: () => { S.state.roll = +roll.value; app.autosave(); } }, ...[0, 45, 90, 135].map((v) => h('option', { value: v }, `${v}°`)));
+    const snapChk = h('input', { type: 'checkbox', onchange: (e) => { S.state.snap = e.target.checked; } });
+    const step = h('select', { onchange: () => { S.state.step = +step.value; } }, ...[1, 5, 10].map((v) => h('option', { value: v }, `${v} cm`)));
+    const angChk = h('input', { type: 'checkbox', onchange: (e) => { S.state.angleSnap = e.target.checked; } });
+    const axisBtns = ['x', 'y', 'z'].map((a) => h('button', { class: 'axis', title: `lock the ${a === 'z' ? 'height' : a} axis (key ${a.toUpperCase()})`, onclick: () => { app.spaceAxis = app.spaceAxis === a ? null : a; ui.refreshSpace(); } }, a.toUpperCase()));
+    const planeBtn = h('button', { title: 'V: draw in the level plane (through the last node) or the upright plane facing you', onclick: () => { app.spacePlane = app.spacePlane === 'v' ? 'h' : 'v'; ui.refreshSpace(); } });
+    const surfBtn = h('button', { title: 'S: the next node goes onto the wall / floor / ceiling under the cursor', onclick: () => { app.spaceSurf = !app.spaceSurf; ui.refreshSpace(); } });
+    const rel = [num(0), num(0), num(0)], abs = [num(0), num(0), num(0)], pol = [num(100), num(0), num(0)];
+    const typed = h('div', {},
+      h('label', { class: 'row' }, h('span', { class: 'lbl', title: 'from the last node, cm (x right, y down on the plan, z up)' }, 'Move by Δx Δy Δz'), ...rel, h('button', { onclick: () => app.spaceAddTyped('rel', rel.map((i) => +i.value)) }, '+')),
+      h('label', { class: 'row' }, h('span', { class: 'lbl', title: 'absolute, cm: plan x, plan y, height' }, 'Go to x y z'), ...abs, h('button', { onclick: () => app.spaceAddTyped('abs', abs.map((i) => +i.value)) }, '+')),
+      h('label', { class: 'row' }, h('span', { class: 'lbl', title: 'length cm, turn in plan (0 = right, 90 = down on the plan), up angle (+ up / − down)' }, 'Length · turn° · up°'), ...pol, h('button', { onclick: () => app.spaceAddTyped('polar', pol.map((i) => +i.value)) }, '+')),
+      h('div', { class: 'btns' }, h('button', { onclick: () => app.spaceDropToFloor() }, '↓ Straight down to the floor'), h('button', { onclick: () => app.spaceFinish() }, '■ Finish this channel (Enter)')));
+    const status = h('div', { class: 'help' });
+    const selBox = h('div', { class: 'props' });
+    const nodeIn = [num(0), num(0), num(0)];
+    ui.refreshSpace = () => {
+      const t = app.spaceTool, L = S.lengths();
+      drawBtn.textContent = t === 'draw' ? '■ Stop drawing (Esc)' : '+ Add 3D channel';
+      unitBtn.textContent = t === 'unit' ? '■ Stop adding Pinroses (Esc)' : '+ Pinrose on a 3D channel';
+      kind.value = S.state.kind; roll.value = String(S.state.roll ?? 0); snapChk.checked = !!S.state.snap; step.value = String(S.state.step); angChk.checked = !!S.state.angleSnap;
+      axisBtns.forEach((b, i) => b.classList.toggle('on', app.spaceAxis === ['x', 'y', 'z'][i]));
+      planeBtn.textContent = app.spacePlane === 'v' ? 'Plane: upright (V)' : 'Plane: level (V)';
+      surfBtn.textContent = app.spaceSurf ? 'End on a surface: on (S)' : 'End on a surface: off (S)';
+      typed.style.display = t === 'draw' ? '' : 'none';
+      const last = app.spaceCur ? S.path(app.spaceCur)?.nodes.at(-1) : app.spaceStart, nx = app.spaceNext;
+      status.textContent = t === 'draw'
+        ? (!last ? 'Click a channel node / end (blue dots, the wall grid nodes) or a wall / the floor / the ceiling to start.'
+          : `Last node x ${last[0]} y ${last[1]} h ${last[2]} cm${nx ? ` → next x ${nx[0]} y ${nx[1]} h ${nx[2]} (${S.lenCm(last, nx).toFixed(1)} cm)` : ''} · click = add node · X / Y / Z lock · V plane · S surface · Backspace = undo node · Enter / Esc = finish`)
+        : t === 'unit' ? 'Click a 3D channel: a Pinrose goes onto it (type = the brush, R / shift-R next angle, F other side, G turns it about the channel). Drag it along the channels.'
+          : `${S.paths.length} 3D channel(s), ${L.n} segment(s) · thin ${L.thin.toFixed(2)} m · thick ${L.thick.toFixed(2)} m. Click a 3D channel or a node to edit it; drag a node (X / Y / Z lock).`;
+      selBox.innerHTML = '';
+      const sel = S.selected, p = sel && S.path(sel.path);
+      if (p) {
+        const what = sel.node !== undefined ? `node ${sel.node + 1} of ${p.nodes.length}` : sel.seg !== undefined ? `segment ${sel.seg + 1} of ${p.nodes.length - 1} (${(S.lenCm(p.nodes[sel.seg], p.nodes[sel.seg + 1]) / 100).toFixed(2)} m)` : 'whole channel';
+        selBox.append(h('div', { class: 'sub' }, `3D channel ${p.id} · ${p.kind} · profile turned ${p.roll ?? 0}° · ${what} · structure: ${S.structureOf(p.id).join(', ')}`));
+        if (sel.node !== undefined) {
+          nodeIn.forEach((i, k) => (i.value = p.nodes[sel.node][k]));
+          selBox.append(h('label', { class: 'row' }, h('span', { class: 'lbl' }, 'Node x y z'), ...nodeIn, h('button', { onclick: () => app.spaceEdit('moveNode', nodeIn.map((i) => +i.value)) }, 'Set')));
+        }
+        selBox.append(h('div', { class: 'btns' },
+          h('button', { onclick: () => app.spaceEdit('delete') }, sel.node !== undefined ? '✕ Delete node' : sel.seg !== undefined ? '✕ Delete segment' : '✕ Delete channel'),
+          h('button', { onclick: () => app.spaceEdit('split') }, '⊹ Split segment'),
+          h('button', { onclick: () => app.spaceEdit('kind') }, p.kind === 'thick' ? '→ thin' : '→ thick'),
+          h('button', { title: 'turn the profile about its own axis (which face looks where)', onclick: () => app.spaceEdit('roll', 45) }, '⟳ Profile 45°')),
+          h('div', { class: 'btns' },
+            h('button', { title: 'copy the whole connected structure, 60 cm further down the plan (y)', onclick: () => app.spaceEdit('duplicate', { off: [0, 60, 0] }) }, '⧉ Copy structure (+60 y)'),
+            h('button', { title: 'copy the whole connected structure, 60 cm to the left (x)', onclick: () => app.spaceEdit('duplicate', { off: [-60, 0, 0] }) }, '⧉ Copy (−60 x)'),
+            h('button', { title: 'mirrored copy, left <-> right (about its own middle)', onclick: () => app.spaceEdit('mirror', { axis: 'x' }) }, '⇋ Mirror x'),
+            h('button', { title: 'mirrored copy, top <-> bottom of the plan (about its own middle)', onclick: () => app.spaceEdit('mirror', { axis: 'y' }) }, '⇵ Mirror y'),
+            h('button', { onclick: () => app.spaceEdit('deletePath', 'structure') }, '✕ Delete structure')));
+      }
+      const su = [...app.units.selected].map((i) => app.units.units[i]).filter((u) => u?.wall === 'AIR');
+      if (su.length) selBox.append(h('div', { class: 'sub' }, `${su.length === 1 ? `Pinrose ${su[0].id} on ${su[0].on3d.path} · type ${su[0].tilt}° · turned ${su[0].on3d.face ?? 0}° about the channel` : `${su.length} Pinroses on 3D channels`}`),
+        h('div', { class: 'btns' }, h('button', { onclick: () => app.spaceTurnUnit(-45) }, '⟲ about the channel (shift-G)'), h('button', { onclick: () => app.spaceTurnUnit(45) }, '⟳ about the channel (G)'), h('button', { onclick: () => app.v4Rotate(1) }, '⟳ angle (R)'), h('button', { onclick: () => app.v4Flip() }, '⇅ side (F)')));
+    };
+    s.body.append(
+      h('div', { class: 'help' }, 'Straight channels in the air: start on any channel node (wall / floor / ceiling grid or another 3D channel) or on a surface, then add nodes. They count in the metres above (“in the space”). Pinroses can sit on them.'),
+      h('div', { class: 'btns' }, drawBtn, unitBtn, h('button', { onclick: () => app.v4Undo() }, '↶ Undo')),
+      h('label', { class: 'row' }, h('span', { class: 'lbl' }, 'New channel'), kind, h('span', { class: 'lbl', title: 'which face of the profile faces where (turn about its axis)' }, 'profile'), roll),
+      h('label', { class: 'row chk' }, snapChk, ' Snap to grid steps', step),
+      h('label', { class: 'row chk' }, angChk, ' Snap direction to 45° / 90°'),
+      h('div', { class: 'btns' }, h('span', { class: 'lbl' }, 'Lock axis'), ...axisBtns, planeBtn, surfBtn),
+      typed, status, selBox);
+    ui.refreshSpace();
     panel.append(s.el);
   }
 

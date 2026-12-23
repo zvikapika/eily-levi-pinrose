@@ -1,0 +1,764 @@
+{
+ "_doc": [
+  "Pinrose gallery room - MEASURED (media/measured/space_measured_2026-12.jpg, Dec 2026). Made by sim/tools/grid_ref/grid_v7.py - edit there.",
+  "Units: cm. Plan frame: origin = where the left wall line meets the top wall line; +x = right on the drawing, +y = down.",
+  "Each wall is a polyline along its mounting face; side = which side of travel it faces; kind target / excluded / glass.",
+  "Closure: chamfer: dy = 8.350 - 5.717 = 2.633 m, dx from its 3.665 length = 2.549 m | x: top 2.549(chamfer dx) + 5.976 + 9.879 = 18.404 m; bottom 6.364 + 2.000 + 3.120 + 1.520 + 5.400 = 18.404 m | y: left 2.633 + 5.717 = 8.350 = right 8.35 -> the bottom-left wall, the 1.520 stub and the 5.400 line lie on one line (0 mm) | polygon closes exactly (0 mm): the only free point is the column C = (8.364, 6.447) m, solved from 2.761 and 3.655 |   check vs the inner line: 5.976 puts it at x = 8.525, the column face is 16.1 cm west of it and 125 cm below its 5.196 end (drawn pier ~0.9 m) |   2.761 runs at 43.6 deg, 3.655 at 31.4 deg (drawn ~45 deg; the numbers win)"
+ ],
+ "id": "v7",
+ "label": "Measured space (Dec 2026)",
+ "wallHeightCm": 286.0,
+ "defaultThicknessCm": 20,
+ "walls": [
+  {
+   "id": "W-chamfer",
+   "label": "NW diagonal 3.665",
+   "kind": "target",
+   "side": "right",
+   "thickness": 25,
+   "points": [
+    [
+     0.0,
+     263.3
+    ],
+    [
+     254.9,
+     0.0
+    ]
+   ],
+   "source": "dimension",
+   "note": "3.665; dx from 8.350 - 5.717"
+  },
+  {
+   "id": "N-west",
+   "label": "Top wall, west 5.976",
+   "kind": "target",
+   "side": "right",
+   "thickness": 25,
+   "points": [
+    [
+     254.9,
+     0.0
+    ],
+    [
+     852.5,
+     0.0
+    ]
+   ],
+   "source": "dimension",
+   "note": "5.976"
+  },
+  {
+   "id": "N-east",
+   "label": "Top wall, east 9.879",
+   "kind": "target",
+   "side": "right",
+   "thickness": 25,
+   "points": [
+    [
+     852.5,
+     0.0
+    ],
+    [
+     1840.4,
+     0.0
+    ]
+   ],
+   "source": "dimension",
+   "note": "9.879"
+  },
+  {
+   "id": "E",
+   "label": "Right wall 8.35",
+   "kind": "target",
+   "side": "right",
+   "thickness": 25,
+   "points": [
+    [
+     1840.4,
+     0.0
+    ],
+    [
+     1840.4,
+     835.0
+    ]
+   ],
+   "source": "dimension",
+   "note": "8.35"
+  },
+  {
+   "id": "E-stub",
+   "label": "Right wall below the 5.400 line (pillar)",
+   "kind": "excluded",
+   "side": "right",
+   "thickness": 25,
+   "points": [
+    [
+     1840.4,
+     835.0
+    ],
+    [
+     1840.4,
+     905.0
+    ]
+   ],
+   "source": "plan-estimate",
+   "note": ""
+  },
+  {
+   "id": "S-vitrine",
+   "label": "Glass facade 8.700, east part",
+   "kind": "glass",
+   "side": "right",
+   "thickness": 10,
+   "points": [
+    [
+     1840.4,
+     905.0
+    ],
+    [
+     1300.4,
+     1015.8
+    ]
+   ],
+   "source": "dimension",
+   "note": "8.700 total"
+  },
+  {
+   "id": "S-vitrine-foyer",
+   "label": "Glass facade 8.700, entrance part",
+   "kind": "glass",
+   "side": "right",
+   "thickness": 10,
+   "points": [
+    [
+     1300.4,
+     1015.8
+    ],
+    [
+     988.2,
+     1079.9
+    ]
+   ],
+   "source": "dimension",
+   "note": ""
+  },
+  {
+   "id": "X-storage-diag",
+   "label": "Foyer / storage diagonal",
+   "kind": "excluded",
+   "side": "right",
+   "thickness": 25,
+   "points": [
+    [
+     988.2,
+     1079.9
+    ],
+    [
+     636.4,
+     835.0
+    ]
+   ],
+   "source": "plan-estimate",
+   "note": ""
+  },
+  {
+   "id": "X-pier",
+   "label": "Column at the end of the 5.196 inner line",
+   "kind": "excluded",
+   "side": "left",
+   "thickness": 30,
+   "points": [
+    [
+     852.5,
+     519.6
+    ],
+    [
+     836.4,
+     644.7
+    ]
+   ],
+   "source": "plan-estimate",
+   "note": ""
+  },
+  {
+   "id": "X-3655",
+   "label": "Foyer diagonal 3.655",
+   "kind": "excluded",
+   "side": "left",
+   "thickness": 25,
+   "points": [
+    [
+     836.4,
+     644.7
+    ],
+    [
+     1148.4,
+     835.0
+    ]
+   ],
+   "source": "dimension",
+   "note": "3.655"
+  },
+  {
+   "id": "X-stub",
+   "label": "Stub 1.520",
+   "kind": "excluded",
+   "side": "left",
+   "thickness": 25,
+   "points": [
+    [
+     1148.4,
+     835.0
+    ],
+    [
+     1300.4,
+     835.0
+    ]
+   ],
+   "source": "dimension",
+   "note": "1.520"
+  },
+  {
+   "id": "S-west",
+   "label": "Bottom-left wall 6.364",
+   "kind": "target",
+   "side": "right",
+   "thickness": 25,
+   "points": [
+    [
+     636.4,
+     835.0
+    ],
+    [
+     0.0,
+     835.0
+    ]
+   ],
+   "source": "dimension",
+   "note": "6.364"
+  },
+  {
+   "id": "W-south",
+   "label": "Left wall, below the window",
+   "kind": "target",
+   "side": "right",
+   "thickness": 25,
+   "points": [
+    [
+     0.0,
+     835.0
+    ],
+    [
+     0.0,
+     477.0
+    ]
+   ],
+   "source": "dimension",
+   "note": "5.717 total (left wall); window position read off the drawing"
+  },
+  {
+   "id": "W-window",
+   "label": "Left wall with the window",
+   "kind": "target",
+   "side": "right",
+   "thickness": 25,
+   "points": [
+    [
+     0.0,
+     477.0
+    ],
+    [
+     0.0,
+     392.0
+    ]
+   ],
+   "source": "plan-estimate",
+   "note": ""
+  },
+  {
+   "id": "W-north",
+   "label": "Left wall, above the window",
+   "kind": "target",
+   "side": "right",
+   "thickness": 25,
+   "points": [
+    [
+     0.0,
+     392.0
+    ],
+    [
+     0.0,
+     263.3
+    ]
+   ],
+   "source": "dimension",
+   "note": ""
+  }
+ ],
+ "dividers": [
+  {
+   "id": "divider",
+   "label": "Inner line 5.196 between the two grids (not a wall)",
+   "points": [
+    [
+     852.5,
+     0
+    ],
+    [
+     852.5,
+     519.6
+    ]
+   ]
+  }
+ ],
+ "floorPolygon": [
+  [
+   0.0,
+   263.3
+  ],
+  [
+   254.9,
+   0.0
+  ],
+  [
+   1840.4,
+   0.0
+  ],
+  [
+   1840.4,
+   905.0
+  ],
+  [
+   988.2,
+   1079.9
+  ],
+  [
+   636.4,
+   835.0
+  ],
+  [
+   0.0,
+   835.0
+  ]
+ ],
+ "zones": [
+  {
+   "id": "inner",
+   "label": "Left space",
+   "polygon": [
+    [
+     0.0,
+     263.3
+    ],
+    [
+     254.9,
+     0.0
+    ],
+    [
+     852.5,
+     0.0
+    ],
+    [
+     852.5,
+     519.6
+    ],
+    [
+     836.4,
+     644.7
+    ],
+    [
+     636.4,
+     835.0
+    ],
+    [
+     0.0,
+     835.0
+    ]
+   ]
+  },
+  {
+   "id": "outer",
+   "label": "Right space",
+   "polygon": [
+    [
+     852.5,
+     0.0
+    ],
+    [
+     1840.4,
+     0.0
+    ],
+    [
+     1840.4,
+     905.0
+    ],
+    [
+     1300.4,
+     1015.8
+    ],
+    [
+     1300.4,
+     835.0
+    ],
+    [
+     1148.4,
+     835.0
+    ],
+    [
+     836.4,
+     644.7
+    ],
+    [
+     852.5,
+     519.6
+    ]
+   ]
+  },
+  {
+   "id": "foyer",
+   "label": "Entrance (H 2.34, grid 2.24) - excluded",
+   "polygon": [
+    [
+     636.4,
+     835.0
+    ],
+    [
+     836.4,
+     644.7
+    ],
+    [
+     1148.4,
+     835.0
+    ],
+    [
+     1300.4,
+     835.0
+    ],
+    [
+     1300.4,
+     1015.8
+    ],
+    [
+     988.2,
+     1079.9
+    ]
+   ],
+   "ceilingCm": 234.0,
+   "gridCm": 224.0,
+   "excluded": true
+  }
+ ],
+ "glassDoors": [
+  {
+   "id": "entry",
+   "wall": "S-vitrine-foyer",
+   "s": 159.4,
+   "widthCm": 180,
+   "heightCm": 230,
+   "leaves": 2,
+   "note": "position not on the drawing - assumed"
+  }
+ ],
+ "ceilingGrid": {
+  "_doc": [
+   "The real ceiling grid (blue on the drawing): two fields 1 m from the walls, profile 2.8 cm, hung at H-GRID 2.73 (ceiling 2.86).",
+   "Per field: xs / ys = the profile centre lines (cm), poly = the field outline (corners chamfered along the cell diagonals as drawn)."
+  ],
+  "profileCm": 2.8,
+  "colour": "#f4f4f2",
+  "heightCm": 273.0,
+  "insetCm": 100,
+  "zones": {
+   "inner": {
+    "xs": [
+     101.4,
+     308.35,
+     515.7,
+     724.4
+    ],
+    "ys": [
+     101.4,
+     299.8,
+     519.2,
+     737.8
+    ],
+    "poly": [
+     [
+      308.4,
+      101.4
+     ],
+     [
+      724.4,
+      101.4
+     ],
+     [
+      724.4,
+      519.2
+     ],
+     [
+      515.7,
+      737.8
+     ],
+     [
+      101.4,
+      737.8
+     ],
+     [
+      101.4,
+      299.8
+     ]
+    ],
+    "note": "left field: cells 2.040-2.059 x 1.956 / 2.166 / 2.158"
+   },
+   "outer": {
+    "xs": [
+     990.64,
+     1240.74,
+     1487.44,
+     1739.04
+    ],
+    "ys": [
+     101.4,
+     301.0,
+     518.5,
+     736.4
+    ],
+    "poly": [
+     [
+      990.6,
+      101.4
+     ],
+     [
+      1739.0,
+      101.4
+     ],
+     [
+      1739.0,
+      736.4
+     ],
+     [
+      1240.7,
+      736.4
+     ],
+     [
+      990.6,
+      518.5
+     ]
+    ],
+    "note": "right field: cells 2.473 / 2.439 / 2.488 x 1.968 / 2.147 / 2.151"
+   }
+  }
+ },
+ "partitions": {
+  "_doc": "Rotating partitions on the inner/outer divider (Eily): 1 m wide, pivot on the centre axis, full height minus 3 cm top and bottom. Count 5 (as in the model) evenly along the divider - confirm. Cork panels with aluminium edge profiles, ~4 cm thick (Eily's photos).",
+  "line": [
+   [
+    852.5,
+    0
+   ],
+   [
+    852.5,
+    519.6
+   ]
+  ],
+  "count": 5,
+  "widthCm": 100,
+  "thicknessCm": 4,
+  "gapTopCm": 3,
+  "gapBottomCm": 3,
+  "mechanism": {
+   "minDeg": 45,
+   "maxDeg": 90,
+   "periodS": 60,
+   "leverCm": 20,
+   "motorZone": "inner"
+  }
+ },
+ "wallProfiles": {
+  "_doc": "White 17x17 mm square profile (electric channel) on the walls; default = continuation of the ceiling-grid lines down each wall + one horizontal run under the ceiling.",
+  "sizeCm": 1.7,
+  "topRunBelowCeilingCm": 50
+ },
+ "skirting": {
+  "_doc": "Dark skirting along the walls (photos), height estimated - confirm.",
+  "heightCm": 10,
+  "depthCm": 1.2,
+  "colour": "#3b3b3b"
+ },
+ "wallFeatures": {
+  "_doc": "The window (position read off the drawing) the pier zone (0.10) and the 11 socket plates from the drawing (22 x 17 cm, bottom 28 cm above the floor).",
+  "items": [
+   {
+    "id": "WIN1",
+    "type": "window",
+    "wall": "W-window",
+    "s": 42.5,
+    "h": 200,
+    "w": 85,
+    "hgt": 100,
+    "builtin": true
+   },
+   {
+    "id": "PIER1",
+    "type": "pier",
+    "wall": "N-east",
+    "s": 0.6,
+    "h": 143.0,
+    "w": 10.0,
+    "hgt": 286.0,
+    "builtin": true,
+    "note": "0.10 on the socket drawing: the pier where the inner line 5.196 meets the top wall, 10 cm along the wall"
+   },
+   {
+    "id": "S01",
+    "type": "socket",
+    "wall": "N-west",
+    "s": 16.0,
+    "h": 36.5,
+    "w": 22.0,
+    "hgt": 17.0,
+    "builtin": true
+   },
+   {
+    "id": "S02",
+    "type": "socket",
+    "wall": "N-west",
+    "s": 452.9,
+    "h": 36.5,
+    "w": 22.0,
+    "hgt": 17.0,
+    "builtin": true
+   },
+   {
+    "id": "S03",
+    "type": "socket",
+    "wall": "N-east",
+    "s": 133.0,
+    "h": 36.5,
+    "w": 22.0,
+    "hgt": 17.0,
+    "builtin": true
+   },
+   {
+    "id": "S04",
+    "type": "socket",
+    "wall": "N-east",
+    "s": 814.7,
+    "h": 36.5,
+    "w": 22.0,
+    "hgt": 17.0,
+    "builtin": true
+   },
+   {
+    "id": "S05",
+    "type": "socket",
+    "wall": "E",
+    "s": 106.0,
+    "h": 36.5,
+    "w": 22.0,
+    "hgt": 17.0,
+    "builtin": true
+   },
+   {
+    "id": "S06",
+    "type": "socket",
+    "wall": "E",
+    "s": 383.0,
+    "h": 36.5,
+    "w": 22.0,
+    "hgt": 17.0,
+    "builtin": true
+   },
+   {
+    "id": "S07",
+    "type": "socket",
+    "wall": "E",
+    "s": 666.0,
+    "h": 36.5,
+    "w": 22.0,
+    "hgt": 17.0,
+    "builtin": true
+   },
+   {
+    "id": "S08",
+    "type": "socket",
+    "wall": "W-north",
+    "s": 89.7,
+    "h": 36.5,
+    "w": 22.0,
+    "hgt": 17.0,
+    "builtin": true
+   },
+   {
+    "id": "S09",
+    "type": "socket",
+    "wall": "W-south",
+    "s": 166.7,
+    "h": 36.5,
+    "w": 22.0,
+    "hgt": 17.0,
+    "builtin": true
+   },
+   {
+    "id": "S10",
+    "type": "socket",
+    "wall": "S-west",
+    "s": 582.4,
+    "h": 36.5,
+    "w": 22.0,
+    "hgt": 17.0,
+    "builtin": true
+   },
+   {
+    "id": "S11",
+    "type": "socket",
+    "wall": "S-west",
+    "s": 94.4,
+    "h": 36.5,
+    "w": 22.0,
+    "hgt": 17.0,
+    "builtin": true
+   }
+  ]
+ },
+ "report": [
+  "chamfer: dy = 8.350 - 5.717 = 2.633 m, dx from its 3.665 length = 2.549 m",
+  "x: top 2.549(chamfer dx) + 5.976 + 9.879 = 18.404 m; bottom 6.364 + 2.000 + 3.120 + 1.520 + 5.400 = 18.404 m",
+  "y: left 2.633 + 5.717 = 8.350 = right 8.35 -> the bottom-left wall, the 1.520 stub and the 5.400 line lie on one line (0 mm)",
+  "polygon closes exactly (0 mm): the only free point is the column C = (8.364, 6.447) m, solved from 2.761 and 3.655",
+  "  check vs the inner line: 5.976 puts it at x = 8.525, the column face is 16.1 cm west of it and 125 cm below its 5.196 end (drawn pier ~0.9 m)",
+  "  2.761 runs at 43.6 deg, 3.655 at 31.4 deg (drawn ~45 deg; the numbers win)",
+  "facade 8.700 from the SE corner (east wall to y 9.05 m, read off the drawing) at 11.6 deg -> west end (9.88, 10.80); storage wall 4.29 m (plan-estimate; 3.256 not used)",
+  "  wall W-chamfer: 3.665 m",
+  "  wall N-west: 5.976 m",
+  "  wall N-east: 9.879 m",
+  "  wall E: 8.350 m",
+  "  wall S-west: 6.364 m",
+  "  wall W-south: 3.580 m",
+  "  wall W-north: 1.287 m",
+  "  wall W-window: 0.850 m",
+  "ceiling grid: left field x 100.0..725.8, y ..739.2 (bottom gap to the wall 95.8 cm, drawn ~1 m)",
+  "  right field x 989.2..1740.4, y ..737.8 (bottom gap 97.2 cm)",
+  "  gap between the fields 2.634 m (drawn 2.637, diff 3 mm); inner line -> right field 1.367 m (drawn 1.341)",
+  "  left field top-left chamfer (cell diagonal) is 109 / 98 cm from the 3.665 wall (drawn 1 m); top row taken 1.956 (1.390 would leave 1.52 m at the bottom)",
+  "  right field bottom-left chamfer (cell diagonal) is 188 / 132 cm from the 3.655 wall (drawn 1 m; the 3.655 angle from the numbers is flatter than drawn)",
+  "thick verticals (ceiling-grid lines continued onto the walls): W-chamfer 2, N-west 3, N-east 4, E 4, S-west 3, W-south 2, W-north 1",
+  "rows: thick 40 / 246 (40 from floor and ceiling), thin 108.67 / 177.33 (module 68.67 cm)",
+  "lines 283: {'v': 19, 's': 36, 'h': 14, 't': 14, 'f': 116, 'c': 65, 'cv': 19}",
+  "sockets top: 0.05 + 4.17 + 1.30 + 0.10 (pier) + 1.17 + 6.63 + 1.63 + 4 x 0.22 = 15.930 m vs wall 15.855 m (+7.5 cm)",
+  "  the 6 gaps scaled by 0.99498 (each 0.50 % shorter): 0.050, 4.149, 1.293, 1.164, 6.597, 1.622",
+  "  check: last gap 162.18 cm (= 162.18); pier 593.2..603.2 cm from the chamfer corner, its middle +0.6 cm from where the 5.196 inner line meets the top wall",
+  "sockets right (from the top corner): gaps [0.95, 2.55, 2.61, 1.55] + 3 x 0.22 = 8.320 m vs wall 8.350 m (-3.0 cm)",
+  "sockets left (from the top corner): gaps [0.28, 3.44, 1.56] + 2 x 0.22 = 5.720 m vs wall 5.717 m (+0.3 cm)",
+  "sockets bottom-left (from the left corner): gaps [0.43, 4.66, 0.84] + 2 x 0.22 = 6.370 m vs wall 6.364 m (+0.6 cm)",
+  "11 socket plates (top 4, right 3, left 2, bottom-left 2)",
+  "thick verticals old -> new count per wall: W-chamfer 2->2, N-west 3->3, N-east 4->4, E 4->4, S-west 3->3, W-south 2->2, W-north 1->1",
+  "units 60 (wall 54, floor 6); types {-40: 7, -27: 7, -14: 8, 0: 6, 12: 6, 25: 5, 38: 7, 45: 7, 50: 7}",
+  "proportional position -> onto its line + spacing: median 22.9 cm, max 48.0 cm",
+  "nudged off sockets: []",
+  "still on a socket after a 10 cm nudge: []",
+  "overlapping units: []",
+  "channels over a socket: 18 - L035(h) S01, L035(h) S02, L068(v) S03, L081(s) S04, L083(h) S03, L083(h) S04, L139(v) S05, L146(s) S06, L149(s) S07, L151(h) S05, L151(h) S06, L151(h) S07, L204(h) S10, L204(h) S11, L247(s) S09, L249(h) S09, L271(v) S08, L273(h) S08"
+ ]
+}

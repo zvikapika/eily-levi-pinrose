@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import roomData from '../room.json';
+import roomV7 from '../room_v7.json'; // Version 7: the measured space (tools/grid_ref/grid_v7.py)
 import { Room, CM } from './room.js';
 import { Units } from './units.js';
 import { Lighting } from './lights.js';
@@ -12,11 +13,13 @@ import { generateLayout, layoutToJSON, parseLayout, mulberry32 } from './layout.
 import V1_LAYOUT from '../layouts/eily_version_1_2026-11-28.json';
 import START_LAYOUT from '../layouts/eily_version_2_2026-12-02.json'; // Eily's latest arrangement: the sim opens with it (and it is listed under Versions)
 import { Sponge } from './sponge.js';
-import { V4Grid, V4_NAME, V5_NAME, V6_NAME } from './v4.js';
+import { V4Grid, V4_NAME, V5_NAME, V6_NAME, V7_NAME, V7_DEMO_NAME } from './v4.js';
+import { Space, demoPaths, toW, fromW } from './space.js';
 import V15_META from '../assets/unit_v15.json'; // v15 covers per printed type: notch line (M, d) + channel end points (tools/build_v15_covers.py)
 import V17_META from '../assets/unit_v17.json'; // v17 covers (9 types): channel point M + line per type (tools/build_v17_covers.py)
 import V4_DATA from '../tools/grid_ref/grid_v4_square_spill.json'; // Version 4: square grid + floor / ceiling spill, 50 units on 7 printed types
 import V6_DATA from '../tools/grid_ref/grid_v6_inner_square.json'; // Version 6: V4 grid + inner squares, 60 units on 9 printed types
+import V7_DATA from '../tools/grid_ref/grid_v7_measured.json'; // Version 7: measured space, V5 grid principle on the real ceiling grid, 60 units
 import { buildUI } from './ui.js';
 import './style.css';
 
@@ -24,7 +27,8 @@ const UNIT_GLB = new URL('../assets/unit.glb', import.meta.url).href;
 const UNIT_V15_GLB = new URL('../assets/unit_v15_uncut.glb', import.meta.url).href; // Version 5: uncut v15 cover (free placement)
 const UNIT_V17_UNCUT_GLB = new URL('../assets/unit_v17_uncut.glb', import.meta.url).href; // Version 6: uncut v17 cover
 const UNIT_V17_GLB = new URL('../assets/unit_v17.glb', import.meta.url).href; // Version 6: the 9 printed v17 covers (decimated)
-const VER_NAME = { 4: V4_NAME, 5: V5_NAME, 6: V6_NAME };
+const VER_NAME = { 4: V4_NAME, 5: V5_NAME, 6: V6_NAME, 7: V7_NAME };
+const ROOMS = { v1: roomData, v7: roomV7 };
 const EYE_HEIGHT_CM = 160;
 const WALK_SPEED = 1.4; // m/s
 
@@ -56,13 +60,17 @@ const sponge = new Sponge(room);
 scene.add(sponge.group);
 const v4 = new V4Grid(room, units);
 scene.add(v4.group);
+// Version 7: channels in free 3D space (+ Pinroses on them)
+const space = new Space(room);
+scene.add(space.group);
+v4.space = space;
 // the printed stubs follow the units
 { const ur = units.refresh.bind(units); units.refresh = () => { ur(); v4.buildStubs(); }; }
 // the window cuts the channels: rebuild them whenever the wall features change
 { const bf = room.buildFeatures.bind(room); room.buildFeatures = () => { bf(); sponge.build(); ui?.refreshSponge?.(); }; }
 
-const b = room.bounds();
-const center = new THREE.Vector3(((b.minX + b.maxX) / 2) * CM, 0, ((b.minY + b.maxY) / 2) * CM);
+let b = room.bounds();
+let center = new THREE.Vector3(((b.minX + b.maxX) / 2) * CM, 0, ((b.minY + b.maxY) / 2) * CM);
 
 // ------------------------------------------------------------------ cameras
 const persp = new THREE.PerspectiveCamera(60, 1, 0.02, 200);
@@ -106,6 +114,8 @@ let orbitPose = null;
 
 // wall labels (plan view)
 const labels = new THREE.Group();
+function buildLabels() {
+for (const o of [...labels.children]) { labels.remove(o); o.element?.remove(); }
 for (const w of room.walls) {
   if (w.kind === 'excluded') continue;
   const g = w.segs[Math.floor(w.segs.length / 2)];
@@ -123,6 +133,8 @@ for (const w of room.walls) {
   o.position.set(mx * CM, room.wallHeight * CM, my * CM);
   labels.add(o);
 }
+}
+buildLabels();
 scene.add(labels);
 // CSS2DRenderer only checks each label's own .visible, not its parent's
 function showLabels() { const v = (app.mode === 'plan' || app.mode === 'overview') && app.labelsOn; labels.children.forEach((o) => (o.visible = v)); }
@@ -131,7 +143,7 @@ function showLabels() { const v = (app.mode === 'plan' || app.mode === 'overview
 grid.partitions = partitions;
 partitions.onRebuild = () => grid.buildLines();
 const app = {
-  room, units, lighting, grid, partitions, sponge, seed: 1,
+  room, units, lighting, grid, partitions, sponge, space, seed: 1,
   floorTool: null, floorKind: 'thin', floorStart: null, setOldLinesVisible, setFloorTool, seatWalls, seatFloor, deleteSelectedUnits, cycleTilt, flipTip, saveVersion, mode: 'overview', labelsOn: true, cutaway: true, unitDots: true,
   draw: { on: false, kind: 'line', start: null, curve: null, step: 5, snapUnits: true }, setDraw, deleteSelectedLine, onLinesChanged: null,
   exportCurve, exportJunctions,
@@ -167,7 +179,8 @@ const app = {
   setExcludedVisible(v) { room.wallMeshes.forEach((m) => { if (m.userData.kind === 'excluded') m.visible = v; }); },
   bulkRandomize, bulkDistribute,
   v4, v4Tool: null, v4Surf: 'auto', v4Brush: 90, v4BrushTilt: 0, versionName: null,
-  v4SetTool, v4RemoveSelected, v4RemoveUnits, v4Undo, v4Rotate, v4Flip, v4Export, v4Import, openVersion4, openVersion5, openVersion6, openGridVersion, openVersion,
+  v4SetTool, v4RemoveSelected, v4RemoveUnits, v4Undo, v4Rotate, v4Flip, v4Export, v4Import, openVersion4, openVersion5, openVersion6, openVersion7, openVersion7Demo, openGridVersion, openVersion,
+  setRoomGeometry, spaceTool: null, spaceAxis: null, spacePlane: 'h', setSpaceTool, spaceAddTyped, spaceDropToFloor, spaceFinish, spaceEdit, spaceTurnUnit, socketReport: () => v4.socketReport(),
 };
 let ceilingUser = false;
 let ui = null;
@@ -182,6 +195,7 @@ function setUnits(list) {
   autosave();
 }
 function loadLayout(d) {
+  setRoomGeometry(d.room?.geometry ?? 'v1');
   if (d.room?.wallHeightCm) { app.setWallHeight(d.room.wallHeightCm); ui.wallHeight.set(d.room.wallHeightCm); }
   if (d.room?.optionalWallsEnabled !== undefined) { room.setOptionalEnabled(!!d.room.optionalWallsEnabled); ui.optional.checked = !!d.room.optionalWallsEnabled; ui.refreshWalls(); }
   if (d.seed !== undefined) app.seed = d.seed;
@@ -196,6 +210,8 @@ function loadLayout(d) {
   sponge.setFloorLines(d.floorLines ?? []);
   // Version 4 square grid: on only in layouts that carry it; then the sponge grid and the older lines stay hidden
   v4.fromJSON(d.v4);
+  space.fromJSON(d.space);
+  if (app.spaceTool) setSpaceTool(null);
   app.v4Tool = null; v4.setPreview(null);
   if (v4.state.on) { sponge.set({ on: false }); setOldLinesVisible(false); }
   ui.refreshV4?.();
@@ -204,7 +220,7 @@ function loadLayout(d) {
   if (Array.isArray(d.wallFeatures)) {
     // features that are part of the room (e.g. the west window) always stay; the layout adds its own
     const builtin = room.features.filter((f) => f.builtin);
-    room.data.wallFeatures = { items: [...builtin, ...d.wallFeatures.filter((f) => !builtin.some((b) => b.id === f.id))] };
+    room.data.wallFeatures = { items: [...builtin, ...d.wallFeatures.filter((f) => !f.builtin && !builtin.some((b) => b.id === f.id))] };
     room.buildFeatures();
   }
   // units left on walls that are no longer mountable (e.g. the glass facade) move to the nearest mountable wall
@@ -212,6 +228,7 @@ function loadLayout(d) {
   for (const u of d.units) {
     const w = room.wall(u.wall);
     if (room.mountable(w)) continue;
+    if (!w) continue;
     const p = room.pointAt(w, u.s);
     const q = room.nearestMountable(p.x, p.y);
     u.wall = q.wall.id; u.s = q.s; moved++;
@@ -225,8 +242,10 @@ function loadLayout(d) {
   // units seated on the sponge grid are re-posed from their seat record with the current rule (a layout saved before
   // the real-outline fix keeps its segments / sides / tilts and gets the corrected offsets)
   for (const u of d.units) if (u.seat && !u.hidden && (u.seat.floor || sponge.off[u.wall] !== undefined)) sponge.place(u, u.seat.seg, u.seat.side, u.seat.tilt);
+  space.reposeAll(d.units);
   setUnits(d.units);
   room.setOverlayVisible(app.mode === 'plan');
+  ui.refreshSpace?.();
 }
 
 let saveTimer = 0;
@@ -263,22 +282,70 @@ function openVersion4(fresh = false) { return openGridVersion(4, fresh); }
 function openVersion5(fresh = false) { return openGridVersion(5, fresh); }
 // Version 6 = grid_v6_inner_square.json: the V4 lines + inner squares, 60 units on the 9 v17 types (channel point on the line)
 function openVersion6(fresh = false) { return openGridVersion(6, fresh); }
-function openGridVersion(ver, fresh = false) {
+// Version 7 = the measured space (room_v7.json) + grid_v7_measured.json (V5 principle on the real ceiling grid, 13 sockets)
+function openVersion7(fresh = false) { return openGridVersion(7, fresh); }
+// "Version 7 + 3D demo": Version 7 with the example structure at the right corner (channels leaving the right wall into
+// the space, standing, collapsing to the floor) and 3 of the 60 Pinroses moved onto it (still 60)
+function openVersion7Demo(fresh = false) {
+  const o = JSON.parse(localStorage.getItem('pinrose.versions') || '{}');
+  if (!fresh && o[V7_DEMO_NAME]) return openVersion(V7_DEMO_NAME, o[V7_DEMO_NAME].json);
+  openGridVersion(7, true, true);
+  space.fromJSON({ paths: [] });
+  for (const p of demoPaths(room)) space.addPath(p.nodes, p.kind, p.roll);
+  // three Pinroses from the right wall go onto the structure (the count stays 60)
+  const ids = ['P01', 'P02', 'P03'];
+  const movers = units.units.filter((u) => u.wall === 'E' && !u.hidden).slice(-3);
+  const spots = [[ids[0], 0, 0.55, 90, 25, 0], [ids[1], 1, 0.5, -90, -27, 0], [ids[2], 2, 0.45, 90, 45, 90]];
+  movers.forEach((u, k) => { const [pid, seg, t, a, tau, face] = spots[k]; delete u.ref; space.placeUnit(u, pid, seg, t, a, tau, face); });
+  setUnits(units.units);
+  app.versionName = V7_DEMO_NAME;
+  saveVersion(V7_DEMO_NAME);
+  ui.refreshV4?.(); ui.refreshSpace?.();
+}
+// switch the room geometry: 'v1' = room.json (Versions 1-6), 'v7' = the measured space. Everything built on the walls
+// is rebuilt (walls, ceiling grid, partitions, labels, light fills, plan camera)
+function setRoomGeometry(id) {
+  if (!ROOMS[id] || room.id === id) return false;
+  room.setData(ROOMS[id]);
+  grid.reset();
+  partitions.cfg = room.data.partitions; if (partitions.cfg) partitions.build();
+  try { sponge.build(); } catch { /* the sponge grid belongs to the old room */ }
+  buildLabels(); showLabels();
+  lighting.buildFills?.(); lighting.applyAll?.();
+  b = room.bounds();
+  center = new THREE.Vector3(((b.minX + b.maxX) / 2) * CM, 0, ((b.minY + b.maxY) / 2) * CM);
+  planCtl.target.set(center.x, 0, center.z); ortho.position.set(center.x, 30, center.z); planCtl.update();
+  v4.build(); space.build();
+  applyCeiling();
+  room.setOverlayVisible(app.mode === 'plan');
+  onResize();
+  ui?.refreshWalls?.(); ui?.refreshWallPick?.();
+  return true;
+}
+function openGridVersion(ver, fresh = false, noSave = false) {
   const NAME = VER_NAME[ver] ?? V4_NAME;
   const o = JSON.parse(localStorage.getItem('pinrose.versions') || '{}');
   if (!fresh && o[NAME]) return openVersion(NAME, o[NAME].json);
   app.versionName = null;
   loadLayout(parseLayout(JSON.stringify(START_LAYOUT)));
+  if (ver === 7) {
+    // the measured room: its own geometry, height 286, its sockets + window; no 3D channels yet
+    setRoomGeometry('v7');
+    app.setWallHeight(room.data.wallHeightCm); ui.wallHeight?.set(room.data.wallHeightCm);
+    room.buildFeatures();
+    space.fromJSON({ paths: [] });
+  }
   const rpm = Object.fromEntries(START_LAYOUT.units.map((u) => [u.id, { rpm: u.rpm, dir: u.dir, on: u.on }]));
-  const list = v4.importData(ver === 6 ? V6_DATA : V4_DATA, rpm, ver);
+  const list = v4.importData(ver === 7 ? V7_DATA : ver === 6 ? V6_DATA : V4_DATA, rpm, ver);
   v4.set({ on: true });
   sponge.set({ on: false });
   sponge.setFloorLines([]);
   setOldLinesVisible(false);
   setUnits(list);
+  if (noSave) return;
   app.versionName = NAME;
   saveVersion(NAME);
-  ui.refreshSponge?.(); ui.refreshV4?.();
+  ui.refreshSponge?.(); ui.refreshV4?.(); ui.refreshSpace?.();
 }
 
 function select(idx, add = false) {
@@ -557,10 +624,10 @@ function v4Rotate(dir) {
       return toast(`New Pinroses: tip at ${Math.round(((app.v4Brush - 90 + 540) % 360) - 180)}° to the grid · type ${s.t > 0 ? '+' : ''}${s.t}° (select a Pinrose to turn it)`);
     }
     v4.pushUndo();
-    for (const u of sel) v4.stepAngle(u, dir);
+    for (const u of sel) if (u.wall === 'AIR') space.stepUnit(u, dir); else v4.stepAngle(u, dir);
     app.v4Brush = v4.unitAngle(sel[sel.length - 1]) ?? app.v4Brush; app.v4BrushTilt = sel[sel.length - 1].tilt ?? 0;
     units.refresh(); ui.refreshSelection(); ui.refreshV4?.(); autosave();
-    const a = v4.unitAngle(sel[0]);
+    const a = v4.unitAngle(sel[0]) ?? (sel[0].on3d?.a ?? 90);
     return toast(sel.length === 1 ? `${sel[0].id}: ${Math.round(((a - 90 + 540) % 360) - 180)}° to the grid · type ${sel[0].tilt > 0 ? '+' : ''}${sel[0].tilt}°` : `${sel.length} Pinroses turned to the ${dir > 0 ? 'next' : 'previous'} angle`);
   }
   if (!sel.length) {
@@ -578,13 +645,18 @@ function v4Flip() {
   const sel = [...units.selected].map((i) => units.units[i]).filter((u) => v4.isV4Unit(u));
   if (!sel.length) return toast('Select a Pinrose first', true);
   v4.pushUndo();
-  for (const u of sel) v4.free ? v4.flipFree(u) : v4.flip(u);
+  for (const u of sel) u.wall === 'AIR' ? space.flipUnit(u) : v4.free ? v4.flipFree(u) : v4.flip(u);
   units.refresh(); ui.refreshSelection(); ui.refreshV4?.(); autosave();
 }
 function v4Export() {
   const d = v4.exportData(units.units);
+  if (v4.v7) {
+    // Version 7: + the channels in free space and the Pinroses on them
+    d.space = { _doc: 'paths: polylines of straight channels in free space, nodes [x, y, z] cm (x, y = plan as room_v7.json, z = height); kind thin 17x17 / thick 30x17; roll = profile turned about its axis (deg). air_units: Pinroses on them - path, seg (0 = first segment), t (0..1 along it), a = tip angle to the segment in its face plane (+-90 + tau), tau = v17 type, face = turned about the channel (deg).', paths: space.toJSON().paths };
+    d.air_units = units.units.filter((u) => u.wall === 'AIR' && !u.hidden && u.on3d).map((u) => ({ id: u.id, ...u.on3d, rpm: u.rpm, dir: u.dir, on: u.on }));
+  }
   const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-');
-  saveBlob(v4.v6 ? `pinrose-v6-inner-squares-${stamp}.json` : v4.v5 ? `pinrose-v5-v15-units-${stamp}.json` : `pinrose-v4-square-grid-${stamp}.json`, JSON.stringify(d, null, 1), 'application/json');
+  saveBlob(v4.v7 ? `pinrose-v7-measured-${stamp}.json` : v4.v6 ? `pinrose-v6-inner-squares-${stamp}.json` : v4.v5 ? `pinrose-v5-v15-units-${stamp}.json` : `pinrose-v4-square-grid-${stamp}.json`, JSON.stringify(d, null, 1), 'application/json');
   toast(`Exported ${d.lines.length} channels + ${d.units.length} Pinroses`);
   return d;
 }
@@ -593,9 +665,12 @@ function v4Import(text) {
   if (d.format === 'pinrose-layout') { app.versionName = null; loadLayout(parseLayout(text)); return; }
   v4.pushUndo();
   const keep = Object.fromEntries(units.units.map((u) => [u.id, { rpm: u.rpm, dir: u.dir, on: u.on }]));
+  if (d.version === 7 || d.room === 'v7') { setRoomGeometry('v7'); app.setWallHeight(room.data.wallHeightCm); }
   const list = v4.importData(d, keep);
+  if (Array.isArray(d.space?.paths)) space.fromJSON({ paths: d.space.paths });
+  for (const j of d.air_units ?? []) { const u = { id: j.id, rpm: j.rpm ?? 5, dir: j.dir ?? 'cw', on: j.on ?? true, hidden: false }; if (space.placeUnit(u, j.path, j.seg, j.t, j.a, j.tau, j.face ?? 0)) list.push(u); }
   v4.set({ on: true }); sponge.set({ on: false }); setOldLinesVisible(false);
-  if (!app.versionName || app.versionName === V4_NAME || app.versionName === V5_NAME || app.versionName === V6_NAME) app.versionName = v4.verName; // a file saying version 5 / 6 lands in that version
+  if (!app.versionName || [V4_NAME, V5_NAME, V6_NAME, V7_NAME].includes(app.versionName)) app.versionName = v4.verName; // a file saying version 5 / 6 lands in that version
   setUnits(list);
   ui.refreshSponge?.(); ui.refreshV4?.();
   toast(`Imported ${v4.lines.length} channels + ${list.length} Pinroses`);
@@ -969,6 +1044,21 @@ addEventListener('keydown', (e) => {
     return;
   }
   keys[e.code] = true;
+  // Version 7 3D channels: axis lock / plane / surface / finish (while drawing or with a 3D node selected)
+  if ((app.spaceTool === 'draw' || space.selected?.node !== undefined) && !(e.ctrlKey || e.metaKey || e.altKey)) {
+    const ax = { KeyX: 'x', KeyY: 'y', KeyZ: 'z' }[e.code];
+    if (ax) { app.spaceAxis = app.spaceAxis === ax ? null : ax; space.setAxis(spaceLast() ?? (space.selected && space.path(space.selected.path)?.nodes[space.selected.node]), app.spaceAxis); ui.refreshSpace?.(); return; }
+    if (e.code === 'KeyV') { app.spacePlane = app.spacePlane === 'v' ? 'h' : 'v'; ui.refreshSpace?.(); return; }
+  }
+  if (app.spaceTool === 'draw' && !(e.ctrlKey || e.metaKey)) {
+    if (e.code === 'KeyS') { keys.KeyS = false; app.spaceSurf = !app.spaceSurf; ui.refreshSpace?.(); return; }
+    if (e.code === 'Enter' || e.code === 'NumpadEnter') { spaceFinish(); return; }
+    if (e.code === 'Escape') { if (spaceLast()) spaceFinish(); else setSpaceTool(null); return; }
+    if (e.code === 'Backspace' && app.spaceCur) { e.preventDefault(); const p = space.path(app.spaceCur); v4.pushUndo(); p.nodes.pop(); if (p.nodes.length < 2) { app.spaceStart = p.nodes[0]; space.deletePath(p.id); app.spaceCur = null; } else space.build(); spaceFixUnits('none', p.id, 0); autosave(); ui.refreshSpace?.(); return; }
+  }
+  if (app.spaceTool === 'unit' && e.code === 'Escape') { setSpaceTool(null); return; }
+  if (space.selected && !app.spaceTool && (e.code === 'Delete' || e.code === 'Backspace')) { e.preventDefault(); spaceEdit('delete'); return; }
+  if (e.code === 'KeyG' && !(e.ctrlKey || e.metaKey) && [...units.selected].some((i) => units.units[i]?.wall === 'AIR')) { spaceTurnUnit(e.shiftKey ? -45 : 45); return; }
   if (true) {
     if (e.code === 'Digit1') setMode('overview');
     if (e.code === 'Digit2') setMode('walk');
@@ -1089,6 +1179,12 @@ addEventListener('pointerdown', (e) => {
   if (app.draw.on) { down = { x: e.clientX, y: e.clientY, unit: -1, moved: false, draw: true }; return; }
   if (app.floorTool) { down = { x: e.clientX, y: e.clientY, unit: -1, moved: false, floor: true }; return; }
   if (app.v4Tool) { down = { x: e.clientX, y: e.clientY, unit: -1, moved: false, v4: true }; return; }
+  if (app.spaceTool) { down = { x: e.clientX, y: e.clientY, unit: -1, moved: false, space: true }; return; }
+  // a node of a 3D channel under the cursor (while one is selected or nodes are shown): drag it
+  if (space.showNodes && space.paths.length) {
+    const sp = space.pick(activeCam(), canvas.getBoundingClientRect(), e.clientX, e.clientY, 10, true);
+    if (sp && sp.node !== undefined) { orbit.enabled = false; down = { x: e.clientX, y: e.clientY, unit: -1, moved: false, spaceNode: { path: sp.path, node: sp.node, from: [...space.path(sp.path).nodes[sp.node]] } }; return; }
+  }
   const i = pick(e.clientX, e.clientY);
   down = { x: e.clientX, y: e.clientY, unit: i, moved: false, add: e.shiftKey || e.ctrlKey || e.metaKey, alt: e.altKey };
   if (i >= 0) {
@@ -1114,6 +1210,7 @@ addEventListener('pointermove', (e) => {
   if (app.draw.on && e.target === canvas) drawMove(e);
   if (app.floorTool && e.target === canvas) floorMove(e);
   if (app.v4Tool && e.target === canvas) v4Move(e);
+  if (app.spaceTool && e.target === canvas) spaceMove(e);
   if (!down) return;
   if (down.walk) {
     const dx = e.clientX - down.x, dy = e.clientY - down.y;
@@ -1126,7 +1223,12 @@ addEventListener('pointermove', (e) => {
     }
     return;
   }
-  if (down.draw || down.floor || down.v4) { if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 4) down.moved = true; return; }
+  if (down.draw || down.floor || down.v4 || down.space) { if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 4) down.moved = true; return; }
+  if (down.spaceNode) {
+    if (!down.moved && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 4) { down.moved = true; v4.pushUndo(); space.selected = { path: down.spaceNode.path, node: down.spaceNode.node }; }
+    if (down.moved) spaceDragNode(down.spaceNode, e.clientX, e.clientY);
+    return;
+  }
   const dx = e.clientX - down.x, dy = e.clientY - down.y;
   if (!down.moved && Math.hypot(dx, dy) > 4) {
     down.moved = true;
@@ -1154,6 +1256,8 @@ addEventListener('pointerup', (e) => {
   if (d.draw) { if (!d.moved) drawClick(e); return; }
   if (d.floor) { if (!d.moved) floorClick(e); return; }
   if (d.v4) { if (!d.moved) v4Click(e); return; }
+  if (d.space) { if (!d.moved) spaceClick(e); return; }
+  if (d.spaceNode) { space.setAxis(null); if (!d.moved) { space.selected = { path: d.spaceNode.path, node: d.spaceNode.node }; space.build(); } else autosave(); ui.refreshSpace?.(); ui.refreshV4?.(); return; }
   if (d.box && d.moved) {
     boxEl.style.display = 'none';
     const r = canvas.getBoundingClientRect();
@@ -1172,6 +1276,9 @@ addEventListener('pointerup', (e) => {
   if (d.moved && d.unit >= 0) { autosave(); ui.refreshSelection(); ui.refreshV4?.(); return; }
   if (d.moved) return; // orbit/pan gesture
   if (d.unit >= 0) { d.add ? toggle(d.unit) : select([d.unit]); if (grid.selected) { grid.select(null); app.onLinesChanged?.(); } if (sponge.selectedLine) { sponge.selectFloorLine(null); ui.refreshSponge?.(); } if (v4.selected) { v4.select(null); ui.refreshV4?.(); } return; }
+  const sp = spacePickAt(e.clientX, e.clientY);
+  if (sp) { space.selected = sp.node !== undefined ? { path: sp.path, node: sp.node } : { path: sp.path, seg: sp.seg }; space.setShowNodes(true); ui.refreshSpace?.(); if (!d.add) select([]); return; }
+  if (space.selected) { space.selected = null; space.setShowNodes(!!app.spaceTool); ui.refreshSpace?.(); }
   const vl = v4PickLine(e.clientX, e.clientY);
   if (vl) { v4.select(vl.id); ui.refreshV4?.(); if (!d.add) select([]); return; }
   if (v4.selected) { v4.select(null); ui.refreshV4?.(); }
@@ -1188,7 +1295,13 @@ addEventListener('pointerup', (e) => {
 const floorPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
 function dragUnit(i, x, y) {
   const u = units.units[i];
-  if (v4.state.on && v4.free && v4.isV4Unit(u)) { dragFree(u, x, y); return; }
+  if (u.wall === 'AIR') { dragAir(u, x, y); return; }
+  if (v4.state.on && v4.free && v4.isV4Unit(u)) {
+    // Version 7: a Pinrose dragged onto a 3D channel sits on it
+    const sp = v4.v7 && space.paths.length ? space.pick(activeCam(), canvas.getBoundingClientRect(), x, y, 10, false) : null;
+    if (sp && sp.seg !== undefined) { dragAir(u, x, y); return; }
+    dragFree(u, x, y); return;
+  }
   if (v4.state.on && v4.isV4Unit(u)) {
     // Version 4: a Pinrose only moves along / between channels - it jumps to the middle of the piece under the cursor
     const hit = v4Hit(x, y);
@@ -1287,6 +1400,243 @@ function v5Nudge(code, big) {
   }
   units.refresh(); ui.refreshSelection(); ui.refreshV4?.(); autosave();
   return true;
+}
+
+// ------------------------------------------------------------------ Version 7: channels in free 3D space
+// tools: 'draw' = a polyline of straight channels in the air (first click snaps to a channel node / end or a surface;
+// then each click adds a node: X / Y / Z lock an axis, V toggles the level / upright drawing plane, S = end on a surface,
+// 45 / 90 degree + grid-step snapping from the panel, typed coordinates; Enter / Esc / the last node again = finish);
+// 'unit' = click a 3D channel to put a Pinrose on it. Without a tool: click a 3D channel / node to select it, drag a node
+// to move it (X / Y / Z lock), Delete removes it.
+function setSpaceTool(t) {
+  if (t && app.v4Tool) v4SetTool(null);
+  if (t && app.draw.on) setDraw(false);
+  if (t && app.floorTool) setFloorTool(null);
+  if (app.spaceTool === 'draw' && t !== 'draw') spaceFinish(true);
+  app.spaceTool = t; app.spaceStart = null; app.spaceCur = null; app.spaceNext = null; app.spaceAxis = null; app.spaceSurf = false;
+  space.setPreview(null); space.setAxis(null);
+  space.setShowNodes(!!t || !!space.selected);
+  canvas.style.cursor = t ? 'crosshair' : '';
+  ui.refreshSpace?.();
+}
+// every channel node of the wall / floor / ceiling grid (line ends + crossings on the same surface), world metres
+let _v4NodeCache = null;
+function v4Nodes() {
+  const sig = `${room.id}:${room.wallHeight}:${v4.lines.length}:${v4.lines[0]?.id}:${v4.lines.at(-1)?.id}:${v4.state.on}`;
+  if (_v4NodeCache?.sig === sig) return _v4NodeCache.pts;
+  const pts = [];
+  if (v4.state.on) {
+    const by = {};
+    for (const l of v4.lines) (by[`${l.wall}|${l.surf}`] ??= []).push(l);
+    for (const list of Object.values(by)) {
+      const E = list.map((l) => v4.ends(l));
+      for (let i = 0; i < list.length; i++) {
+        for (const p of E[i]) pts.push([list[i], p]);
+        for (let j = i + 1; j < list.length; j++) {
+          const [p, q] = E[i], [a, c] = E[j];
+          const d1 = [q[0] - p[0], q[1] - p[1]], d2 = [c[0] - a[0], c[1] - a[1]], den = d1[0] * d2[1] - d1[1] * d2[0];
+          if (Math.abs(den) < 1e-9) continue;
+          const rx = a[0] - p[0], ry = a[1] - p[1], t = (rx * d2[1] - ry * d2[0]) / den, u = (rx * d1[1] - ry * d1[0]) / den;
+          if (t >= -1e-6 && t <= 1 + 1e-6 && u >= -1e-6 && u <= 1 + 1e-6) pts.push([list[i], [p[0] + d1[0] * t, p[1] + d1[1] * t]]);
+        }
+      }
+    }
+  }
+  const out = pts.map(([l, p]) => v4.world(l.wall, l.surf, p[0], p[1], 0.9));
+  _v4NodeCache = { sig, pts: out };
+  return out;
+}
+// the channel node (3D path node or grid node) nearest to the cursor within tol px -> plan cm [x, y, z]
+function spaceSnapPoint(x, y, tol = 14, skip = null) {
+  const cam = activeCam(), r = canvas.getBoundingClientRect(), v = new THREE.Vector3();
+  let best = null;
+  const test = (W, tag) => {
+    v.copy(W).project(cam); if (v.z > 1) return;
+    const sx = ((v.x + 1) / 2) * r.width + r.left, sy = ((1 - v.y) / 2) * r.height + r.top, d = Math.hypot(sx - x, sy - y);
+    if (d < tol && (!best || d < best.d)) best = { d, p: fromW(W).map((q) => Math.round(q * 10) / 10), tag };
+  };
+  for (const n of space.pathNodes()) if (!(skip && skip.path === n.path && skip.node === n.node)) test(toW(n.p), 'node');
+  for (const W of v4Nodes()) test(W, 'grid');
+  return best;
+}
+// the point on a wall / the floor / the ceiling under the cursor, 0.9 cm off it (a channel ending on that surface)
+function spaceSurfacePoint(x, y) {
+  const h = v5Hit(x, y); if (!h) return null;
+  const p = h.point.clone();
+  if (h.surf === 'wall' && h.wall) { const w = room.wall(h.wall), q = room.projectOnWall(w, p.x / CM, p.z / CM), pt = room.pointAt(w, q.s); p.x += pt.n[0] * 0.009; p.z += pt.n[1] * 0.009; }
+  else if (h.surf === 'floor') p.y = 0.009; else if (h.surf === 'ceiling') p.y = room.wallHeight * CM - 0.009;
+  return fromW(p).map((q) => Math.round(q * 10) / 10);
+}
+function spaceLast() { return app.spaceCur ? space.path(app.spaceCur)?.nodes.at(-1) : app.spaceStart; }
+function spaceCandidate(x, y) {
+  const last = spaceLast(); if (!last) return null;
+  if (!app.spaceAxis) { const s = spaceSnapPoint(x, y); if (s) return s.p; }
+  if (app.spaceSurf) { const p = spaceSurfacePoint(x, y); if (p) return p; }
+  ray.setFromCamera(toNDC(x, y), activeCam());
+  const plane = app.mode === 'plan' ? 'h' : app.spacePlane;
+  return space.nextNode(last, ray.ray, app.spaceAxis, plane, activeCam().getWorldDirection(new THREE.Vector3()));
+}
+function spaceMove(e) {
+  const x = e.clientX, y = e.clientY;
+  if (app.spaceTool !== 'draw') return;
+  const last = spaceLast();
+  if (!last) { const s = spaceSnapPoint(x, y) ?? (() => { const p = spaceSurfacePoint(x, y); return p && { p }; })(); space.setPreview(null, s?.p ?? null); return; }
+  const n = spaceCandidate(x, y);
+  app.spaceNext = n;
+  space.setPreview(last, n);
+  space.setAxis(last, app.spaceAxis);
+  ui.refreshSpace?.();
+}
+function spacePushNode(n) {
+  const last = spaceLast(); if (!last || !n) return false;
+  if (space.lenCm(last, n) < 0.5) { spaceFinish(); return false; }
+  v4.pushUndo();
+  if (!app.spaceCur) app.spaceCur = space.addPath([last, n]).id;
+  else { space.path(app.spaceCur).nodes.push(n.map((v) => Math.round(v * 10) / 10)); space.build(); }
+  space.setPreview(n, null);
+  autosave(); ui.refreshV4?.(); ui.refreshSpace?.();
+  return true;
+}
+function spaceClick(e) {
+  const x = e.clientX, y = e.clientY;
+  if (app.spaceTool === 'unit') {
+    const hit = space.pick(activeCam(), canvas.getBoundingClientRect(), x, y, 12, false);
+    if (!hit || hit.seg === undefined) return toast('Click on a channel in the space', true);
+    v4.pushUndo();
+    ray.setFromCamera(toNDC(x, y), activeCam());
+    const u = { id: nextUnitId(), rpm: 5, dir: 'cw', on: true, hidden: false };
+    const st = SEG_STATE_OF(app.v4BrushTilt);
+    space.placeUnit(u, hit.path, hit.seg, space.rayParam(hit.path, hit.seg, ray.ray), st.a, st.t, 0);
+    units.units.push(u); units.setUnits(units.units); select([units.units.length - 1]);
+    autosave(); ui.refreshV4?.(); ui.refreshSpace?.();
+    return toast(`${u.id} on the 3D channel ${hit.path} · type ${u.tilt > 0 ? '+' : ''}${u.tilt}° · R / shift-R: next angle · F: other side · drag along the channel`);
+  }
+  if (app.spaceTool !== 'draw') return;
+  if (!spaceLast()) {
+    const s = spaceSnapPoint(x, y);
+    const p = s?.p ?? spaceSurfacePoint(x, y);
+    if (!p) return toast('Start on a channel node / end, or on a wall / the floor / the ceiling', true);
+    app.spaceStart = p; app.spaceCur = null;
+    space.setPreview(p, null); ui.refreshSpace?.();
+    return toast(`Start at x ${p[0]} y ${p[1]} h ${p[2]} cm${s ? ' (on a channel ' + (s.tag === 'node' ? 'node of a 3D channel' : 'node') + ')' : ''} · move + click to add nodes · X / Y / Z lock an axis · V upright plane · S end on a surface · Enter / Esc finish`);
+  }
+  const n = app.spaceNext ?? spaceCandidate(x, y);
+  spacePushNode(n);
+}
+const SEG_STATE_OF = (t) => ({ a: 90 + (t ?? 0), t: t ?? 0 });
+// typed node: mode 'rel' [dx, dy, dz] | 'abs' [x, y, z] | 'polar' [length, horizontal angle (deg, 0 = +x / right, 90 = +y),
+// vertical angle (deg, + up)] - from the last node
+function spaceAddTyped(mode, v) {
+  const last = spaceLast();
+  if (!last) return toast('Start a 3D channel first (+ Add 3D channel, click a channel node or a surface)', true);
+  let n;
+  if (mode === 'abs') n = [...v];
+  else if (mode === 'polar') { const [L, az, el] = v, a = (az * Math.PI) / 180, b = (el * Math.PI) / 180; n = [last[0] + L * Math.cos(b) * Math.cos(a), last[1] + L * Math.cos(b) * Math.sin(a), last[2] + L * Math.sin(b)]; }
+  else n = last.map((q, k) => q + v[k]);
+  n[2] = Math.max(0, n[2]);
+  return spacePushNode(n.map((q) => Math.round(q * 10) / 10));
+}
+// straight down to the floor from the last node
+function spaceDropToFloor() { const last = spaceLast(); if (!last) return toast('Start a 3D channel first', true); return spacePushNode([last[0], last[1], 0]); }
+function spaceFinish(quiet = false) {
+  const id = app.spaceCur;
+  app.spaceStart = null; app.spaceCur = null; app.spaceNext = null; app.spaceAxis = null;
+  space.setPreview(null); space.setAxis(null);
+  if (id && !quiet) { const p = space.path(id); toast(`3D channel ${id}: ${p.nodes.length - 1} segment(s), ${(space.segs(p).reduce((a, [q, w]) => a + space.lenCm(q, w), 0) / 100).toFixed(2)} m · click to start another (Esc again = stop the tool)`); }
+  ui.refreshSpace?.(); ui.refreshV4?.();
+}
+// units on 3D channels after an edit that renumbers segments: keep them on the same piece of channel
+function spaceFixUnits(op, id, i) {
+  for (const u of units.units) {
+    const o = u.on3d; if (!o || o.path !== id) continue;
+    if (op === 'split') { if (o.seg === i) { if (o.t < 0.5) o.t *= 2; else { o.seg++; o.t = (o.t - 0.5) * 2; } } else if (o.seg > i) o.seg++; }
+    if (op === 'delNode') { if (o.seg >= i && o.seg > 0) o.seg--; }
+  }
+  const lost = [];
+  for (const u of units.units) {
+    if (u.wall !== 'AIR') continue;
+    const p = space.path(u.on3d?.path);
+    if (p && u.on3d.seg > p.nodes.length - 2) u.on3d.seg = p.nodes.length - 2;
+    if (!space.poseUnit(u)) lost.push(u);
+  }
+  if (lost.length) {
+    // their channel is gone: they go back to the nearest wall (still counted)
+    for (const u of lost) { const q = room.nearestMountable(u.s, u.h); delete u.on3d; delete u.air; v4.placeNew(u, q.wall.id, 'wall', [q.s, 140], 90, u.tilt ?? 0); }
+    toast(`${lost.length} Pinrose(s) lost their 3D channel and went to the nearest wall: ${lost.map((u) => u.id).join(', ')}`, true);
+  }
+  units.refresh();
+}
+// panel / key edits of the selected 3D channel: split, delete, duplicate, mirror, kind, roll
+function spaceEdit(op, arg) {
+  const S = space.selected;
+  if (!S && op !== 'demo') return toast('Click a 3D channel or a node first', true);
+  v4.pushUndo();
+  const struct = S ? space.structureOf(S.path) : [];
+  if (op === 'delete') {
+    if (S.node !== undefined) { const i = S.node; space.deleteNode(S.path, i); spaceFixUnits('delNode', S.path, i); }
+    else if (S.seg !== undefined) {
+      // units on the removed piece go back to a wall; the others stay on their part of the path
+      const ids = space.deleteSeg(S.path, S.seg);
+      for (const u of units.units) {
+        const o = u.on3d; if (!o || o.path !== S.path) continue;
+        if (o.seg === S.seg) o.path = null; else if (o.seg < S.seg) o.path = ids.a; else { o.path = ids.b; o.seg -= S.seg + 1; }
+      }
+      spaceFixUnits('none', S.path, 0);
+    } else { space.deletePath(S.path); spaceFixUnits('none', S.path, 0); }
+  } else if (op === 'deletePath') { for (const id of arg === 'structure' ? struct : [S.path]) space.deletePath(id); spaceFixUnits('none', S.path, 0); }
+  else if (op === 'split') {
+    if (S.seg === undefined) return toast('Select a segment (not a node) to split it', true);
+    space.splitSeg(S.path, S.seg); spaceFixUnits('split', S.path, S.seg);
+  } else if (op === 'duplicate') { const c = space.duplicate(arg?.whole === false ? [S.path] : struct, arg?.off ?? [0, 60, 0]); space.selected = { path: c[0].id }; }
+  else if (op === 'mirror') { const c = space.mirror(arg?.whole === false ? [S.path] : struct, arg?.axis ?? 'x', arg?.copy ?? true); if (c[0]) space.selected = { path: c[0].id }; }
+  else if (op === 'kind') { const p = space.path(S.path); p.kind = p.kind === 'thick' ? 'thin' : 'thick'; space.build(); spaceFixUnits('none', S.path, 0); }
+  else if (op === 'roll') { const p = space.path(S.path); p.roll = (((p.roll ?? 0) + (arg ?? 45)) % 360 + 360) % 360; space.build(); spaceFixUnits('none', S.path, 0); }
+  else if (op === 'moveNode') { space.moveNode(S.path, S.node, arg); spaceFixUnits('none', S.path, 0); }
+  space.setShowNodes(true);
+  units.refresh(); ui.refreshSelection(); ui.refreshV4?.(); ui.refreshSpace?.(); autosave();
+}
+function spaceTurnUnit(deg) {
+  const sel = [...units.selected].map((i) => units.units[i]).filter((u) => u.wall === 'AIR');
+  if (!sel.length) return toast('Select a Pinrose on a 3D channel first', true);
+  v4.pushUndo();
+  for (const u of sel) space.turnAround(u, deg);
+  units.refresh(); ui.refreshSelection(); ui.refreshV4?.(); autosave();
+}
+// what 3D thing is under the cursor (node first)
+function spacePickAt(x, y) { return space.paths.length ? space.pick(activeCam(), canvas.getBoundingClientRect(), x, y, 10, true) : null; }
+// drag a selected node: along a locked axis, else in the level plane (V: upright), snapped to the grid step; ends snap
+// to channel nodes
+function spaceDragNode(d, x, y) {
+  const p = space.path(d.path); if (!p) return;
+  const from = d.from;
+  let n = null;
+  if (!app.spaceAxis) { const s = spaceSnapPoint(x, y, 12, { path: d.path, node: d.node }); if (s) n = s.p; }
+  if (!n) {
+    ray.setFromCamera(toNDC(x, y), activeCam());
+    const sv = space.state.angleSnap; space.state.angleSnap = false;
+    n = space.nextNode(from, ray.ray, app.spaceAxis, app.mode === 'plan' ? 'h' : app.spacePlane, activeCam().getWorldDirection(new THREE.Vector3()));
+    space.state.angleSnap = sv;
+  }
+  if (!n) return;
+  p.nodes[d.node] = n; space.build();
+  space.setAxis(from, app.spaceAxis);
+  for (const u of units.units) if (u.on3d?.path === d.path) space.poseUnit(u);
+  units.refresh(); ui.refreshSpace?.();
+}
+// a Pinrose on a 3D channel follows the cursor along the channels; off them it goes onto the wall / floor under it
+function dragAir(u, x, y) {
+  const hit = space.pick(activeCam(), canvas.getBoundingClientRect(), x, y, 16, false);
+  if (hit && hit.seg !== undefined) {
+    ray.setFromCamera(toNDC(x, y), activeCam());
+    const o = u.on3d ?? { a: 90, tau: u.tilt ?? 0, face: 0 };
+    space.placeUnit(u, hit.path, hit.seg, space.rayParam(hit.path, hit.seg, ray.ray), o.a, o.tau, o.face ?? 0);
+  } else {
+    const h = v5Hit(x, y), f = h && v4.frameOfHit(h);
+    if (!f) return;
+    delete u.on3d; delete u.air;
+    v4.placeNew(u, f.wall, f.surf, [f.s, f.y], 90, u.tilt ?? 0);
+  }
+  units.refresh(); ui.refreshSelection(); ui.refreshV4?.();
 }
 
 // ------------------------------------------------------------------ loop
@@ -1412,7 +1762,10 @@ function tick(now) {
     // older drawn lines stay hidden so two versions never sit on top of each other
     if (!JSON.parse(localStorage.getItem(KEY) || '{}')[V4_NAME]) openVersion4(false);
     if (!JSON.parse(localStorage.getItem(KEY) || '{}')[V5_NAME]) openVersion5(false);
-    openVersion6(false);
+    if (!JSON.parse(localStorage.getItem(KEY) || '{}')[V6_NAME]) openVersion6(false);
+    if (!JSON.parse(localStorage.getItem(KEY) || '{}')[V7_DEMO_NAME]) openVersion7Demo(false);
+    // open on Version 7 (the measured space)
+    openVersion7(false);
     setOldLinesVisible(false);
     ui.refreshSponge?.();
     ui.refreshV4?.();
@@ -1426,7 +1779,7 @@ function tick(now) {
 })();
 
 // test / console hooks
-window.__sim = { segment, app, sponge, v4, v4Hit, v5Hit, v5Nudge, v4Click, v4PickLine, openVersion4, openVersion5, openVersion6, openVersion, seatWalls, seatFloor, setFloorTool, floorClick, grid, partitions, elev, elevCtl, viewWall, surfaceHit, snapUV, THREE, scene, persp, ortho, orbit, walk, units, room, lighting, setMode, select, mulberry32, renderer,
+window.__sim = { get ui() { return ui; }, segment, app, sponge, v4, space, setRoomGeometry, openVersion7, openVersion7Demo, spaceClick, spaceMove, spacePickAt, toW, fromW, v4Hit, v5Hit, v5Nudge, v4Click, v4PickLine, openVersion4, openVersion5, openVersion6, openVersion, seatWalls, seatFloor, setFloorTool, floorClick, grid, partitions, elev, elevCtl, viewWall, surfaceHit, snapUV, THREE, scene, persp, ortho, orbit, walk, units, room, lighting, setMode, select, mulberry32, renderer,
   // benchmark helper: n synchronous animate+render passes, returns ms per frame (includes GPU via readPixels sync)
   bench(n = 60) {
     const gl = renderer.getContext(), px = new Uint8Array(4);

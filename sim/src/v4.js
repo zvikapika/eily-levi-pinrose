@@ -28,6 +28,11 @@ export const V5_NAME = 'Version 5 - v15 units (7 angles) + thick ceiling-grid li
 // as V5; rotation only to the 9 types x 4 directions (36 states: +50 and -40 share an angle but sit on the other line,
 // so the type is kept on the unit, not read off the angle); R / F turn about the channel point.
 export const V6_NAME = 'Version 6 - inner squares (60 Pinroses, 9 angles)';
+// Version 7 (artist, Dec 23): the MEASURED space (room_v7.json) with the real ceiling grid and the 13 sockets; the V5 grid
+// principle on it (grid_v7_measured.json, tools/grid_ref/grid_v7.py); units as Version 6 (9 v17 types, channel point);
+// plus channels in free 3D space (space.js). Same class, state.ver = 7 (everything 'v6' also holds for 7).
+export const V7_NAME = 'Version 7 - measured space (real ceiling grid + sockets)';
+export const V7_DEMO_NAME = 'Version 7 + 3D demo';
 export const FILE_CH = 7.0;       // cm: the grid files place the unit centre this far from the channel along the tip axis
 export const TYPES = [0, 12, -14, 25, -27, 38, -40];
 export const TYPES_SORTED = [...TYPES].sort((a, b) => a - b);
@@ -93,8 +98,9 @@ export class V4Grid {
   get H() { return this.room.wallHeight; }
   // v5 = the free-placement / thick-channel behaviour (Versions 5 and 6); v6 = Version 6 (9 types, channel point)
   get v5() { return this.state.ver >= 5; }
-  get v6() { return this.state.ver === 6; }
-  get verName() { return this.v6 ? V6_NAME : this.v5 ? V5_NAME : V4_NAME; }
+  get v6() { return this.state.ver >= 6; }
+  get v7() { return this.state.ver === 7; }
+  get verName() { return this.v7 ? V7_NAME : this.v6 ? V6_NAME : this.v5 ? V5_NAME : V4_NAME; }
   get types() { return this.v6 ? TYPES9 : TYPES; }
   get nTypes() { return this.types.length; }
   // cm from the unit centre (funnel axis) to the channel along the tip axis: V5 = the v15 cover's notch line (M), V4 = CH
@@ -157,7 +163,8 @@ export class V4Grid {
   // unit -> {wall, surf, c:[s, y], ax:[as, ay]} in its wall's unfolded frame
   unitFrame(u) {
     const surf = this.surfOfUnit(u), wall = this.refOfUnit(u);
-    if (!wall || !this.room.wall(wall)) return null;
+    if (!wall || u.wall === 'AIR' || !this.room.wall(wall)?.segs?.length && surf === 'wall') return null; // AIR: on a 3D channel (space.js)
+    if (!this.room.wall(wall)) return null;
     const r = u.rot * D2R;
     if (surf === 'wall') { const sg = this.sg(wall); return { wall, surf, c: [u.s, u.h], ax: [-sg * Math.sin(r), Math.cos(r)] }; }
     const c = this.wallCoords(wall, u.s, u.h), { u: uu, n } = c.seg;
@@ -209,8 +216,10 @@ export class V4Grid {
   // own "version" if it says 5, else the one open now)
   importData(d, rpmById = {}, ver = null) {
     if (!Array.isArray(d?.lines) || !Array.isArray(d?.units)) throw new Error('not a Version 4 grid file (needs "lines" and "units")');
-    const isV6 = d.version === 6 || d.units.some((j) => j.tau !== undefined && j.line);
-    this.state.ver = ver ?? (isV6 ? 6 : d.version === 5 ? 5 : d.version === 4 ? 4 : this.state.ver ?? 4);
+    const isV6 = d.version >= 6 || d.units.some((j) => j.tau !== undefined && j.line);
+    this.state.ver = ver ?? (d.version === 7 ? 7 : isV6 ? 6 : d.version === 5 ? 5 : d.version === 4 ? 4 : this.state.ver ?? 4);
+    // Version 7: its own rows (40 / 246 thick, the thin rows between, floor / ceiling spill rows)
+    this.state.rows = d.rows ?? null;
     const lines = d.lines.map((l, i) => {
       if (!this.room.wall(l.wall)) throw new Error(`line ${i + 1}: unknown wall "${l.wall}"`);
       const surf = l.surf ?? 'wall';
@@ -274,7 +283,7 @@ export class V4Grid {
         `Lines: kind v/h/cv (ceiling-grid lines) = THICK channel ${Math.round((this.state.thickW ?? 3) * 10)} x ${Math.round((this.state.thickD ?? 1.7) * 10)} mm${this.state.thick ? '' : ' (drawn thin: thick lines off)'}; s/t/f/c/i/n = 17x17 thin channel (i = inner squares + their runs to the cell frame).`,
         'Units (placement "channel_point"): s/h (or s/d) = the CHANNEL POINT = where the channel crosses the v17 cover between its straight sides (7.15 cm from the funnel axis toward the tip); line = h / v (the direction of that channel on the surface); tau = printed v17 type (0, +12, -14, +25, -27, +38, -40, +45, +50); tip_toward = the side of the line the tip points to; the tip axis = that normal turned +tau counter-clockwise in the unfolded front view (floor: s right, d down). funnel = the funnel axis point; grid_angle = tip direction in deg from "up the wall". Units are placed freely: a moved unit keeps its line/tau/tip but its point need not be on a line.',
       ],
-      version: 6, cover: 'v17', placement: 'channel_point',
+      version: this.v7 ? 7 : 6, ...(this.v7 ? { room: this.room.id, rows: this.state.rows } : {}), cover: 'v17', placement: 'channel_point',
       thick: { on: !!this.state.thick, width_mm: Math.round((this.state.thickW ?? 3) * 10), depth_mm: Math.round((this.state.thickD ?? 1.7) * 10), kinds: [...DARK] },
       types: TYPES9,
       lines: this.lines.map((l) => ({ id: l.id, wall: l.wall, kind: l.kind, surf: l.surf, a: { ...l.a }, b: { ...l.b } })),
@@ -439,7 +448,14 @@ export class V4Grid {
   // ------------------------------------------------------------------ snapping for new channels
   rowsY(wall, surf) {
     const H = this.H, out = new Set();
-    if (surf === 'wall') { out.add(0); out.add(H); for (let k = 0; HB + HM * k <= H + 1e-6; k++) out.add(HB + HM * k); }
+    const R = this.state.rows;
+    if (R) {
+      // Version 7: the file's rows (wall h; floor / ceiling d out from the wall)
+      if (surf === 'wall') [0, H, ...R.wall].forEach((y) => out.add(r2(y)));
+      else if (surf === 'floor') R.floor.forEach((d) => out.add(r2(-d)));
+      else R.ceiling.forEach((d) => out.add(r2(H + d)));
+    }
+    else if (surf === 'wall') { out.add(0); out.add(H); for (let k = 0; HB + HM * k <= H + 1e-6; k++) out.add(HB + HM * k); }
     else if (surf === 'floor') { out.add(0); for (let k = 1; k <= 4; k++) out.add(HB - HM * k); }
     else { out.add(H); out.add(H + 80); for (let k = 1; HB + HM * k <= H + 300; k++) if (HB + HM * k > H) out.add(HB + HM * k); }
     for (const l of this.lines) if (l.wall === wall && l.surf === surf) for (const [, y] of this.ends(l)) out.add(r2(y));
@@ -482,12 +498,13 @@ export class V4Grid {
   }
 
   // ------------------------------------------------------------------ edits (with undo)
-  snapshot() { return { lines: deepCopy(this.lines), units: deepCopy(this.units.units) }; }
+  snapshot() { return { lines: deepCopy(this.lines), units: deepCopy(this.units.units), space: this.space ? deepCopy(this.space.paths) : null }; }
   pushUndo() { this.undoStack.push(this.snapshot()); if (this.undoStack.length > 200) this.undoStack.shift(); }
   undo() {
     const s = this.undoStack.pop();
     if (!s) return null;
     this.lines = s.lines; this.selected = null; this.build();
+    if (s.space && this.space) { this.space.paths = s.space; this.space.selected = null; this.space.build(); this.space.reposeAll(s.units); }
     return s.units;
   }
   addLine(wall, surf, a, b, kind = 'n') {
@@ -605,7 +622,7 @@ export class V4Grid {
   checkFree(units = this.units.units) {
     const out = [];
     for (const u of units) {
-      if (!this.isV4Unit(u) || u.hidden) continue;
+      if (!this.isV4Unit(u) || u.hidden || u.wall === 'AIR') continue; // units on 3D channels: checked by space.js
       const a = this.unitAngle(u);
       let err, ok;
       if (this.v6) {
@@ -614,6 +631,35 @@ export class V4Grid {
       out.push({ id: u.id, tilt: u.tilt, angle: +a.toFixed(3), gridAngle: +wrap180(a - 90).toFixed(2), errDeg: +err.toFixed(4), ok });
     }
     return { n: out.length, bad: out.filter((r) => !r.ok).map((r) => r.id), maxErrDeg: out.length ? Math.max(...out.map((r) => r.errDeg)) : 0, units: out };
+  }
+
+  // ------------------------------------------------------------------ Version 7: what lies on a socket plate
+  // the unit outline = the v17 cover bounds (unit frame: x +-4.08, y -3.2 .. 13.4 cm from the funnel axis) in the
+  // unfolded wall frame; a channel = its box (thick 3 cm / thin 1.7 cm wide). Socket = room feature type 'socket'.
+  unitOutline(u, f = this.unitFrame(u)) {
+    if (!f) return null;
+    const a = f.ax, p = [a[1], -a[0]], c = f.c;
+    return [[-4.08, -3.2], [4.08, -3.2], [4.08, 13.4], [-4.08, 13.4]].map(([x, y]) => [c[0] + p[0] * x + a[0] * y, c[1] + p[1] * x + a[1] * y]);
+  }
+  socketReport(units = this.units.units) {
+    const socks = this.room.features.filter((f) => f.type === 'socket');
+    const rect = (k) => [[k.s - k.w / 2, k.h - k.hgt / 2], [k.s + k.w / 2, k.h - k.hgt / 2], [k.s + k.w / 2, k.h + k.hgt / 2], [k.s - k.w / 2, k.h + k.hgt / 2]];
+    const out = { sockets: socks.length, channels: [], units: [] };
+    for (const k of socks) {
+      const R = rect(k);
+      for (const l of this.lines) {
+        if (l.surf !== 'wall' || l.wall !== k.wall) continue;
+        const [p, q] = this.ends(l), L = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1, hw = this.dims(l)[0] / 2;
+        const n = [-(q[1] - p[1]) / L * hw, (q[0] - p[0]) / L * hw];
+        if (satHit([[p[0] - n[0], p[1] - n[1]], [q[0] - n[0], q[1] - n[1]], [q[0] + n[0], q[1] + n[1]], [p[0] + n[0], p[1] + n[1]]], R)) out.channels.push({ line: l.id, kind: l.kind, thick: this.isThick(l), wall: l.wall, socket: k.id });
+      }
+      for (const u of units) {
+        if (!this.isV4Unit(u) || u.hidden || u.wall !== k.wall) continue;
+        const P = this.unitOutline(u);
+        if (P && satHit(P, R)) out.units.push({ id: u.id, wall: u.wall, socket: k.id });
+      }
+    }
+    return out;
   }
 
   typeCounts(units) {
@@ -749,6 +795,16 @@ export class V4Grid {
 
 // the v4 walls in order (the generator's ORDER; W-window carries no squares)
 export const G_ORDER = ['W-chamfer', 'N-west', 'N-east', 'E', 'S-west', 'W-south', 'W-north', 'W-window'];
+
+// separating-axis overlap of two convex polygons ([[x, y], ...])
+function satHit(A, B) {
+  for (const P of [A, B]) for (let i = 0; i < P.length; i++) {
+    const a = P[i], b = P[(i + 1) % P.length], n = [a[1] - b[1], b[0] - a[0]];
+    const pa = A.map((p) => p[0] * n[0] + p[1] * n[1]), pb = B.map((p) => p[0] * n[0] + p[1] * n[1]);
+    if (Math.max(...pa) < Math.min(...pb) - 1e-9 || Math.max(...pb) < Math.min(...pa) - 1e-9) return false;
+  }
+  return true;
+}
 
 // intersect the infinite line p + t dv with the segment a-b: {t (along the line), s (0..1 along a-b)} or null
 function cross2(p, dv, a, b) {

@@ -206,6 +206,7 @@ export class Units {
     if (!w) return;
     u.rot = ((((u.rot + 180) % 360) + 360) % 360) - 180;
     u.rpm = Math.max(0, u.rpm);
+    if (w.kind === 'air') return; // Version 7: on a 3D channel - the pose is u.air
     if (w.kind === 'floor' || w.kind === 'ceiling') {
       // keep floor units inside the gallery floor polygon (fall back: leave as is if outside)
       const b = this.room.bounds();
@@ -221,6 +222,14 @@ export class Units {
   // world pose of a unit's frame (origin = funnel axis on the wall face)
   unitMatrix(u, out = new THREE.Matrix4()) {
     const gap0 = UNIT_PARAMS.wallGapMm / 1000;
+    if (u.wall === 'AIR' && u.air) {
+      // Version 7: a Pinrose on a channel in free space. air.o = funnel axis point (world m), X / Y / Z = the unit frame
+      // axes in world (Y = tip axis, Z = out of the cover's front)
+      const a = u.air;
+      out.makeBasis(new THREE.Vector3(...a.X), new THREE.Vector3(...a.Y), new THREE.Vector3(...a.Z));
+      out.setPosition(a.o[0], a.o[1], a.o[2]);
+      return out;
+    }
     if (u.wall === 'FLOOR') {
       // lying on the floor, funnel up; roll 0 = tip toward plan north
       const base = new THREE.Matrix4().makeBasis(new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0, -1), new THREE.Vector3(0, 1, 0));

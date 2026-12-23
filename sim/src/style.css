@@ -57,3 +57,6 @@ button.mini { padding: 0 5px; margin-left: 6px; font-size: 10px; line-height: 16
 .readout table.rt td, .readout table.rt th { padding: 1px 4px; text-align: right; }
 .readout table.rt td:first-child, .readout table.rt th:first-child { text-align: left; }
 .readout table.rt tr.tot td { border-top: 1px solid var(--line); font-weight: 600; }
+/* Version 7: 3D channel axis lock buttons */
+button.axis { min-width: 30px; font-weight: 600; }
+button.axis.on { background: var(--acc); color: #1b1b1b; border-color: var(--acc); }

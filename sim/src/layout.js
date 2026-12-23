@@ -56,13 +56,15 @@ export function layoutToJSON(state) {
       format: 'pinrose-layout',
       version: 3,
       savedAt: new Date().toISOString(),
-      room: { wallHeightCm: state.room.wallHeight, optionalWallsEnabled: state.room.optionalEnabled },
+      room: { geometry: state.room.id ?? 'v1', wallHeightCm: state.room.wallHeight, optionalWallsEnabled: state.room.optionalEnabled },
       seed: state.seed,
       units: state.units.units.filter((u) => u.wall !== 'FLOOR').map(({ zone, ...u }) => u),
       // v3: units lying on the floor (funnel up): x / z = plan x / plan y (cm), rot = turn about the vertical
       floorUnits: state.units.units.filter((u) => u.wall === 'FLOOR').map(({ id, s, h, rot, rpm, dir, on, hidden, seat, tilt, ref, lk }) => ({ id, surf: 'floor', x: s, z: h, rot, rpm, dir, on, ...(hidden ? { hidden } : {}), ...(seat ? { seat } : {}), ...(tilt !== undefined ? { tilt, ref, lk } : {}) })),
       // v4: the square grid (Version 4) - channels in wall frames + snap columns; its units carry tilt (printed type)
       v4: state.v4?.toJSON(),
+      // v7: channels in free 3D space (polylines, plan cm + height); units on them have wall 'AIR' + on3d
+      space: state.space?.toJSON(),
       // v3: channels on the floor, plan cm, kind thick (30x17) / thin (17x17)
       floorLines: state.sponge?.floorLines.map((l) => ({ id: l.id, a: [...l.a], b: [...l.b], kind: l.kind })) ?? [],
       sponge: state.sponge?.toJSON(),

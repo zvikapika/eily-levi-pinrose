@@ -6,18 +6,7 @@ export const CM = 0.01;
 
 export class Room {
   constructor(data) {
-    this.data = data;
-    this.wallHeight = data.wallHeightCm ?? 350;
-    this.optionalEnabled = false;
-    this.walls = data.walls.map((w) => prepWall(w, data.defaultThicknessCm ?? 20));
-    this.byId = new Map(this.walls.map((w) => [w.id, w]));
-    // the floor as a mounting surface for units and grid lines: s = plan x, h = plan y (cm)
-    const bb = this.bounds();
-    this.floorSurface = { id: 'FLOOR', kind: 'floor', label: 'Floor', length: bb.maxX - bb.minX, segs: [], points: [] };
-    this.byId.set('FLOOR', this.floorSurface);
-    // the ceiling as a surface for units lying under it (funnel down): s = plan x, h = plan y (cm)
-    this.ceilSurface = { id: 'CEIL', kind: 'ceiling', label: 'Ceiling', length: bb.maxX - bb.minX, segs: [], points: [] };
-    this.byId.set('CEIL', this.ceilSurface);
+    this.initData(data);
     this.group = new THREE.Group();
     this.group.name = 'room';
     this.wallMat = new THREE.MeshStandardMaterial({ color: 0xf2f0ea, roughness: 0.92, metalness: 0 });
@@ -31,9 +20,34 @@ export class Room {
     this.build();
   }
 
+  // the room geometry (walls, zones, ceiling grid, features). Version 7 swaps it for the measured space (room_v7.json);
+  // id = data.id ('v1' = the original plan reading in room.json)
+  initData(data) {
+    this.data = JSON.parse(JSON.stringify(data));
+    this.id = data.id ?? 'v1';
+    this.wallHeight = data.wallHeightCm ?? 350;
+    this.optionalEnabled = this.optionalEnabled ?? false;
+    this.walls = this.data.walls.map((w) => prepWall(w, this.data.defaultThicknessCm ?? 20));
+    this.byId = new Map(this.walls.map((w) => [w.id, w]));
+    // the floor as a mounting surface for units and grid lines: s = plan x, h = plan y (cm)
+    const bb = this.bounds();
+    this.floorSurface = { id: 'FLOOR', kind: 'floor', label: 'Floor', length: bb.maxX - bb.minX, segs: [], points: [] };
+    this.byId.set('FLOOR', this.floorSurface);
+    // the ceiling as a surface for units lying under it (funnel down): s = plan x, h = plan y (cm)
+    this.ceilSurface = { id: 'CEIL', kind: 'ceiling', label: 'Ceiling', length: bb.maxX - bb.minX, segs: [], points: [] };
+    this.byId.set('CEIL', this.ceilSurface);
+    // Version 7: Pinroses on channels in free space (u.air = their pose): s, h = plan x, y
+    this.airSurface = { id: 'AIR', kind: 'air', label: 'In the space (3D channel)', length: 0, segs: [], points: [] };
+    this.byId.set('AIR', this.airSurface);
+  }
+  setData(data) {
+    this.initData(data);
+    this.build();
+  }
+
   mountable(w) {
     if (!w) return false;
-    if (w.kind === 'floor' || w.kind === 'ceiling') return true;
+    if (w.kind === 'floor' || w.kind === 'ceiling' || w.kind === 'air') return true;
     return w.kind === 'target' || (w.kind === 'optional' && this.optionalEnabled);
   }
   mountableWalls() {
@@ -45,7 +59,7 @@ export class Room {
 
   // plan position + face normal of a unit / surface point: walls use (s along, h up), the floor uses (x, y) in plan
   surfPoint(surf, a, b) {
-    if (surf === 'FLOOR' || surf === 'CEIL') return { x: a, y: b, n: [0, 0], u: [1, 0], floor: surf === 'FLOOR', ceiling: surf === 'CEIL' };
+    if (surf === 'FLOOR' || surf === 'CEIL' || surf === 'AIR') return { x: a, y: b, n: [0, 0], u: [1, 0], floor: surf === 'FLOOR', ceiling: surf === 'CEIL' };
     return this.pointAt(this.byId.get(surf), a);
   }
   unitPlan(u) { return this.surfPoint(u.wall, u.s, u.h); }
@@ -146,6 +160,24 @@ export class Room {
     this.ceiling.position.y = H;
     this.ceiling.visible = this._ceilingVisible ?? false;
     this.group.add(this.ceiling);
+    // lower ceilings (Version 7: the entrance, H 234) - a ceiling patch + the drop (soffit) along the zone edge
+    this.lowCeilings = [];
+    for (const z of this.data.zones ?? []) {
+      if (!z.ceilingCm) continue;
+      const sh = new THREE.Shape(z.polygon.map(([x, y]) => new THREE.Vector2(x * CM, -y * CM)));
+      const m = new THREE.Mesh(new THREE.ShapeGeometry(sh), this.ceilMat);
+      m.rotation.x = -Math.PI / 2; m.position.y = z.ceilingCm * CM; m.name = 'lowCeiling';
+      this.group.add(m); this.lowCeilings.push(m);
+      const P = z.polygon;
+      for (let i = 0; i < P.length; i++) {
+        const a = P[i], c = P[(i + 1) % P.length], len = Math.hypot(c[0] - a[0], c[1] - a[1]);
+        const s = new THREE.Mesh(new THREE.BoxGeometry(len * CM, (this.wallHeight - z.ceilingCm) * CM, 0.02), this.ceilMat);
+        s.position.set(((a[0] + c[0]) / 2) * CM, ((this.wallHeight + z.ceilingCm) / 2) * CM, ((a[1] + c[1]) / 2) * CM);
+        s.rotation.y = Math.atan2(-(c[1] - a[1]), c[0] - a[0]);
+        this.group.add(s); this.lowCeilings.push(s);
+      }
+      for (const o of this.lowCeilings) o.visible = this._ceilingVisible ?? false;
+    }
     this.buildPlanOverlay();
   }
 
@@ -184,13 +216,14 @@ export class Room {
       window: new THREE.MeshStandardMaterial({ color: 0xa9cfe2, roughness: 0.1, metalness: 0.1, emissive: 0xcfe6ff, emissiveIntensity: 0.55 }), // daylight
       frame: new THREE.MeshStandardMaterial({ color: 0x55585c, roughness: 0.4, metalness: 0.5 }),
       other: new THREE.MeshStandardMaterial({ color: 0xff5a5a, roughness: 0.6 }),
+      pier: new THREE.MeshStandardMaterial({ color: 0xb9ad9a, roughness: 0.9 }), // Version 7: the 0.10 wider part of the top wall (marked zone)
     };
     for (const f of this.features) {
       const w = this.byId.get(f.wall);
       if (!w) continue;
       const p = this.pointAt(w, f.s);
       const rot = Math.atan2(-p.u[1], p.u[0]);
-      const depth = f.type === 'window' ? 1.0 : f.type === 'socket' ? 2.0 : 1.0;
+      const depth = f.type === 'window' ? 1.0 : f.type === 'socket' ? 2.0 : f.type === 'pier' ? 2.5 : 1.0;
       const m = new THREE.Mesh(new THREE.BoxGeometry(f.w * CM, f.hgt * CM, depth * CM), this.featMats[f.type] ?? this.featMats.other);
       m.position.set((p.x + p.n[0] * depth / 2) * CM, f.h * CM, (p.y + p.n[1] * depth / 2) * CM);
       m.rotation.y = rot;
@@ -253,6 +286,7 @@ export class Room {
   setCeilingVisible(v) {
     this._ceilingVisible = v;
     if (this.ceiling) this.ceiling.visible = v;
+    for (const o of this.lowCeilings ?? []) o.visible = v;
   }
 
   // overview "cutaway": walls whose mounting face points away from the camera become see-through

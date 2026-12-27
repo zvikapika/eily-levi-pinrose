@@ -12,3 +12,8 @@ lit_02: `... FLOORCRACK=0 PANELK=3500 FILLW=200 PANG=90 WBT=4000 WBTINT=0 CAMPOS
 `FLOORCRACK=0` removes the Voronoi crack lines that read as mesh seams (`interior_lit_01` re-rendered with it).
 
 Round 2 (artist): 1.5 m thinning `THIN=1.5 THINSEED=6` -> 21 of 60 units (L10 / R11, 4 on floor, min c-c 1.53 m). Dark fill `DARKFILL=10` (interiors) / `2` (exterior). Lit side: `PANELK=3500 FILLW=200 WBT=4000 WBTINT=0 MDFPLAIN=1 PANG=-90`, exposure -1.0. Exterior: `PANG=90 PANELNOGLOSS=1 PIPEUNLINK=1 GAPW=120 EXTBG=0.03 FLOORCRACK=0`.
+
+## Round 3 (2026-12-27) - random layout + partition as in V7
+`RAND=100` (replaces THIN): variable-radius Poisson pick on the V7 nodes, min 1.5 m, 2 empty zones, all 9 types, extra 0/90/180/270 spin so neighbours differ -> 18 of 60 (L8 / R10, 3 floor), min c-c 1.50 m, nearest-neighbour 1.50-3.97 m, heights 0.53-2.42 m.
+`PARTGLB=1`: the V7 `Partitions` group as exported (5 panels in zig-zag along the line, open between), brown MDF `MDF0=b39372 MDF1=c4a582 MDFPLAIN=1`.
+Re-rendered: `interior_dark_01/02` (96 spp), `interior_lit_02_gap` (CAMPOS=15.0,-6.6,1.35 CAMTGT=11.3,-2.2,1.3 LENS=22, 128 spp), `exterior_cinematic_dark_inner` (128 spp). `contact.jpg` = these four. `interior_lit_01` is still the round-2 (thinned) layout. Funnels still stub cups.

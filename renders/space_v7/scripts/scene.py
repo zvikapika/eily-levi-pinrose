@@ -462,7 +462,7 @@ elif SHOT == 'int5':  # view across into the second space through the partition
 # ---------- world & render ----------
 world = bpy.data.worlds.new('W'); sc.world = world; world.use_nodes = True
 bg = world.node_tree.nodes['Background']
-bg.inputs['Color'].default_value = (0.55, 0.56, 0.58, 1) if exterior else ((0.01, 0.01, 0.012, 1) if DARK else (0.25, 0.25, 0.25, 1))
+bg.inputs['Color'].default_value = (0.55, 0.56, 0.58, 1) if exterior else ((0.0, 0.0, 0.0, 1) if DARK else (0.25, 0.25, 0.25, 1))
 bg.inputs['Strength'].default_value = 1.0
 if exterior:
     bg.inputs['Strength'].default_value = 0.08

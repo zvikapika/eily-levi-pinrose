@@ -265,7 +265,7 @@ def mat_col(name, hexc, rough=0.8, sheen=0.0, sss=0.0):
 def skin_obj(name, verts, edges, radii, mat, subd=2):
     me = bpy.data.meshes.new(name); me.from_pydata(verts, edges, []); me.update()
     o = bpy.data.objects.new(name, me); sc.collection.objects.link(o)
-    o.modifiers.new('skin', 'SKIN')
+    sk = o.modifiers.new('skin', 'SKIN'); sk.use_smooth_shade = True
     for i, r in enumerate(radii):
         me.skin_vertices[0].data[i].radius = r
     me.skin_vertices[0].data[0].use_root = True
@@ -373,8 +373,8 @@ if SHOT == 'ext':
     person(1.80, False, (13.6, -3.6, 0), 30, 'walk', MAN_C)
 elif SHOT == 'int1':  # long wall perspective (right space, north wall)
     camera((10.2, -6.9, 1.6), (16.6, -0.6, 1.25), 24)
-    person(1.65, True, (14.3, -1.25, 0), 10, 'look', WOMAN_C)
-    person(1.80, False, (12.9, -2.9, 0), -35, 'walk', MAN_C)
+    person(1.65, True, (15.2, -1.3, 0), 15, 'look', WOMAN_C)
+    person(1.80, False, (12.2, -3.1, 0), -40, 'walk', MAN_C)
 elif SHOT == 'int2':  # corner where the wall grid meets the ceiling grid (left space SW corner)
     camera((6.4, -1.6, 1.6), (0.4, -7.6, 2.05), 24)
     person(1.80, False, (2.1, -6.3, 0), 215, 'look', MAN_C)

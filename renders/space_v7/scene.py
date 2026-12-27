@@ -103,6 +103,9 @@ m, b = P('Partition_cork')
 nt = m.node_tree
 tc = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1, 1, 40)
 nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 6; nz.inputs['Detail'].default_value = 8
+if os.environ.get('MDFPLAIN'):
+    # plain fine painted-MDF grain: isotropic (no stretched streaks), very low contrast
+    mp.inputs['Scale'].default_value = (1, 1, 1); nz.inputs['Scale'].default_value = 60; nz.inputs['Detail'].default_value = 3
 cr = nt.nodes.new('ShaderNodeValToRGB'); cr.color_ramp.elements[0].color = (*srgb(os.environ.get('MDF0','bfa27f')), 1); cr.color_ramp.elements[1].color = (*srgb(os.environ.get('MDF1','d3bb98')), 1)
 nt.links.new(tc.outputs['Object'], mp.inputs[0]); nt.links.new(mp.outputs[0], nz.inputs[0]); nt.links.new(nz.outputs['Fac'], cr.inputs[0]); nt.links.new(cr.outputs[0], b.inputs['Base Color'])
 b.inputs['Roughness'].default_value = 0.55

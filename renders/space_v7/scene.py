@@ -569,7 +569,7 @@ def camera(pos, target, lens, fstop=None, focus=None):
     cd = bpy.data.cameras.new('Cam'); cd.lens = lens; cd.sensor_width = 36
     o = bpy.data.objects.new('Cam', cd); sc.collection.objects.link(o)
     o.location = pos
-    if os.environ.get('LEVEL') and not fstop:
+    if os.environ.get('LEVEL') and (not fstop or os.environ.get('LEVELDOF')):
         # architectural framing: level camera (plumb verticals), the original pitch becomes a lens shift
         dv = Vector(target) - Vector(pos); hd = dv.xy.length
         cd.shift_y = (dv.z / hd) * lens / 36.0
@@ -628,6 +628,31 @@ elif SHOT == 'dark2':  # dark space S-west wall, partition gap glow on the left
     camera(tuple(float(x) for x in os.environ.get('CAMPOS', '6.6,-4.6,1.1').split(',')), tuple(float(x) for x in os.environ.get('CAMTGT', '2.6,-8.3,1.4').split(',')), float(os.environ.get('LENS', '24')))
 elif SHOT == 'lit2':  # lit side, looking along the partition, open panel shows the dark space beyond
     camera(tuple(float(x) for x in os.environ.get('CAMPOS', '11.2,-0.9,1.3').split(',')), tuple(float(x) for x in os.environ.get('CAMTGT', '8.4,-5.6,1.15').split(',')), float(os.environ.get('LENS', '24')))
+elif SHOT == 'lit3':  # close lit frame: 3-4 wall units, 40-50 mm, level camera + shift, slight DOF
+    # walls of the lit (right) space: N (y=0), E (x=18.4), S (y=-8.35); pick the wall cluster with most units
+    wallsdef = {'N': (lambda c: -c.y, Vector((0, -1, 0)), lambda c: c.x),
+                'E': (lambda c: 18.4 - c.x, Vector((-1, 0, 0)), lambda c: c.y),
+                'S': (lambda c: c.y + 8.35, Vector((0, 1, 0)), lambda c: c.x)}
+    cands = []
+    for wn, (dist, nrm, along) in wallsdef.items():
+        on = [(n, c) for n, c in UC if c.x > 8.9 and dist(c) < 0.15 and float(os.environ.get('CLZMIN', '0.3')) < c.z < 2.5]
+        for n0, c0 in on:
+            grp = [(n, c) for n, c in on if abs(along(c) - along(c0)) < float(os.environ.get('CLW', '0.9'))]
+            hs = sorted(c.z for _, c in grp)
+            cands.append((len(grp), hs[-1] - hs[0] if len(hs) > 1 else 0, wn, n0, grp))
+    cands.sort(key=lambda t: (-t[0], -t[1]))
+    for cc in cands[:8]: print('LIT3CAND', cc[2], cc[3], cc[0], 'hspread=%.2f' % cc[1], [(round(c.x, 2), round(c.y, 2), round(c.z, 2)) for _, c in cc[4]])
+    pick = cands[int(os.environ.get('CLPICK', '0'))]
+    k, hsp, wn, n0, grp = pick
+    dist, nrm, along = wallsdef[wn]
+    cen = sum((c for _, c in grp), Vector()) / len(grp)
+    side = Vector((-nrm.y, nrm.x, 0))
+    D = float(os.environ.get('CLD', '2.5')); off = float(os.environ.get('CLOFF', '0.9'))
+    pos = Vector((cen.x, cen.y, 1.6)) + nrm * D + side * off
+    tgt = Vector((cen.x, cen.y, cen.z))
+    near = min((c for _, c in grp), key=lambda c: (c - pos).length)
+    print('LIT3', wn, n0, 'units', k, 'cam', tuple(round(v, 2) for v in pos), 'focus', round((near - pos).length, 2))
+    camera(tuple(pos), tuple(tgt), float(os.environ.get('LENS', '45')), fstop=float(os.environ.get('FSTOP', '4.0')), focus=(near - pos).length)
 elif SHOT == 'int4':  # floor spill lines
     camera((15.6, -6.0, 1.6), (18.0, -1.5, 0.3), 26)
 elif SHOT == 'int5':  # view across into the second space through the partition
@@ -636,6 +661,12 @@ elif SHOT == 'int5':  # view across into the second space through the partition
     person(1.80, False, (6.6, -2.3, 0), -70, 'walk', MAN_C)
 
 # ---------- funnel tubes (artist: the soft tan latex "Penrose drain" hanging out of each cup; not in the GLB) ----------
+if os.environ.get('FIGS'):   # explicit figures "h,f,x,y,yaw,pose;..." (used as SDXL guides; ignores NOFIG)
+    NOFIG = False
+    for spec in os.environ['FIGS'].split(';'):
+        h, f, x, y, yw, ps = spec.split(',')
+        person(float(h), f == '1', (float(x), float(y), 0), float(yw), ps, WOMAN_C if f == '1' else MAN_C)
+        print('FIG', spec)
 if os.environ.get('TUBES', '0') not in ('', '0'):
     tm = bpy.data.materials.new('Funnel_tube'); tm.use_nodes = True; tb = tm.node_tree.nodes['Principled BSDF']
     tb.inputs['Base Color'].default_value = (*srgb(os.environ.get('TUBECOL', 'd6bf92')), 1); tb.inputs['Roughness'].default_value = 0.42

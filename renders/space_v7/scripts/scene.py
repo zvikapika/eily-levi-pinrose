@@ -1,7 +1,7 @@
 """Pinrose gallery V7 photoreal scene builder + renderer.
 blender -b -P scene.py -- <shot> <width> <samples> <outfile> [lit=L|R|both]
 """
-import bpy, sys, math, random, mathutils
+import bpy, sys, math, random, mathutils, os
 from mathutils import Vector
 
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
@@ -134,9 +134,26 @@ def cyl(name, p0, p1, r, mat, verts=16):
     bpy.ops.object.shade_smooth()
     return o
 
-for i in range(1, 6):
-    e = bpy.data.objects.get(f'Partition_{i}')
-    if e: e.matrix_world = mathutils.Matrix.Translation((0, (i - 1) * (1.04 - 0.22), 0)) @ e.matrix_world
+DARK = os.environ.get('DARK', '')   # the inner space (far from the glass doors) is dark, Pinroses glow
+for o in list(sc.objects):
+    if DARK and o.name.startswith(('Partition_1', 'Partition_2', 'Partition_3', 'Partition_4', 'Partition_5', 'Partition_mechanism')):
+        o.hide_render = True
+    if DARK == 'L' and (o.name.startswith('Window_WIN1') or (o.parent and o.parent.name.startswith('Window_WIN1'))):
+        o.hide_render = True
+PX = 8.53; PW = 1.04; PT = 0.05
+def panel(y_hinge, ang_deg):
+    # panel hinged at (PX, y_hinge), extending towards -y, rotated about z
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, -PW / 2, 1.43))
+    o = bpy.context.object; o.name = 'PartPanel'; o.scale = (PT, PW - 0.006, 2.86); bpy.ops.object.transform_apply(scale=True)
+    o.data.materials.append(bpy.data.materials['Partition_cork'])
+    for yy in (-0.012, -PW + 0.012):
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(0, yy, 1.43)); e = bpy.context.object; e.scale = (PT + 0.004, 0.024, 2.80)
+        bpy.ops.object.transform_apply(scale=True); e.data.materials.append(bpy.data.materials['Partition_aluminium']); e.parent = o
+    o.rotation_euler = (0, 0, math.radians(ang_deg)); o.location = (PX, y_hinge, 0)
+if DARK:
+  for i in range(4):
+    panel(-0.02 - i * PW, 0)
+  panel(-0.02 - 4 * PW, 38)   # last panel swung open -> gap to the foyer side
 ceilmat = setp('Ceiling', srgb('f1f0ec'), 0.9)
 exterior = SHOT.startswith('ext')
 if not exterior:
@@ -196,7 +213,7 @@ def spot(name, pos, target, power, space, size=40):
     return o
 
 # black tracks parallel to the perimeter pipes, spots aimed at walls
-for a, bb in gridsegs:
+for a, bb in (gridsegs if os.environ.get('SPOTS') == '1' else []):
     mid = (a + bb) / 2
     sp = 'L' if mid.x < 8.5 else 'R'
     S = spaces[sp]
@@ -239,9 +256,15 @@ for sp, S in spaces.items():
             if not exterior:
                 box('LED', (x - 0.3, y - 0.3, 2.855), (x + 0.3, y + 0.3, 2.86), panel_mat if lit(sp) else panel_off)
             ld = bpy.data.lights.new('Panel', 'AREA'); ld.shape = 'SQUARE'; ld.size = 0.6
-            ld.energy = (140 if not exterior else 260) if lit(sp) else 0.0; ld.color = kelvin(4300)
+            ld.energy = ((140 if not exterior else 260) * (1.9 if DARK else 1.0)) if lit(sp) else 0.0; ld.color = kelvin(4300)
             o = bpy.data.objects.new('Panel', ld); sc.collection.objects.link(o); o.location = (x, y, 2.85)
-    if not lit(sp):
+    if DARK and lit(sp) and not exterior:
+        # big soft bounce fill so the lit walls read evenly (no scallops)
+        ld = bpy.data.lights.new('Fill', 'AREA'); ld.shape = 'RECTANGLE'; ld.size = S['x1'] - S['x0'] - 0.6; ld.size_y = 7.6
+        ld.energy = 900; ld.color = kelvin(4300)
+        o = bpy.data.objects.new('Fill', ld); sc.collection.objects.link(o); o.location = ((S['x0'] + S['x1']) / 2, -4.2, 2.84)
+        o.visible_camera = False; o.visible_glossy = False
+    if not lit(sp) and not DARK:
         # faint residual glow so the dark space is not pure black
         ld = bpy.data.lights.new('Glow', 'AREA'); ld.shape = 'RECTANGLE'; ld.size = S['x1'] - S['x0'] - 1; ld.size_y = 6
         ld.energy = 25 if not exterior else 2.5; ld.color = kelvin(5500)
@@ -249,12 +272,37 @@ for sp, S in spaces.items():
         o.location = ((S['x0'] + S['x1']) / 2, -4.2, 2.8)
 
 # daylight through the window (west wall) - subtle, blind half down
-ld = bpy.data.lights.new('Window', 'AREA'); ld.shape = 'RECTANGLE'; ld.size = 0.85; ld.size_y = 1.0; ld.energy = 35 if lit('L') else 6
+ld = bpy.data.lights.new('Window', 'AREA'); ld.shape = 'RECTANGLE'; ld.size = 0.85; ld.size_y = 1.0; ld.energy = 0.0 if DARK == 'L' else (35 if lit('L') else 6)
 ld.color = kelvin(6500)
 o = bpy.data.objects.new('WindowLight', ld); sc.collection.objects.link(o); o.location = (0.03, -4.345, 2.0)
 o.rotation_euler = (0, math.radians(-90), 0)  # shine into the room (+X)
 try: o.visible_camera = False; o.visible_glossy = False
 except Exception as e: print('vis n/a', e)
+
+# ---------- Pinrose small lights in the dark space ----------
+if DARK:
+    S = spaces[DARK]
+    gm = bpy.data.materials['Pinrose_funnel'].copy(); gm.name = 'Pinrose_funnel_glow'
+    gb = gm.node_tree.nodes['Principled BSDF']
+    gb.inputs['Emission Color'].default_value = (*kelvin(2600), 1); gb.inputs['Emission Strength'].default_value = float(os.environ.get('CUPEM', '3.0'))
+    nglow = 0
+    for u in units:
+        ms = [c for c in u.children_recursive if c.type == 'MESH']
+        ws = [c.matrix_world @ Vector(v) for c in ms for v in c.bound_box]
+        if not ws: continue
+        cen = sum(ws, Vector()) / len(ws)
+        if not (S['x0'] - 0.3 < cen.x < S['x1'] + 0.1): continue
+        fun = [c for c in ms if c.data.materials and c.data.materials[0].name == 'Pinrose_funnel']
+        for c in fun:
+            c.material_slots[0].link = 'OBJECT'; c.material_slots[0].material = gm
+        fw = [c.matrix_world @ Vector(v) for c in fun for v in c.bound_box] or ws
+        fc = sum(fw, Vector()) / len(fw)
+        # push the light slightly out of the wall (away from the unit centre towards the room)
+        rc = Vector(((S['x0'] + S['x1']) / 2, -4.2, fc.z)); d = (rc - fc); d.z = 0; d.normalize()
+        ld = bpy.data.lights.new('PinLED', 'POINT'); ld.energy = float(os.environ.get('PINW', '0.6')); ld.color = kelvin(2600); ld.shadow_soft_size = 0.01
+        o = bpy.data.objects.new('PinLED', ld); sc.collection.objects.link(o); o.location = fc + d * 0.04
+        nglow += 1
+    print('GLOWS', nglow)
 
 # ---------- people (procedural, skin-modifier figures) ----------
 def mat_col(name, hexc, rough=0.8, sheen=0.0, sss=0.0):
@@ -278,7 +326,6 @@ def skin_obj(name, verts, edges, radii, mat, subd=2):
     for p in me.polygons: p.use_smooth = True
     return o
 
-import os
 NOFIG = os.environ.get('NOFIG') == '1'
 def person(height, female, loc, yaw_deg, pose='stand', cols=None):
     if NOFIG: return []
@@ -401,6 +448,10 @@ elif SHOT == 'int3':  # close-up of a few Pinroses
     side = Vector((-nrm.y, nrm.x, 0))
     pos = c + nrm * 0.95 + side * 0.55 + Vector((0, 0, -0.08))
     camera(tuple(pos), tuple(c - side * 0.25), 35, fstop=2.8, focus=(c - pos).length)
+elif SHOT == 'dark1':  # dramatic: inner (dark) space, N-west wall, low raking view, glowing Pinroses
+    camera(tuple(float(x) for x in os.environ.get('CAMPOS', '2.1,-2.5,0.95').split(',')), tuple(float(x) for x in os.environ.get('CAMTGT', '5.4,0,1.45').split(',')), float(os.environ.get('LENS', '22')))
+elif SHOT == 'dark2':  # dark space S-west wall, partition gap glow on the left
+    camera(tuple(float(x) for x in os.environ.get('CAMPOS', '6.6,-4.6,1.1').split(',')), tuple(float(x) for x in os.environ.get('CAMTGT', '2.6,-8.3,1.4').split(',')), float(os.environ.get('LENS', '24')))
 elif SHOT == 'int4':  # floor spill lines
     camera((15.6, -6.0, 1.6), (18.0, -1.5, 0.3), 26)
 elif SHOT == 'int5':  # view across into the second space through the partition
@@ -411,7 +462,7 @@ elif SHOT == 'int5':  # view across into the second space through the partition
 # ---------- world & render ----------
 world = bpy.data.worlds.new('W'); sc.world = world; world.use_nodes = True
 bg = world.node_tree.nodes['Background']
-bg.inputs['Color'].default_value = (0.55, 0.56, 0.58, 1) if exterior else (0.25, 0.25, 0.25, 1)
+bg.inputs['Color'].default_value = (0.55, 0.56, 0.58, 1) if exterior else ((0.01, 0.01, 0.012, 1) if DARK else (0.25, 0.25, 0.25, 1))
 bg.inputs['Strength'].default_value = 1.0
 if exterior:
     bg.inputs['Strength'].default_value = 0.08

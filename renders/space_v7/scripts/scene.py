@@ -1,0 +1,440 @@
+"""Pinrose gallery V7 photoreal scene builder + renderer.
+blender -b -P scene.py -- <shot> <width> <samples> <outfile> [lit=L|R|both]
+"""
+import bpy, sys, math, random, mathutils
+from mathutils import Vector
+
+argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
+SHOT = argv[0] if argv else 'int1'
+WIDTH = int(argv[1]) if len(argv) > 1 else 800
+SAMPLES = int(argv[2]) if len(argv) > 2 else 32
+OUT = argv[3] if len(argv) > 3 else f'/tmp/{SHOT}.png'
+LIT = argv[4] if len(argv) > 4 else 'both'
+GLB = '/Users/zvika/work/eily-levi-pinrose/sim/export/pinrose_V7.glb'
+random.seed(7)
+
+bpy.ops.wm.read_factory_settings(use_empty=True)
+sc = bpy.context.scene
+bpy.ops.import_scene.gltf(filepath=GLB)
+
+# ---------- checks ----------
+units = [o for o in sc.objects if o.type == 'EMPTY' and o.name.startswith('Pinrose_') and '_U' in o.name]
+n_thick = sum(1 for o in sc.objects if o.type == 'MESH' and o.data.materials and o.data.materials[0].name == 'Channel_thick_17x30')
+n_thin = sum(1 for o in sc.objects if o.type == 'MESH' and o.data.materials and o.data.materials[0].name == 'Channel_thin_17x17')
+print(f'CHECK units={len(units)} thick={n_thick} thin={n_thin} ch3d={sum(1 for o in sc.objects if "3D" in o.name)}')
+
+# ---------- materials ----------
+def P(name):
+    m = bpy.data.materials.get(name)
+    if m is None:
+        m = bpy.data.materials.new(name); m.use_nodes = True
+    return m, m.node_tree.nodes['Principled BSDF']
+
+def setp(name, col, rough=0.7, **kw):
+    m, b = P(name)
+    b.inputs['Base Color'].default_value = (*col, 1)
+    b.inputs['Roughness'].default_value = rough
+    for k, v in kw.items():
+        b.inputs[k].default_value = v
+    return m
+
+def srgb(h):
+    h = h.lstrip('#'); c = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    return tuple(x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in c)
+
+wall = setp('Walls', srgb('f2f2f0'), 0.92)
+setp('Walls_excluded', srgb('ecebe7'), 0.92)
+setp('Channel_thick_17x30', srgb('f4f3ef'), 0.42, **{'Specular IOR Level': 0.45})
+setp('Channel_thin_17x17', srgb('f4f3ef'), 0.42, **{'Specular IOR Level': 0.45})
+setp('Pinrose_cover', srgb('f2f1ec'), 0.55)
+setp('Pinrose_bracket', srgb('f2f1ec'), 0.55)
+setp('Pinrose_ring', srgb('ebe8df'), 0.5)
+setp('Skirting', srgb('4a4b4d'), 0.6)
+setp('Sockets', srgb('e9e9e6'), 0.4)
+setp('Socket_holes', srgb('2b2c2e'), 0.5)
+setp('Partition_aluminium', srgb('a9acb0'), 0.35, Metallic=1.0)
+setp('Partition_steel', srgb('2a2b2d'), 0.4, Metallic=0.8)
+setp('Partition_motor', srgb('202020'), 0.5)
+setp('Pier', srgb('ecebe7'), 0.92)
+setp('Window_frame', srgb('5a5c5e'), 0.4, Metallic=0.6)
+setp('CeilingGrid', srgb('f0efeb'), 0.35)
+# latex cup: cream, subsurface
+m, b = P('Pinrose_funnel')
+b.inputs['Base Color'].default_value = (*srgb('e9dcae'), 1)
+b.inputs['Roughness'].default_value = 0.38
+b.inputs['Subsurface Weight'].default_value = 0.6
+b.inputs['Subsurface Radius'].default_value = (0.004, 0.0025, 0.0012)
+b.inputs['Subsurface Scale'].default_value = 1.0
+# window: grey roller blind
+setp('Window', srgb('8d8f8f'), 0.9)
+# glass
+m, b = P('Glass_vitrine'); b.inputs['Base Color'].default_value = (0.85, 0.9, 0.9, 1)
+b.inputs['Transmission Weight'].default_value = 1.0; b.inputs['Roughness'].default_value = 0.03; b.inputs['IOR'].default_value = 1.5
+m, b = P('Glass_doors'); b.inputs['Base Color'].default_value = (*srgb('3b3127'), 1); b.inputs['Metallic'].default_value = 0.7; b.inputs['Roughness'].default_value = 0.35
+
+# partition panels: light brown wood-tone MDF with grain
+m, b = P('Partition_cork')
+nt = m.node_tree
+tc = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1, 1, 40)
+nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 6; nz.inputs['Detail'].default_value = 8
+cr = nt.nodes.new('ShaderNodeValToRGB'); cr.color_ramp.elements[0].color = (*srgb('a8794e'), 1); cr.color_ramp.elements[1].color = (*srgb('c49466'), 1)
+nt.links.new(tc.outputs['Object'], mp.inputs[0]); nt.links.new(mp.outputs[0], nz.inputs[0]); nt.links.new(nz.outputs['Fac'], cr.inputs[0]); nt.links.new(cr.outputs[0], b.inputs['Base Color'])
+b.inputs['Roughness'].default_value = 0.55
+
+# concrete floor
+m, b = P('Floor')
+nt = m.node_tree; N = nt.nodes; L = nt.links
+tc = N.new('ShaderNodeTexCoord')
+n1 = N.new('ShaderNodeTexNoise'); n1.inputs['Scale'].default_value = 0.6; n1.inputs['Detail'].default_value = 10; n1.inputs['Roughness'].default_value = 0.6
+n2 = N.new('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value = 9; n2.inputs['Detail'].default_value = 12; n2.inputs['Roughness'].default_value = 0.7
+vor = N.new('ShaderNodeTexVoronoi'); vor.feature = 'DISTANCE_TO_EDGE'; vor.inputs['Scale'].default_value = 0.35; vor.inputs['Randomness'].default_value = 1.0
+n3 = N.new('ShaderNodeTexNoise'); n3.inputs['Scale'].default_value = 3.0; n3.inputs['Detail'].default_value = 4
+for n in (n1, n2, n3): L.new(tc.outputs['Object'], n.inputs['Vector'])
+# warp voronoi for cracks
+mixv = N.new('ShaderNodeMix'); mixv.data_type = 'VECTOR'; mixv.inputs['Factor'].default_value = 0.08
+L.new(tc.outputs['Object'], mixv.inputs[4]); L.new(n3.outputs['Color'], mixv.inputs[5]); L.new(mixv.outputs[1], vor.inputs['Vector'])
+crack = N.new('ShaderNodeMapRange'); crack.inputs['From Min'].default_value = 0.0; crack.inputs['From Max'].default_value = 0.0035
+crack.inputs['To Min'].default_value = 0.0; crack.inputs['To Max'].default_value = 1.0
+L.new(vor.outputs['Distance'], crack.inputs['Value'])
+ramp = N.new('ShaderNodeValToRGB')
+ramp.color_ramp.elements[0].position = 0.3; ramp.color_ramp.elements[0].color = (*srgb('77787a'), 1)
+ramp.color_ramp.elements[1].position = 0.75; ramp.color_ramp.elements[1].color = (*srgb('a2a3a3'), 1)
+L.new(n1.outputs['Fac'], ramp.inputs[0])
+# fleck / fine variation
+mix1 = N.new('ShaderNodeMix'); mix1.data_type = 'RGBA'; mix1.blend_type = 'OVERLAY'; mix1.inputs['Factor'].default_value = 0.35
+L.new(ramp.outputs[0], mix1.inputs[6]); L.new(n2.outputs['Color'], mix1.inputs[7])
+mix2 = N.new('ShaderNodeMix'); mix2.data_type = 'RGBA'; mix2.blend_type = 'MULTIPLY'; mix2.inputs[7].default_value = (*srgb('4e4c49'), 1)
+inv = N.new('ShaderNodeMath'); inv.operation = 'SUBTRACT'; inv.inputs[0].default_value = 1.0
+L.new(crack.outputs[0], inv.inputs[1])
+fm = N.new('ShaderNodeMath'); fm.operation = 'MULTIPLY'; fm.inputs[1].default_value = 0.22
+L.new(inv.outputs[0], fm.inputs[0]); L.new(fm.outputs[0], mix2.inputs['Factor'])
+L.new(mix1.outputs[2], mix2.inputs[6]); L.new(mix2.outputs[2], b.inputs['Base Color'])
+rr = N.new('ShaderNodeMapRange'); rr.inputs['To Min'].default_value = 0.42; rr.inputs['To Max'].default_value = 0.78
+L.new(n2.outputs['Fac'], rr.inputs['Value']); L.new(rr.outputs[0], b.inputs['Roughness'])
+bump = N.new('ShaderNodeBump'); bump.inputs['Strength'].default_value = 0.08
+L.new(n2.outputs['Fac'], bump.inputs['Height']); L.new(bump.outputs[0], b.inputs['Normal'])
+
+# ---------- added architecture ----------
+def box(name, lo, hi, mat):
+    bpy.ops.mesh.primitive_cube_add(size=1, location=[(a + c) / 2 for a, c in zip(lo, hi)])
+    o = bpy.context.object; o.name = name
+    o.scale = [c - a for a, c in zip(lo, hi)]
+    bpy.ops.object.transform_apply(scale=True)
+    o.data.materials.append(mat if isinstance(mat, bpy.types.Material) else bpy.data.materials[mat])
+    return o
+
+def cyl(name, p0, p1, r, mat, verts=16):
+    p0, p1 = Vector(p0), Vector(p1); d = p1 - p0
+    bpy.ops.mesh.primitive_cylinder_add(vertices=verts, radius=r, depth=d.length, location=(p0 + p1) / 2)
+    o = bpy.context.object; o.name = name
+    o.rotation_euler = d.to_track_quat('Z', 'Y').to_euler()
+    o.data.materials.append(bpy.data.materials[mat] if isinstance(mat, str) else mat)
+    bpy.ops.object.shade_smooth()
+    return o
+
+for i in range(1, 6):
+    e = bpy.data.objects.get(f'Partition_{i}')
+    if e: e.matrix_world = mathutils.Matrix.Translation((0, (i - 1) * (1.04 - 0.22), 0)) @ e.matrix_world
+ceilmat = setp('Ceiling', srgb('f1f0ec'), 0.9)
+exterior = SHOT.startswith('ext')
+if not exterior:
+    box('Ceiling', (-0.3, -9.1, 2.86), (18.7, 0.3, 2.9), ceilmat)
+    box('Ceiling_foyer', (6.2, -11.1, 2.34), (18.7, -9.05, 2.38), ceilmat)
+
+# ceiling grid -> white round pipes on drop rods (keep the exported bars, hide under pipe)
+pipe_r = 0.022
+grid = [o for o in sc.objects if o.type == 'MESH' and o.data.materials and o.data.materials[0].name == 'CeilingGrid']
+gridsegs = []
+for o in grid:
+    ws = [o.matrix_world @ Vector(c) for c in o.bound_box]
+    lo = Vector([min(v[i] for v in ws) for i in range(3)]); hi = Vector([max(v[i] for v in ws) for i in range(3)])
+    o.hide_render = True
+    z = 2.716
+    if hi.x - lo.x > hi.y - lo.y:
+        y = (lo.y + hi.y) / 2; a, bb = Vector((lo.x, y, z)), Vector((hi.x, y, z))
+    else:
+        x = (lo.x + hi.x) / 2; a, bb = Vector((x, lo.y, z)), Vector((x, hi.y, z))
+    gridsegs.append((a, bb))
+    cyl('Pipe', a, bb, pipe_r, 'CeilingGrid')
+    n = max(2, int((bb - a).length / 1.2) + 1)
+    for i in range(n + 1):
+        p = a.lerp(bb, i / n)
+        cyl('Rod', p, p + Vector((0, 0, 0.15)), 0.004, 'Partition_steel', 8)
+
+# ---------- lighting ----------
+track_mat = setp('Track', srgb('1d1d1e'), 0.45)
+spot_body = setp('SpotBody', srgb('1a1a1b'), 0.35, Metallic=0.6)
+
+def kelvin(k):
+    # simple approximation (tanner helland) -> linear
+    t = k / 100
+    r = 255 if t <= 66 else 329.7 * ((t - 60) ** -0.1332)
+    g = 99.47 * math.log(t) - 161.1 if t <= 66 else 288.1 * ((t - 60) ** -0.0755)
+    bl = 255 if t >= 66 else (0 if t <= 19 else 138.5 * math.log(t - 10) - 305.0)
+    c = [max(0, min(255, v)) / 255 for v in (r, g, bl)]
+    return tuple(x ** 2.2 for x in c)
+
+WARM = kelvin(4000)
+spaces = {
+    'L': dict(x0=0.0, x1=8.2, y0=-8.35, y1=0.0),
+    'R': dict(x0=8.86, x1=18.4, y0=-8.35, y1=0.0),
+}
+def lit(space):
+    return LIT == 'both' or LIT == space
+
+def spot(name, pos, target, power, space, size=40):
+    ld = bpy.data.lights.new(name, 'SPOT'); ld.energy = power if lit(space) else 0.0
+    ld.spot_size = math.radians(size); ld.spot_blend = 0.75; ld.color = WARM; ld.shadow_soft_size = 0.03
+    o = bpy.data.objects.new(name, ld); sc.collection.objects.link(o)
+    o.location = pos
+    o.rotation_euler = (Vector(target) - Vector(pos)).to_track_quat('-Z', 'Y').to_euler()
+    # fixture body
+    d = (Vector(target) - Vector(pos)).normalized()
+    cyl('SpotHead', Vector(pos) - d * 0.02, Vector(pos) - d * 0.13, 0.035, spot_body, 20)
+    return o
+
+# black tracks parallel to the perimeter pipes, spots aimed at walls
+for a, bb in gridsegs:
+    mid = (a + bb) / 2
+    sp = 'L' if mid.x < 8.5 else 'R'
+    S = spaces[sp]
+    horiz = abs(bb.x - a.x) > abs(bb.y - a.y)
+    # which wall is nearest / does this pipe face a wall
+    if horiz:
+        dn = mid.y - S['y0']; up = S['y1'] - mid.y
+        if min(dn, up) > 1.6: continue
+        wy = S['y1'] if up < dn else S['y0']
+        off = 0.10 if wy > mid.y else -0.10
+        ta, tb = a + Vector((0, off, 0)), bb + Vector((0, off, 0))
+        box('Track', (min(ta.x, tb.x), ta.y - 0.017, 2.665), (max(ta.x, tb.x), ta.y + 0.017, 2.70), track_mat)
+        L_ = abs(tb.x - ta.x); n = max(2, int(L_ / 1.35))
+        for i in range(n):
+            p = ta.lerp(tb, (i + 0.5) / n); p.z = 2.64
+            spot('Spot', p, (p.x + random.uniform(-0.2, 0.2), wy, 1.35), 70, sp)
+    else:
+        dl = mid.x - S['x0']; dr = S['x1'] - mid.x
+        if min(dl, dr) > 1.6: continue
+        wx = S['x0'] if dl < dr else S['x1']
+        off = -0.10 if wx < mid.x else 0.10
+        ta, tb = a + Vector((off, 0, 0)), bb + Vector((off, 0, 0))
+        box('Track', (ta.x - 0.017, min(ta.y, tb.y), 2.665), (ta.x + 0.017, max(ta.y, tb.y), 2.70), track_mat)
+        L_ = abs(tb.y - ta.y); n = max(2, int(L_ / 1.35))
+        for i in range(n):
+            p = ta.lerp(tb, (i + 0.5) / n); p.z = 2.64
+            spot('Spot', p, (wx, p.y + random.uniform(-0.2, 0.2), 1.35), 70, sp)
+
+# recessed square LED panels (ceiling) as area lights + emissive panels
+panel_mat = bpy.data.materials.new('LEDPanel'); panel_mat.use_nodes = True
+pb = panel_mat.node_tree.nodes['Principled BSDF']; pb.inputs['Base Color'].default_value = (1, 1, 1, 1)
+pb.inputs['Emission Color'].default_value = (*kelvin(4300), 1); pb.inputs['Emission Strength'].default_value = 6.0
+panel_off = bpy.data.materials.new('LEDPanelOff'); panel_off.use_nodes = True
+panel_off.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (0.8, 0.8, 0.8, 1)
+for sp, S in spaces.items():
+    xs = [S['x0'] + (S['x1'] - S['x0']) * f for f in (0.3, 0.7)]
+    ys = [S['y0'] + (S['y1'] - S['y0']) * f for f in (0.25, 0.75)]
+    for x in xs:
+        for y in ys:
+            if not exterior:
+                box('LED', (x - 0.3, y - 0.3, 2.855), (x + 0.3, y + 0.3, 2.86), panel_mat if lit(sp) else panel_off)
+            ld = bpy.data.lights.new('Panel', 'AREA'); ld.shape = 'SQUARE'; ld.size = 0.6
+            ld.energy = (140 if not exterior else 260) if lit(sp) else 0.0; ld.color = kelvin(4300)
+            o = bpy.data.objects.new('Panel', ld); sc.collection.objects.link(o); o.location = (x, y, 2.85)
+    if not lit(sp):
+        # faint residual glow so the dark space is not pure black
+        ld = bpy.data.lights.new('Glow', 'AREA'); ld.shape = 'RECTANGLE'; ld.size = S['x1'] - S['x0'] - 1; ld.size_y = 6
+        ld.energy = 25 if not exterior else 2.5; ld.color = kelvin(5500)
+        o = bpy.data.objects.new('Glow', ld); sc.collection.objects.link(o)
+        o.location = ((S['x0'] + S['x1']) / 2, -4.2, 2.8)
+
+# daylight through the window (west wall) - subtle, blind half down
+ld = bpy.data.lights.new('Window', 'AREA'); ld.shape = 'RECTANGLE'; ld.size = 0.85; ld.size_y = 1.0; ld.energy = 60 if lit('L') else 8
+ld.color = kelvin(6500)
+o = bpy.data.objects.new('WindowLight', ld); sc.collection.objects.link(o); o.location = (0.03, -4.345, 2.0)
+o.rotation_euler = (0, math.radians(90), 0)
+
+# ---------- people (procedural, skin-modifier figures) ----------
+def mat_col(name, hexc, rough=0.8, sheen=0.0, sss=0.0):
+    m = bpy.data.materials.get(name) or bpy.data.materials.new(name); m.use_nodes = True
+    b = m.node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value = (*srgb(hexc), 1)
+    b.inputs['Roughness'].default_value = rough
+    if sheen: b.inputs['Sheen Weight'].default_value = sheen
+    if sss:
+        b.inputs['Subsurface Weight'].default_value = sss; b.inputs['Subsurface Scale'].default_value = 0.01
+    return m
+
+def skin_obj(name, verts, edges, radii, mat, subd=2):
+    me = bpy.data.meshes.new(name); me.from_pydata(verts, edges, []); me.update()
+    o = bpy.data.objects.new(name, me); sc.collection.objects.link(o)
+    o.modifiers.new('skin', 'SKIN')
+    for i, r in enumerate(radii):
+        me.skin_vertices[0].data[i].radius = r
+    me.skin_vertices[0].data[0].use_root = True
+    s = o.modifiers.new('subd', 'SUBSURF'); s.levels = subd; s.render_levels = subd
+    o.data.materials.append(mat)
+    for p in me.polygons: p.use_smooth = True
+    return o
+
+def person(height, female, loc, yaw_deg, pose='stand', cols=None):
+    k = height / 1.75
+    # joint positions in local space (y forward, x right), metres for 1.75 m person
+    st = 0.0 if pose == 'stand' else 1.0
+    J = {
+        'pelvis': (0, 0, 0.98), 'waist': (0, 0.0, 1.10), 'chest': (0, 0.01, 1.32), 'neck': (0, 0.0, 1.50),
+        'head': (0, 0.02, 1.63), 'crown': (0, 0.01, 1.74),
+        'lhip': (-0.09, 0, 0.94), 'rhip': (0.09, 0, 0.94),
+        'lknee': (-0.10, 0.02 + 0.12 * st, 0.52), 'rknee': (0.10, -0.03 - 0.06 * st, 0.51),
+        'lankle': (-0.11, -0.02 + 0.18 * st, 0.08), 'rankle': (0.11, -0.04 - 0.22 * st, 0.09 + 0.03 * st),
+        'ltoe': (-0.12, 0.13 + 0.18 * st, 0.03), 'rtoe': (0.12, 0.10 - 0.22 * st, 0.03 + 0.03 * st),
+        'lsho': (-0.19, 0, 1.44), 'rsho': (0.19, 0, 1.44),
+        'lelb': (-0.23, -0.03 - 0.06 * st, 1.15), 'relb': (0.23, 0.02 + 0.08 * st, 1.16),
+        'lwri': (-0.25, 0.02 - 0.08 * st, 0.90), 'rwri': (0.24, 0.07 + 0.10 * st, 0.91),
+        'lhand': (-0.255, 0.03 - 0.08 * st, 0.82), 'rhand': (0.245, 0.09 + 0.10 * st, 0.83),
+    }
+    if pose == 'look':  # hands behind back / one hand to chin variant
+        J.update({'lelb': (-0.22, -0.10, 1.17), 'relb': (0.22, -0.10, 1.17), 'lwri': (-0.08, -0.15, 1.02), 'rwri': (0.08, -0.15, 1.02),
+                  'lhand': (-0.02, -0.15, 0.99), 'rhand': (0.02, -0.15, 0.99)})
+    if female:
+        J['lsho'] = (-0.17, 0, 1.43); J['rsho'] = (0.17, 0, 1.43)
+        J['lhip'] = (-0.10, 0, 0.94); J['rhip'] = (0.10, 0, 0.94)
+    yaw = math.radians(yaw_deg)
+    R = mathutils.Matrix.Rotation(yaw, 3, 'Z')
+    def w(n):
+        v = Vector(J[n]) * k
+        return tuple(R @ v + Vector(loc))
+    c = cols
+    objs = []
+    # torso (top)
+    tn = ['pelvis', 'waist', 'chest', 'neck', 'lsho', 'lelb', 'lwri', 'rsho', 'relb', 'rwri']
+    tr = [(0.15, 0.11), (0.135, 0.095), (0.17, 0.11), (0.06, 0.06), (0.06, 0.06), (0.045, 0.045), (0.035, 0.035), (0.06, 0.06), (0.045, 0.045), (0.035, 0.035)]
+    if female:
+        tr[0] = (0.165, 0.12); tr[1] = (0.12, 0.09); tr[2] = (0.15, 0.115)
+    te = [(0, 1), (1, 2), (2, 3), (2, 4), (4, 5), (5, 6), (2, 7), (7, 8), (8, 9)]
+    objs.append(skin_obj('top', [w(n) for n in tn], te, [(a * k, b * k) for a, b in tr], c['top']))
+    # legs
+    ln = ['pelvis', 'lhip', 'lknee', 'lankle', 'rhip', 'rknee', 'rankle']
+    lr = [(0.14, 0.10), (0.085, 0.085), (0.06, 0.06), (0.045, 0.045), (0.085, 0.085), (0.06, 0.06), (0.045, 0.045)]
+    le = [(0, 1), (1, 2), (2, 3), (0, 4), (4, 5), (5, 6)]
+    objs.append(skin_obj('legs', [w(n) for n in ln], le, [(a * k, b * k) for a, b in lr], c['legs']))
+    # shoes
+    for s in 'lr':
+        objs.append(skin_obj('shoe', [w(s + 'ankle'), w(s + 'toe')], [(0, 1)], [(0.045 * k, 0.04 * k), (0.042 * k, 0.03 * k)], c['shoes'], 1))
+    # skin: neck/head/hands
+    objs.append(skin_obj('head', [w('neck'), w('head'), w('crown')], [(0, 1), (1, 2)], [(0.05 * k, 0.05 * k), (0.085 * k, 0.095 * k), (0.07 * k, 0.07 * k)], c['skin']))
+    for s in 'lr':
+        objs.append(skin_obj('hand', [w(s + 'wri'), w(s + 'hand')], [(0, 1)], [(0.03 * k, 0.025 * k), (0.035 * k, 0.018 * k)], c['skin'], 1))
+    # hair
+    if female:
+        hv = [tuple(Vector(w('crown')) + Vector((0, 0, 0.008)) * k), tuple(Vector(w('head')) + R @ Vector((0, -0.025, 0)) * k), tuple(Vector(w('head')) + R @ Vector((0, -0.07, -0.17)) * k)]
+        objs.append(skin_obj('hair', hv, [(0, 1), (1, 2)], [(0.09 * k, 0.09 * k), (0.102 * k, 0.104 * k), (0.085 * k, 0.045 * k)], c['hair']))
+    else:
+        hv = [w('crown'), tuple(Vector(w('head')) + R @ Vector((0, -0.02, 0.03)) * k)]
+        hv = [tuple(Vector(w('crown')) + R @ Vector((0, -0.01, 0.005)) * k), tuple(Vector(w('head')) + R @ Vector((0, -0.03, 0.02)) * k)]
+        objs.append(skin_obj('hair', hv, [(0, 1)], [(0.088 * k, 0.088 * k), (0.096 * k, 0.10 * k)], c['hair']))
+    if female and c.get('skirt'):
+        p0 = Vector(w('waist')); p1 = Vector(w('pelvis')) - Vector((0, 0, 0.45 * k))
+        bpy.ops.mesh.primitive_cone_add(vertices=32, radius1=0.26 * k, radius2=0.14 * k, depth=(p0 - p1).length, location=(p0 + p1) / 2)
+        o = bpy.context.object; o.data.materials.append(c['skirt']); bpy.ops.object.shade_smooth(); objs.append(o)
+    return objs
+
+WOMAN_C = dict(top=mat_col('w_top', 'e4ddd0', 0.85, 0.4), legs=mat_col('w_legs', '6b4a3a', 0.85, 0.4),
+               shoes=mat_col('w_shoes', '2a2421', 0.45), skin=mat_col('skin_w', 'c99a7d', 0.5, sss=0.3), hair=mat_col('hair_w', '3a2a20', 0.55, 0.6))
+MAN_C = dict(top=mat_col('m_top', '3e4a5a', 0.85, 0.4), legs=mat_col('m_legs', '5c574e', 0.8), shoes=mat_col('m_shoes', 'dddad3', 0.6),
+             skin=mat_col('skin_m', 'b58468', 0.5, sss=0.3), hair=mat_col('hair_m', '2b2522', 0.6, 0.5))
+
+# ---------- cameras ----------
+def camera(pos, target, lens, fstop=None, focus=None):
+    cd = bpy.data.cameras.new('Cam'); cd.lens = lens; cd.sensor_width = 36
+    o = bpy.data.objects.new('Cam', cd); sc.collection.objects.link(o)
+    o.location = pos
+    o.rotation_euler = (Vector(target) - Vector(pos)).to_track_quat('-Z', 'Y').to_euler()
+    if fstop:
+        cd.dof.use_dof = True; cd.dof.aperture_fstop = fstop
+        cd.dof.focus_distance = focus if focus else (Vector(target) - Vector(pos)).length
+    sc.camera = o
+    return o
+
+def unit_centres():
+    out = []
+    for u in units:
+        cov = [c for c in u.children if c.type == 'MESH']
+        if not cov: continue
+        ws = []
+        for c in cov:
+            ws += [c.matrix_world @ Vector(v) for v in c.bound_box]
+        out.append((u.name, sum(ws, Vector()) / len(ws)))
+    return out
+
+UC = unit_centres()
+aspect = 3 / 2
+if SHOT == 'ext':
+    camera((4.0, -19.5, 15.0), (9.2, -3.9, 0.0), 30)
+    aspect = 16 / 10
+    person(1.65, True, (4.2, -2.4, 0), 120, 'look', WOMAN_C)
+    person(1.80, False, (13.6, -3.6, 0), 30, 'walk', MAN_C)
+elif SHOT == 'int1':  # long wall perspective (right space, north wall)
+    camera((10.2, -6.9, 1.6), (16.6, -0.6, 1.25), 24)
+    person(1.65, True, (14.3, -1.25, 0), 10, 'look', WOMAN_C)
+    person(1.80, False, (12.9, -2.9, 0), -35, 'walk', MAN_C)
+elif SHOT == 'int2':  # corner where the wall grid meets the ceiling grid (left space SW corner)
+    camera((6.4, -1.6, 1.6), (0.4, -7.6, 2.05), 24)
+    person(1.80, False, (2.1, -6.3, 0), 215, 'look', MAN_C)
+    person(1.65, True, (3.9, -4.6, 0), 190, 'walk', WOMAN_C)
+elif SHOT == 'int3':  # close-up of a few Pinroses
+    # densest eye-level cluster
+    best = None
+    for n, c in UC:
+        if not (1.15 < c.z < 1.95): continue
+        k = sum(1 for _, d in UC if (d - c).length < 1.1)
+        if best is None or k > best[0]: best = (k, n, c)
+    k, n, c = best
+    print('CLOSEUP', n, c, k)
+    # wall normal: nearest wall plane
+    walls = {'W': (c.x, Vector((1, 0, 0))), 'E': (18.4 - c.x, Vector((-1, 0, 0))), 'N': (-c.y, Vector((0, -1, 0))), 'S': (c.y + 8.35, Vector((0, 1, 0)))}
+    nrm = min(walls.values(), key=lambda t: t[0])[1]
+    side = Vector((-nrm.y, nrm.x, 0))
+    pos = c + nrm * 0.95 + side * 0.55 + Vector((0, 0, -0.08))
+    camera(tuple(pos), tuple(c - side * 0.25), 35, fstop=2.8, focus=(c - pos).length)
+elif SHOT == 'int4':  # floor spill lines
+    camera((15.6, -6.0, 1.6), (18.0, -1.5, 0.3), 26)
+elif SHOT == 'int5':  # view across into the second space through the partition
+    camera((3.2, -6.4, 1.6), (12.5, -1.8, 1.35), 28)
+    person(1.65, True, (10.8, -2.4, 0), 70, 'look', WOMAN_C)
+    person(1.80, False, (6.6, -2.3, 0), -70, 'walk', MAN_C)
+
+# ---------- world & render ----------
+world = bpy.data.worlds.new('W'); sc.world = world; world.use_nodes = True
+bg = world.node_tree.nodes['Background']
+bg.inputs['Color'].default_value = (0.55, 0.56, 0.58, 1) if exterior else (0.25, 0.25, 0.25, 1)
+bg.inputs['Strength'].default_value = 1.0
+if exterior:
+    bg.inputs['Strength'].default_value = 0.08
+    for o in sc.objects:
+        if o.type == 'MESH' and o.data.materials and o.data.materials[0].name in ('Glass_vitrine',): o.hide_render = True
+    box('Ground', (-40, -40, -0.06), (60, 40, -0.02), setp('Ground', srgb('8a8986'), 0.9))
+    # wall tops cap material: section cut look
+    for o in sc.objects:
+        if o.type == 'MESH' and o.data.materials and o.data.materials[0].name in ('Walls', 'Walls_excluded'):
+            pass
+
+sc.render.engine = 'CYCLES'
+prefs = bpy.context.preferences.addons['cycles'].preferences
+prefs.compute_device_type = 'METAL'; prefs.get_devices()
+for d in prefs.devices: d.use = (d.type != "CPU")
+sc.cycles.device = 'GPU'
+print('DEVICE', sc.cycles.device, [d.name for d in prefs.devices if d.use])
+sc.cycles.samples = SAMPLES; sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
+sc.cycles.max_bounces = 8; sc.cycles.diffuse_bounces = 5; sc.cycles.glossy_bounces = 4; sc.cycles.transmission_bounces = 8
+sc.cycles.sample_clamp_indirect = 8.0
+sc.cycles.use_light_tree = True
+sc.render.resolution_x = WIDTH; sc.render.resolution_y = int(WIDTH / aspect); sc.render.resolution_percentage = 100
+sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Base Contrast'
+sc.view_settings.exposure = float(argv[5]) if len(argv) > 5 else (0.0 if not exterior else 0.3)
+try:
+    sc.view_settings.use_white_balance = True; sc.view_settings.white_balance_temperature = 4600
+except Exception as e: print('WB n/a', e)
+sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_depth = '16'
+sc.render.filepath = OUT
+if '--save' in argv:
+    bpy.ops.wm.save_as_mainfile(filepath=OUT.rsplit('.', 1)[0] + '.blend')
+bpy.ops.render.render(write_still=True)
+print('DONE', OUT)

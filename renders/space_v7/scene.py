@@ -81,7 +81,7 @@ setp('Partition_steel', srgb('2a2b2d'), 0.4, Metallic=0.8)
 setp('Partition_motor', srgb('202020'), 0.5)
 setp('Pier', srgb('ecebe7'), 0.92)
 setp('Window_frame', srgb('5a5c5e'), 0.4, Metallic=0.6)
-setp('CeilingGrid', srgb('f0efeb'), 0.35)
+setp('CeilingGrid', srgb(os.environ.get('PIPECOL', 'f0efeb')), float(os.environ.get('PIPEROUGH', '0.35')))
 # latex cup: cream, subsurface
 m, b = P('Pinrose_funnel')
 b.inputs['Base Color'].default_value = (*srgb('e9dcae'), 1)
@@ -285,7 +285,17 @@ for sp, S in spaces.items():
                 box('LED', (x - 0.3, y - 0.3, 2.855), (x + 0.3, y + 0.3, 2.86), panel_mat if lit(sp) else panel_off)
             ld = bpy.data.lights.new('Panel', 'AREA'); ld.shape = 'SQUARE'; ld.size = 0.6
             ld.energy = ((140 * (1.9 if DARK else 1.0)) if not exterior else (260 * (0.55 if DARK else 1.0))) if lit(sp) else 0.0; ld.color = kelvin(3700 if (exterior and DARK) else int(os.environ.get('PANELK', '4300')))
-            o = bpy.data.objects.new('Panel', ld); sc.collection.objects.link(o); o.location = (x, y, 2.85)
+            o = bpy.data.objects.new('Panel', ld); sc.collection.objects.link(o); o.location = (x, y, float(os.environ.get('EXTPANELZ', '2.85')) if exterior else 2.85)
+            if os.environ.get('PANELNOGLOSS'): o.visible_glossy = False   # no specular glint on the ceiling pipes
+            if exterior and os.environ.get('PIPEUNLINK'):
+                # the cutaway shows the pipe tops 11 cm under the panels -> hot streak; exclude pipes from panel lights
+                pc = bpy.data.collections.get('PipesRx')
+                if pc is None:
+                    pc = bpy.data.collections.new('PipesRx')
+                    for po in sc.objects:
+                        if po.type == 'MESH' and po.name.startswith(('Pipe', 'Rod')): pc.objects.link(po)
+                o.light_linking.receiver_collection = pc
+                for it in pc.collection_objects: it.light_linking.link_state = 'EXCLUDE'
     if DARK and lit(sp) and not exterior:
         # big soft bounce fill so the lit walls read evenly (no scallops)
         ld = bpy.data.lights.new('Fill', 'AREA'); ld.shape = 'RECTANGLE'; ld.size = S['x1'] - S['x0'] - 0.6; ld.size_y = 7.6

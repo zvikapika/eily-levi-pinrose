@@ -10,3 +10,5 @@ Accepted: `exterior_cinematic_dark_inner`, `interior_dark_01`, `interior_dark_02
 Dark settings: `DARK=L NOFIG=1 CUPEM=20 MDF0=b9b2a6 MDF1=cfc9be LEDR=0.5 PINW=3`, look `AgX - Medium High Contrast`, exposure -2.2 (interiors).
 lit_02: `... FLOORCRACK=0 PANELK=3500 FILLW=200 PANG=90 WBT=4000 WBTINT=0 CAMPOS=12.5,-4.0,1.3 CAMTGT=0.0,-6.2,1.35 LENS=35`, `lit2 2400 192 out.png R -1.0`.
 `FLOORCRACK=0` removes the Voronoi crack lines that read as mesh seams (`interior_lit_01` re-rendered with it).
+
+Round 2 (artist): 1.5 m thinning `THIN=1.5 THINSEED=6` -> 21 of 60 units (L10 / R11, 4 on floor, min c-c 1.53 m). Dark fill `DARKFILL=10` (interiors) / `2` (exterior). Lit side: `PANELK=3500 FILLW=200 WBT=4000 WBTINT=0 MDFPLAIN=1 PANG=-90`, exposure -1.0. Exterior: `PANG=90 PANELNOGLOSS=1 PIPEUNLINK=1 GAPW=120 EXTBG=0.03 FLOORCRACK=0`.

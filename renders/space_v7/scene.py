@@ -225,7 +225,7 @@ def cyl(name, p0, p1, r, mat, verts=16):
 
 DARK = os.environ.get('DARK', '')   # the inner space (far from the glass doors) is dark, Pinroses glow
 for o in list(sc.objects):
-    if DARK and o.name.startswith(('Partition_1', 'Partition_2', 'Partition_3', 'Partition_4', 'Partition_5', 'Partition_mechanism')):
+    if DARK and not os.environ.get('PARTGLB') and o.name.startswith(('Partition_1', 'Partition_2', 'Partition_3', 'Partition_4', 'Partition_5', 'Partition_mechanism')):
         o.hide_render = True
     if DARK == 'L' and (o.name.startswith('Window_WIN1') or (o.parent and o.parent.name.startswith('Window_WIN1'))):
         o.hide_render = True
@@ -240,7 +240,9 @@ def panel(y_hinge, ang_deg):
         bpy.ops.object.transform_apply(scale=True); e.data.materials.append(bpy.data.materials['Partition_aluminium']); e.parent = o
     o.rotation_euler = (0, 0, math.radians(ang_deg)); o.location = (PX, y_hinge, 0)
 FOLD = int(os.environ.get('FOLD', '0'))
-if DARK and FOLD:
+if DARK and os.environ.get('PARTGLB'):
+  print('PARTGLB: V7 Partitions group used as exported')
+elif DARK and FOLD:
   # artist: folding/sliding wall - panels move TOGETHER. FOLD = panels still closed in line from the north end;
   # the rest are pushed to the south (foyer) end and parked perpendicular to the track, stacked in a slight zig-zag
   # (as in media/space_photos/04.jpg) -> open gap between the closed run and the stack

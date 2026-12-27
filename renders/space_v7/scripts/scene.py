@@ -79,7 +79,7 @@ m, b = P('Partition_cork')
 nt = m.node_tree
 tc = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1, 1, 40)
 nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 6; nz.inputs['Detail'].default_value = 8
-cr = nt.nodes.new('ShaderNodeValToRGB'); cr.color_ramp.elements[0].color = (*srgb('bfa27f'), 1); cr.color_ramp.elements[1].color = (*srgb('d3bb98'), 1)
+cr = nt.nodes.new('ShaderNodeValToRGB'); cr.color_ramp.elements[0].color = (*srgb(os.environ.get('MDF0','bfa27f')), 1); cr.color_ramp.elements[1].color = (*srgb(os.environ.get('MDF1','d3bb98')), 1)
 nt.links.new(tc.outputs['Object'], mp.inputs[0]); nt.links.new(mp.outputs[0], nz.inputs[0]); nt.links.new(nz.outputs['Fac'], cr.inputs[0]); nt.links.new(cr.outputs[0], b.inputs['Base Color'])
 b.inputs['Roughness'].default_value = 0.55
 
@@ -108,7 +108,7 @@ L.new(ramp.outputs[0], mix1.inputs[6]); L.new(n2.outputs['Color'], mix1.inputs[7
 mix2 = N.new('ShaderNodeMix'); mix2.data_type = 'RGBA'; mix2.blend_type = 'MULTIPLY'; mix2.inputs[7].default_value = (*srgb('4e4c49'), 1)
 inv = N.new('ShaderNodeMath'); inv.operation = 'SUBTRACT'; inv.inputs[0].default_value = 1.0
 L.new(crack.outputs[0], inv.inputs[1])
-fm = N.new('ShaderNodeMath'); fm.operation = 'MULTIPLY'; fm.inputs[1].default_value = 0.22
+fm = N.new('ShaderNodeMath'); fm.operation = 'MULTIPLY'; fm.inputs[1].default_value = float(os.environ.get('FLOORCRACK', '0.22'))  # 0 = no voronoi crack lines (they read as mesh seams)
 L.new(inv.outputs[0], fm.inputs[0]); L.new(fm.outputs[0], mix2.inputs['Factor'])
 L.new(mix1.outputs[2], mix2.inputs[6]); L.new(mix2.outputs[2], b.inputs['Base Color'])
 rr = N.new('ShaderNodeMapRange'); rr.inputs['To Min'].default_value = 0.42; rr.inputs['To Max'].default_value = 0.78
@@ -153,7 +153,7 @@ def panel(y_hinge, ang_deg):
 if DARK:
   for i in range(4):
     panel(-0.02 - i * PW, 0)
-  panel(-0.02 - 4 * PW, 38)   # last panel swung open -> gap to the foyer side
+  panel(-0.02 - 4 * PW, float(os.environ.get('PANG', '38')))   # last panel swung open -> gap to the foyer side
 ceilmat = setp('Ceiling', srgb('f1f0ec'), 0.9)
 exterior = SHOT.startswith('ext')
 if not exterior:
@@ -199,6 +199,7 @@ spaces = {
     'R': dict(x0=8.86, x1=18.4, y0=-8.35, y1=0.0),
 }
 def lit(space):
+    if os.environ.get('LITOFF'): return False
     return LIT == 'both' or LIT == space
 
 def spot(name, pos, target, power, space, size=40):
@@ -245,7 +246,7 @@ for a, bb in (gridsegs if os.environ.get('SPOTS') == '1' else []):
 # recessed square LED panels (ceiling) as area lights + emissive panels
 panel_mat = bpy.data.materials.new('LEDPanel'); panel_mat.use_nodes = True
 pb = panel_mat.node_tree.nodes['Principled BSDF']; pb.inputs['Base Color'].default_value = (1, 1, 1, 1)
-pb.inputs['Emission Color'].default_value = (*kelvin(4300), 1); pb.inputs['Emission Strength'].default_value = 6.0
+pb.inputs['Emission Color'].default_value = (*kelvin(int(os.environ.get('PANELK', '4300'))), 1); pb.inputs['Emission Strength'].default_value = 6.0
 panel_off = bpy.data.materials.new('LEDPanelOff'); panel_off.use_nodes = True
 panel_off.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (0.8, 0.8, 0.8, 1)
 for sp, S in spaces.items():
@@ -256,12 +257,12 @@ for sp, S in spaces.items():
             if not exterior:
                 box('LED', (x - 0.3, y - 0.3, 2.855), (x + 0.3, y + 0.3, 2.86), panel_mat if lit(sp) else panel_off)
             ld = bpy.data.lights.new('Panel', 'AREA'); ld.shape = 'SQUARE'; ld.size = 0.6
-            ld.energy = ((140 * (1.9 if DARK else 1.0)) if not exterior else (260 * (0.55 if DARK else 1.0))) if lit(sp) else 0.0; ld.color = kelvin(3700 if (exterior and DARK) else 4300)
+            ld.energy = ((140 * (1.9 if DARK else 1.0)) if not exterior else (260 * (0.55 if DARK else 1.0))) if lit(sp) else 0.0; ld.color = kelvin(3700 if (exterior and DARK) else int(os.environ.get('PANELK', '4300')))
             o = bpy.data.objects.new('Panel', ld); sc.collection.objects.link(o); o.location = (x, y, 2.85)
     if DARK and lit(sp) and not exterior:
         # big soft bounce fill so the lit walls read evenly (no scallops)
         ld = bpy.data.lights.new('Fill', 'AREA'); ld.shape = 'RECTANGLE'; ld.size = S['x1'] - S['x0'] - 0.6; ld.size_y = 7.6
-        ld.energy = 900; ld.color = kelvin(4300)
+        ld.energy = float(os.environ.get('FILLW', '900')); ld.color = kelvin(int(os.environ.get('PANELK', '4300')))
         o = bpy.data.objects.new('Fill', ld); sc.collection.objects.link(o); o.location = ((S['x0'] + S['x1']) / 2, -4.2, 2.84)
         o.visible_camera = False; o.visible_glossy = False
     if not lit(sp) and not DARK:
@@ -271,6 +272,14 @@ for sp, S in spaces.items():
         o = bpy.data.objects.new('Glow', ld); sc.collection.objects.link(o)
         o.location = ((S['x0'] + S['x1']) / 2, -4.2, 2.8)
 
+# warm slice of light through the open partition panel (lit side -> dark floor)
+if DARK and float(os.environ.get('GAPW', '0')) > 0:
+    ld = bpy.data.lights.new('GapSpill', 'SPOT'); ld.energy = float(os.environ['GAPW']); ld.color = kelvin(3700)
+    ld.spot_size = math.radians(float(os.environ.get('GAPANG', '50'))); ld.spot_blend = 0.3; ld.shadow_soft_size = 0.05
+    o = bpy.data.objects.new('GapSpill', ld); sc.collection.objects.link(o)
+    o.location = (10.2, -4.75, 2.3)
+    o.rotation_euler = (Vector((6.0, -4.75, 0.0)) - o.location).to_track_quat('-Z', 'Y').to_euler()
+    o.visible_camera = False; o.visible_glossy = False
 # daylight through the window (west wall) - subtle, blind half down
 ld = bpy.data.lights.new('Window', 'AREA'); ld.shape = 'RECTANGLE'; ld.size = 0.85; ld.size_y = 1.0; ld.energy = 0.0 if DARK == 'L' else (35 if lit('L') else 6)
 ld.color = kelvin(6500)
@@ -300,6 +309,17 @@ if DARK:
         # push the light slightly out of the wall (away from the unit centre towards the room)
         rc = Vector(((S['x0'] + S['x1']) / 2, -4.2, fc.z)); d = (rc - fc); d.z = 0; d.normalize()
         ld = bpy.data.lights.new('PinLED', 'POINT'); ld.energy = float(os.environ.get('PINW', '0.6')); ld.color = kelvin(2600); ld.shadow_soft_size = 0.01
+        LR = float(os.environ.get('LEDR', '0'))
+        if LR > 0:
+            # short-range LED: window the falloff so each glow pools locally (no summed 1/r^2 fill across the room)
+            ld.use_nodes = True; lt = ld.node_tree; em = lt.nodes['Emission']
+            lp = lt.nodes.new('ShaderNodeLightPath')
+            dv = lt.nodes.new('ShaderNodeMath'); dv.operation = 'DIVIDE'; dv.inputs[1].default_value = LR
+            pw = lt.nodes.new('ShaderNodeMath'); pw.operation = 'POWER'; pw.inputs[1].default_value = 2.0
+            sb = lt.nodes.new('ShaderNodeMath'); sb.operation = 'SUBTRACT'; sb.inputs[0].default_value = 1.0; sb.use_clamp = True
+            sq = lt.nodes.new('ShaderNodeMath'); sq.operation = 'POWER'; sq.inputs[1].default_value = 2.0
+            lt.links.new(lp.outputs['Ray Length'], dv.inputs[0]); lt.links.new(dv.outputs[0], pw.inputs[0])
+            lt.links.new(pw.outputs[0], sb.inputs[1]); lt.links.new(sb.outputs[0], sq.inputs[0]); lt.links.new(sq.outputs[0], em.inputs['Strength'])
         o = bpy.data.objects.new('PinLED', ld); sc.collection.objects.link(o); o.location = fc + d * 0.04
         nglow += 1
     print('GLOWS', nglow)
@@ -452,6 +472,8 @@ elif SHOT == 'dark1':  # dramatic: inner (dark) space, N-west wall, low raking v
     camera(tuple(float(x) for x in os.environ.get('CAMPOS', '2.1,-2.5,0.95').split(',')), tuple(float(x) for x in os.environ.get('CAMTGT', '5.4,0,1.45').split(',')), float(os.environ.get('LENS', '22')))
 elif SHOT == 'dark2':  # dark space S-west wall, partition gap glow on the left
     camera(tuple(float(x) for x in os.environ.get('CAMPOS', '6.6,-4.6,1.1').split(',')), tuple(float(x) for x in os.environ.get('CAMTGT', '2.6,-8.3,1.4').split(',')), float(os.environ.get('LENS', '24')))
+elif SHOT == 'lit2':  # lit side, looking along the partition, open panel shows the dark space beyond
+    camera(tuple(float(x) for x in os.environ.get('CAMPOS', '11.2,-0.9,1.3').split(',')), tuple(float(x) for x in os.environ.get('CAMTGT', '8.4,-5.6,1.15').split(',')), float(os.environ.get('LENS', '24')))
 elif SHOT == 'int4':  # floor spill lines
     camera((15.6, -6.0, 1.6), (18.0, -1.5, 0.3), 26)
 elif SHOT == 'int5':  # view across into the second space through the partition
@@ -465,7 +487,7 @@ bg = world.node_tree.nodes['Background']
 bg.inputs['Color'].default_value = (0.55, 0.56, 0.58, 1) if exterior else ((0.0, 0.0, 0.0, 1) if DARK else (0.25, 0.25, 0.25, 1))
 bg.inputs['Strength'].default_value = 1.0
 if exterior:
-    bg.inputs['Strength'].default_value = 0.08
+    bg.inputs['Strength'].default_value = float(os.environ.get('EXTBG', '0.08'))
     for o in sc.objects:
         if o.type == 'MESH' and o.data.materials and o.data.materials[0].name in ('Glass_vitrine',): o.hide_render = True
     box('Ground', (-40, -40, -0.06), (60, 40, -0.02), setp('Ground', srgb('8a8986'), 0.9))
@@ -481,14 +503,14 @@ for d in prefs.devices: d.use = (d.type != "CPU")
 sc.cycles.device = 'GPU'
 print('DEVICE', sc.cycles.device, [d.name for d in prefs.devices if d.use])
 sc.cycles.samples = SAMPLES; sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
-sc.cycles.max_bounces = 8; sc.cycles.diffuse_bounces = 5; sc.cycles.glossy_bounces = 4; sc.cycles.transmission_bounces = 8
+sc.cycles.max_bounces = 8; sc.cycles.diffuse_bounces = int(os.environ.get('DIFFB', '5')); sc.cycles.glossy_bounces = 4; sc.cycles.transmission_bounces = 8
 sc.cycles.sample_clamp_indirect = 8.0
 sc.cycles.use_light_tree = True
 sc.render.resolution_x = WIDTH; sc.render.resolution_y = int(WIDTH / aspect); sc.render.resolution_percentage = 100
-sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Base Contrast'
+sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = os.environ.get('LOOK', 'AgX - Base Contrast')
 sc.view_settings.exposure = float(argv[5]) if len(argv) > 5 else (0.0 if not exterior else 0.3)
 try:
-    sc.view_settings.use_white_balance = True; sc.view_settings.white_balance_temperature = 4600
+    sc.view_settings.use_white_balance = True; sc.view_settings.white_balance_temperature = float(os.environ.get('WBT', '4600')); sc.view_settings.white_balance_tint = float(os.environ.get('WBTINT', '10'))
 except Exception as e: print('WB n/a', e)
 sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_depth = '16'
 sc.render.filepath = OUT

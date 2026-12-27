@@ -4,3 +4,9 @@ Added only for the photo: ceiling slab, white round ceiling pipes on drop rods (
 Blender 5.2.1, Cycles Metal GPU (M4), 160 spp + OpenImageDenoise, AgX, ~1.5-3 min per 2400 px frame.
 Reproduce: `blender -b -P scripts/scene.py -- <ext|int1..int5> 2400 160 out.png <L|R|both> [exposure]` (edit GLB path at the top).
 The .blend isn't stored (it's rebuilt by scene.py in seconds).
+
+## Round 2 (2026-12-27) - dark/lit set
+Accepted: `exterior_cinematic_dark_inner`, `interior_dark_01`, `interior_dark_02`. New: `interior_lit_02_gap` (lit side, last partition panel open, dark space + glowing Pinroses through the gap). `contact.jpg` = these four.
+Dark settings: `DARK=L NOFIG=1 CUPEM=20 MDF0=b9b2a6 MDF1=cfc9be LEDR=0.5 PINW=3`, look `AgX - Medium High Contrast`, exposure -2.2 (interiors).
+lit_02: `... FLOORCRACK=0 PANELK=3500 FILLW=200 PANG=90 WBT=4000 WBTINT=0 CAMPOS=12.5,-4.0,1.3 CAMTGT=0.0,-6.2,1.35 LENS=35`, `lit2 2400 192 out.png R -1.0`.
+`FLOORCRACK=0` removes the Voronoi crack lines that read as mesh seams (`interior_lit_01` re-rendered with it).

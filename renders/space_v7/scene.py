@@ -480,7 +480,7 @@ if SHOT == 'ext':
     person(1.65, True, (4.2, -2.4, 0), 120, 'look', WOMAN_C)
     person(1.80, False, (13.6, -3.6, 0), 30, 'walk', MAN_C)
 elif SHOT == 'int1':  # long wall perspective (right space, north wall)
-    camera((10.2, -6.9, 1.6), (16.6, -0.6, 1.25), 24)
+    camera(tuple(float(x) for x in os.environ.get('CAMPOS', '10.2,-6.9,1.6').split(',')), tuple(float(x) for x in os.environ.get('CAMTGT', '16.6,-0.6,1.25').split(',')), float(os.environ.get('LENS', '24')))
     person(1.65, True, (15.2, -1.3, 0), 15, 'look', WOMAN_C)
     person(1.80, False, (12.2, -3.1, 0), -40, 'walk', MAN_C)
 elif SHOT == 'int2':  # corner where the wall grid meets the ceiling grid (left space SW corner)

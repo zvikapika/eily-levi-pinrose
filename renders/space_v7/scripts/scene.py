@@ -178,7 +178,7 @@ for o in grid:
     n = max(2, int((bb - a).length / 1.2) + 1)
     for i in range(n + 1):
         p = a.lerp(bb, i / n)
-        cyl('Rod', p, p + Vector((0, 0, 0.15)), 0.004, 'Partition_steel', 8)
+        cyl('Rod', p, p + Vector((0, 0, 0.15)), 0.004, 'CeilingGrid', 8)
 
 # ---------- lighting ----------
 track_mat = setp('Track', srgb('1d1d1e'), 0.45)
@@ -256,7 +256,7 @@ for sp, S in spaces.items():
             if not exterior:
                 box('LED', (x - 0.3, y - 0.3, 2.855), (x + 0.3, y + 0.3, 2.86), panel_mat if lit(sp) else panel_off)
             ld = bpy.data.lights.new('Panel', 'AREA'); ld.shape = 'SQUARE'; ld.size = 0.6
-            ld.energy = ((140 if not exterior else 260) * (1.9 if DARK else 1.0)) if lit(sp) else 0.0; ld.color = kelvin(4300)
+            ld.energy = ((140 * (1.9 if DARK else 1.0)) if not exterior else (260 * (0.55 if DARK else 1.0))) if lit(sp) else 0.0; ld.color = kelvin(3700 if (exterior and DARK) else 4300)
             o = bpy.data.objects.new('Panel', ld); sc.collection.objects.link(o); o.location = (x, y, 2.85)
     if DARK and lit(sp) and not exterior:
         # big soft bounce fill so the lit walls read evenly (no scallops)

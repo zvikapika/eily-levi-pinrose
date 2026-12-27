@@ -85,6 +85,24 @@ if RAND and not THIN:
         if ok and (best is None or len(k) > len(best[1])): best = (seed, k)
         if ok and len(k) >= 18: break
     seed, kept = best
+    ADD = int(os.environ.get('RANDADD', '0'))
+    if ADD:
+        # artist: double the count - keep these units, add ADD more from the remaining V7 nodes in random order,
+        # with the largest min spacing that still fits ADD (and >=1 extra floor unit when available)
+        rest = [d for d in info if d['u'] not in {k['u'] for k in kept}]
+        ra = random.Random(seed + 7)
+        for D in [x / 100 for x in range(150, 60, -5)]:
+            best_x = None
+            for t in range(int(os.environ.get("ADDTRIES", "60"))):
+                cand = rest[:]; ra.shuffle(cand); cand.sort(key=lambda d: 0 if d['wall'] == 'FLOOR' and ra.random() < 0.6 else 1)
+                ex = []
+                for d in cand:
+                    if len(ex) >= ADD: break
+                    if all((d['c'] - k['c']).length >= D for k in kept + ex): ex.append(dict(d, r=D))
+                if len(ex) >= ADD: best_x = ex; break
+            if best_x: break
+        print(f'RANDADD added={len(best_x)} at min {D:.2f}')
+        kept = kept + best_x
     keptu = {d['u'] for d in kept}
     for d in info:
         if d['u'] not in keptu:
@@ -316,6 +334,11 @@ def spot(name, pos, target, power, space, size=40):
     ld.spot_size = math.radians(size); ld.spot_blend = 0.75; ld.color = WARM; ld.shadow_soft_size = 0.03
     o = bpy.data.objects.new(name, ld); sc.collection.objects.link(o)
     o.location = pos
+    if os.environ.get('LEVEL') and not fstop:
+        # architectural framing: level camera (plumb verticals), the original pitch becomes a lens shift
+        dv = Vector(target) - Vector(pos); hd = dv.xy.length
+        cd.shift_y = (dv.z / hd) * lens / 36.0
+        target = (target[0], target[1], pos[2])
     o.rotation_euler = (Vector(target) - Vector(pos)).to_track_quat('-Z', 'Y').to_euler()
     # fixture body
     d = (Vector(target) - Vector(pos)).normalized()
@@ -546,6 +569,11 @@ def camera(pos, target, lens, fstop=None, focus=None):
     cd = bpy.data.cameras.new('Cam'); cd.lens = lens; cd.sensor_width = 36
     o = bpy.data.objects.new('Cam', cd); sc.collection.objects.link(o)
     o.location = pos
+    if os.environ.get('LEVEL') and not fstop:
+        # architectural framing: level camera (plumb verticals), the original pitch becomes a lens shift
+        dv = Vector(target) - Vector(pos); hd = dv.xy.length
+        cd.shift_y = (dv.z / hd) * lens / 36.0
+        target = (target[0], target[1], pos[2])
     o.rotation_euler = (Vector(target) - Vector(pos)).to_track_quat('-Z', 'Y').to_euler()
     if fstop:
         cd.dof.use_dof = True; cd.dof.aperture_fstop = fstop
@@ -606,6 +634,52 @@ elif SHOT == 'int5':  # view across into the second space through the partition
     camera((3.2, -6.4, 1.6), (12.5, -1.8, 1.35), 28)
     person(1.65, True, (10.8, -2.4, 0), 70, 'look', WOMAN_C)
     person(1.80, False, (6.6, -2.3, 0), -70, 'walk', MAN_C)
+
+# ---------- funnel tubes (artist: the soft tan latex "Penrose drain" hanging out of each cup; not in the GLB) ----------
+if os.environ.get('TUBES', '0') not in ('', '0'):
+    tm = bpy.data.materials.new('Funnel_tube'); tm.use_nodes = True; tb = tm.node_tree.nodes['Principled BSDF']
+    tb.inputs['Base Color'].default_value = (*srgb(os.environ.get('TUBECOL', 'd6bf92')), 1); tb.inputs['Roughness'].default_value = 0.42
+    tb.inputs['Subsurface Weight'].default_value = 0.5; tb.inputs['Subsurface Radius'].default_value = (0.006, 0.004, 0.002)
+    tb.inputs['Sheen Weight'].default_value = 0.15
+    trng = random.Random(11); ntube = 0
+    for u in units:
+        M = u.matrix_world
+        p0 = M @ Vector((0, -0.068, 0)); n = (M.to_3x3() @ Vector((0, -1, 0))).normalized()
+        L = trng.uniform(0.10, 0.25); r = trng.uniform(0.010, 0.017)
+        side = n.cross(Vector((0, 0, 1)));
+        side = side.normalized() if side.length > 1e-3 else Vector((1, 0, 0))
+        sw = trng.uniform(-0.5, 0.5)
+        if n.z > 0.7:   # floor unit: short rise, then the tube flops over and lies along the floor
+            d = Vector((math.cos(a := trng.uniform(0, 6.283)), math.sin(a), 0))
+            pts = [p0, p0 + n * 0.03, p0 + n * 0.035 + d * 0.05, Vector((*(p0 + d * (0.05 + L * 0.5)).xy, r + 0.002)), Vector((*(p0 + d * (0.05 + L) + side * sw * 0.05).xy, r + 0.002))]
+        else:           # wall unit: comes out along the normal, then droops under gravity, slight sideways twist
+            g = Vector((0, 0, -1))
+            pts = [p0, p0 + n * 0.035, p0 + n * 0.065 + g * 0.03 + side * sw * 0.02,
+                   p0 + n * 0.075 + g * (0.03 + L * 0.5) + side * sw * 0.045, p0 + n * 0.07 + g * (0.03 + L) + side * sw * 0.06]
+            pts = [Vector((p.x, p.y, max(p.z, r + 0.005))) for p in pts]
+        cu = bpy.data.curves.new('FunnelTube', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = r; cu.bevel_resolution = 4
+        cu.use_fill_caps = False; cu.resolution_u = 10
+        sp = cu.splines.new('NURBS'); sp.points.add(len(pts) - 1)
+        tap = [1.0, 0.97, 0.9, 0.8, 0.72]
+        for i, p in enumerate(pts): sp.points[i].co = (*p, 1); sp.points[i].radius = tap[i]
+        sp.use_endpoint_u = True; sp.order_u = 3
+        # taper: full at the cup, slightly narrower and flattened toward the end (soft latex)
+        ob = bpy.data.objects.new('FunnelTube', cu); sc.collection.objects.link(ob)
+        if DARK and p0.x < 8.53:   # dark space: LED inside the cup shines through the translucent latex, fading along the tube
+            if 'Funnel_tube_glow' not in bpy.data.materials:
+                gmt = tm.copy(); gmt.name = 'Funnel_tube_glow'; gnt = gmt.node_tree; gbb = gnt.nodes['Principled BSDF']
+                gbb.inputs['Emission Color'].default_value = (*kelvin(2600), 1)
+                sg = gnt.nodes.new('ShaderNodeSeparateXYZ'); tcx = gnt.nodes.new('ShaderNodeTexCoord')
+                mr = gnt.nodes.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = 0.0; mr.inputs['From Max'].default_value = 1.0
+                mr.inputs['To Min'].default_value = float(os.environ.get('TUBEEM', '1.5')); mr.inputs['To Max'].default_value = 0.05
+                gnt.links.new(tcx.outputs['Generated'], sg.inputs[0]); gnt.links.new(sg.outputs['X'], mr.inputs['Value'])
+                gnt.links.new(mr.outputs['Result'], gbb.inputs['Emission Strength'])
+            cu.materials.append(bpy.data.materials['Funnel_tube_glow'])
+        else:
+            cu.materials.append(tm)
+        sol = ob.modifiers.new('sol', 'SOLIDIFY'); sol.thickness = 0.0015
+        ntube += 1
+    print('TUBES', ntube)
 
 # ---------- world & render ----------
 world = bpy.data.worlds.new('W'); sc.world = world; world.use_nodes = True

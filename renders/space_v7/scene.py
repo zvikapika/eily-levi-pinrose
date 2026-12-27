@@ -23,6 +23,30 @@ n_thick = sum(1 for o in sc.objects if o.type == 'MESH' and o.data.materials and
 n_thin = sum(1 for o in sc.objects if o.type == 'MESH' and o.data.materials and o.data.materials[0].name == 'Channel_thin_17x17')
 print(f'CHECK units={len(units)} thick={n_thick} thin={n_thin} ch3d={sum(1 for o in sc.objects if "3D" in o.name)}')
 
+# ---------- artist rule: thin to >= THIN m centre-to-centre (3D distance, so corners/floor count too) ----------
+THIN = float(os.environ.get('THIN', '0'))
+if THIN > 0:
+    def _cen(u):
+        ws = [c.matrix_world @ Vector(v) for c in u.children_recursive if c.type == 'MESH' for v in c.bound_box]
+        return sum(ws, Vector()) / len(ws) if ws else u.matrix_world.translation.copy()
+    cand = [(u, _cen(u)) for u in units]
+    rng = random.Random(int(os.environ.get('THINSEED', '3')))
+    rng.shuffle(cand)
+    cand.sort(key=lambda t: 0 if t[1].z < 0.15 else 1)   # floor units first, so a few always stay
+    kept, dropped = [], []
+    for u, c in cand:
+        (kept if all((c - k).length >= THIN for _, k in kept) else dropped).append((u, c))
+    for u, _ in dropped:
+        for ch in list(u.children_recursive) + [u]:
+            bpy.data.objects.remove(ch, do_unlink=True)
+    units = [u for u, _ in kept]
+    nL = sum(1 for _, c in kept if c.x < 8.53); nF = sum(1 for _, c in kept if c.z < 0.15)
+    print(f'THIN {THIN} kept={len(kept)} (left={nL} right={len(kept)-nL} floor={nF}) dropped={len(dropped)}')
+    md = min(((a - b).length for i, (_, a) in enumerate(kept) for _, b in kept[i + 1:]), default=0)
+    print(f'THIN min_cc={md:.3f}')
+    if os.environ.get('THINONLY'):
+        print('THINLIST', sorted((round(c.x, 2), round(c.y, 2), round(c.z, 2)) for _, c in kept)); sys.exit(0)
+
 # ---------- materials ----------
 def P(name):
     m = bpy.data.materials.get(name)
@@ -323,6 +347,13 @@ if DARK:
         o = bpy.data.objects.new('PinLED', ld); sc.collection.objects.link(o); o.location = fc + d * 0.04
         nglow += 1
     print('GLOWS', nglow)
+    DF = float(os.environ.get('DARKFILL', '0'))
+    if DF > 0:
+        # artist round 2: very low cool skylight-like ambient so the grid is faintly visible across the dark walls
+        ld = bpy.data.lights.new('DarkFill', 'AREA'); ld.shape = 'RECTANGLE'; ld.size = S['x1'] - S['x0'] - 0.4; ld.size_y = 7.8
+        ld.energy = DF; ld.color = kelvin(int(os.environ.get('DARKFILLK', '7000')))
+        o = bpy.data.objects.new('DarkFill', ld); sc.collection.objects.link(o); o.location = ((S['x0'] + S['x1']) / 2, -4.2, 2.80)
+        o.visible_camera = False; o.visible_glossy = False
 
 # ---------- people (procedural, skin-modifier figures) ----------
 def mat_col(name, hexc, rough=0.8, sheen=0.0, sss=0.0):

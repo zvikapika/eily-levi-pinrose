@@ -47,6 +47,68 @@ if THIN > 0:
     if os.environ.get('THINONLY'):
         print('THINLIST', sorted((round(c.x, 2), round(c.y, 2), round(c.z, 2)) for _, c in kept)); sys.exit(0)
 
+# ---------- artist round 3: RANDOM layout - irregular distances (variable-radius Poisson on the V7 nodes, min 1.5 m),
+# all 9 types, extra 0/90/180/270 spin about the wall normal so neighbours never share an orientation ----------
+RAND = int(os.environ.get('RAND', '0'))
+if RAND and not THIN:
+    import re
+    def _cen(u):
+        ws = [c.matrix_world @ Vector(v) for c in u.children_recursive if c.type == 'MESH' for v in c.bound_box]
+        return sum(ws, Vector()) / len(ws)
+    info = []
+    for u in units:
+        mt = re.search(r'Pinrose_([-+]?\d+)_U\d+ \((\S+) .*rot (-?\d+)\)', u.name)
+        info.append(dict(u=u, c=_cen(u), typ=mt.group(1), wall=mt.group(2), rot=int(mt.group(3))))
+    FORCE = [s for s in os.environ.get('RANDFORCE', '').split(',') if s]
+    def trial(seed):
+        rng = random.Random(seed)
+        cand = info[:]; rng.shuffle(cand)
+        cand.sort(key=lambda d: 0 if any(d['u'].name.split(' ')[0].endswith('_' + f) for f in FORCE) else (1 if d['wall'] == 'FLOOR' and rng.random() < 0.5 else 2))
+        # deliberate empty stretches: 2 gap centres per space (no units within GAPR)
+        gaps = [rng.choice([d['c'] for d in info if d['c'].x < 8.53]), rng.choice([d['c'] for d in info if d['c'].x >= 8.53])]
+        kept = []
+        for d in cand:
+            forced = any(d['u'].name.split(' ')[0].endswith('_' + f) for f in FORCE)
+            if not forced and any((d['c'] - g).length < 1.6 for g in gaps): continue
+            r = rng.choice([1.5, 1.6, 1.7, 2.2, 2.8, 3.5])   # variable radius -> mix of near-min pairs and big gaps
+            d = dict(d, r=r)
+            if all((d['c'] - k['c']).length >= max(1.5, min(r, k['r']) if not forced else 1.5) for k in kept):
+                kept.append(d)
+        return kept
+    best = None
+    for seed in range(RAND, RAND + 400):
+        k = trial(seed)
+        types = {d['typ'] for d in k}
+        nL = sum(1 for d in k if d['c'].x < 8.53); nF = sum(1 for d in k if d['wall'] == 'FLOOR')
+        zs = [d['c'].z for d in k if d['wall'] != 'FLOOR']
+        ok = len(types) == 9 and 7 <= nL <= 11 and 7 <= len(k) - nL <= 12 and 2 <= nF <= 4 and min(zs) < 0.7 and max(zs) > 2.1
+        if ok and (best is None or len(k) > len(best[1])): best = (seed, k)
+        if ok and len(k) >= 18: break
+    seed, kept = best
+    keptu = {d['u'] for d in kept}
+    for d in info:
+        if d['u'] not in keptu:
+            for ch in list(d['u'].children_recursive) + [d['u']]: bpy.data.objects.remove(ch, do_unlink=True)
+    # spins: greedy, each unit's final in-plane angle must differ >= 35 deg from every kept unit within 4 m on the same wall plane
+    rngs = random.Random(seed + 1)
+    def adiff(a, b): x = abs((a - b) % 360); return min(x, 360 - x)
+    for d in kept:
+        nb = [e for e in kept if 'fin' in e and e['wall'] == d['wall'] and (e['c'] - d['c']).length < 4.0]
+        opts = [0, 90, 180, 270]; rngs.shuffle(opts)
+        best_k = max(opts, key=lambda k: min([adiff(d['rot'] + k, e['fin']) for e in nb] or [999]))
+        d['spin'] = best_k; d['fin'] = (d['rot'] + best_k) % 360
+        if best_k:
+            d['u'].matrix_world = d['u'].matrix_world @ mathutils.Matrix.Rotation(math.radians(best_k), 4, 'Y')
+    units = [d['u'] for d in kept]
+    dists = [(a['c'] - b['c']).length for i, a in enumerate(kept) for b in kept[i + 1:]]
+    nn = [min((a['c'] - b['c']).length for b in kept if b is not a) for a in kept]
+    nL = sum(1 for d in kept if d['c'].x < 8.53); nF = sum(1 for d in kept if d['wall'] == 'FLOOR')
+    print(f'RAND seed={seed} kept={len(kept)} (left={nL} right={len(kept)-nL} floor={nF}) types={len({d["typ"] for d in kept})} '
+          f'min_cc={min(dists):.2f} nn_range={min(nn):.2f}-{max(nn):.2f} spins={[d["spin"] for d in kept]}')
+    for d in sorted(kept, key=lambda d: (d['wall'], d['c'].x, d['c'].y)):
+        print('RANDU', d['wall'], d['typ'], tuple(round(x, 2) for x in d['c']), 'rot', d['rot'], '+', d['spin'], '=', d['fin'])
+    if os.environ.get('THINONLY'): sys.exit(0)
+
 # ---------- materials ----------
 def P(name):
     m = bpy.data.materials.get(name)
@@ -177,7 +239,25 @@ def panel(y_hinge, ang_deg):
         bpy.ops.mesh.primitive_cube_add(size=1, location=(0, yy, 1.43)); e = bpy.context.object; e.scale = (PT + 0.004, 0.024, 2.80)
         bpy.ops.object.transform_apply(scale=True); e.data.materials.append(bpy.data.materials['Partition_aluminium']); e.parent = o
     o.rotation_euler = (0, 0, math.radians(ang_deg)); o.location = (PX, y_hinge, 0)
-if DARK:
+FOLD = int(os.environ.get('FOLD', '0'))
+if DARK and FOLD:
+  # artist: folding/sliding wall - panels move TOGETHER. FOLD = panels still closed in line from the north end;
+  # the rest are pushed to the south (foyer) end and parked perpendicular to the track, stacked in a slight zig-zag
+  # (as in media/space_photos/04.jpg) -> open gap between the closed run and the stack
+  for i in range(FOLD):
+    panel(-0.02 - i * PW, 0)
+  yend = -0.02 - 5 * PW
+  for j in range(5 - FOLD):
+    ang = 90 + (6 if j % 2 else -6)
+    yy = yend + 0.06 + j * 0.13
+    # panel() hinges at one edge; place its middle on the track
+    a = math.radians(ang)
+    panel(yy, ang)
+    o = [x for x in sc.objects if x.name.startswith('PartPanel')][-1]
+    o.location = (PX - (PW / 2) * math.sin(a) * 1.0, yy + (PW / 2) * math.cos(a) * 0 , 0)
+    o.location.x = PX - (PW / 2) * math.sin(a); o.location.y = yy + (PW / 2) * math.cos(a)
+  print('FOLD closed', FOLD, 'stacked', 5 - FOLD, 'gap y', round(-0.02 - FOLD * PW, 2), '->', round(yend + 0.06 + (4 - FOLD) * 0.13 + 0.03, 2))
+elif DARK:
   for i in range(4):
     panel(-0.02 - i * PW, 0)
   panel(-0.02 - 4 * PW, float(os.environ.get('PANG', '38')))   # last panel swung open -> gap to the foyer side

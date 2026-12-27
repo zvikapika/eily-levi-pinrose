@@ -67,6 +67,8 @@ b.inputs['Subsurface Radius'].default_value = (0.004, 0.0025, 0.0012)
 b.inputs['Subsurface Scale'].default_value = 1.0
 # window: grey roller blind
 setp('Window', srgb('8d8f8f'), 0.9)
+_wb = bpy.data.materials['Window'].node_tree.nodes['Principled BSDF']
+_wb.inputs['Emission Color'].default_value = (0.86, 0.90, 0.95, 1); _wb.inputs['Emission Strength'].default_value = 0.9  # soft daylight through the blind, no bloom
 # glass
 m, b = P('Glass_vitrine'); b.inputs['Base Color'].default_value = (0.85, 0.9, 0.9, 1)
 b.inputs['Transmission Weight'].default_value = 1.0; b.inputs['Roughness'].default_value = 0.03; b.inputs['IOR'].default_value = 1.5
@@ -77,7 +79,7 @@ m, b = P('Partition_cork')
 nt = m.node_tree
 tc = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1, 1, 40)
 nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 6; nz.inputs['Detail'].default_value = 8
-cr = nt.nodes.new('ShaderNodeValToRGB'); cr.color_ramp.elements[0].color = (*srgb('a8794e'), 1); cr.color_ramp.elements[1].color = (*srgb('c49466'), 1)
+cr = nt.nodes.new('ShaderNodeValToRGB'); cr.color_ramp.elements[0].color = (*srgb('bfa27f'), 1); cr.color_ramp.elements[1].color = (*srgb('d3bb98'), 1)
 nt.links.new(tc.outputs['Object'], mp.inputs[0]); nt.links.new(mp.outputs[0], nz.inputs[0]); nt.links.new(nz.outputs['Fac'], cr.inputs[0]); nt.links.new(cr.outputs[0], b.inputs['Base Color'])
 b.inputs['Roughness'].default_value = 0.55
 
@@ -247,10 +249,12 @@ for sp, S in spaces.items():
         o.location = ((S['x0'] + S['x1']) / 2, -4.2, 2.8)
 
 # daylight through the window (west wall) - subtle, blind half down
-ld = bpy.data.lights.new('Window', 'AREA'); ld.shape = 'RECTANGLE'; ld.size = 0.85; ld.size_y = 1.0; ld.energy = 60 if lit('L') else 8
+ld = bpy.data.lights.new('Window', 'AREA'); ld.shape = 'RECTANGLE'; ld.size = 0.85; ld.size_y = 1.0; ld.energy = 35 if lit('L') else 6
 ld.color = kelvin(6500)
 o = bpy.data.objects.new('WindowLight', ld); sc.collection.objects.link(o); o.location = (0.03, -4.345, 2.0)
-o.rotation_euler = (0, math.radians(90), 0)
+o.rotation_euler = (0, math.radians(-90), 0)  # shine into the room (+X)
+try: o.visible_camera = False; o.visible_glossy = False
+except Exception as e: print('vis n/a', e)
 
 # ---------- people (procedural, skin-modifier figures) ----------
 def mat_col(name, hexc, rough=0.8, sheen=0.0, sss=0.0):
@@ -274,7 +278,10 @@ def skin_obj(name, verts, edges, radii, mat, subd=2):
     for p in me.polygons: p.use_smooth = True
     return o
 
+import os
+NOFIG = os.environ.get('NOFIG') == '1'
 def person(height, female, loc, yaw_deg, pose='stand', cols=None):
+    if NOFIG: return []
     k = height / 1.75
     # joint positions in local space (y forward, x right), metres for 1.75 m person
     st = 0.0 if pose == 'stand' else 1.0

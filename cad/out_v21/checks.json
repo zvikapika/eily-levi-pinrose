@@ -1,0 +1,1642 @@
+{
+ "covers": {
+  "t0": {
+   "stl": {
+    "watertight": true,
+    "bodies": 1,
+    "non_manifold_edges": 0,
+    "binary": true,
+    "volume": 64132.2,
+    "volume_v20": 62540.6,
+    "MB": 0.71
+   },
+   "change_vs_v20": {
+    "added_mm3": 1706.55,
+    "removed_mm3": 115.01,
+    "added_outside_zones_mm3": 0.0,
+    "removed_outside_zones_mm3": 0.0,
+    "max_surface_deviation_outside_zones_mm": 0.0,
+    "bounds_equal_v20": true
+   },
+   "landing_to_outer_skin_min_mm": {
+    "boss-1@66": 9.42,
+    "boss+1@66": 9.96,
+    "boss-1@81": 1.1,
+    "boss+1@81": 1.1
+   },
+   "clash_mm3": {
+    "motor": [
+     0.0,
+     0.0
+    ],
+    "strap": [
+     0.0,
+     0.0
+    ],
+    "strap2": [
+     0.0,
+     0.0
+    ],
+    "ring": [
+     0.0,
+     0.0
+    ],
+    "coupler_sweep": [
+     0.0,
+     0.0
+    ],
+    "crank_sweep": [
+     0.0,
+     0.0
+    ],
+    "bracket_assembled": [
+     0.5438,
+     0.5438
+    ],
+    "channel_stub_left": [
+     0.0,
+     0.0
+    ],
+    "channel_stub_right": [
+     0.0,
+     0.0
+    ]
+   },
+   "new_material_gap_mm": {
+    "motor": 2.464,
+    "strap": 6.512,
+    "strap2": 6.512,
+    "ring": 16.368,
+    "coupler_sweep": 8.962,
+    "crank_sweep": 13.348,
+    "bracket_assembled": 27.166
+   },
+   "new_material_nearest_xyz": {
+    "motor": [
+     -55.05,
+     58.81,
+     9.0
+    ],
+    "strap": [
+     -57.4,
+     60.6,
+     9.0
+    ],
+    "strap2": [
+     -59.51,
+     86.4,
+     9.0
+    ],
+    "ring": [
+     -55.06,
+     50.0,
+     3.04
+    ],
+    "coupler_sweep": [
+     -55.05,
+     52.59,
+     9.0
+    ],
+    "crank_sweep": [
+     -30.91,
+     50.13,
+     9.0
+    ],
+    "bracket_assembled": [
+     -62.91,
+     60.21,
+     9.0
+    ]
+   },
+   "nut": {
+    "boss-1@66": {
+     "seated_x_cover_mm3": 0.0,
+     "on_slot_floor_x_cover_mm3": 0.0,
+     "nut_laid_free_centre_from_face_mm": 6.52,
+     "usable_landing_length_mm": 9.7,
+     "slide_landing_to_axis_max_overlap_mm3": 0.0,
+     "slide_length_mm": 12.52,
+     "nut_turned_30_at_mouth_x_cover_mm3": 0.0,
+     "max_free_turn_deg_seated": 18.0,
+     "spin_30deg_x_cover_mm3": 0.0473,
+     "hex_key_2p5_landing_end_to_axis_x_cover_mm3": 0.0,
+     "m3_screw_x_cover_mm3": 0.0
+    },
+    "boss+1@66": {
+     "seated_x_cover_mm3": 0.0,
+     "on_slot_floor_x_cover_mm3": 0.0,
+     "nut_laid_free_centre_from_face_mm": 6.52,
+     "usable_landing_length_mm": 9.7,
+     "slide_landing_to_axis_max_overlap_mm3": 0.0,
+     "slide_length_mm": 12.52,
+     "nut_turned_30_at_mouth_x_cover_mm3": 0.0,
+     "max_free_turn_deg_seated": 18.0,
+     "spin_30deg_x_cover_mm3": 0.0473,
+     "hex_key_2p5_landing_end_to_axis_x_cover_mm3": 0.0,
+     "m3_screw_x_cover_mm3": 0.0
+    },
+    "boss-1@81": {
+     "seated_x_cover_mm3": 0.0,
+     "on_slot_floor_x_cover_mm3": 0.0,
+     "nut_laid_free_centre_from_face_mm": 4.27,
+     "usable_landing_length_mm": 7.45,
+     "slide_landing_to_axis_max_overlap_mm3": 0.0,
+     "slide_length_mm": 10.27,
+     "nut_turned_30_at_mouth_x_cover_mm3": 0.0,
+     "max_free_turn_deg_seated": 18.0,
+     "spin_30deg_x_cover_mm3": 0.0473,
+     "hex_key_2p5_landing_end_to_axis_x_cover_mm3": 0.0,
+     "m3_screw_x_cover_mm3": 0.0
+    },
+    "boss+1@81": {
+     "seated_x_cover_mm3": 0.0,
+     "on_slot_floor_x_cover_mm3": 0.0,
+     "nut_laid_free_centre_from_face_mm": 6.02,
+     "usable_landing_length_mm": 9.2,
+     "slide_landing_to_axis_max_overlap_mm3": 0.0,
+     "slide_length_mm": 12.02,
+     "nut_turned_30_at_mouth_x_cover_mm3": 0.0,
+     "max_free_turn_deg_seated": 18.0,
+     "spin_30deg_x_cover_mm3": 0.0473,
+     "hex_key_2p5_landing_end_to_axis_x_cover_mm3": 0.0,
+     "m3_screw_x_cover_mm3": 0.0
+    }
+   },
+   "print": {
+    "steep_down_faces_mm2": 172.42,
+    "flat_bridges_mm2": 172.42,
+    "bridge_z": [
+     12.4
+    ],
+    "bridge_max_span_x_mm": 6.97,
+    "non_bridge_steep_mm2": 0.0
+   }
+  },
+  "p12": {
+   "stl": {
+    "watertight": true,
+    "bodies": 1,
+    "non_manifold_edges": 0,
+    "binary": true,
+    "volume": 64123.3,
+    "volume_v20": 62531.8,
+    "MB": 0.72
+   },
+   "change_vs_v20": {
+    "added_mm3": 1706.55,
+    "removed_mm3": 115.01,
+    "added_outside_zones_mm3": 0.0,
+    "removed_outside_zones_mm3": 0.0,
+    "max_surface_deviation_outside_zones_mm": 0.0,
+    "bounds_equal_v20": true
+   },
+   "landing_to_outer_skin_min_mm": {
+    "boss-1@66": 9.42,
+    "boss+1@66": 9.96,
+    "boss-1@81": 1.1,
+    "boss+1@81": 1.1
+   },
+   "clash_mm3": {
+    "motor": [
+     0.0,
+     0.0
+    ],
+    "strap": [
+     0.0,
+     0.0
+    ],
+    "strap2": [
+     0.0,
+     0.0
+    ],
+    "ring": [
+     0.0,
+     0.0
+    ],
+    "coupler_sweep": [
+     0.0,
+     0.0
+    ],
+    "crank_sweep": [
+     0.0,
+     0.0
+    ],
+    "bracket_assembled": [
+     0.5438,
+     0.5438
+    ],
+    "channel_stub_left": [
+     0.0,
+     0.0
+    ],
+    "channel_stub_right": [
+     0.0,
+     0.0
+    ]
+   },
+   "new_material_gap_mm": {
+    "motor": 2.464,
+    "strap": 6.512,
+    "strap2": 6.512,
+    "ring": 16.368,
+    "coupler_sweep": 8.962,
+    "crank_sweep": 13.348,
+    "bracket_assembled": 27.166
+   },
+   "new_material_nearest_xyz": {
+    "motor": [
+     -55.05,
+     58.81,
+     9.0
+    ],
+    "strap": [
+     -57.4,
+     60.6,
+     9.0
+    ],
+    "strap2": [
+     -59.77,
+     86.4,
+     9.0
+    ],
+    "ring": [
+     -55.06,
+     50.0,
+     3.04
+    ],
+    "coupler_sweep": [
+     -55.05,
+     52.59,
+     9.0
+    ],
+    "crank_sweep": [
+     -30.91,
+     50.13,
+     9.0
+    ],
+    "bracket_assembled": [
+     -62.91,
+     60.21,
+     9.0
+    ]
+   },
+   "nut": {
+    "boss-1@66": {
+     "seated_x_cover_mm3": 0.0,
+     "on_slot_floor_x_cover_mm3": 0.0,
+     "nut_laid_free_centre_from_face_mm": 6.52,
+     "usable_landing_length_mm": 9.7,
+     "slide_landing_to_axis_max_overlap_mm3": 0.0,
+     "slide_length_mm": 12.52,
+     "nut_turned_30_at_mouth_x_cover_mm3": 0.0,
+     "max_free_turn_deg_seated": 18.0,
+     "spin_30deg_x_cover_mm3": 0.0473,
+     "hex_key_2p5_landing_end_to_axis_x_cover_mm3": 0.0,
+     "m3_screw_x_cover_mm3": 0.0
+    },
+    "boss+1@66": {
+     "seated_x_cover_mm3": 0.0,
+     "on_slot_floor_x_cover_mm3": 0.0,
+     "nut_laid_free_centre_from_face_mm": 6.52,
+     "usable_landing_length_mm": 9.7,
+     "slide_landing_to_axis_max_overlap_mm3": 0.0,
+     "slide_length_mm": 12.52,
+     "nut_turned_30_at_mouth_x_cover_mm3": 0.0,
+     "max_free_turn_deg_seated": 18.0,
+     "spin_30deg_x_cover_mm3": 0.0473,
+     "hex_key_2p5_landing_end_to_axis_x_cover_mm3": 0.0,
+     "m3_screw_x_cover_mm3": 0.0
+    },
+    "boss-1@81": {
+     "seated_x_cover_mm3": 0.0,
+     "on_slot_floor_x_cover_mm3": 0.0,
+     "nut_laid_free_centre_from_face_mm": 4.27,
+     "usable_landing_length_mm": 7.45,
+     "slide_landing_to_axis_max_overlap_mm3": 0.0,
+     "slide_length_mm": 10.27,
+     "nut_turned_30_at_mouth_x_cover_mm3": 0.0,
+     "max_free_turn_deg_seated": 18.0,
+     "spin_30deg_x_cover_mm3": 0.0473,
+     "hex_key_2p5_landing_end_to_axis_x_cover_mm3": 0.0,
+     "m3_screw_x_cover_mm3": 0.0
+    },
+    "boss+1@81": {
+     "seated_x_cover_mm3": 0.0,
+     "on_slot_floor_x_cover_mm3": 0.0,
+     "nut_laid_free_centre_from_face_mm": 6.02,
+     "usable_landing_length_mm": 9.2,
+     "slide_landing_to_axis_max_overlap_mm3": 0.0,
+     "slide_length_mm": 12.02,
+     "nut_turned_30_at_mouth_x_cover_mm3": 0.0,
+     "max_free_turn_deg_seated": 18.0,
+     "spin_30deg_x_cover_mm3": 0.0473,
+     "hex_key_2p5_landing_end_to_axis_x_cover_mm3": 0.0,
+     "m3_screw_x_cover_mm3": 0.0
+    }
+   },
+   "print": {
+    "steep_down_faces_mm2": 172.42,
+    "flat_bridges_mm2": 172.42,
+    "bridge_z": [
+     12.4
+    ],
+    "bridge_max_span_x_mm": 6.97,
+    "non_bridge_steep_mm2": 0.0
+   }
+  },
+  "m14": {
+   "stl": {
+    "watertight": true,
+    "bodies": 1,
+    "non_manifold_edges": 0,
+    "binary": true,
+    "volume": 64108.1,
+    "volume_v20": 62516.5,
+    "MB": 0.72
+   },
+   "change_vs_v20": {
+    "added_mm3": 1706.55,
+    "removed_mm3": 115.01,
+    "added_outside_zones_mm3": 0.0,
+    "removed_outside_zones_mm3": 0.0,
+    "max_surface_deviation_outside_zones_mm": 0.0,
+    "bounds_equal_v20": true
+   },
+   "landing_to_outer_skin_min_mm": {
+    "boss-1@66": 9.42,
+    "boss+1@66": 9.96,
+    "boss-1@81": 1.1,
+    "boss+1@81": 1.1
+   },
+   "clash_mm3": {
+    "motor": [
+     0.0,
+     0.0
+    ],
+    "strap": [
+     0.0,
+     0.0
+    ],
+    "strap2": [
+     0.0,
+     0.0
+    ],
+    "ring": [
+     0.0,
+     0.0
+    ],
+    "coupler_sweep": [
+     0.0,
+     0.0
+    ],
+    "crank_sweep": [
+     0.0,
+     0.0
+    ],
+    "bracket_assembled": [
+     0.5438,
+     0.5438
+    ],
+    "channel_stub_left": [
+     0.0,
+     0.0
+    ],
+    "channel_stub_right": [
+     0.0,
+     0.0
+    ]
+   },
+   "new_material_gap_mm": {
+    "motor": 2.464,
+    "strap": 6.512,
+    "strap2": 6.512,
+    "ring": 16.368,
+    "coupler_sweep": 8.962,
+    "crank_sweep": 13.348,
+    "bracket_assembled": 27.166
+   },
+   "new_material_nearest_xyz": {
+    "motor": [
+     -55.05,
+     58.81,
+     9.0
+    ],
+    "strap": [
+     -57.4,
+     60.6,
+     9.0
+    ],
+    "strap2": [
+     -59.51,
+     86.4,
+     9.0
+    ],
+    "ring": [
+     -55.06,
+     50.0,
+     3.04
+    ],
+    "coupler_sweep": [
+     -55.05,
+     52.59,
+     9.0
+    ],
+    "crank_sweep": [
+     -30.91,
+     50.13,
+     9.0
+    ],
+    "bracket_assembled": [
+     -62.91,
+     60.21,
+     9.0
+    ]
+   },
+   "nut": {
+    "boss-1@66": {
+     "seated_x_cover_mm3": 0.0,
+     "on_slot_floor_x_cover_mm3": 0.0,
+     "nut_laid_free_centre_from_face_mm": 6.52,
+     "usable_landing_length_mm": 9.7,
+     "slide_landing_to_axis_max_overlap_mm3": 0.0,
+     "slide_length_mm": 12.52,
+     "nut_turned_30_at_mouth_x_cover_mm3": 0.0,
+     "max_free_turn_deg_seated": 18.0,
+     "spin_30deg_x_cover_mm3": 0.0473,
+     "hex_key_2p5_landing_end_to_axis_x_cover_mm3": 0.0,
+     "m3_screw_x_cover_mm3": 0.0
+    },
+    "boss+1@66": {
+     "seated_x_cover_mm3": 0.0,
+     "on_slot_floor_x_cover_mm3": 0.0,
+     "nut_laid_free_centre_from_face_mm": 6.52,
+     "usable_landing_length_mm": 9.7,
+     "slide_landing_to_axis_max_overlap_mm3": 0.0,
+     "slide_length_mm": 12.52,
+     "nut_turned_30_at_mouth_x_cover_mm3": 0.0,
+     "max_free_turn_deg_seated": 18.0,
+     "spin_30deg_x_cover_mm3": 0.0473,
+     "hex_key_2p5_landing_end_to_axis_x_cover_mm3": 0.0,
+     "m3_screw_x_cover_mm3": 0.0
+    },
+    "boss-1@81": {
+     "seated_x_cover_mm3": 0.0,
+     "on_slot_floor_x_cover_mm3": 0.0,
+     "nut_laid_free_centre_from_face_mm": 4.27,
+     "usable_landing_length_mm": 7.45,
+     "slide_landing_to_axis_max_overlap_mm3": 0.0,
+     "slide_length_mm": 10.27,
+     "nut_turned_30_at_mouth_x_cover_mm3": 0.0,
+     "max_free_turn_deg_seated": 18.0,
+     "spin_30deg_x_cover_mm3": 0.0473,
+     "hex_key_2p5_landing_end_to_axis_x_cover_mm3": 0.0,
+     "m3_screw_x_cover_mm3": 0.0
+    },
+    "boss+1@81": {
+     "seated_x_cover_mm3": 0.0,
+     "on_slot_floor_x_cover_mm3": 0.0,
+     "nut_laid_free_centre_from_face_mm": 6.02,
+     "usable_landing_length_mm": 9.2,
+     "slide_landing_to_axis_max_overlap_mm3": 0.0,
+     "slide_length_mm": 12.02,
+     "nut_turned_30_at_mouth_x_cover_mm3": 0.0,
+     "max_free_turn_deg_seated": 18.0,
+     "spin_30deg_x_cover_mm3": 0.0473,
+     "hex_key_2p5_landing_end_to_axis_x_cover_mm3": 0.0,
+     "m3_screw_x_cover_mm3": 0.0
+    }
+   },
+   "print": {
+    "steep_down_faces_mm2": 172.42,
+    "flat_bridges_mm2": 172.42,
+    "bridge_z": [
+     12.4
+    ],
+    "bridge_max_span_x_mm": 6.97,
+    "non_bridge_steep_mm2": 0.0
+   }
+  },
+  "p25": {
+   "stl": {
+    "watertight": true,
+    "bodies": 1,
+    "non_manifold_edges": 0,
+    "binary": true,
+    "volume": 64024.6,
+    "volume_v20": 62433.0,
+    "MB": 0.73
+   },
+   "change_vs_v20": {
+    "added_mm3": 1706.55,
+    "removed_mm3": 115.01,
+    "added_outside_zones_mm3": 0.0,
+    "removed_outside_zones_mm3": 0.0,
+    "max_surface_deviation_outside_zones_mm": 0.0,
+    "bounds_equal_v20": true
+   },
+   "landing_to_outer_skin_min_mm": {
+    "boss-1@66": 9.42,
+    "boss+1@66": 9.96,
+    "boss-1@81": 1.1,
+    "boss+1@81": 1.1
+   },
+   "clash_mm3": {
+    "motor": [
+     0.0,
+     0.0
+    ],
+    "strap": [
+     0.0,
+     0.0
+    ],
+    "strap2": [
+     0.0,
+     0.0
+    ],
+    "ring": [
+     0.0,
+     0.0
+    ],
+    "coupler_sweep": [
+     0.0,
+     0.0
+    ],
+    "crank_sweep": [
+     0.0,
+     0.0
+    ],
+    "bracket_assembled": [
+     0.5438,
+     0.5438
+    ],
+    "channel_stub_left": [
+     0.0,
+     0.0
+    ],
+    "channel_stub_right": [
+     0.0,
+     0.0
+    ]
+   },
+   "new_material_gap_mm": {
+    "motor": 2.464,
+    "strap": 6.512,
+    "strap2": 6.512,
+    "ring": 16.368,
+    "coupler_sweep": 8.962,
+    "crank_sweep": 13.348,
+    "bracket_assembled": 27.257
+   },
+   "new_material_nearest_xyz": {
+    "motor": [
+     -55.05,
+     58.81,
+     9.0
+    ],
+    "strap": [
+     -57.4,
+     60.6,
+     9.0
+    ],
+    "strap2": [
+     -59.77,
+     86.4,
+     9.0
+    ],
+    "ring": [
+     -55.06,
+     50.0,
+     3.04
+    ],
+    "coupler_sweep": [
+     -55.05,
+     52.59,
+     9.0
+    ],
+    "crank_sweep": [
+     -30.91,
+     50.13,
+     9.0
+    ],
+    "bracket_assembled": [
+     -62.94,
+     58.23,
+     9.0
+    ]
+   },
+   "nut": {
+    "boss-1@66": {
+     "seated_x_cover_mm3": 0.0,
+     "on_slot_floor_x_cover_mm3": 0.0,
+     "nut_laid_free_centre_from_face_mm": 6.52,
+     "usable_landing_length_mm": 9.7,
+     "slide_landing_to_axis_max_overlap_mm3": 0.0,
+     "slide_length_mm": 12.52,
+     "nut_turned_30_at_mouth_x_cover_mm3": 0.0,
+     "max_free_turn_deg_seated": 18.0,
+     "spin_30deg_x_cover_mm3": 0.0473,
+     "hex_key_2p5_landing_end_to_axis_x_cover_mm3": 0.0,
+     "m3_screw_x_cover_mm3": 0.0
+    },
+    "boss+1@66": {
+     "seated_x_cover_mm3": 0.0,
+     "on_slot_floor_x_cover_mm3": 0.0,
+     "nut_laid_free_centre_from_face_mm": 6.52,
+     "usable_landing_length_mm": 9.7,
+     "slide_landing_to_axis_max_overlap_mm3": 0.0,
+     "slide_length_mm": 12.52,
+     "nut_turned_30_at_mouth_x_cover_mm3": 0.0,
+     "max_free_turn_deg_seated": 18.0,
+     "spin_30deg_x_cover_mm3": 0.0473,
+     "hex_key_2p5_landing_end_to_axis_x_cover_mm3": 0.0,
+     "m3_screw_x_cover_mm3": 0.0
+    },
+    "boss-1@81": {
+     "seated_x_cover_mm3": 0.0,
+     "on_slot_floor_x_cover_mm3": 0.0,
+     "nut_laid_free_centre_from_face_mm": 4.27,
+     "usable_landing_length_mm": 7.45,
+     "slide_landing_to_axis_max_overlap_mm3": 0.0,
+     "slide_length_mm": 10.27,
+     "nut_turned_30_at_mouth_x_cover_mm3": 0.0,
+     "max_free_turn_deg_seated": 18.0,
+     "spin_30deg_x_cover_mm3": 0.0473,
+     "hex_key_2p5_landing_end_to_axis_x_cover_mm3": 0.0,
+     "m3_screw_x_cover_mm3": 0.0
+    },
+    "boss+1@81": {
+     "seated_x_cover_mm3": 0.0,
+     "on_slot_floor_x_cover_mm3": 0.0,
+     "nut_laid_free_centre_from_face_mm": 6.02,
+     "usable_landing_length_mm": 9.2,
+     "slide_landing_to_axis_max_overlap_mm3": 0.0,
+     "slide_length_mm": 12.02,
+     "nut_turned_30_at_mouth_x_cover_mm3": 0.0,
+     "max_free_turn_deg_seated": 18.0,
+     "spin_30deg_x_cover_mm3": 0.0473,
+     "hex_key_2p5_landing_end_to_axis_x_cover_mm3": 0.0,
+     "m3_screw_x_cover_mm3": 0.0
+    }
+   },
+   "print": {
+    "steep_down_faces_mm2": 172.42,
+    "flat_bridges_mm2": 172.42,
+    "bridge_z": [
+     12.4
+    ],
+    "bridge_max_span_x_mm": 6.97,
+    "non_bridge_steep_mm2": 0.0
+   }
+  },
+  "m27": {
+   "stl": {
+    "watertight": true,
+    "bodies": 1,
+    "non_manifold_edges": 0,
+    "binary": true,
+    "volume": 63989.9,
+    "volume_v20": 62398.4,
+    "MB": 0.72
+   },
+   "change_vs_v20": {
+    "added_mm3": 1706.55,
+    "removed_mm3": 115.01,
+    "added_outside_zones_mm3": 0.082,
+    "removed_outside_zones_mm3": 0.0001,
+    "max_surface_deviation_outside_zones_mm": 0.0,
+    "bounds_equal_v20": true
+   },
+   "landing_to_outer_skin_min_mm": {
+    "boss-1@66": 9.42,
+    "boss+1@66": 9.96,
+    "boss-1@81": 1.1,
+    "boss+1@81": 1.1
+   },
+   "clash_mm3": {
+    "motor": [
+     0.0,
+     0.0
+    ],
+    "strap": [
+     0.0,
+     0.0
+    ],
+    "strap2": [
+     0.0,
+     0.0
+    ],
+    "ring": [
+     0.0,
+     0.0
+    ],
+    "coupler_sweep": [
+     0.0,
+     0.0
+    ],
+    "crank_sweep": [
+     0.0,
+     0.0
+    ],
+    "bracket_assembled": [
+     0.5438,
+     0.5438
+    ],
+    "channel_stub_left": [
+     0.0,
+     0.0
+    ],
+    "channel_stub_right": [
+     0.0,
+     0.0
+    ]
+   },
+   "new_material_gap_mm": {
+    "motor": 2.464,
+    "strap": 6.512,
+    "strap2": 6.512,
+    "ring": 16.368,
+    "coupler_sweep": 8.962,
+    "crank_sweep": 13.348,
+    "bracket_assembled": 27.415
+   },
+   "new_material_nearest_xyz": {
+    "motor": [
+     -55.05,
+     58.81,
+     9.0
+    ],
+    "strap": [
+     -57.4,
+     60.6,
+     9.0
+    ],
+    "strap2": [
+     -59.77,
+     86.4,
+     9.0
+    ],
+    "ring": [
+     -55.06,
+     50.0,
+     3.04
+    ],
+    "coupler_sweep": [
+     -55.05,
+     52.59,
+     9.0
+    ],
+    "crank_sweep": [
+     -30.91,
+     50.13,
+     9.0
+    ],
+    "bracket_assembled": [
+     -23.08,
+     56.53,
+     9.0
+    ]
+   },
+   "nut": {
+    "boss-1@66": {
+     "seated_x_cover_mm3": 0.0,
+     "on_slot_floor_x_cover_mm3": 0.0,
+     "nut_laid_free_centre_from_face_mm": 6.52,
+     "usable_landing_length_mm": 9.7,
+     "slide_landing_to_axis_max_overlap_mm3": 0.0,
+     "slide_length_mm": 12.52,
+     "nut_turned_30_at_mouth_x_cover_mm3": 0.0,
+     "max_free_turn_deg_seated": 18.0,
+     "spin_30deg_x_cover_mm3": 0.0473,
+     "hex_key_2p5_landing_end_to_axis_x_cover_mm3": 0.0,
+     "m3_screw_x_cover_mm3": 0.0
+    },
+    "boss+1@66": {
+     "seated_x_cover_mm3": 0.0,
+     "on_slot_floor_x_cover_mm3": 0.0,
+     "nut_laid_free_centre_from_face_mm": 6.52,
+     "usable_landing_length_mm": 9.7,
+     "slide_landing_to_axis_max_overlap_mm3": 0.0,
+     "slide_length_mm": 12.52,
+     "nut_turned_30_at_mouth_x_cover_mm3": 0.0,
+     "max_free_turn_deg_seated": 18.0,
+     "spin_30deg_x_cover_mm3": 0.0473,
+     "hex_key_2p5_landing_end_to_axis_x_cover_mm3": 0.0,
+     "m3_screw_x_cover_mm3": 0.0
+    },
+    "boss-1@81": {
+     "seated_x_cover_mm3": 0.0,
+     "on_slot_floor_x_cover_mm3": 0.0,
+     "nut_laid_free_centre_from_face_mm": 4.27,
+     "usable_landing_length_mm": 7.45,
+     "slide_landing_to_axis_max_overlap_mm3": 0.0,
+     "slide_length_mm": 10.27,
+     "nut_turned_30_at_mouth_x_cover_mm3": 0.0,
+     "max_free_turn_deg_seated": 18.0,
+     "spin_30deg_x_cover_mm3": 0.0473,
+     "hex_key_2p5_landing_end_to_axis_x_cover_mm3": 0.0,
+     "m3_screw_x_cover_mm3": 0.0
+    },
+    "boss+1@81": {
+     "seated_x_cover_mm3": 0.0,
+     "on_slot_floor_x_cover_mm3": 0.0,
+     "nut_laid_free_centre_from_face_mm": 6.02,
+     "usable_landing_length_mm": 9.2,
+     "slide_landing_to_axis_max_overlap_mm3": 0.0,
+     "slide_length_mm": 12.02,
+     "nut_turned_30_at_mouth_x_cover_mm3": 0.0,
+     "max_free_turn_deg_seated": 18.0,
+     "spin_30deg_x_cover_mm3": 0.0473,
+     "hex_key_2p5_landing_end_to_axis_x_cover_mm3": 0.0,
+     "m3_screw_x_cover_mm3": 0.0
+    }
+   },
+   "print": {
+    "steep_down_faces_mm2": 172.42,
+    "flat_bridges_mm2": 172.42,
+    "bridge_z": [
+     12.4
+    ],
+    "bridge_max_span_x_mm": 6.97,
+    "non_bridge_steep_mm2": 0.0
+   }
+  },
+  "p38": {
+   "stl": {
+    "watertight": true,
+    "bodies": 1,
+    "non_manifold_edges": 0,
+    "binary": true,
+    "volume": 63804.2,
+    "volume_v20": 62212.7,
+    "MB": 0.75
+   },
+   "change_vs_v20": {
+    "added_mm3": 1706.55,
+    "removed_mm3": 115.01,
+    "added_outside_zones_mm3": 0.0,
+    "removed_outside_zones_mm3": 0.0,
+    "max_surface_deviation_outside_zones_mm": 0.0,
+    "bounds_equal_v20": true
+   },
+   "landing_to_outer_skin_min_mm": {
+    "boss-1@66": 9.42,
+    "boss+1@66": 9.96,
+    "boss-1@81": 1.1,
+    "boss+1@81": 1.1
+   },
+   "clash_mm3": {
+    "motor": [
+     0.0,
+     0.0
+    ],
+    "strap": [
+     0.0,
+     0.0
+    ],
+    "strap2": [
+     0.0,
+     0.0
+    ],
+    "ring": [
+     0.0,
+     0.0
+    ],
+    "coupler_sweep": [
+     0.0,
+     0.0
+    ],
+    "crank_sweep": [
+     0.0,
+     0.0
+    ],
+    "bracket_assembled": [
+     0.5438,
+     0.5438
+    ],
+    "channel_stub_left": [
+     0.0,
+     0.0
+    ],
+    "channel_stub_right": [
+     0.0,
+     0.0
+    ]
+   },
+   "new_material_gap_mm": {
+    "motor": 2.464,
+    "strap": 6.512,
+    "strap2": 6.512,
+    "ring": 16.368,
+    "coupler_sweep": 8.962,
+    "crank_sweep": 13.348,
+    "bracket_assembled": 28.867
+   },
+   "new_material_nearest_xyz": {
+    "motor": [
+     -55.05,
+     58.81,
+     9.0
+    ],
+    "strap": [
+     -57.4,
+     60.6,
+     9.0
+    ],
+    "strap2": [
+     -59.77,
+     86.4,
+     9.0
+    ],
+    "ring": [
+     -55.06,
+     50.0,
+     3.04
+    ],
+    "coupler_sweep": [
+     -55.05,
+     52.59,
+     9.0
+    ],
+    "crank_sweep": [
+     -30.91,
+     50.13,
+     9.0
+    ],
+    "bracket_assembled": [
+     -62.93,
+     50.0,
+     8.97
+    ]
+   },
+   "nut": {
+    "boss-1@66": {
+     "seated_x_cover_mm3": 0.0,
+     "on_slot_floor_x_cover_mm3": 0.0,
+     "nut_laid_free_centre_from_face_mm": 6.52,
+     "usable_landing_length_mm": 9.7,
+     "slide_landing_to_axis_max_overlap_mm3": 0.0,
+     "slide_length_mm": 12.52,
+     "nut_turned_30_at_mouth_x_cover_mm3": 0.0,
+     "max_free_turn_deg_seated": 18.0,
+     "spin_30deg_x_cover_mm3": 0.0473,
+     "hex_key_2p5_landing_end_to_axis_x_cover_mm3": 0.0,
+     "m3_screw_x_cover_mm3": 0.0
+    },
+    "boss+1@66": {
+     "seated_x_cover_mm3": 0.0,
+     "on_slot_floor_x_cover_mm3": 0.0,
+     "nut_laid_free_centre_from_face_mm": 6.52,
+     "usable_landing_length_mm": 9.7,
+     "slide_landing_to_axis_max_overlap_mm3": 0.0,
+     "slide_length_mm": 12.52,
+     "nut_turned_30_at_mouth_x_cover_mm3": 0.0,
+     "max_free_turn_deg_seated": 18.0,
+     "spin_30deg_x_cover_mm3": 0.0473,
+     "hex_key_2p5_landing_end_to_axis_x_cover_mm3": 0.0,
+     "m3_screw_x_cover_mm3": 0.0
+    },
+    "boss-1@81": {
+     "seated_x_cover_mm3": 0.0,
+     "on_slot_floor_x_cover_mm3": 0.0,
+     "nut_laid_free_centre_from_face_mm": 4.27,
+     "usable_landing_length_mm": 7.45,
+     "slide_landing_to_axis_max_overlap_mm3": 0.0,
+     "slide_length_mm": 10.27,
+     "nut_turned_30_at_mouth_x_cover_mm3": 0.0,
+     "max_free_turn_deg_seated": 18.0,
+     "spin_30deg_x_cover_mm3": 0.0473,
+     "hex_key_2p5_landing_end_to_axis_x_cover_mm3": 0.0,
+     "m3_screw_x_cover_mm3": 0.0
+    },
+    "boss+1@81": {
+     "seated_x_cover_mm3": 0.0,
+     "on_slot_floor_x_cover_mm3": 0.0,
+     "nut_laid_free_centre_from_face_mm": 6.02,
+     "usable_landing_length_mm": 9.2,
+     "slide_landing_to_axis_max_overlap_mm3": 0.0,
+     "slide_length_mm": 12.02,
+     "nut_turned_30_at_mouth_x_cover_mm3": 0.0,
+     "max_free_turn_deg_seated": 18.0,
+     "spin_30deg_x_cover_mm3": 0.0473,
+     "hex_key_2p5_landing_end_to_axis_x_cover_mm3": 0.0,
+     "m3_screw_x_cover_mm3": 0.0
+    }
+   },
+   "print": {
+    "steep_down_faces_mm2": 172.42,
+    "flat_bridges_mm2": 172.42,
+    "bridge_z": [
+     12.4
+    ],
+    "bridge_max_span_x_mm": 6.97,
+    "non_bridge_steep_mm2": 0.0
+   }
+  },
+  "m40": {
+   "stl": {
+    "watertight": true,
+    "bodies": 1,
+    "non_manifold_edges": 0,
+    "binary": true,
+    "volume": 63745.7,
+    "volume_v20": 62154.2,
+    "MB": 0.72
+   },
+   "change_vs_v20": {
+    "added_mm3": 1706.55,
+    "removed_mm3": 115.01,
+    "added_outside_zones_mm3": 0.0,
+    "removed_outside_zones_mm3": 0.0,
+    "max_surface_deviation_outside_zones_mm": 0.0,
+    "bounds_equal_v20": true
+   },
+   "landing_to_outer_skin_min_mm": {
+    "boss-1@66": 9.42,
+    "boss+1@66": 9.96,
+    "boss-1@81": 1.1,
+    "boss+1@81": 1.1
+   },
+   "clash_mm3": {
+    "motor": [
+     0.0,
+     0.0
+    ],
+    "strap": [
+     0.0,
+     0.0
+    ],
+    "strap2": [
+     0.0,
+     0.0
+    ],
+    "ring": [
+     0.0,
+     0.0
+    ],
+    "coupler_sweep": [
+     0.0,
+     0.0
+    ],
+    "crank_sweep": [
+     0.0,
+     0.0
+    ],
+    "bracket_assembled": [
+     0.5438,
+     0.5438
+    ],
+    "channel_stub_left": [
+     0.0,
+     0.0
+    ],
+    "channel_stub_right": [
+     0.0,
+     0.0
+    ]
+   },
+   "new_material_gap_mm": {
+    "motor": 2.464,
+    "strap": 6.512,
+    "strap2": 6.512,
+    "ring": 16.368,
+    "coupler_sweep": 8.962,
+    "crank_sweep": 13.348,
+    "bracket_assembled": 30.049
+   },
+   "new_material_nearest_xyz": {
+    "motor": [
+     -55.05,
+     58.81,
+     9.0
+    ],
+    "strap": [
+     -57.4,
+     60.6,
+     9.0
+    ],
+    "strap2": [
+     -59.77,
+     86.4,
+     9.0
+    ],
+    "ring": [
+     -55.06,
+     50.0,
+     3.04
+    ],
+    "coupler_sweep": [
+     -55.05,
+     52.59,
+     9.0
+    ],
+    "crank_sweep": [
+     -30.91,
+     50.13,
+     9.0
+    ],
+    "bracket_assembled": [
+     -23.05,
+     50.22,
+     8.98
+    ]
+   },
+   "nut": {
+    "boss-1@66": {
+     "seated_x_cover_mm3": 0.0,
+     "on_slot_floor_x_cover_mm3": 0.0,
+     "nut_laid_free_centre_from_face_mm": 6.52,
+     "usable_landing_length_mm": 9.7,
+     "slide_landing_to_axis_max_overlap_mm3": 0.0,
+     "slide_length_mm": 12.52,
+     "nut_turned_30_at_mouth_x_cover_mm3": 0.0,
+     "max_free_turn_deg_seated": 18.0,
+     "spin_30deg_x_cover_mm3": 0.0473,
+     "hex_key_2p5_landing_end_to_axis_x_cover_mm3": 0.0,
+     "m3_screw_x_cover_mm3": 0.0
+    },
+    "boss+1@66": {
+     "seated_x_cover_mm3": 0.0,
+     "on_slot_floor_x_cover_mm3": 0.0,
+     "nut_laid_free_centre_from_face_mm": 6.52,
+     "usable_landing_length_mm": 9.7,
+     "slide_landing_to_axis_max_overlap_mm3": 0.0,
+     "slide_length_mm": 12.52,
+     "nut_turned_30_at_mouth_x_cover_mm3": 0.0,
+     "max_free_turn_deg_seated": 18.0,
+     "spin_30deg_x_cover_mm3": 0.0473,
+     "hex_key_2p5_landing_end_to_axis_x_cover_mm3": 0.0,
+     "m3_screw_x_cover_mm3": 0.0
+    },
+    "boss-1@81": {
+     "seated_x_cover_mm3": 0.0,
+     "on_slot_floor_x_cover_mm3": 0.0,
+     "nut_laid_free_centre_from_face_mm": 4.27,
+     "usable_landing_length_mm": 7.45,
+     "slide_landing_to_axis_max_overlap_mm3": 0.0,
+     "slide_length_mm": 10.27,
+     "nut_turned_30_at_mouth_x_cover_mm3": 0.0,
+     "max_free_turn_deg_seated": 18.0,
+     "spin_30deg_x_cover_mm3": 0.0473,
+     "hex_key_2p5_landing_end_to_axis_x_cover_mm3": 0.0,
+     "m3_screw_x_cover_mm3": 0.0
+    },
+    "boss+1@81": {
+     "seated_x_cover_mm3": 0.0,
+     "on_slot_floor_x_cover_mm3": 0.0,
+     "nut_laid_free_centre_from_face_mm": 6.02,
+     "usable_landing_length_mm": 9.2,
+     "slide_landing_to_axis_max_overlap_mm3": 0.0,
+     "slide_length_mm": 12.02,
+     "nut_turned_30_at_mouth_x_cover_mm3": 0.0,
+     "max_free_turn_deg_seated": 18.0,
+     "spin_30deg_x_cover_mm3": 0.0473,
+     "hex_key_2p5_landing_end_to_axis_x_cover_mm3": 0.0,
+     "m3_screw_x_cover_mm3": 0.0
+    }
+   },
+   "print": {
+    "steep_down_faces_mm2": 172.42,
+    "flat_bridges_mm2": 172.42,
+    "bridge_z": [
+     12.4
+    ],
+    "bridge_max_span_x_mm": 6.97,
+    "non_bridge_steep_mm2": 0.0
+   }
+  },
+  "p45": {
+   "stl": {
+    "watertight": true,
+    "bodies": 1,
+    "non_manifold_edges": 0,
+    "binary": true,
+    "volume": 63586.1,
+    "volume_v20": 61994.6,
+    "MB": 0.72
+   },
+   "change_vs_v20": {
+    "added_mm3": 1706.55,
+    "removed_mm3": 115.01,
+    "added_outside_zones_mm3": 0.0,
+    "removed_outside_zones_mm3": 0.0001,
+    "max_surface_deviation_outside_zones_mm": 0.0,
+    "bounds_equal_v20": true
+   },
+   "landing_to_outer_skin_min_mm": {
+    "boss-1@66": 9.42,
+    "boss+1@66": 9.96,
+    "boss-1@81": 1.1,
+    "boss+1@81": 1.1
+   },
+   "clash_mm3": {
+    "motor": [
+     0.0,
+     0.0
+    ],
+    "strap": [
+     0.0,
+     0.0
+    ],
+    "strap2": [
+     0.0,
+     0.0
+    ],
+    "ring": [
+     0.0,
+     0.0
+    ],
+    "coupler_sweep": [
+     0.0,
+     0.0
+    ],
+    "crank_sweep": [
+     0.0,
+     0.0
+    ],
+    "bracket_assembled": [
+     0.5438,
+     0.5438
+    ],
+    "channel_stub_left": [
+     0.0,
+     0.0
+    ],
+    "channel_stub_right": [
+     0.0,
+     0.0
+    ]
+   },
+   "new_material_gap_mm": {
+    "motor": 2.464,
+    "strap": 6.512,
+    "strap2": 6.512,
+    "ring": 16.368,
+    "coupler_sweep": 8.962,
+    "crank_sweep": 13.348,
+    "bracket_assembled": 32.932
+   },
+   "new_material_nearest_xyz": {
+    "motor": [
+     -55.05,
+     58.81,
+     9.0
+    ],
+    "strap": [
+     -57.4,
+     60.6,
+     9.0
+    ],
+    "strap2": [
+     -59.77,
+     86.4,
+     9.0
+    ],
+    "ring": [
+     -55.06,
+     50.0,
+     3.04
+    ],
+    "coupler_sweep": [
+     -55.05,
+     52.59,
+     9.0
+    ],
+    "crank_sweep": [
+     -30.91,
+     50.13,
+     9.0
+    ],
+    "bracket_assembled": [
+     -30.94,
+     94.4,
+     9.0
+    ]
+   },
+   "nut": {
+    "boss-1@66": {
+     "seated_x_cover_mm3": 0.0,
+     "on_slot_floor_x_cover_mm3": 0.0,
+     "nut_laid_free_centre_from_face_mm": 6.52,
+     "usable_landing_length_mm": 9.7,
+     "slide_landing_to_axis_max_overlap_mm3": 0.0,
+     "slide_length_mm": 12.52,
+     "nut_turned_30_at_mouth_x_cover_mm3": 0.0,
+     "max_free_turn_deg_seated": 18.0,
+     "spin_30deg_x_cover_mm3": 0.0473,
+     "hex_key_2p5_landing_end_to_axis_x_cover_mm3": 0.0,
+     "m3_screw_x_cover_mm3": 0.0
+    },
+    "boss+1@66": {
+     "seated_x_cover_mm3": 0.0,
+     "on_slot_floor_x_cover_mm3": 0.0,
+     "nut_laid_free_centre_from_face_mm": 6.52,
+     "usable_landing_length_mm": 9.7,
+     "slide_landing_to_axis_max_overlap_mm3": 0.0,
+     "slide_length_mm": 12.52,
+     "nut_turned_30_at_mouth_x_cover_mm3": 0.0,
+     "max_free_turn_deg_seated": 18.0,
+     "spin_30deg_x_cover_mm3": 0.0473,
+     "hex_key_2p5_landing_end_to_axis_x_cover_mm3": 0.0,
+     "m3_screw_x_cover_mm3": 0.0
+    },
+    "boss-1@81": {
+     "seated_x_cover_mm3": 0.0,
+     "on_slot_floor_x_cover_mm3": 0.0,
+     "nut_laid_free_centre_from_face_mm": 4.27,
+     "usable_landing_length_mm": 7.45,
+     "slide_landing_to_axis_max_overlap_mm3": 0.0,
+     "slide_length_mm": 10.27,
+     "nut_turned_30_at_mouth_x_cover_mm3": 0.0,
+     "max_free_turn_deg_seated": 18.0,
+     "spin_30deg_x_cover_mm3": 0.0473,
+     "hex_key_2p5_landing_end_to_axis_x_cover_mm3": 0.0,
+     "m3_screw_x_cover_mm3": 0.0
+    },
+    "boss+1@81": {
+     "seated_x_cover_mm3": 0.0,
+     "on_slot_floor_x_cover_mm3": 0.0,
+     "nut_laid_free_centre_from_face_mm": 6.02,
+     "usable_landing_length_mm": 9.2,
+     "slide_landing_to_axis_max_overlap_mm3": 0.0,
+     "slide_length_mm": 12.02,
+     "nut_turned_30_at_mouth_x_cover_mm3": 0.0,
+     "max_free_turn_deg_seated": 18.0,
+     "spin_30deg_x_cover_mm3": 0.0473,
+     "hex_key_2p5_landing_end_to_axis_x_cover_mm3": 0.0,
+     "m3_screw_x_cover_mm3": 0.0
+    }
+   },
+   "print": {
+    "steep_down_faces_mm2": 172.42,
+    "flat_bridges_mm2": 172.42,
+    "bridge_z": [
+     12.4
+    ],
+    "bridge_max_span_x_mm": 6.97,
+    "non_bridge_steep_mm2": 0.0
+   }
+  },
+  "p50": {
+   "stl": {
+    "watertight": true,
+    "bodies": 1,
+    "non_manifold_edges": 0,
+    "binary": true,
+    "volume": 63341.7,
+    "volume_v20": 61750.1,
+    "MB": 0.73
+   },
+   "change_vs_v20": {
+    "added_mm3": 1706.55,
+    "removed_mm3": 115.01,
+    "added_outside_zones_mm3": 0.0,
+    "removed_outside_zones_mm3": 0.0,
+    "max_surface_deviation_outside_zones_mm": 0.0,
+    "bounds_equal_v20": true
+   },
+   "landing_to_outer_skin_min_mm": {
+    "boss-1@66": 9.42,
+    "boss+1@66": 9.96,
+    "boss-1@81": 1.1,
+    "boss+1@81": 1.1
+   },
+   "clash_mm3": {
+    "motor": [
+     0.0,
+     0.0
+    ],
+    "strap": [
+     0.0,
+     0.0
+    ],
+    "strap2": [
+     0.0,
+     0.0
+    ],
+    "ring": [
+     0.0,
+     0.0
+    ],
+    "coupler_sweep": [
+     0.0,
+     0.0
+    ],
+    "crank_sweep": [
+     0.0,
+     0.0
+    ],
+    "bracket_assembled": [
+     0.5466,
+     0.5466
+    ],
+    "channel_stub_left": [
+     0.0,
+     0.0
+    ],
+    "channel_stub_right": [
+     0.0,
+     0.0
+    ]
+   },
+   "new_material_gap_mm": {
+    "motor": 2.464,
+    "strap": 6.512,
+    "strap2": 6.512,
+    "ring": 16.368,
+    "coupler_sweep": 8.962,
+    "crank_sweep": 13.348,
+    "bracket_assembled": 32.932
+   },
+   "new_material_nearest_xyz": {
+    "motor": [
+     -55.05,
+     58.81,
+     9.0
+    ],
+    "strap": [
+     -57.4,
+     60.6,
+     9.0
+    ],
+    "strap2": [
+     -59.77,
+     86.4,
+     9.0
+    ],
+    "ring": [
+     -55.06,
+     50.0,
+     3.04
+    ],
+    "coupler_sweep": [
+     -55.05,
+     52.59,
+     9.0
+    ],
+    "crank_sweep": [
+     -30.91,
+     50.13,
+     9.0
+    ],
+    "bracket_assembled": [
+     -30.94,
+     94.4,
+     9.0
+    ]
+   },
+   "nut": {
+    "boss-1@66": {
+     "seated_x_cover_mm3": 0.0,
+     "on_slot_floor_x_cover_mm3": 0.0,
+     "nut_laid_free_centre_from_face_mm": 6.52,
+     "usable_landing_length_mm": 9.7,
+     "slide_landing_to_axis_max_overlap_mm3": 0.0,
+     "slide_length_mm": 12.52,
+     "nut_turned_30_at_mouth_x_cover_mm3": 0.0,
+     "max_free_turn_deg_seated": 18.0,
+     "spin_30deg_x_cover_mm3": 0.0473,
+     "hex_key_2p5_landing_end_to_axis_x_cover_mm3": 0.0,
+     "m3_screw_x_cover_mm3": 0.0
+    },
+    "boss+1@66": {
+     "seated_x_cover_mm3": 0.0,
+     "on_slot_floor_x_cover_mm3": 0.0,
+     "nut_laid_free_centre_from_face_mm": 6.52,
+     "usable_landing_length_mm": 9.7,
+     "slide_landing_to_axis_max_overlap_mm3": 0.0,
+     "slide_length_mm": 12.52,
+     "nut_turned_30_at_mouth_x_cover_mm3": 0.0,
+     "max_free_turn_deg_seated": 18.0,
+     "spin_30deg_x_cover_mm3": 0.0473,
+     "hex_key_2p5_landing_end_to_axis_x_cover_mm3": 0.0,
+     "m3_screw_x_cover_mm3": 0.0
+    },
+    "boss-1@81": {
+     "seated_x_cover_mm3": 0.0,
+     "on_slot_floor_x_cover_mm3": 0.0,
+     "nut_laid_free_centre_from_face_mm": 4.27,
+     "usable_landing_length_mm": 7.45,
+     "slide_landing_to_axis_max_overlap_mm3": 0.0,
+     "slide_length_mm": 10.27,
+     "nut_turned_30_at_mouth_x_cover_mm3": 0.0,
+     "max_free_turn_deg_seated": 18.0,
+     "spin_30deg_x_cover_mm3": 0.0473,
+     "hex_key_2p5_landing_end_to_axis_x_cover_mm3": 0.0,
+     "m3_screw_x_cover_mm3": 0.0
+    },
+    "boss+1@81": {
+     "seated_x_cover_mm3": 0.0,
+     "on_slot_floor_x_cover_mm3": 0.0,
+     "nut_laid_free_centre_from_face_mm": 6.02,
+     "usable_landing_length_mm": 9.2,
+     "slide_landing_to_axis_max_overlap_mm3": 0.0,
+     "slide_length_mm": 12.02,
+     "nut_turned_30_at_mouth_x_cover_mm3": 0.0,
+     "max_free_turn_deg_seated": 18.0,
+     "spin_30deg_x_cover_mm3": 0.0473,
+     "hex_key_2p5_landing_end_to_axis_x_cover_mm3": 0.0,
+     "m3_screw_x_cover_mm3": 0.0
+    }
+   },
+   "print": {
+    "steep_down_faces_mm2": 172.42,
+    "flat_bridges_mm2": 172.42,
+    "bridge_z": [
+     12.4
+    ],
+    "bridge_max_span_x_mm": 6.97,
+    "non_bridge_steep_mm2": 0.0
+   }
+  }
+ },
+ "numbers": {
+  "screw": "M3 x 10 (unchanged)",
+  "nut": "M3 hex nut AF 5.5, t 2.4 (unchanged)",
+  "ear_top_z": 18.5,
+  "screw_tip_z": 8.5,
+  "nut_seated_z": [
+   10.0,
+   12.4
+  ],
+  "tip_past_nut_mm": 1.5,
+  "tip_above_hole_bottom_mm": 1.5,
+  "above_nut_mm": 2.6,
+  "stack_ear_gap_cap_nut_mm": 8.5,
+  "slot": {
+   "width": 6.2,
+   "height": 3.4,
+   "z": [
+    9.0,
+    12.4
+   ],
+   "back_behind_axis": 3.375,
+   "v20": {
+    "width": 6.0,
+    "height": 3.1,
+    "z": [
+     9.3,
+     12.4
+    ],
+    "entry_chamfer": 0.5
+   }
+  },
+  "nut_max_turn_deg": 17.5,
+  "nut_max_turn_deg_v20": 10.9,
+  "nut_corner_to_corner": 6.351,
+  "width_margin_below_corner_to_corner": 0.151,
+  "side_play_nut_flats": 0.35,
+  "height_play": 1.0,
+  "funnel": {
+   "length": 2.0,
+   "mouth_width": 7.9,
+   "mouth_z": [
+    9.0,
+    13.5
+   ],
+   "mouth_height": 4.5,
+   "roof": "flat bridge (6.2 .. 7.0) then 45 deg over the last 1.1 mm",
+   "side_flare_deg": 23.0,
+   "boss_wall_beside_mouth_mm": 2.05,
+   "boss_above_mouth_mm": 1.5
+  },
+  "landing": {
+   "top_z": 9.0,
+   "width": 7.9,
+   "length_strap1_cup_side": 10.0,
+   "length_strap2_tip_side": 9.5,
+   "height_above_front_face_floor": 6.0
+  },
+  "push": "the slot itself (6.2 x 3.4) takes a 2 / 2.5 mm hex key or a 2.5-3 mm flat screwdriver up to the screw axis"
+ },
+ "unchanged_from_v20": {
+  "motor_strap.stl": true,
+  "pinruso.stl": true,
+  "pinruswall_t0.stl": true,
+  "pinruswall_p12.stl": true,
+  "pinruswall_m14.stl": true,
+  "pinruswall_p25.stl": true,
+  "pinruswall_m27.stl": true,
+  "pinruswall_p38.stl": true,
+  "pinruswall_m40.stl": true,
+  "pinruswall_p45.stl": true,
+  "pinruswall_p50.stl": true
+ },
+ "v18_suite_on_v21": {
+  "ALL_OK": true,
+  "fails": [],
+  "file": "out_v21/checks_suite.json"
+ },
+ "types_checked": [
+  "t0",
+  "p12",
+  "m14",
+  "p25",
+  "m27",
+  "p38",
+  "m40",
+  "p45",
+  "p50"
+ ],
+ "fails": [],
+ "ALL_OK": true
+}

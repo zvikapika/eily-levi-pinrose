@@ -1,0 +1,586 @@
+{
+ "numbers": {
+  "screw": "M3 x 10 (unchanged)",
+  "nut": "M3 hex nut AF 5.5, t 2.4 (unchanged)",
+  "ear_top_z": 18.5,
+  "screw_tip_z": 8.5,
+  "nut_seated_z": [
+   10.0,
+   12.4
+  ],
+  "tip_past_nut_mm": 1.5,
+  "tip_above_hole_bottom_mm": 1.5,
+  "above_nut_mm": 2.6,
+  "stack_ear_gap_cap_nut_mm": 8.5,
+  "slot": {
+   "width": 6.2,
+   "height": 3.4,
+   "z": [
+    9.0,
+    12.4
+   ],
+   "back_behind_axis": 3.375,
+   "v20": {
+    "width": 6.0,
+    "height": 3.1,
+    "z": [
+     9.3,
+     12.4
+    ],
+    "entry_chamfer": 0.5
+   }
+  },
+  "nut_max_turn_deg": 17.5,
+  "nut_max_turn_deg_v20": 10.9,
+  "nut_corner_to_corner": 6.351,
+  "width_margin_below_corner_to_corner": 0.151,
+  "side_play_nut_flats": 0.35,
+  "height_play": 1.0,
+  "funnel": {
+   "length": 2.0,
+   "mouth_width": 7.9,
+   "mouth_z": [
+    9.0,
+    13.5
+   ],
+   "mouth_height": 4.5,
+   "roof": "flat bridge (6.2 .. 7.0) then 45 deg over the last 1.1 mm",
+   "side_flare_deg": 23.0,
+   "boss_wall_beside_mouth_mm": 2.05,
+   "boss_above_mouth_mm": 1.5
+  },
+  "landing": {
+   "top_z": 9.0,
+   "width": 7.9,
+   "length_strap1_cup_side": 10.0,
+   "length_strap2_tip_side": 9.5,
+   "height_above_front_face_floor": 6.0
+  },
+  "push": "the slot itself (6.2 x 3.4) takes a 2 / 2.5 mm hex key or a 2.5-3 mm flat screwdriver up to the screw axis"
+ },
+ "bosses": [
+  {
+   "name": "boss-1@66",
+   "screw_xy": [
+    -59.0,
+    66.0
+   ],
+   "face_y": 60.0,
+   "mouth": "-y (toward the cup)",
+   "landing_length": 10.0
+  },
+  {
+   "name": "boss+1@66",
+   "screw_xy": [
+    -27.0,
+    66.0
+   ],
+   "face_y": 60.0,
+   "mouth": "-y (toward the cup)",
+   "landing_length": 10.0
+  },
+  {
+   "name": "boss-1@81",
+   "screw_xy": [
+    -59.0,
+    81.0
+   ],
+   "face_y": 87.0,
+   "mouth": "+y (toward the tip)",
+   "landing_length": 9.5
+  },
+  {
+   "name": "boss+1@81",
+   "screw_xy": [
+    -27.0,
+    81.0
+   ],
+   "face_y": 87.0,
+   "mouth": "+y (toward the tip)",
+   "landing_length": 9.5
+  }
+ ],
+ "types": {
+  "t0": {
+   "label": "0",
+   "watertight": true,
+   "bodies": 1,
+   "volume_v20": 62540.6,
+   "volume_v21": 64132.2,
+   "added_mm3": 1706.5,
+   "removed_mm3": 115.0,
+   "cover_v20_md5": "207ce98ba10896eceec1974f5b2357dd",
+   "landings": {
+    "boss-1@66": {
+     "face_y": 60.0,
+     "landing_y": [
+      50.0,
+      60.6
+     ],
+     "landing_end_y": 50.0,
+     "landing_to_inner_wall_mm": 7.82,
+     "inside_wall": true
+    },
+    "boss+1@66": {
+     "face_y": 60.0,
+     "landing_y": [
+      50.0,
+      60.6
+     ],
+     "landing_end_y": 50.0,
+     "landing_to_inner_wall_mm": 8.36,
+     "inside_wall": true
+    },
+    "boss-1@81": {
+     "face_y": 87.0,
+     "landing_y": [
+      86.4,
+      96.5
+     ],
+     "landing_end_y": 96.5,
+     "landing_to_inner_wall_mm": 0.0,
+     "inside_wall": false
+    },
+    "boss+1@81": {
+     "face_y": 87.0,
+     "landing_y": [
+      86.4,
+      96.5
+     ],
+     "landing_end_y": 96.5,
+     "landing_to_inner_wall_mm": 0.0,
+     "inside_wall": false
+    }
+   }
+  },
+  "p12": {
+   "label": "+12",
+   "watertight": true,
+   "bodies": 1,
+   "volume_v20": 62531.8,
+   "volume_v21": 64123.3,
+   "added_mm3": 1706.5,
+   "removed_mm3": 115.0,
+   "cover_v20_md5": "be7df0d8ce231c96807373ad13305c69",
+   "landings": {
+    "boss-1@66": {
+     "face_y": 60.0,
+     "landing_y": [
+      50.0,
+      60.6
+     ],
+     "landing_end_y": 50.0,
+     "landing_to_inner_wall_mm": 7.82,
+     "inside_wall": true
+    },
+    "boss+1@66": {
+     "face_y": 60.0,
+     "landing_y": [
+      50.0,
+      60.6
+     ],
+     "landing_end_y": 50.0,
+     "landing_to_inner_wall_mm": 8.36,
+     "inside_wall": true
+    },
+    "boss-1@81": {
+     "face_y": 87.0,
+     "landing_y": [
+      86.4,
+      96.5
+     ],
+     "landing_end_y": 96.5,
+     "landing_to_inner_wall_mm": 0.0,
+     "inside_wall": false
+    },
+    "boss+1@81": {
+     "face_y": 87.0,
+     "landing_y": [
+      86.4,
+      96.5
+     ],
+     "landing_end_y": 96.5,
+     "landing_to_inner_wall_mm": 0.0,
+     "inside_wall": false
+    }
+   }
+  },
+  "m14": {
+   "label": "-14",
+   "watertight": true,
+   "bodies": 1,
+   "volume_v20": 62516.5,
+   "volume_v21": 64108.1,
+   "added_mm3": 1706.5,
+   "removed_mm3": 115.0,
+   "cover_v20_md5": "d57a7990b64676d48bd3e3d24515174e",
+   "landings": {
+    "boss-1@66": {
+     "face_y": 60.0,
+     "landing_y": [
+      50.0,
+      60.6
+     ],
+     "landing_end_y": 50.0,
+     "landing_to_inner_wall_mm": 7.82,
+     "inside_wall": true
+    },
+    "boss+1@66": {
+     "face_y": 60.0,
+     "landing_y": [
+      50.0,
+      60.6
+     ],
+     "landing_end_y": 50.0,
+     "landing_to_inner_wall_mm": 8.36,
+     "inside_wall": true
+    },
+    "boss-1@81": {
+     "face_y": 87.0,
+     "landing_y": [
+      86.4,
+      96.5
+     ],
+     "landing_end_y": 96.5,
+     "landing_to_inner_wall_mm": 0.0,
+     "inside_wall": false
+    },
+    "boss+1@81": {
+     "face_y": 87.0,
+     "landing_y": [
+      86.4,
+      96.5
+     ],
+     "landing_end_y": 96.5,
+     "landing_to_inner_wall_mm": 0.0,
+     "inside_wall": false
+    }
+   }
+  },
+  "p25": {
+   "label": "+25",
+   "watertight": true,
+   "bodies": 1,
+   "volume_v20": 62433.0,
+   "volume_v21": 64024.6,
+   "added_mm3": 1706.5,
+   "removed_mm3": 115.0,
+   "cover_v20_md5": "ca6477e631601a902517bbb78e2e743a",
+   "landings": {
+    "boss-1@66": {
+     "face_y": 60.0,
+     "landing_y": [
+      50.0,
+      60.6
+     ],
+     "landing_end_y": 50.0,
+     "landing_to_inner_wall_mm": 7.82,
+     "inside_wall": true
+    },
+    "boss+1@66": {
+     "face_y": 60.0,
+     "landing_y": [
+      50.0,
+      60.6
+     ],
+     "landing_end_y": 50.0,
+     "landing_to_inner_wall_mm": 8.36,
+     "inside_wall": true
+    },
+    "boss-1@81": {
+     "face_y": 87.0,
+     "landing_y": [
+      86.4,
+      96.5
+     ],
+     "landing_end_y": 96.5,
+     "landing_to_inner_wall_mm": 0.0,
+     "inside_wall": false
+    },
+    "boss+1@81": {
+     "face_y": 87.0,
+     "landing_y": [
+      86.4,
+      96.5
+     ],
+     "landing_end_y": 96.5,
+     "landing_to_inner_wall_mm": 0.0,
+     "inside_wall": false
+    }
+   }
+  },
+  "m27": {
+   "label": "-27",
+   "watertight": true,
+   "bodies": 1,
+   "volume_v20": 62398.4,
+   "volume_v21": 63989.9,
+   "added_mm3": 1706.5,
+   "removed_mm3": 115.0,
+   "cover_v20_md5": "90faad1f5717d606ce9db17d405ce904",
+   "landings": {
+    "boss-1@66": {
+     "face_y": 60.0,
+     "landing_y": [
+      50.0,
+      60.6
+     ],
+     "landing_end_y": 50.0,
+     "landing_to_inner_wall_mm": 7.82,
+     "inside_wall": true
+    },
+    "boss+1@66": {
+     "face_y": 60.0,
+     "landing_y": [
+      50.0,
+      60.6
+     ],
+     "landing_end_y": 50.0,
+     "landing_to_inner_wall_mm": 8.36,
+     "inside_wall": true
+    },
+    "boss-1@81": {
+     "face_y": 87.0,
+     "landing_y": [
+      86.4,
+      96.5
+     ],
+     "landing_end_y": 96.5,
+     "landing_to_inner_wall_mm": 0.0,
+     "inside_wall": false
+    },
+    "boss+1@81": {
+     "face_y": 87.0,
+     "landing_y": [
+      86.4,
+      96.5
+     ],
+     "landing_end_y": 96.5,
+     "landing_to_inner_wall_mm": 0.0,
+     "inside_wall": false
+    }
+   }
+  },
+  "p38": {
+   "label": "+38",
+   "watertight": true,
+   "bodies": 1,
+   "volume_v20": 62212.7,
+   "volume_v21": 63804.2,
+   "added_mm3": 1706.5,
+   "removed_mm3": 115.0,
+   "cover_v20_md5": "ae3ee73ff7be7b8fdbcffbe1a77204d2",
+   "landings": {
+    "boss-1@66": {
+     "face_y": 60.0,
+     "landing_y": [
+      50.0,
+      60.6
+     ],
+     "landing_end_y": 50.0,
+     "landing_to_inner_wall_mm": 7.82,
+     "inside_wall": true
+    },
+    "boss+1@66": {
+     "face_y": 60.0,
+     "landing_y": [
+      50.0,
+      60.6
+     ],
+     "landing_end_y": 50.0,
+     "landing_to_inner_wall_mm": 8.36,
+     "inside_wall": true
+    },
+    "boss-1@81": {
+     "face_y": 87.0,
+     "landing_y": [
+      86.4,
+      96.5
+     ],
+     "landing_end_y": 96.5,
+     "landing_to_inner_wall_mm": 0.0,
+     "inside_wall": false
+    },
+    "boss+1@81": {
+     "face_y": 87.0,
+     "landing_y": [
+      86.4,
+      96.5
+     ],
+     "landing_end_y": 96.5,
+     "landing_to_inner_wall_mm": 0.0,
+     "inside_wall": false
+    }
+   }
+  },
+  "m40": {
+   "label": "-40",
+   "watertight": true,
+   "bodies": 1,
+   "volume_v20": 62154.2,
+   "volume_v21": 63745.7,
+   "added_mm3": 1706.5,
+   "removed_mm3": 115.0,
+   "cover_v20_md5": "4bba9c3e70b392fd8880baed1df57957",
+   "landings": {
+    "boss-1@66": {
+     "face_y": 60.0,
+     "landing_y": [
+      50.0,
+      60.6
+     ],
+     "landing_end_y": 50.0,
+     "landing_to_inner_wall_mm": 7.82,
+     "inside_wall": true
+    },
+    "boss+1@66": {
+     "face_y": 60.0,
+     "landing_y": [
+      50.0,
+      60.6
+     ],
+     "landing_end_y": 50.0,
+     "landing_to_inner_wall_mm": 8.36,
+     "inside_wall": true
+    },
+    "boss-1@81": {
+     "face_y": 87.0,
+     "landing_y": [
+      86.4,
+      96.5
+     ],
+     "landing_end_y": 96.5,
+     "landing_to_inner_wall_mm": 0.0,
+     "inside_wall": false
+    },
+    "boss+1@81": {
+     "face_y": 87.0,
+     "landing_y": [
+      86.4,
+      96.5
+     ],
+     "landing_end_y": 96.5,
+     "landing_to_inner_wall_mm": 0.0,
+     "inside_wall": false
+    }
+   }
+  },
+  "p45": {
+   "label": "+45",
+   "watertight": true,
+   "bodies": 1,
+   "volume_v20": 61994.6,
+   "volume_v21": 63586.1,
+   "added_mm3": 1706.5,
+   "removed_mm3": 115.0,
+   "cover_v20_md5": "434263d6b84e065da8b290556613d58d",
+   "landings": {
+    "boss-1@66": {
+     "face_y": 60.0,
+     "landing_y": [
+      50.0,
+      60.6
+     ],
+     "landing_end_y": 50.0,
+     "landing_to_inner_wall_mm": 7.82,
+     "inside_wall": true
+    },
+    "boss+1@66": {
+     "face_y": 60.0,
+     "landing_y": [
+      50.0,
+      60.6
+     ],
+     "landing_end_y": 50.0,
+     "landing_to_inner_wall_mm": 8.36,
+     "inside_wall": true
+    },
+    "boss-1@81": {
+     "face_y": 87.0,
+     "landing_y": [
+      86.4,
+      96.5
+     ],
+     "landing_end_y": 96.5,
+     "landing_to_inner_wall_mm": 0.0,
+     "inside_wall": false
+    },
+    "boss+1@81": {
+     "face_y": 87.0,
+     "landing_y": [
+      86.4,
+      96.5
+     ],
+     "landing_end_y": 96.5,
+     "landing_to_inner_wall_mm": 0.0,
+     "inside_wall": false
+    }
+   }
+  },
+  "p50": {
+   "label": "+50",
+   "watertight": true,
+   "bodies": 1,
+   "volume_v20": 61750.1,
+   "volume_v21": 63341.7,
+   "added_mm3": 1706.5,
+   "removed_mm3": 115.0,
+   "cover_v20_md5": "d44903ae1c68306fdd6ded8201d62108",
+   "landings": {
+    "boss-1@66": {
+     "face_y": 60.0,
+     "landing_y": [
+      50.0,
+      60.6
+     ],
+     "landing_end_y": 50.0,
+     "landing_to_inner_wall_mm": 7.82,
+     "inside_wall": true
+    },
+    "boss+1@66": {
+     "face_y": 60.0,
+     "landing_y": [
+      50.0,
+      60.6
+     ],
+     "landing_end_y": 50.0,
+     "landing_to_inner_wall_mm": 8.36,
+     "inside_wall": true
+    },
+    "boss-1@81": {
+     "face_y": 87.0,
+     "landing_y": [
+      86.4,
+      96.5
+     ],
+     "landing_end_y": 96.5,
+     "landing_to_inner_wall_mm": 0.0,
+     "inside_wall": false
+    },
+    "boss+1@81": {
+     "face_y": 87.0,
+     "landing_y": [
+      86.4,
+      96.5
+     ],
+     "landing_end_y": 96.5,
+     "landing_to_inner_wall_mm": 0.0,
+     "inside_wall": false
+    }
+   }
+  }
+ },
+ "unchanged_from_v20": {
+  "motor_strap.stl": true,
+  "pinruso.stl": true,
+  "pinruswall_t0.stl": true,
+  "pinruswall_p12.stl": true,
+  "pinruswall_m14.stl": true,
+  "pinruswall_p25.stl": true,
+  "pinruswall_m27.stl": true,
+  "pinruswall_p38.stl": true,
+  "pinruswall_m40.stl": true,
+  "pinruswall_p45.stl": true,
+  "pinruswall_p50.stl": true
+ }
+}
